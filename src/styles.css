@@ -378,3 +378,20 @@ html[lang="ta"] .cname{font-size:16px}
 .tagline{font-family:var(--display);font-stretch:82%;font-weight:700;font-size:17px;color:var(--ink);max-width:22ch;line-height:1.2}
 html[lang="ta"] .tagline{font-size:15px;max-width:30ch;line-height:1.35}
 .hot{margin-top:6px}
+
+/* Story page: side panel starts level with the headline and scrolls on its own */
+.storygrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:44px;align-items:start}
+.storymain{min-width:0}
+.storytl{margin-top:36px}
+.storyside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:16px;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}
+.storyside::-webkit-scrollbar{width:6px}
+.storyside::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:3px}
+@media (min-width:1700px){.storygrid{grid-template-columns:minmax(0,1fr) 400px}}
+@media (max-width:900px){
+  .storygrid{grid-template-columns:1fr;gap:24px}
+  .storyside{position:static;max-height:none;overflow:visible;order:2}
+}
+
+.hotcard h3 a{text-decoration:none;color:var(--ink)}
+.hotcard h3 a:hover{color:var(--violet);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}

@@ -14,6 +14,7 @@ const SITE = "https://1value.in";   // your domain
 const BASE = "";                    // leave empty when the site lives at the domain root
 const GOATCOUNTER = "";                   // your GoatCounter code, e.g. "onevalue" for onevalue.goatcounter.com. Empty = no counting
 const SHOW_VIEWS_FROM = 100;        // hide a page's view count until it reaches this number
+const LANGS = ["en"];               // Languages to publish. Add "ta" to publish Tamil pages again.
 const EXTRA_SECTIONS = false;       // Companies, Media and Movies pages. Set to true to publish them again.
 const OUT = process.env.OUT ? path.resolve(process.env.OUT) : path.join(__dirname, "site");
 const SRC = path.join(__dirname, "src");
@@ -41,6 +42,7 @@ const seenUid = new Set();
 STORIES.forEach(s => {
   if (s.added && !/^\d{4}-\d{2}-\d{2}$/.test(s.added)) problems.push(`Story ${s.id}: "added" must be a date like 2026-12-06`);
   ["id","uid","slug","scope","status","title","summary","updates"].forEach(k => { if (!s[k]) problems.push(`Story ${s.id || "?"}: missing "${k}"`); });
+  if (s.scope === "national" && s.state && !A.STATES[s.state]) problems.push(`Story ${s.id}: unknown state "${s.state}" (use a key like "kerala", "uttar-pradesh", "delhi")`);
   if (seenUid.has(s.uid)) problems.push(`Story ${s.id}: uid ${s.uid} is used twice`);
   seenUid.add(s.uid);
   if (s.slug && !/^[a-z0-9-]+$/.test(s.slug)) problems.push(`Story ${s.id}: slug may only use a-z, 0-9 and "-"`);
@@ -102,9 +104,9 @@ function page({lang, kind, id, body, meta}) {
 <meta name="description" content="${esc(meta.description)}">
 <meta name="robots" content="${meta.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}">
 <link rel="canonical" href="${url(self)}">
-<link rel="alternate" hreflang="en" href="${url(pathEn)}">
+${LANGS.includes("ta") ? `<link rel="alternate" hreflang="en" href="${url(pathEn)}">
 <link rel="alternate" hreflang="ta" href="${url(pathTa)}">
-<link rel="alternate" hreflang="x-default" href="${url(pathEn)}">
+<link rel="alternate" hreflang="x-default" href="${url(pathEn)}">` : ""}
 <meta property="og:site_name" content="1value">
 <meta property="og:type" content="${meta.type === "article" ? "article" : meta.type === "profile" ? "profile" : "website"}">
 <meta property="og:title" content="${esc(meta.title)}">
@@ -112,7 +114,7 @@ function page({lang, kind, id, body, meta}) {
 <meta property="og:url" content="${url(self)}">
 <meta property="og:image" content="${ogImage}">
 <meta property="og:locale" content="${lang === "ta" ? "ta_IN" : "en_IN"}">
-<meta property="og:locale:alternate" content="${lang === "ta" ? "en_IN" : "ta_IN"}">
+${LANGS.includes("ta") ? `<meta property="og:locale:alternate" content="${lang === "ta" ? "en_IN" : "ta_IN"}">` : ""}
 ${extra}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(meta.title)}">
@@ -157,7 +159,7 @@ fs.cpSync(path.join(SRC, "fonts"), path.join(OUT, "assets", "fonts"), {recursive
 if (fs.existsSync(path.join(SRC, "photos"))) fs.cpSync(path.join(SRC, "photos"), path.join(OUT, "photos"), {recursive: true});
 
 const urls = [];
-for (const lang of ["en", "ta"]) {
+for (const lang of LANGS) {
   A.setLang(lang);
   const pre = lang === "ta" ? "ta" : "";
   const add = (kind, id, render) => {
@@ -187,7 +189,7 @@ function redirect(target) {
 <body><a href="${target}">${target}</a></body></html>
 `;
 }
-for (const lang of ["en", "ta"]) {
+for (const lang of LANGS) {
   A.setLang(lang);
   const pre = lang === "ta" ? "/ta" : "";
   STORIES.forEach(s => write(pre + A.storyShortPath(s), redirect(BASE + pre + A.storyPath(s))));
@@ -195,6 +197,15 @@ for (const lang of ["en", "ta"]) {
   (ctx.COMPANIES || []).forEach(c => write(`${pre}/company/${c.num}/`, redirect(BASE + pre + A.companyPath(c))));
   (ctx.MOVIES || []).forEach(m => write(`${pre}/movie/${m.num}/`, redirect(BASE + pre + A.moviePath(m))));
   (ctx.MEDIA || []).forEach(m => write(`${pre}/media/${m.num}/`, redirect(BASE + pre + A.mediaPath(m))));
+}
+
+/* Old Tamil addresses (/ta/...) forward to the English page when Tamil is switched off */
+if (!LANGS.includes("ta")) {
+  A.setLang("en");
+  const taPaths = ["/", "/people/", "/about/", "/search/", "/coming-up/"]
+    .concat(STORIES.map(s => A.storyPath(s)), STORIES.map(s => A.storyShortPath(s)))
+    .concat(Object.keys(PEOPLE).map(id => A.personPath(id)), Object.keys(PEOPLE).map(id => A.personShortPath(id)));
+  taPaths.forEach(p => write("/ta" + p, redirect(BASE + p)));
 }
 
 /* 404 page, sitemap, robots, domain files */

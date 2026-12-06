@@ -87,3 +87,14 @@ A story file can add people with `Object.assign(PEOPLE, {...})`, districts with 
 and stories with `STORIES.push({...})`. To check one file on its own:
 
     OUT=/tmp/check BATCH=src/stories/batch-h1.js node build.js
+
+## Coverage and language (December 2026)
+
+- **All of India.** 1value covers stories from every Indian state and union territory, plus world stories.
+  Tamil Nadu stories use `scope:"tn"` with a `district`. Stories from any other state use `scope:"national"`,
+  a `state` key (for example `"kerala"`, `"uttar-pradesh"`, `"delhi"`; the full list is `STATES` in `src/app.js`)
+  and a `place` such as `{en:"Kochi, Kerala"}`. Stories that concern the whole country use `scope:"national"`
+  without `state`. The home page has a State filter.
+- **English only.** The site publishes English pages only (`LANGS` in `build.js`). Tamil text (`ta`) in the data is
+  optional for new stories and can be left out. Old `/ta/...` addresses forward to the English page.
+- When choosing new stories, look across all states, not only Tamil Nadu, and keep a balance of regions and parties.
