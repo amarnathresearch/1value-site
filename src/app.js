@@ -297,7 +297,7 @@ function renderHome(state){
     ${latest.slice(0, 8).map(e => { const t = TYPES[e.u.type] || TYPES.event; const txt = T(e.u.text) || (e.u.quote ? T(e.u.quote) : "");
       return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmtDM(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length > 150 ? txt.slice(0, 148).replace(/\s+\S*$/, "") + "…" : txt)}</span></a></li>`; }).join("")}
   </ol></section>` : "";
-  return `<section class="hero"><h1>${U("hero")}</h1><p>${U("heroSub")}</p></section>${hotHtml()}
+  return `<h1 class="sr-only">1value: ${U("hero")}</h1>${hotHtml()}
     <div class="controls">
       <div class="seg" role="group">${seg}</div>${distSel}
       <span class="spacer"></span>
@@ -730,7 +730,7 @@ function renderMovie(n){
 function renderHeader(page, altHref){
   const cur = k => k === page ? ' aria-current="page"' : "";
   return `<div class="wrap top">
-    <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("tagline")}</span></a>
+    <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("hero")}</span></a>
     <nav><a href="${href("/")}"${cur(page==="story"||page==="home"?page:"")}>${U("stories")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a>
     <span class="langsel" role="group" aria-label="Language / மொழி">${LANG==="en"
       ? `<span class="on" aria-current="true" lang="en">English</span><a href="${altHref}" hreflang="ta" lang="ta" data-setlang="ta">தமிழ்</a>`
