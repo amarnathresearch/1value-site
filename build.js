@@ -21,6 +21,7 @@ const SRC = path.join(__dirname, "src");
 const ctx = {console};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(SRC, "data.js"), "utf8"), ctx, {filename: "data.js"});
+if (fs.existsSync(path.join(SRC, "watchlist.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "watchlist.js"), "utf8"), ctx, {filename: "watchlist.js"});
 vm.runInContext(fs.readFileSync(path.join(SRC, "app.js"), "utf8"), ctx, {filename: "app.js"});
 const A = ctx.OneValue, STORIES = ctx.STORIES, PEOPLE = ctx.PEOPLE;
 A.setBase(BASE);
@@ -30,10 +31,18 @@ A.setToday(new Date().toISOString().slice(0, 10));
 const problems = [];
 const seenUid = new Set();
 STORIES.forEach(s => {
+  if (s.added && !/^\d{4}-\d{2}-\d{2}$/.test(s.added)) problems.push(`Story ${s.id}: "added" must be a date like 2026-12-06`);
   ["id","uid","slug","scope","status","title","summary","updates"].forEach(k => { if (!s[k]) problems.push(`Story ${s.id || "?"}: missing "${k}"`); });
   if (seenUid.has(s.uid)) problems.push(`Story ${s.id}: uid ${s.uid} is used twice`);
   seenUid.add(s.uid);
   if (s.slug && !/^[a-z0-9-]+$/.test(s.slug)) problems.push(`Story ${s.id}: slug may only use a-z, 0-9 and "-"`);
+  if (s.uid && !/^(TN|IN|WD)-\d{4}-\d{3}$/.test(s.uid)) problems.push(`Story ${s.id}: uid must look like TN-2026-001, IN-2026-001 or WD-2026-001`);
+  const seenN = new Set();
+  (s.updates || []).forEach(u => {
+    if (!Number.isInteger(u.n) || u.n < 1) problems.push(`Story ${s.id}, update ${u.date}: needs a number n (1, 2, 3...)`);
+    else if (seenN.has(u.n)) problems.push(`Story ${s.id}: update number ${u.n} is used twice`);
+    seenN.add(u.n);
+  });
   (s.updates || []).forEach((u, i) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(u.date || "")) problems.push(`Story ${s.id}, update ${i+1}: bad date "${u.date}"`);
     if (!u.sources || !u.sources.length) problems.push(`Story ${s.id}, update ${u.date}: no sources`);
@@ -41,12 +50,12 @@ STORIES.forEach(s => {
       .forEach(p => { if (!PEOPLE[p]) problems.push(`Story ${s.id}, update ${u.date}: unknown person "${p}"`); });
   });
 });
-const seenSlug = new Set();
+const seenNum = new Set();
 Object.entries(PEOPLE).forEach(([id, p]) => {
-  const sl = p.slug || id;
-  if (!/^[a-z0-9-]+$/.test(sl)) problems.push(`Person ${id}: slug may only use a-z, 0-9 and "-"`);
-  if (seenSlug.has(sl)) problems.push(`Person ${id}: slug "${sl}" is used twice`);
-  seenSlug.add(sl);
+  if (!p.slug || !/^[a-z0-9-]+$/.test(p.slug)) problems.push(`Person ${id}: needs a slug using only a-z, 0-9 and "-"`);
+  if (!Number.isInteger(p.num)) problems.push(`Person ${id}: needs a number "num", e.g. 1013`);
+  else if (seenNum.has(p.num)) problems.push(`Person ${id}: number ${p.num} is used twice`);
+  seenNum.add(p.num);
 });
 if (problems.length) { console.error("Fix these before building:\n- " + problems.join("\n- ")); process.exit(1); }
 
@@ -88,18 +97,18 @@ ${extra}
 <meta name="twitter:description" content="${esc(meta.description)}">
 <meta name="twitter:image" content="${ogImage}">
 ${[meta.jsonld, meta.breadcrumb].filter(Boolean).map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#15233F"/><rect x="7" y="6" width="12" height="20" fill="#FFD84D"/><text x="13" y="23" font-family="Arial" font-weight="800" font-size="18" text-anchor="middle" fill="#15233F">1</text></svg>')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Tamil:wdth,wght@75..125,400..800&family=Mukta+Malar:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="${BASE}/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${BASE}/assets/apple-touch-icon.png">
+<link rel="preload" href="${BASE}/assets/fonts/${lang === "ta" ? "anek-tamil" : "anek-latin"}.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FFFFFF">
 <link rel="stylesheet" href="${BASE}/assets/styles.css">
 </head>
 <body data-page="${kind}" data-id="${esc(id || "")}" data-lang="${lang}" data-base="${BASE}" data-gc="${GOATCOUNTER}" data-gcmin="${SHOW_VIEWS_FROM}">
 <header>${A.renderHeader(kind, alt)}</header>
-<div class="sample">${A.U("sample")}</div>
 <main class="wrap" id="app">${body}</main>
-<footer><div class="wrap">${A.U("foot")}</div></footer>
+<footer>${A.renderFooter()}</footer>
 <script src="${BASE}/assets/data.js"></script>
+${["home", "search", "coming"].includes(kind) ? `<script src="${BASE}/assets/watchlist.js"></script>` : ""}
 <script src="${BASE}/assets/app.js"></script>
 ${GOATCOUNTER && kind !== "notfound" ? `<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : ""}
 </body>
@@ -116,8 +125,11 @@ function write(rel, html) {
 /* Build */
 fs.rmSync(OUT, {recursive: true, force: true});
 fs.mkdirSync(path.join(OUT, "assets"), {recursive: true});
-["data.js", "app.js", "styles.css"].forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(OUT, "assets", f)));
-if (fs.existsSync(path.join(SRC, "og-default.png"))) fs.copyFileSync(path.join(SRC, "og-default.png"), path.join(OUT, "assets", "og-default.png"));
+["data.js", "watchlist.js", "app.js", "styles.css", "favicon.svg", "og-default.png", "apple-touch-icon.png"]
+  .filter(f => fs.existsSync(path.join(SRC, f)))
+  .forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(OUT, "assets", f)));
+fs.cpSync(path.join(SRC, "fonts"), path.join(OUT, "assets", "fonts"), {recursive: true});
+if (fs.existsSync(path.join(SRC, "photos"))) fs.cpSync(path.join(SRC, "photos"), path.join(OUT, "photos"), {recursive: true});
 
 const urls = [];
 for (const lang of ["en", "ta"]) {
@@ -132,8 +144,26 @@ for (const lang of ["en", "ta"]) {
   add("home", "", () => A.renderHome());
   add("people", "", () => A.renderPeople());
   add("about", "", () => A.renderAbout());
+  if (ctx.WATCHLIST) add("coming", "", () => A.renderComing());
+  add("search", "", () => A.renderSearch(""));
   STORIES.forEach(s => add("story", s.id, () => A.renderStory(s.id)));
   Object.keys(PEOPLE).forEach(pid => add("person", pid, () => A.renderPerson(pid)));
+}
+
+/* Short addresses (/story/tn-2026-001/ and /person/1002/) forward to the full address */
+function redirect(target) {
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>1value</title>
+<link rel="canonical" href="${SITE}${target}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${target}">
+<script>location.replace(${JSON.stringify(target)} + location.hash)</script></head>
+<body><a href="${target}">${target}</a></body></html>
+`;
+}
+for (const lang of ["en", "ta"]) {
+  A.setLang(lang);
+  const pre = lang === "ta" ? "/ta" : "";
+  STORIES.forEach(s => write(pre + A.storyShortPath(s), redirect(BASE + pre + A.storyPath(s))));
+  Object.keys(PEOPLE).forEach(id => write(pre + A.personShortPath(id), redirect(BASE + pre + A.personPath(id))));
 }
 
 /* 404 page, sitemap, robots, domain files */

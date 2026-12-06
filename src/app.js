@@ -65,6 +65,34 @@ const UI = {
   viewsLabel:{en:"Views",ta:"பார்வைகள்"},
   storyId:{en:"Story ID",ta:"செய்தி எண்"},
   linkUpdate:{en:"Link",ta:"இணைப்பு"},
+  nextStep:{en:"Next step",ta:"அடுத்த கட்டம்"},
+  unknown:{en:"Not verified",ta:"சரிபார்க்கப்படவில்லை"},
+  newestFirst:{en:"Newest first",ta:"புதியவை முதலில்"},
+  oldestFirst:{en:"Oldest first",ta:"பழையவை முதலில்"},
+  newTag:{en:"New",ta:"புதியது"},
+  latestUpdates:{en:"Latest updates",ta:"சமீபத்திய புதுப்பிப்புகள்"},
+  latestSub:{en:"The newest developments across all stories",ta:"அனைத்து செய்திகளின் புதிய முன்னேற்றங்கள்"},
+  search:{en:"Search",ta:"தேடல்"},
+  searchTitle:{en:"Search 1value",ta:"1value-ல் தேடுங்கள்"},
+  searchHint:{en:"Search stories, people and updates, in English or Tamil",ta:"செய்திகள், நபர்கள், புதுப்பிப்புகளை ஆங்கிலத்திலோ தமிழிலோ தேடுங்கள்"},
+  searchPlaceholder:{en:"For example: Karur, CBI, library, Rajmohan",ta:"எடுத்துக்காட்டு: கரூர், சிபிஐ, நூலகம்"},
+  noResults:{en:"Nothing found. Try another word, or a name in English or Tamil.",ta:"எதுவும் கிடைக்கவில்லை. வேறு சொல்லையோ பெயரையோ முயற்சிக்கவும்."},
+  results:{en:"results",ta:"முடிவுகள்"},
+  inUpdates:{en:"Updates",ta:"புதுப்பிப்புகள்"},
+  photoCredit:{en:"Photo",ta:"படம்"},
+  soonTag:{en:"Being researched",ta:"ஆய்வில் உள்ளது"},
+  soonHead:{en:"Being researched",ta:"ஆய்வில் உள்ளவை"},
+  soonSub:{en:"Full timelines with sources are on the way",ta:"மூலங்களுடன் முழுக் காலவரிசை விரைவில்"},
+  coming:{en:"Coming up",ta:"அடுத்து வருபவை"},
+  comingTitle:{en:"Stories we are following next",ta:"நாங்கள் அடுத்துப் பின்தொடரும் செய்திகள்"},
+  comingSub:{en:"These stories are not published yet. Each one gets a full timeline, with every update linked to its sources, once it has been checked. Want one sooner? Write to stories@1value.in",ta:"இந்தச் செய்திகள் இன்னும் வெளியிடப்படவில்லை. சரிபார்க்கப்பட்டவுடன், ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்ட முழுக் காலவரிசை வெளியாகும். ஏதேனும் ஒன்று விரைவில் வேண்டுமா? எழுதவும்: stories@1value.in"},
+  checking:{en:"We are checking",ta:"சரிபார்ப்பது"},
+  comingCount:{en:"{n} more stories we are following",ta:"நாங்கள் பின்தொடரும் மேலும் {n} செய்திகள்"},
+  seeList:{en:"See the list",ta:"பட்டியலைப் பார்க்க"},
+  today:{en:"Today",ta:"இன்று"},
+  footAbout:{en:"An independent record of what happened next. Every update links to the reports it comes from.",ta:"அடுத்து என்ன நடந்தது என்பதற்கான சுயாதீனப் பதிவு. ஒவ்வொரு புதுப்பிப்பும் அதன் மூலச் செய்திகளுடன் இணைக்கப்பட்டுள்ளது."},
+  personId:{en:"Person ID",ta:"நபர் எண்"},
+  updateNo:{en:"No.",ta:"எண்"},
   linkUpdateTitle:{en:"Link to this update",ta:"இந்தப் புதுப்பிப்புக்கான இணைப்பு"},
   siteTitle:{en:"1value: Tamil Nadu, India and the world, followed to the end",ta:"1value: தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முடிவு வரை பின்தொடர்கிறோம்"},
   personMetaTail:{en:"Everything they said or argued in our stories, in date order, with sources.",ta:"எங்கள் செய்திகளில் அவர் சொன்னவை அல்லது வாதிட்டவை அனைத்தும், தேதி வரிசையில், மூலங்களுடன்."},
@@ -149,23 +177,40 @@ const viewSpan = s => `<span class="views" data-vpath="${storyPath(s)}" hidden><
 
 /* Addresses. Every page has one fixed address in each language. */
 const langPrefix = l => (l === "ta" ? "/ta" : "");
-const storyPath = s => `/story/${s.uid.toLowerCase()}-${s.slug}/`;
-const personPath = id => `/person/${(PEOPLE[id] && PEOPLE[id].slug) || id}/`;
+const storyPath = s => `/story/${s.uid.toLowerCase()}/${s.slug}/`;
+const storyShortPath = s => `/story/${s.uid.toLowerCase()}/`;
+const personPath = id => `/person/${PEOPLE[id].num}/${PEOPLE[id].slug}/`;
+const personShortPath = id => `/person/${PEOPLE[id].num}/`;
 const href = (path, l) => BASE + langPrefix(l || LANG) + path;
 
 const story = id => STORIES.find(s => s.id === id);
 const sorted = s => [...s.updates].sort((a,b) => a.date.localeCompare(b.date));
 const firstDate = s => sorted(s)[0].date;
 const lastDate = s => sorted(s).slice(-1)[0].date;
+const activity = s => [lastDate(s), s.added || ""].sort().slice(-1)[0];
+const isNew = s => s.added && daysBetween(D(s.added), today()) <= 7;
+const initials = name => String(name).replace(/^(Adv\.|வழக்கறிஞர்)\s*/, "").split(/[\s.]+/).filter(Boolean).slice(-2).map(w => w[0]).join("").toUpperCase();
+function avatar(id, size){
+  const p = PEOPLE[id]; size = size || 44;
+  if (p.photo && p.photo.src) return `<img class="avatar" src="${esc(p.photo.src)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`;
+  return `<span class="avatar ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px" aria-hidden="true">${esc(initials(T(p.name)))}</span>`;
+}
+const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredit")}: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}${ph.license ? `, ${esc(ph.license)}` : ""}</div>` : "";
 const personLink = id => PEOPLE[id] ? `<a href="${href(personPath(id))}">${esc(T(PEOPLE[id].name))}</a>` : "";
 const storyLink = s => href(storyPath(s));
 const statusTag = s => `<span class="status s-${s.status}">${esc(T(STATUS[s.status]))}</span>`;
 const placeOf = s => s.scope === "tn" ? `${esc(T(DISTRICTS[s.district]))}, ${U("scopeTN")}` : esc(T(s.place) || U(s.scope === "world" ? "scopeWorld" : "scopeIN"));
 
+/* The logo: a follow-up arrow circling the "1". We come back to every story. */
+const logoMark = (one, arc) => `<svg class="mark" viewBox="0 0 74 74" aria-hidden="true"><path d="M37 9 A28 28 0 1 1 14.5 20.5" fill="none" stroke="${arc}" stroke-width="7" stroke-linecap="round"/><path d="M5.6 18.6 L19.4 26.6 L18.4 12.4 Z" fill="${arc}" stroke="${arc}" stroke-width="2" stroke-linejoin="round"/><text x="37" y="53.5" text-anchor="middle" font-family="Anek, sans-serif" font-weight="800" font-stretch="80%" font-size="47" fill="${one}">1</text></svg>`;
+const logo = (dark) => dark
+  ? `<span class="logo">${logoMark("#FFFFFF", "#B9A6F2")}<span class="wordmark">value</span></span>`
+  : `<span class="logo">${logoMark("#1B1F2A", "#5B3FA8")}<span class="wordmark">value</span></span>`;
+
 /* Stable id for each update: date plus its order on that date, e.g. 2026-11-10-1 */
 function updateIds(s){
-  const count = {}, ids = new Map();
-  sorted(s).forEach(u => { count[u.date] = (count[u.date] || 0) + 1; ids.set(u, `${u.date}-${count[u.date]}`); });
+  const ids = new Map();
+  s.updates.forEach(u => ids.set(u, `update-${u.n}`));
   return ids;
 }
 
@@ -202,16 +247,16 @@ function entryHtml(u, s, opts){
   const who = u.person ? `<span class="by">${personLink(u.person)}${u.role ? ", " + esc(T(u.role)) : ""}</span>` : "";
   const inStory = opts.showStory ? `<span class="by">${U("inStory")}: <a href="${storyLink(s)}">${esc(T(s.title))}</a></span>` : "";
   const anchor = opts.uid ? `<a class="ulink" href="${opts.showStory ? storyLink(s) : ""}#${opts.uid}" title="${U("linkUpdateTitle")}">${U("linkUpdate")}</a>` : "";
-  return `<li class="entry" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
+  return `<li class="entry${opts.latest ? " latest" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
     <div class="date">${fmtDM(u.date)}</div>
     <div class="spine"><span class="dot"></span></div>
-    <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${who}${inStory}${anchor}</div>${body}${sourceLinks(u)}</div>
+    <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${body}${sourceLinks(u)}</div>
   </li>`;
 }
 
 function gapHtml(text, note){
   return `<li class="entry gap"><div></div><div class="spine"></div>
-    <div class="gaptext"><span>${esc(text)}</span>${note ? `<em>${esc(note)}</em>` : ""}</div></li>`;
+    <div class="gaptext"><span class="tape">${esc(text)}</span>${note ? `<em>${esc(note)}</em>` : ""}</div></li>`;
 }
 
 /* =====================================================
@@ -223,8 +268,10 @@ function renderHome(state){
   let list = STORIES.filter(s =>
     (state.scope === "all" || s.scope === state.scope) &&
     (state.scope !== "tn" || state.district === "all" || s.district === state.district));
-  list.sort((a,b) => state.sort === "recent" ? lastDate(b).localeCompare(lastDate(a)) : lastDate(a).localeCompare(lastDate(b)));
+  list.sort((a,b) => state.sort === "recent" ? activity(b).localeCompare(activity(a)) : lastDate(a).localeCompare(lastDate(b)));
 
+  const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w =>
+    (state.scope === "all" || w.scope === state.scope) && (state.scope !== "tn" || state.district === "all"));
   const seg = [["all","scopeAll"],["tn","scopeTN"],["national","scopeIN"],["world","scopeWorld"]].map(([v,k]) =>
     `<button type="button" data-scope="${v}" aria-pressed="${state.scope===v}">${U(k)}</button>`).join("");
   const distSel = state.scope === "tn" ? `<label class="small muted" for="dist">${U("districtLabel")}</label>
@@ -234,16 +281,23 @@ function renderHome(state){
   const rows = list.map(s => {
     const a = ageBlock(s);
     const quietDays = daysBetween(D(lastDate(s)), today());
-    const quiet = s.status !== "closed" && quietDays > 90 ? `<span class="quiet">${U("quietFor", months(quietDays))}</span>` : "";
+    const quiet = s.status !== "closed" && quietDays > 90 ? `<span class="tape">${U("quietFor", months(quietDays))}</span>` : "";
     return `<li><a class="row" href="${storyLink(s)}">
-      <div class="count">${a.n.toLocaleString(loc())}<small>${a.label}</small></div>
-      <div><h3>${esc(T(s.title))}</h3><p>${esc(T(s.summary))}</p>
+      <div><span class="stamp"><span class="num">${a.n.toLocaleString(loc())}</span><span class="lbl">${a.label}</span></span></div>
+      <div><h3>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h3><p>${esc(T(s.summary))}</p>
         <div class="facts"><span>${placeOf(s)}</span><span>${s.updates.length} ${U("updates")}</span>${viewSpan(s)}${quiet}</div></div>
       ${statusTag(s)}
     </a></li>`;
   }).join("");
 
-  return `<section class="hero"><h1>${U("hero")}</h1><p>${U("heroSub")}</p></section>
+  const latest = [];
+  STORIES.filter(s => state.scope === "all" || s.scope === state.scope).forEach(s => { const ids = updateIds(s); s.updates.forEach(u => latest.push({u, s, uid: ids.get(u)})); });
+  latest.sort((x,y) => y.u.date.localeCompare(x.u.date) || (y.u.n||0) - (x.u.n||0));
+  const latestHtml = latest.length ? `<section class="latest"><h2>${U("latestUpdates")} <span class="muted small">${U("latestSub")}</span></h2><ol class="latestlist">
+    ${latest.slice(0, 6).map(e => { const t = TYPES[e.u.type] || TYPES.event; const txt = T(e.u.text) || (e.u.quote ? T(e.u.quote) : "");
+      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmtDM(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length > 150 ? txt.slice(0, 148).replace(/\s+\S*$/, "") + "…" : txt)}</span></a></li>`; }).join("")}
+  </ol></section>` : "";
+  return `<section class="hero"><h1>${U("hero")}</h1><p>${U("heroSub")}</p></section>${latestHtml}
     <div class="controls">
       <div class="seg" role="group">${seg}</div>${distSel}
       <span class="spacer"></span>
@@ -251,36 +305,45 @@ function renderHome(state){
       <select id="sort"><option value="recent" ${state.sort==="recent"?"selected":""}>${U("sortRecent")}</option>
         <option value="quiet" ${state.sort==="quiet"?"selected":""}>${U("sortQuiet")}</option></select>
     </div>
-    <ul class="rows">${rows || `<li class="row"><p>${U("noStories")}</p></li>`}</ul>`;
+    <ul class="rows">${rows || (soonList.length ? "" : `<li class="row"><p>${U("noStories")}</p></li>`)}</ul>
+    ${soonList.length ? `<div class="soonhead">${U("soonHead")} <span>${soonList.length} · ${U("soonSub")}</span></div>
+    <ul class="rows">${soonList.map(w => `<li><div class="row soon">
+      <div class="soonno">${w.n}</div>
+      <div><h3>${esc(T(w.title))}</h3><p>${U("checking")}: ${esc(T(w.check))}</p></div>
+      <span class="soontag">${U("soonTag")}</span></div></li>`).join("")}</ul>` : ""}`;
 }
 
-function renderStory(id, filter){
+function renderStory(id, filter, order){
   const s = story(id); if (!s) return renderNotFound();
-  filter = filter || "all";
+  filter = filter || "all"; order = order || "newest";
   const ups = sorted(s), ids = updateIds(s);
-  const shown = filter === "all" ? ups : ups.filter(u => u.type === filter);
+  const shownAsc = filter === "all" ? ups : ups.filter(u => u.type === filter);
+  const shown = order === "newest" ? [...shownAsc].reverse() : shownAsc;
   const types = [...new Set(ups.map(u => u.type))];
   const filters = [`<button type="button" data-f="all" aria-pressed="${filter==="all"}">${U("all")}</button>`]
     .concat(types.map(t => `<button type="button" data-f="${t}" aria-pressed="${filter===t}">${esc(T(TYPES[t]))}</button>`)).join("");
 
   let tl = "", year = null;
+  const open = filter === "all" && s.status !== "closed";
+  const nowRow = `<li class="entry now${order === "newest" ? " top" : ""}"><div class="date">${U("today")}</div><div class="spine"><span class="dot"></span></div><div class="nowtext">${U("endGapNote")}</div></li>`;
+  const endGap = () => { const g = daysBetween(D(lastDate(s)), today()); return g > 60 ? gapHtml(U("endGap", months(g))) : ""; };
+  if (open && order === "newest") tl += nowRow + endGap();
   shown.forEach((u, i) => {
     const y = D(u.date).getFullYear();
     if (filter === "all" && i > 0) {
-      const g = daysBetween(D(shown[i-1].date), D(u.date));
+      const g = Math.abs(daysBetween(D(shown[i-1].date), D(u.date)));
       if (g > 120) tl += gapHtml(U("gap", months(g)));
     }
     if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; }
-    tl += entryHtml(u, s, {uid: ids.get(u)});
+    const isLatest = open && u === ups[ups.length - 1];
+    tl += entryHtml(u, s, {uid: ids.get(u), latest: isLatest});
   });
-  if (filter === "all" && s.status !== "closed") {
-    const g = daysBetween(D(lastDate(s)), today());
-    if (g > 60) tl += gapHtml(U("endGap", months(g)), U("endGapNote"));
-  }
+  if (open && order === "oldest") tl += endGap() + nowRow;
+  const orderBtns = `<div class="order" role="group"><button type="button" data-o="newest" aria-pressed="${order==="newest"}">${U("newestFirst")}</button><button type="button" data-o="oldest" aria-pressed="${order==="oldest"}">${U("oldestFirst")}</button></div>`;
 
   const pids = new Set();
   ups.forEach(u => { if (u.person) pids.add(u.person); (u.mentions || []).forEach(m => pids.add(m)); (u.sides || []).forEach(x => { if (x.person) pids.add(x.person); }); });
-  const people = [...pids].map(p => `<li>${personLink(p)}<span class="muted">${esc(T(PEOPLE[p].detail))}</span></li>`).join("");
+  const people = [...pids].map(p => `<li class="pwa">${avatar(p, 34)}<div>${personLink(p)}<span class="muted">${esc(T(PEOPLE[p].detail))}</span></div></li>`).join("");
   const qs = (s.questions || []).map(q => `<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note ? `<span class="qnote">${esc(T(q.note))}</span>` : ""}</li>`).join("");
 
   const a = ageBlock(s);
@@ -292,6 +355,7 @@ function renderStory(id, filter){
       ${s.court ? `<dt>${U("court")}</dt><dd>${esc(T(COURTS[s.court]))}</dd>` : ""}
       ${s.nextHearing ? `<dt>${U("nextHearing")}</dt><dd>${fmt(s.nextHearing)}</dd>` : ""}
       ${s.nextHearingText ? `<dt>${U("nextHearing")}</dt><dd>${esc(T(s.nextHearingText))}</dd>` : ""}
+      ${s.nextStepText ? `<dt>${U("nextStep")}</dt><dd>${esc(T(s.nextStepText))}</dd>` : ""}
     </dl>`;
 
   const promises = (s.promises || []).length ? `<section class="section"><h2>${U("promiseTracker")}</h2><div style="overflow-x:auto"><table>
@@ -308,18 +372,19 @@ function renderStory(id, filter){
     <article>
     <div class="storyhead">
       <div class="where">${statusTag(s)}<span>${placeOf(s)}</span></div>
-      <h1>${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>
+      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>
+      ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
     <div class="layout">
       <div>
         <h2>${U("timeline")}</h2>
-        <div class="filters" role="group">${filters}</div>
+        <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
         <ol class="tl">${tl}</ol>
         ${promises}${docs}${rel}
       </div>
       <aside>
         <div class="panel"><h2>${U("whereStands")}</h2>
-          <div class="bignum">${a.n.toLocaleString(loc())}</div><div class="small muted">${a.label}</div>${facts}</div>
+          <span class="stamp big"><span class="num">${a.n.toLocaleString(loc())}</span><span class="lbl">${a.label}</span></span>${facts}</div>
         ${qs ? `<div class="panel"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
         <div class="panel"><h2>${U("peopleIn")}</h2><ul class="plist">${people}</ul></div>
       </aside>
@@ -334,16 +399,16 @@ function renderPeople(){
   return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>
     <div class="pgrid">${Object.entries(groups).filter(([,l]) => l.length).map(([k,list]) =>
       `<div class="panel"><h2>${esc(T(KINDS[k] || {en:k}))}</h2><ul class="plist">
-      ${list.map(id => `<li>${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span></li>`).join("")}</ul></div>`).join("")}</div>`;
+      ${list.map(id => `<li class="pwa">${avatar(id, 34)}<div>${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span></div></li>`).join("")}</ul></div>`).join("")}</div>`;
 }
 
 function personEntries(id){
   const entries = [];
   STORIES.forEach(s => { const ids = updateIds(s); s.updates.forEach(u => {
     if (u.person === id || (u.mentions || []).includes(id)) entries.push({u, s, uid: ids.get(u)});
-    (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources}, s, uid: ids.get(u)}); });
+    (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources}, s, uid: ids.get(u)}); });
   }); });
-  return entries.sort((a,b) => a.u.date.localeCompare(b.u.date));
+  return entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0) - (a.u.n||0));
 }
 
 function renderPerson(id){
@@ -351,10 +416,49 @@ function renderPerson(id){
   let tl = "", year = null;
   personEntries(id).forEach(e => { const y = D(e.u.date).getFullYear(); if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; } tl += entryHtml(e.u, e.s, {showStory:true, uid:e.uid}); });
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
-    <h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p>
+    <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
     ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
     <h2 style="margin-top:36px">${U("allEntries")}</h2>
     <div style="max-width:780px">${tl ? `<ol class="tl">${tl}</ol>` : `<p class="muted">${U("noEntries")}</p>`}</div>`;
+}
+
+function renderComing(){
+  const groups = [["tn","scopeTN"],["national","scopeIN"],["world","scopeWorld"]];
+  return `<h1 class="page-h1">${U("comingTitle")}</h1><p class="lead">${U("comingSub")}</p>
+    ${groups.map(([sc,k]) => { const list = WATCHLIST.filter(w => w.scope === sc); return list.length ? `<section class="section"><h2>${U(k)} <span class="muted small">${list.length}</span></h2>
+      <ol class="coming">${list.map(w => `<li><span class="cnum">${w.n}</span><div><div class="ctitle">${esc(T(w.title))}</div><div class="small muted">${U("checking")}: ${esc(T(w.check))}</div></div></li>`).join("")}</ol></section>` : ""; }).join("")}`;
+}
+
+function searchIndex(){
+  const items = [];
+  const both = x => (x && typeof x === "object") ? [x.en, x.ta].filter(Boolean).join(" ") : (x || "");
+  STORIES.forEach(s => {
+    const ids = updateIds(s);
+    items.push({kind:"story", s, text: [s.uid, both(s.title), both(s.summary), both(DISTRICTS[s.district]), both(s.place)].join(" ")});
+    s.updates.forEach(u => items.push({kind:"update", s, u, uid: ids.get(u), text: [both(u.text), u.quote ? both(u.quote) : "", both(u.result), (u.sides||[]).map(x => both(x.text)).join(" "), u.person && PEOPLE[u.person] ? both(PEOPLE[u.person].name) : ""].join(" ")}));
+  });
+  Object.entries(PEOPLE).forEach(([id, p]) => items.push({kind:"person", id, text: [both(p.name), both(p.detail), p.num].join(" ")}));
+  (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).forEach(w => items.push({kind:"soon", w, text: [both(w.title), both(w.check), w.n].join(" ")}));
+  return items;
+}
+function renderSearchResults(q){
+  q = (q || "").trim().toLowerCase();
+  if (!q) return "";
+  const words = q.split(/\s+/);
+  const hits = searchIndex().filter(it => { const t = it.text.toLowerCase(); return words.every(w => t.includes(w)); });
+  if (!hits.length) return `<p class="muted">${U("noResults")}</p>`;
+  const sec = (title, arr, fn) => arr.length ? `<section class="section"><h2>${title} <span class="muted small">${arr.length}</span></h2><ul class="linklist">${arr.slice(0, 30).map(fn).join("")}</ul></section>` : "";
+  const clip2 = t => t.length > 170 ? t.slice(0, 168).replace(/\s+\S*$/, "") + "…" : t;
+  return `<p class="small muted">${hits.length} ${U("results")}</p>` +
+    sec(U("stories"), hits.filter(h => h.kind === "story"), h => `<li><a href="${storyLink(h.s)}">${esc(T(h.s.title))}</a><span class="muted">${placeOf(h.s)}</span></li>`) +
+    sec(U("people"), hits.filter(h => h.kind === "person"), h => `<li class="pwa">${avatar(h.id, 30)}<div><a href="${href(personPath(h.id))}">${esc(T(PEOPLE[h.id].name))}</a><span class="muted">${esc(T(PEOPLE[h.id].detail))}</span></div></li>`) +
+    sec(U("inUpdates"), hits.filter(h => h.kind === "update"), h => `<li><a href="${storyLink(h.s)}#${h.uid}">${fmt(h.u.date)}: ${esc(T(h.s.title))}</a><span class="muted">${esc(clip2(T(h.u.text) || (h.u.quote ? T(h.u.quote) : "")))}</span></li>`) +
+    sec(U("soonHead"), hits.filter(h => h.kind === "soon"), h => `<li><span>${h.w.n}. ${esc(T(h.w.title))}</span><span class="muted">${U("checking")}: ${esc(T(h.w.check))}</span></li>`);
+}
+function renderSearch(q){
+  return `<h1 class="page-h1">${U("searchTitle")}</h1><p class="lead">${U("searchHint")}</p>
+    <form class="searchbox" role="search" onsubmit="return false"><input id="q" type="search" name="q" value="${esc(q || "")}" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off"></form>
+    <div id="results">${renderSearchResults(q)}</div>`;
 }
 
 function renderAbout(){
@@ -370,9 +474,17 @@ function renderNotFound(){
 function renderHeader(page, altHref){
   const cur = k => k === page ? ' aria-current="page"' : "";
   return `<div class="wrap top">
-    <a href="${href("/")}" class="brand" aria-label="1value home"><span class="wordmark"><b>1</b>value</span><span class="tagline">${U("tagline")}</span></a>
-    <nav><a href="${href("/")}"${cur(page==="story"?"home":page==="home"?"home":"")}>${U("stories")}</a><a href="${href("/people/")}"${cur(page==="people"||page==="person"?"people":"")}>${U("people")}</a><a href="${href("/about/")}"${cur(page==="about"?"about":"")}>${U("rules")}</a>
+    <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("tagline")}</span></a>
+    <nav><a href="${href("/")}"${cur(page==="story"?"home":page==="home"?"home":"")}>${U("stories")}</a><a href="${href("/people/")}"${cur(page==="people"||page==="person"?"people":"")}>${U("people")}</a><a href="${href("/coming-up/")}"${cur(page==="coming"?"coming":"")}>${U("coming")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a><a href="${href("/about/")}"${cur(page==="about"?"about":"")}>${U("rules")}</a>
     <a class="lang" href="${altHref}" hreflang="${LANG==="en"?"ta":"en"}" lang="${LANG==="en"?"ta":"en"}" data-setlang="${LANG==="en"?"ta":"en"}">${U("switchTo")}</a></nav>
+  </div>`;
+}
+
+function renderFooter(){
+  return `<div class="wrap fgrid">
+    <a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a>
+    <div><p style="margin:0 0 8px;max-width:60ch">${U("footAbout")}</p><p style="margin:0">${U("foot")}</p></div>
+    <div class="fnav"><a href="${href("/")}">${U("stories")}</a><a href="${href("/people/")}">${U("people")}</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="${href("/about/")}">${U("rules")}</a></div>
   </div>`;
 }
 
@@ -409,6 +521,8 @@ function pageMeta(page, id){
     };
   }
   if (page === "people") return {path:"/people/", type:"website", title:`${U("people")} | 1value`, description: clip(U("peopleSub"),160)};
+  if (page === "search") return {path:"/search/", type:"website", title:`${U("search")} | 1value`, description: clip(U("searchHint"),160)};
+  if (page === "coming") return {path:"/coming-up/", type:"website", title:`${U("comingTitle")} | 1value`, description: clip(U("comingSub"),160)};
   if (page === "about") return {path:"/about/", type:"website", title:`${U("rules")} | 1value`, description: clip(U("rulesSub"),160)};
   return {path:"/", type:"website", title: U("siteTitle"), description: clip(U("heroSub"),160),
     jsonld: {"@context":"https://schema.org","@type":"WebSite", name:"1value", url: SITE + "/", inLanguage: LANG === "ta" ? "ta" : "en"}};
@@ -456,14 +570,28 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    const draw = f => { app.innerHTML = renderStory(id, f); app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => draw(x.dataset.f)); loadViews(); };
-    draw("all");
+    let f = "all", o = "newest";
+    const draw = () => { app.innerHTML = renderStory(id, f, o);
+      app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
+      app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
+      loadViews(); };
+    draw();
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); el.querySelector(".body").style.outline = "3px solid var(--marker)"; } }
   }
   if (page === "person") app.innerHTML = renderPerson(id);
+  if (page === "search") {
+    const q0 = new URLSearchParams(location.search).get("q") || "";
+    app.innerHTML = renderSearch(q0);
+    const inp = document.getElementById("q"), res = document.getElementById("results");
+    let t; inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => {
+      res.innerHTML = renderSearchResults(inp.value);
+      const u = new URL(location.href); if (inp.value) u.searchParams.set("q", inp.value); else u.searchParams.delete("q"); history.replaceState(null, "", u);
+    }, 150); });
+    inp.focus();
+  }
 }
 
-const api = {compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
+const api = {renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
 root.OneValue = api;
 if (typeof document !== "undefined" && document.body && document.body.dataset.page) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hydrate); else hydrate();
