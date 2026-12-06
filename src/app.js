@@ -380,26 +380,26 @@ function renderStory(id, filter, order){
     ${s.related.map(r => { const o = story(r.id); return o ? `<li><a href="${storyLink(o)}">${esc(T(o.title))}</a><span class="muted">${esc(T(r.why))}</span></li>` : ""; }).join("")}</ul></section>` : "";
 
   return `<a href="${href("/")}" class="back">${U("backStories")}</a>
-    <article>
+    <article class="storygrid">
+    <div class="storymain">
     <div class="storyhead">
       <div class="where">${statusTag(s)}<span>${placeOf(s)}</span></div>
       <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
-    <div class="layout">
-      <div>
+      <div class="storytl">
         <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
         <ol class="tl">${tl}</ol>
         ${promises}${docs}${rel}
       </div>
-      <aside>
+    </div>
+      <aside class="storyside" aria-label="${U("whereStands")}">
         <div class="panel"><h2>${U("whereStands")}</h2>
           <span class="stamp big"><span class="num">${a.n.toLocaleString(loc())}</span><span class="lbl">${a.label}</span></span>${facts}</div>
         ${qs ? `<div class="panel"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
         <div class="panel"><h2>${U("peopleIn")}</h2><ul class="plist">${people}</ul></div>
       </aside>
-    </div>
     </article>`;
 }
 
