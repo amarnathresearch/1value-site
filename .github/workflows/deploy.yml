@@ -1,0 +1,42 @@
+# Builds the site with "node build.js" and publishes it to GitHub Pages.
+# Runs when you change anything, once a day (so day counts stay fresh for search engines), or by hand.
+name: Build and publish 1value
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 0 * * *"   # every day at 05:47 India time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node build.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
