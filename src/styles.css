@@ -392,3 +392,6 @@ html[lang="ta"] .tagline{font-size:15px;max-width:30ch;line-height:1.35}
   .storygrid{grid-template-columns:1fr;gap:24px}
   .storyside{position:static;max-height:none;overflow:visible;order:2}
 }
+
+.hotcard h3 a{text-decoration:none;color:var(--ink)}
+.hotcard h3 a:hover{color:var(--violet);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}

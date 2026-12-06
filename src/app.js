@@ -703,7 +703,7 @@ function hotHtml(){
   const items = HOT.filter(h => daysBetween(D(h.date), t0) <= 3).sort((a,b) => b.date.localeCompare(a.date)).slice(0, 2);
   if (!items.length) return "";
   return `<section class="hot" aria-label="${U("hotNow")}"><h2><span class="hotdot" aria-hidden="true"></span>${U("hotNow")}</h2><div class="hotgrid">${items.map(h => { const st = h.story ? story(h.story) : null;
-    return `<article class="hotcard"><div class="small muted">${fmt(h.date)}</div><h3>${esc(T(h.title))}</h3><p>${esc(T(h.text))}</p>
+    return `<article class="hotcard"><div class="small muted">${fmt(h.date)}</div><h3>${st ? `<a href="${storyLink(st)}">${esc(T(h.title))}</a>` : esc(T(h.title))}</h3><p>${esc(T(h.text))}</p>
       <div class="small muted">${U("source")}: ${srcList(h.sources)}${st ? ` · <a href="${storyLink(st)}">${U("followStory")}</a>` : ""}</div></article>`; }).join("")}</div></section>`;
 }
 function renderMovies(){
