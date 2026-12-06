@@ -4,7 +4,7 @@
    1. INTERFACE TEXT (English and Tamil)
    ===================================================== */
 const UI = {
-  tagline:{en:"Tamil Nadu, India and the world, followed to the end",ta:"தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முடிவு வரை பின்தொடர்கிறோம்"},
+  tagline:{en:"Every Indian state and the world, followed to the end",ta:"தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முடிவு வரை பின்தொடர்கிறோம்"},
   stories:{en:"Stories",ta:"செய்திகள்"},
   people:{en:"People",ta:"நபர்கள்"},
   rules:{en:"How we work",ta:"எங்கள் விதிமுறைகள்"},
@@ -12,7 +12,7 @@ const UI = {
   sample:{en:"Prototype. Stories are compiled from published news reports, and every update links to its sources.",ta:"மாதிரி வடிவம். செய்திகள் வெளியான செய்தி அறிக்கைகளிலிருந்து தொகுக்கப்பட்டவை; ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது."},
   foot:{en:"Every update links to its sources. To report an error or ask for a correction, write to corrections@1value.in",ta:"ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது. பிழையைத் தெரிவிக்க அல்லது திருத்தம் கோர எழுதவும்: corrections@1value.in"},
   hero:{en:"The news moved on. These stories didn't.",ta:"செய்தி நகர்ந்துவிட்டது. இந்த நிகழ்வுகள் இன்னும் முடியவில்லை."},
-  heroSub:{en:"We follow stories from Tamil Nadu, India and the world from the first day to the final outcome: court hearings, who said what, fact-checks and the promises that were made.",ta:"தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முதல் நாள் முதல் இறுதி முடிவு வரை பின்தொடர்கிறோம்: நீதிமன்ற விசாரணைகள், யார் என்ன சொன்னார்கள், உண்மை சரிபார்ப்புகள், அளிக்கப்பட்ட வாக்குறுதிகள்."},
+  heroSub:{en:"We follow stories from every Indian state and the world from the first day to the final outcome: court hearings, who said what, fact-checks and the promises that were made.",ta:"தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முதல் நாள் முதல் இறுதி முடிவு வரை பின்தொடர்கிறோம்: நீதிமன்ற விசாரணைகள், யார் என்ன சொன்னார்கள், உண்மை சரிபார்ப்புகள், அளிக்கப்பட்ட வாக்குறுதிகள்."},
   scopeAll:{en:"All",ta:"அனைத்தும்"},
   scopeTN:{en:"Tamil Nadu",ta:"தமிழ்நாடு"},
   scopeIN:{en:"India",ta:"இந்தியா"},
@@ -94,7 +94,7 @@ const UI = {
   personId:{en:"Person ID",ta:"நபர் எண்"},
   updateNo:{en:"No.",ta:"எண்"},
   linkUpdateTitle:{en:"Link to this update",ta:"இந்தப் புதுப்பிப்புக்கான இணைப்பு"},
-  siteTitle:{en:"1value: Tamil Nadu, India and the world, followed to the end",ta:"1value: தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முடிவு வரை பின்தொடர்கிறோம்"},
+  siteTitle:{en:"1value: India and the world, followed to the end",ta:"1value: தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முடிவு வரை பின்தொடர்கிறோம்"},
   personMetaTail:{en:"Everything they said or argued in our stories, in date order, with sources.",ta:"எங்கள் செய்திகளில் அவர் சொன்னவை அல்லது வாதிட்டவை அனைத்தும், தேதி வரிசையில், மூலங்களுடன்."},
   personTitleTail:{en:"statements and record",ta:"கூற்றுகளும் பதிவுகளும்"},
   notStated:{en:"Not stated",ta:"குறிப்பிடப்படவில்லை"},
@@ -199,6 +199,12 @@ const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredi
 const personLink = id => PEOPLE[id] ? `<a href="${href(personPath(id))}">${esc(T(PEOPLE[id].name))}</a>` : "";
 const storyLink = s => href(storyPath(s));
 const statusTag = s => `<span class="status s-${s.status}">${esc(T(STATUS[s.status]))}</span>`;
+const STATES = {
+  "andhra-pradesh":"Andhra Pradesh","arunachal-pradesh":"Arunachal Pradesh","assam":"Assam","bihar":"Bihar","chhattisgarh":"Chhattisgarh","goa":"Goa","gujarat":"Gujarat","haryana":"Haryana","himachal-pradesh":"Himachal Pradesh","jharkhand":"Jharkhand","karnataka":"Karnataka","kerala":"Kerala","madhya-pradesh":"Madhya Pradesh","maharashtra":"Maharashtra","manipur":"Manipur","meghalaya":"Meghalaya","mizoram":"Mizoram","nagaland":"Nagaland","odisha":"Odisha","punjab":"Punjab","rajasthan":"Rajasthan","sikkim":"Sikkim","tamil-nadu":"Tamil Nadu","telangana":"Telangana","tripura":"Tripura","uttar-pradesh":"Uttar Pradesh","uttarakhand":"Uttarakhand","west-bengal":"West Bengal",
+  "andaman-nicobar":"Andaman and Nicobar Islands","chandigarh":"Chandigarh","dadra-nagar-haveli-daman-diu":"Dadra and Nagar Haveli and Daman and Diu","delhi":"Delhi","jammu-kashmir":"Jammu and Kashmir","ladakh":"Ladakh","lakshadweep":"Lakshadweep","puducherry":"Puducherry"
+};
+/* Which state a story belongs to. Tamil Nadu stories use scope "tn"; other Indian stories use scope "national" with state:"kerala" etc. */
+const stateOf = s => s.scope === "tn" ? "tamil-nadu" : (s.scope === "national" && s.state && STATES[s.state] ? s.state : null);
 const placeOf = s => s.scope === "tn" ? `${esc(T(DISTRICTS[s.district]))}, ${U("scopeTN")}` : esc(T(s.place) || U(s.scope === "world" ? "scopeWorld" : "scopeIN"));
 
 /* The logo: a follow-up arrow circling the "1". We come back to every story. */
@@ -263,20 +269,25 @@ function gapHtml(text, note){
    4. PAGE RENDERERS (return HTML strings)
    ===================================================== */
 function renderHome(state){
-  state = state || {scope:"all", district:"all", sort:"recent"};
+  state = state || {scope:"all", st:"all", district:"all", sort:"recent"};
+  const inScope = x => state.scope === "all" || (state.scope === "india" ? (x.scope === "tn" || x.scope === "national") : x.scope === "world");
+  const inState = x => state.st === "all" || stateOf(x) === state.st;
+  const inDist = x => state.st !== "tamil-nadu" || state.district === "all" || x.district === state.district;
   const districts = [...new Set(STORIES.filter(s => s.scope === "tn").map(s => s.district))];
-  let list = STORIES.filter(s =>
-    (state.scope === "all" || s.scope === state.scope) &&
-    (state.scope !== "tn" || state.district === "all" || s.district === state.district));
+  let list = STORIES.filter(s => inScope(s) && inState(s) && inDist(s));
   list.sort((a,b) => state.sort === "recent" ? activity(b).localeCompare(activity(a)) : lastDate(a).localeCompare(lastDate(b)));
 
-  const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w =>
-    (state.scope === "all" || w.scope === state.scope) && (state.scope !== "tn" || state.district === "all"));
-  const seg = [["all","scopeAll"],["tn","scopeTN"],["national","scopeIN"],["world","scopeWorld"]].map(([v,k]) =>
+  const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w => inScope(w) && inState(w) && (state.st !== "tamil-nadu" || state.district === "all"));
+  const seg = [["all","scopeAll"],["india","scopeIN"],["world","scopeWorld"]].map(([v,k]) =>
     `<button type="button" data-scope="${v}" aria-pressed="${state.scope===v}">${U(k)}</button>`).join("");
-  const distSel = state.scope === "tn" ? `<label class="small muted" for="dist">${U("districtLabel")}</label>
+  const count = k => STORIES.filter(s => stateOf(s) === k).length;
+  const stSel = state.scope !== "world" ? `<label class="small muted" for="stsel">State</label>
+    <select id="stsel"><option value="all">All states</option>${Object.keys(STATES).sort((a,b) => STATES[a].localeCompare(STATES[b])).map(k =>
+      `<option value="${k}" ${state.st===k?"selected":""}>${STATES[k]}${count(k) ? ` (${count(k)})` : ""}</option>`).join("")}</select>` : "";
+  const distSel = state.st === "tamil-nadu" ? `<label class="small muted" for="dist">${U("districtLabel")}</label>
     <select id="dist"><option value="all">${U("allDistricts")}</option>${districts.map(d =>
       `<option value="${d}" ${state.district===d?"selected":""}>${esc(T(DISTRICTS[d]))}</option>`).join("")}</select>` : "";
+  const noStateYet = state.st !== "all" && !list.length ? `<li class="row"><p>No stories from ${STATES[state.st] || "this state"} yet. We are adding stories from every state.</p></li>` : "";
 
   const rows = list.map(s => {
     const a = ageBlock(s);
@@ -299,13 +310,13 @@ function renderHome(state){
   </ol></section>` : "";
   return `<h1 class="sr-only">1value: ${U("hero")}</h1>${hotHtml()}
     <div class="controls">
-      <div class="seg" role="group">${seg}</div>${distSel}
+      <div class="seg" role="group">${seg}</div>${stSel}${distSel}
       <span class="spacer"></span>
       <label class="small muted" for="sort">${U("sortLabel")}</label>
       <select id="sort"><option value="recent" ${state.sort==="recent"?"selected":""}>${U("sortRecent")}</option>
         <option value="quiet" ${state.sort==="quiet"?"selected":""}>${U("sortQuiet")}</option></select>
     </div>
-    <ul class="rows">${rows || (soonList.length ? "" : `<li class="row"><p>${U("noStories")}</p></li>`)}</ul>
+    <ul class="rows">${rows || noStateYet || (soonList.length ? "" : `<li class="row"><p>${U("noStories")}</p></li>`)}</ul>
     ${soonList.length ? `<div class="soonhead">${U("soonHead")} <span>${soonList.length} · ${U("soonSub")}</span></div>
     <ul class="rows">${soonList.map(w => `<li><div class="row soon">
       <div class="soonno">${w.n}</div>
@@ -732,9 +743,7 @@ function renderHeader(page, altHref){
   return `<div class="wrap top">
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("hero")}</span></a>
     <nav><a href="${href("/")}"${cur(page==="story"||page==="home"?page:"")}>${U("stories")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a>
-    <span class="langsel" role="group" aria-label="Language / மொழி">${LANG==="en"
-      ? `<span class="on" aria-current="true" lang="en">English</span><a href="${altHref}" hreflang="ta" lang="ta" data-setlang="ta">தமிழ்</a>`
-      : `<a href="${altHref}" hreflang="en" lang="en" data-setlang="en">English</a><span class="on" aria-current="true" lang="ta">தமிழ்</span>`}</span></nav>
+    </nav>
   </div>`;
 }
 
@@ -828,11 +837,11 @@ function hydrate(){
   document.querySelectorAll("[data-setlang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.setlang); } catch(e) {} }));
 
   if (page === "home") {
-    try { const pref = localStorage.getItem("lang"); if (pref === "ta" && LANG === "en" && !sessionStorage.getItem("langChecked")) { sessionStorage.setItem("langChecked","1"); location.replace(href("/", "ta")); return; } } catch(e) {}
-    const state = {scope:"all", district:"all", sort:"recent"};
+    const state = {scope:"all", st:"all", district:"all", sort:"recent"};
     const draw = () => {
       app.innerHTML = renderHome(state);
-      app.querySelectorAll("[data-scope]").forEach(x => x.onclick = () => { state.scope = x.dataset.scope; state.district = "all"; draw(); });
+      app.querySelectorAll("[data-scope]").forEach(x => x.onclick = () => { state.scope = x.dataset.scope; state.st = "all"; state.district = "all"; draw(); });
+      const ss = document.getElementById("stsel"); if (ss) ss.onchange = e => { state.st = e.target.value; state.district = "all"; if (state.st !== "all" && state.scope === "world") state.scope = "all"; draw(); };
       const ds = document.getElementById("dist"); if (ds) ds.onchange = e => { state.district = e.target.value; draw(); };
       document.getElementById("sort").onchange = e => { state.sort = e.target.value; draw(); };
       loadViews();
@@ -863,7 +872,7 @@ function hydrate(){
   }
 }
 
-const api = {renderMovies, renderMovie, moviePath, renderCompanies, renderCompany, renderMediaList, renderMedia, companyPath, mediaPath, renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
+const api = {STATES, renderMovies, renderMovie, moviePath, renderCompanies, renderCompany, renderMediaList, renderMedia, companyPath, mediaPath, renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
 root.OneValue = api;
 if (typeof document !== "undefined" && document.body && document.body.dataset.page) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hydrate); else hydrate();
