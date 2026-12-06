@@ -293,6 +293,8 @@ var V = {
   llCbi2:{n:"LiveLaw",u:"https://www.livelaw.in/high-court/madras-high-court/madras-high-court-gem-veeramani-pocso-fresh-plea-cbi-probe-not-entertained-555077"},
   bbMedia:{n:"Bar & Bench",u:"https://www.barandbench.com/news/litigation/madras-high-court-bars-videos-linked-to-pocso-case-against-gem-granites-founder-r-veeramani"},
   mano:{n:"Onmanorama",u:"https://www.onmanorama.com/news/india/2026/09/23/bizman-veeramani-pocso-investigation.html"},
+  dhSecond:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/sit-files-second-chargesheet-in-veeramani-pocso-cases-identifies-18-minor-victims-4231367"},
+  tnmSix:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-sit-files-chargesheets-in-six-of-nine-cases"},
   etvOfficers:{n:"ETV Bharat",u:"https://www.etvbharat.com/en/state/veeramani-pocso-case-madras-hc-asks-sit-to-file-report-on-seven-accused-police-officers-enn26120502071"}
 };
 
@@ -300,7 +302,7 @@ STORIES.push({
   id:"veeramani-pocso", added:"2026-12-07", uid:"TN-2026-003", slug:"veeramani-pocso-case-gem-granites", scope:"tn", district:"chennai", status:"court", court:"mhc",
   nextStepText:{en:"Madras High Court: the SIT must report on the seven police officers by 12 Dec 2026. The hearing on the SIT's delay in filing chargesheets is listed for 14 Dec 2026.",ta:"சென்னை உயர் நீதிமன்றம்: ஏழு காவல் அதிகாரிகள் குறித்த அறிக்கையை 12 டிச 2026க்குள் சிறப்புப் புலனாய்வுக் குழு தாக்கல் செய்ய வேண்டும். குற்றப்பத்திரிகை தாமதம் குறித்த விசாரணை 14 டிச 2026 அன்று பட்டியலிடப்பட்டுள்ளது."},
   title:{en:"Veeramani POCSO case: a closed probe reopened, nine cases and a political fight",ta:"வீரமணி போக்சோ வழக்கு: மூடப்பட்ட விசாரணை மீண்டும் திறப்பு, ஒன்பது வழக்குகள், அரசியல் மோதல்"},
-  summary:{en:"Granite businessman R. Veeramani, founder of Gem Granites, is accused in cases of sexual abuse of minor girls in Chennai. A complaint reached the police in October 2025. In February 2026 the police asked to drop the case, but a special court refused and ordered a fresh probe, and he was arrested in August 2026. Nine POCSO cases are now registered, and an all-woman SIT is also examining how the first probe was closed. The TVK government and the DMK blame each other for the delay.",ta:"ஜெம் கிரானைட்ஸ் நிறுவனரான கிரானைட் தொழிலதிபர் ஆர். வீரமணி, சென்னையில் சிறுமிகளுக்கு எதிரான பாலியல் வன்கொடுமை வழக்குகளில் குற்றம் சாட்டப்பட்டுள்ளார். அக்டோபர் 2025இல் காவல்துறைக்குப் புகார் வந்தது. பிப்ரவரி 2026இல் வழக்கைக் கைவிடக் காவல்துறை கோரியது; ஆனால் சிறப்பு நீதிமன்றம் மறுத்து, மீண்டும் விசாரிக்க உத்தரவிட்டது. ஆகஸ்ட் 2026இல் அவர் கைது செய்யப்பட்டார். தற்போது ஒன்பது போக்சோ வழக்குகள் பதிவாகியுள்ளன. முதல் விசாரணை எப்படி மூடப்பட்டது என்பதையும் பெண் அதிகாரிகள் கொண்ட சிறப்புப் புலனாய்வுக் குழு ஆராய்கிறது. தாமதத்துக்குத் தவெக அரசும் திமுகவும் ஒன்றையொன்று குற்றம் சாட்டுகின்றன."},
+  summary:{en:"Granite businessman R. Veeramani, founder of Gem Granites, is accused in cases of sexual abuse of minor girls in Chennai. A complaint reached the police in October 2025. In February 2026 the police asked to drop the case, but a special court refused and ordered a fresh probe, and he was arrested in August 2026. Nine POCSO cases are now registered, with chargesheets in six, and an all-woman SIT is also examining how the first probe was closed. The TVK government and the DMK blame each other for the delay.",ta:"ஜெம் கிரானைட்ஸ் நிறுவனரான கிரானைட் தொழிலதிபர் ஆர். வீரமணி, சென்னையில் சிறுமிகளுக்கு எதிரான பாலியல் வன்கொடுமை வழக்குகளில் குற்றம் சாட்டப்பட்டுள்ளார். அக்டோபர் 2025இல் காவல்துறைக்குப் புகார் வந்தது. பிப்ரவரி 2026இல் வழக்கைக் கைவிடக் காவல்துறை கோரியது; ஆனால் சிறப்பு நீதிமன்றம் மறுத்து, மீண்டும் விசாரிக்க உத்தரவிட்டது. ஆகஸ்ட் 2026இல் அவர் கைது செய்யப்பட்டார். தற்போது ஒன்பது போக்சோ வழக்குகள் பதிவாகியுள்ளன; ஆறில் குற்றப்பத்திரிகை தாக்கல் செய்யப்பட்டுள்ளது. முதல் விசாரணை எப்படி மூடப்பட்டது என்பதையும் பெண் அதிகாரிகள் கொண்ட சிறப்புப் புலனாய்வுக் குழு ஆராய்கிறது. தாமதத்துக்குத் தவெக அரசும் திமுகவும் ஒன்றையொன்று குற்றம் சாட்டுகின்றன."},
   notice:{en:"The Madras High Court has barred publishing videos linked to this case to protect the children. This page covers only court orders, official police and SIT actions, and public statements. We never name or describe the survivors. Everyone accused is presumed innocent until a court decides.",ta:"குழந்தைகளைப் பாதுகாக்க, இந்த வழக்கு தொடர்பான காணொளிகளை வெளியிடச் சென்னை உயர் நீதிமன்றம் தடை விதித்துள்ளது. இந்தப் பக்கம் நீதிமன்ற உத்தரவுகள், காவல்துறை மற்றும் சிறப்புப் புலனாய்வுக் குழுவின் அதிகாரப்பூர்வ நடவடிக்கைகள், பொது அறிக்கைகள் ஆகியவற்றை மட்டுமே பதிவு செய்கிறது. பாதிக்கப்பட்டவர்களின் பெயரையோ விவரங்களையோ நாங்கள் ஒருபோதும் வெளியிடுவதில்லை. நீதிமன்றம் தீர்ப்பளிக்கும் வரை குற்றம் சாட்டப்பட்ட அனைவரும் நிரபராதிகளாகவே கருதப்படுவர்."},
   updates:[
    {n:1,date:"2025-10-07",type:"document",
@@ -371,11 +373,17 @@ STORIES.push({
    {n:21,date:"2026-12-04",type:"court",person:"mhc",mentions:["sitv"],
     text:{en:"Hearing an anticipatory bail plea from one of the accused, whom the SIT alleges received large sums of money and gold from Veeramani while the first probe was pending, Justice N. Ramesh orders the SIT to name the seven police officers involved in the first investigation and its closure, with their ranks and postings. It must also say what action has been taken against them and who approved the closure report.",ta:"முதல் விசாரணை நிலுவையில் இருந்தபோது வீரமணியிடமிருந்து பெருந்தொகையும் தங்கமும் பெற்றதாகச் சிறப்புப் புலனாய்வுக் குழு குற்றம் சாட்டும் ஒரு குற்றம் சாட்டப்பட்டவரின் முன்ஜாமீன் மனுவை விசாரித்த நீதிபதி என். ரமேஷ், முதல் விசாரணையிலும் அதை மூடியதிலும் தொடர்புடைய ஏழு காவல் அதிகாரிகளின் பெயர், பதவி, பணியிடங்களைத் தெரிவிக்குமாறு குழுவுக்கு உத்தரவிடுகிறார். அவர்கள் மீது எடுக்கப்பட்ட நடவடிக்கையையும், மூடல் அறிக்கைக்கு ஒப்புதல் அளித்தவர் யார் என்பதையும் தெரிவிக்க வேண்டும்."},
     result:{en:"SIT status report due on 12 Dec 2026.",ta:"சிறப்புப் புலனாய்வுக் குழுவின் நிலை அறிக்கை 12 டிச 2026க்குள்."},
-    sources:[V.dtOfficers,V.etvOfficers]}
+    sources:[V.dtOfficers,V.etvOfficers]},
+   {n:22,date:"2026-11-26",type:"document",person:"sitv",
+    text:{en:"Police say the SIT has filed a second chargesheet in the special court. By this point nine cases are registered and ten people arrested, and a Blue Corner Notice has been issued to trace an accused who is absconding.",ta:"சிறப்புப் புலனாய்வுக் குழு சிறப்பு நீதிமன்றத்தில் இரண்டாவது குற்றப்பத்திரிகையைத் தாக்கல் செய்துள்ளதாகக் காவல்துறை தெரிவிக்கிறது. இதுவரை ஒன்பது வழக்குகள் பதிவாகி, பத்து பேர் கைது செய்யப்பட்டுள்ளனர். தலைமறைவான ஒரு குற்றம் சாட்டப்பட்டவரைக் கண்டறிய நீல அறிவிப்பு (புளூ கார்னர் நோட்டீஸ்) வெளியிடப்பட்டுள்ளது."},
+    sources:[V.dhSecond]},
+   {n:23,date:"2026-12-01",type:"document",person:"sitv",
+    text:{en:"In its weekly statement, the SIT says chargesheets have been filed in six of the nine cases, each within the 90-day limit. The statement comes a day after the High Court questioned its delays and the special court granted statutory bail in the first case.",ta:"தனது வாராந்திர அறிக்கையில், ஒன்பது வழக்குகளில் ஆறில் குற்றப்பத்திரிகைகள் தாக்கல் செய்யப்பட்டுள்ளதாகவும், ஒவ்வொன்றும் 90 நாள் வரம்புக்குள் தாக்கல் செய்யப்பட்டதாகவும் சிறப்புப் புலனாய்வுக் குழு கூறுகிறது. தாமதம் குறித்து உயர் நீதிமன்றம் கேள்வி எழுப்பி, முதல் வழக்கில் சிறப்பு நீதிமன்றம் சட்டப்பூர்வ ஜாமீன் வழங்கிய மறுநாள் இந்த அறிக்கை வெளியானது."},
+    sources:[V.tnmSix]}
   ],
   questions:[
    {status:"open",q:{en:"Who are the seven police officers, who approved the closure report in February 2026, and what action will they face?",ta:"அந்த ஏழு காவல் அதிகாரிகள் யார்? பிப்ரவரி 2026 மூடல் அறிக்கைக்கு ஒப்புதல் அளித்தவர் யார்? அவர்கள் மீது என்ன நடவடிக்கை எடுக்கப்படும்?"}},
-   {status:"open",q:{en:"When will the SIT file chargesheets in all nine cases?",ta:"ஒன்பது வழக்குகளிலும் சிறப்புப் புலனாய்வுக் குழு எப்போது குற்றப்பத்திரிகை தாக்கல் செய்யும்?"}},
+   {status:"open",q:{en:"When will the SIT file chargesheets in the remaining three cases?",ta:"மீதமுள்ள மூன்று வழக்குகளில் சிறப்புப் புலனாய்வுக் குழு எப்போது குற்றப்பத்திரிகை தாக்கல் செய்யும்?"}},
    {status:"open",q:{en:"Why did complaints about Veeramani, reportedly raised since 2013, not lead to action earlier?",ta:"2013 முதல் எழுந்ததாகக் கூறப்படும் வீரமணி குறித்த புகார்கள் ஏன் முன்பே நடவடிக்கைக்கு வழிவகுக்கவில்லை?"}},
    {status:"open",q:{en:"Are the children receiving counselling and support, as the High Court asked?",ta:"உயர் நீதிமன்றம் கேட்டபடி குழந்தைகளுக்கு ஆலோசனையும் உதவியும் வழங்கப்படுகிறதா?"}}
   ],
@@ -388,3 +396,16 @@ STORIES.push({
   ],
   related:[]
 });
+
+/* ---------- HOT NOW: 1 or 2 big items for the top of the home page ----------
+   Keep only items from the last 3 days. Each needs sources. "story" links to a 1value story id. */
+var HOT = [
+ {date:"2026-12-07",story:"karur-stampede",
+  title:{en:"Karur stampede: CBI chargesheet reportedly due today",ta:"கரூர் நெரிசல்: சிபிஐ குற்றப்பத்திரிகை இன்று தாக்கல் எனத் தகவல்"},
+  text:{en:"Reports citing sources say the CBI will file its chargesheet before the Chief Judicial Magistrate Court in Tiruchirappalli on 7 December. The agency has not confirmed this.",ta:"டிசம்பர் 7 அன்று திருச்சி தலைமை நீதித்துறை நடுவர் நீதிமன்றத்தில் சிபிஐ குற்றப்பத்திரிகை தாக்கல் செய்யும் என வட்டாரத் தகவல்களை மேற்கோள் காட்டிச் செய்திகள் தெரிவிக்கின்றன. சிபிஐ இதை உறுதிப்படுத்தவில்லை."},
+  sources:[{n:"The Week",u:"https://www.theweek.in/news/india/2026/12/04/cbi-investigation-karur-stampede-chargesheet.html"},{n:"Avenue Mail",u:"https://avenuemail.in/karur-stampede-cbi-completes-probe-chargesheet/"}]},
+ {date:"2026-12-06",
+  title:{en:"PM Modi visits Thiruparankundram amid the Karthigai Deepam lamp dispute",ta:"கார்த்திகை தீப விளக்குச் சர்ச்சைக்கு நடுவே திருப்பரங்குன்றத்தில் பிரதமர் மோடி"},
+  text:{en:"Prime Minister Narendra Modi prayed at the Subramaniaswamy temple in Thiruparankundram, Madurai, and said his government would work for a permanent solution to the dispute over lighting the lamp on the hill. The May 17 Movement held black flag protests in Chennai against the visit.",ta:"மதுரை திருப்பரங்குன்றம் சுப்பிரமணிய சுவாமி கோயிலில் பிரதமர் நரேந்திர மோடி வழிபட்டார். மலையில் தீபம் ஏற்றுவது தொடர்பான சர்ச்சைக்கு நிரந்தரத் தீர்வு காணத் தனது அரசு முயலும் என்றார். பிரதமரின் வருகைக்கு எதிராக மே 17 இயக்கம் சென்னையில் கருப்புக்கொடிப் போராட்டம் நடத்தியது."},
+  sources:[{n:"India Blooms",u:"https://www.indiablooms.com/news/modi-makes-big-promise-on-tamil-nadus-deepathoon-row-says-will-find-permanent-solution/details"},{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"}]}
+];

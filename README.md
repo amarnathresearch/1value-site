@@ -72,3 +72,9 @@ Then open http://localhost:8000
 - A media page lists every 1value update that cites that outlet. This works through the `match` names,
   which must match the publication names used in story sources.
 - Set `checked` to the date when someone has checked a profile against its sources.
+
+## Hot now and movies
+
+- `HOT` at the end of `src/data.js`: one or two big items shown at the top of the home page. Items older than 3 days hide themselves.
+- `src/movies.js`: recent Indian films, numbered from 4001 (`/movie/4001/train-2026/`). The score is the plain average
+  of published critics' ratings out of 5, each linked. 1value does not rate films itself. Summaries are in our own words.

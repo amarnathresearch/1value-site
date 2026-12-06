@@ -297,7 +297,7 @@ function renderHome(state){
     ${latest.slice(0, 8).map(e => { const t = TYPES[e.u.type] || TYPES.event; const txt = T(e.u.text) || (e.u.quote ? T(e.u.quote) : "");
       return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmtDM(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length > 150 ? txt.slice(0, 148).replace(/\s+\S*$/, "") + "…" : txt)}</span></a></li>`; }).join("")}
   </ol></section>` : "";
-  return `<section class="hero"><h1>${U("hero")}</h1><p>${U("heroSub")}</p></section>${latestHtml}
+  return `<section class="hero"><h1>${U("hero")}</h1><p>${U("heroSub")}</p></section>${hotHtml()}${latestHtml}
     <div class="controls">
       <div class="seg" role="group">${seg}</div>${distSel}
       <span class="spacer"></span>
@@ -438,7 +438,8 @@ function searchIndex(){
     s.updates.forEach(u => items.push({kind:"update", s, u, uid: ids.get(u), text: [both(u.text), u.quote ? both(u.quote) : "", both(u.result), (u.sides||[]).map(x => both(x.text)).join(" "), u.person && PEOPLE[u.person] ? both(PEOPLE[u.person].name) : ""].join(" ")}));
   });
   Object.entries(PEOPLE).forEach(([id, p]) => items.push({kind:"person", id, text: [both(p.name), both(p.detail), p.num].join(" ")}));
-  if (hasC()) COMPANIES.forEach(c => items.push({kind:"company", c, text: [both(c.name), both(c.about), both(c.hq), both(SECTORS[c.sector]), c.listed ? both(c.listed) : "", c.num].join(" ")}));
+  if (hasC()) COMPANIES.forEach(c => items.push({kind:"company", c, text: [both(c.name), both(c.about), both(c.products), both(c.hq), both(SECTORS[c.sector]), c.listed ? both(c.listed) : "", c.num].join(" ")}));
+  if (hasMv()) MOVIES.forEach(m => items.push({kind:"movie", m, text: [both(m.title), both(m.director), both(m.cast), both(FILM_LANGS[m.lang]), m.num].join(" ")}));
   if (hasM()) MEDIA.forEach(m => items.push({kind:"mediao", m, text: [both(m.name), both(m.owner), both(MEDIA_KINDS[m.kind]), m.num].join(" ")}));
   (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).forEach(w => items.push({kind:"soon", w, text: [both(w.title), both(w.check), w.n].join(" ")}));
   return items;
@@ -456,6 +457,7 @@ function renderSearchResults(q){
     sec(U("people"), hits.filter(h => h.kind === "person"), h => `<li class="pwa">${avatar(h.id, 30)}<div><a href="${href(personPath(h.id))}">${esc(T(PEOPLE[h.id].name))}</a><span class="muted">${esc(T(PEOPLE[h.id].detail))}</span></div></li>`) +
     sec(U("companies"), hits.filter(h => h.kind === "company"), h => `<li><a href="${href(companyPath(h.c))}">${esc(T(h.c.name))}</a><span class="muted">${esc(T(SECTORS[h.c.sector]||{en:""}))} · ${esc(T(h.c.hq||{en:""}))}</span></li>`) +
     sec(U("media"), hits.filter(h => h.kind === "mediao"), h => `<li><a href="${href(mediaPath(h.m))}">${esc(T(h.m.name))}</a><span class="muted">${esc(T(MEDIA_KINDS[h.m.kind]))}</span></li>`) +
+    sec(U("movies"), hits.filter(h => h.kind === "movie"), h => `<li><a href="${href(moviePath(h.m))}">${esc(T(h.m.title))}</a><span class="muted">${esc(T(FILM_LANGS[h.m.lang]||{en:""}))} · ${fmt(h.m.released)}</span></li>`) +
     sec(U("inUpdates"), hits.filter(h => h.kind === "update"), h => `<li><a href="${storyLink(h.s)}#${h.uid}">${fmt(h.u.date)}: ${esc(T(h.s.title))}</a><span class="muted">${esc(clip2(T(h.u.text) || (h.u.quote ? T(h.u.quote) : "")))}</span></li>`) +
     sec(U("soonHead"), hits.filter(h => h.kind === "soon"), h => `<li><span>${h.w.n}. ${esc(T(h.w.title))}</span><span class="muted">${U("checking")}: ${esc(T(h.w.check))}</span></li>`);
 }
@@ -535,9 +537,9 @@ function caseList(cases){
 
 function companyRow(c){
   const f = latestFig(c);
-  const text = [T(c.name), c.name.en, c.name.ta, T(c.hq||{}), T(SECTORS[c.sector]||{}), c.listed ? c.listed.en : ""].join(" ").toLowerCase();
+  const text = [T(c.name), c.name.en, c.name.ta, T(c.products||{}), T(c.hq||{}), T(SECTORS[c.sector]||{}), c.listed ? c.listed.en : ""].join(" ").toLowerCase();
   return `<tr data-scope="${c.scope}" data-type="${c.type}" data-sector="${c.sector}" data-text="${esc(text)}">
-    <td><a href="${href(companyPath(c))}" class="cname">${esc(T(c.name))}</a><span class="muted small block">${esc(T(SECTORS[c.sector]||{en:""}))} · ${U(c.type)}</span></td>
+    <td><a href="${href(companyPath(c))}" class="cname">${esc(T(c.name))}</a><span class="muted small block">${esc(T(SECTORS[c.sector]||{en:""}))} · ${U(c.type)}</span>${c.products ? `<span class="small block prod">${esc(T(c.products))}</span>` : ""}</td>
     <td>${esc(T(c.hq||{en:""}))}</td>
     <td class="r">${f && f.revenue !== undefined ? money(f.revenue) : "<span class='muted'>–</span>"}</td>
     <td class="r">${f && f.profit !== undefined ? money(f.profit) : "<span class='muted'>–</span>"}</td>
@@ -568,7 +570,8 @@ function renderCompany(n){
       <p class="small muted">${U("companyId")}: ${c.num} · ${checkTag(c)}</p></div></div>
     <div class="layout">
       <div>
-        <h2>${U("figures")}</h2>
+        ${c.products ? `<h2>${U("productsL")}</h2><p class="prodbig">${esc(T(c.products))}</p>` : ""}
+        <h2 ${c.products ? 'class="section"' : ""}>${U("figures")}</h2>
         ${figs.length ? `<div class="tablewrap"><table><thead><tr><th>${U("colYear")}</th><th class="r">${U("colRevenue")}</th><th class="r">${U("colProfit")}</th><th class="r">${U("colEmp")}</th><th>${U("colBasis")}</th><th>${U("source")}</th></tr></thead><tbody>
           ${figs.map(f => `<tr><td><strong>${esc(f.fy)}</strong></td><td class="r">${money(f.revenue)}</td><td class="r ${f.profit<0?"neg":""}">${money(f.profit)}</td><td class="r">${num(f.employees)}</td><td class="small">${esc(T(f.basis||{en:""}))}</td><td class="small">${srcList(f.sources)}</td></tr>`).join("")}
           </tbody></table></div>` : `<p class="muted">${U("noFigures")}</p>`}
@@ -609,7 +612,7 @@ function renderMediaList(){
     </div>
     ${Object.keys(MEDIA_KINDS).map(k => { const list = MEDIA.filter(m => m.kind === k); return list.length ? `<section class="section mgroup" data-group="${k}"><h2>${esc(T(MEDIA_KINDS[k]))} <span class="muted small">${list.length}</span></h2>
       <ul class="mgrid">${list.map(m => { const n = mediaCitations(m).length; return `<li class="mcard" data-kind="${m.kind}" data-langs="${(m.langs||[]).join(" ")}" data-text="${esc([m.name.en, m.name.ta, T(m.owner||{}), T(m.hq||{})].join(" ").toLowerCase())}">
-        <a href="${href(mediaPath(m))}" class="cname">${esc(T(m.name))}</a>
+        <a href="${href(mediaPath(m))}" class="cname">${esc(T(m.name))}</a>${m.about ? `<span class="small">${esc(T(m.about))}</span>` : ""}
         <span class="small muted block">${(m.langs||[]).map(l => esc(T(LANGS[l]||{en:l}))).join(", ")}${m.hq ? ` · ${esc(T(m.hq))}` : ""}</span>
         ${m.owner ? `<span class="small block">${U("ownerL")}: ${esc(T(m.owner))}</span>` : ""}
         ${n ? `<span class="pill ok">${n === 1 ? U("citedOne") : U("citedIn", n)}</span>` : ""}</li>`; }).join("")}</ul></section>` : ""; }).join("")}`;
@@ -618,7 +621,7 @@ function renderMedia(n){
   const m = mediaByNum(n); if (!m) return renderNotFound();
   const cites = mediaCitations(m);
   return `<a href="${href("/media/")}" class="back">${U("backMedia")}</a>
-    <h1 class="page-h1">${esc(T(m.name))}</h1>
+    <h1 class="page-h1">${esc(T(m.name))}</h1>${m.about ? `<p class="lead">${esc(T(m.about))}</p>` : ""}
     <p class="small muted">${U("mediaId")}: ${m.num} · ${checkTag(m)}</p>
     <div class="layout">
       <div>
@@ -663,11 +666,72 @@ function hydrateMediaList(){
   document.getElementById("mlang").onchange = apply; document.getElementById("mq").oninput = apply;
 }
 
+/* =====================================================
+   HOT NOW AND MOVIES
+   ===================================================== */
+Object.assign(UI, {
+  hotNow:{en:"Hot now",ta:"இப்போது பரபரப்பு"},
+  followStory:{en:"Follow the full story",ta:"முழுச் செய்தியைப் பின்தொடர"},
+  movies:{en:"Movies",ta:"திரைப்படங்கள்"},
+  moviesSub:{en:"New Indian films and what critics say. The score is the average of published critics' ratings, out of 5. We do not rate films ourselves, and every rating links to its review.",ta:"புதிய இந்தியத் திரைப்படங்களும் விமர்சகர்களின் கருத்தும். மதிப்பெண் என்பது வெளியான விமர்சகர் மதிப்பீடுகளின் சராசரி (5க்கு). நாங்களே படங்களை மதிப்பிடுவதில்லை; ஒவ்வொரு மதிப்பீடும் அதன் விமர்சனத்துடன் இணைக்கப்பட்டுள்ளது."},
+  criticsAvg:{en:"Critics' average",ta:"விமர்சகர் சராசரி"}, fromN:{en:"from {n} critics",ta:"{n} விமர்சகர்களிடமிருந்து"},
+  releasedL:{en:"Released",ta:"வெளியீடு"}, directorL:{en:"Director",ta:"இயக்குநர்"}, castL:{en:"Cast",ta:"நடிகர்கள்"}, genreL:{en:"Genre",ta:"வகை"}, runtimeL:{en:"Runtime",ta:"நேரம்"}, mins:{en:"min",ta:"நிமிடம்"},
+  whatCritics:{en:"What critics say",ta:"விமர்சகர்கள் சொல்வது"}, ratingsH:{en:"Ratings",ta:"மதிப்பீடுகள்"},
+  backMovies:{en:"All movies",ta:"அனைத்துத் திரைப்படங்கள்"}, movieId:{en:"Movie ID",ta:"படம் எண்"},
+  productsL:{en:"Main products",ta:"முக்கியத் தயாரிப்புகள்"}
+});
+const FILM_LANGS = {ta:{en:"Tamil",ta:"தமிழ்"},hi:{en:"Hindi",ta:"இந்தி"},te:{en:"Telugu",ta:"தெலுங்கு"},ml:{en:"Malayalam",ta:"மலையாளம்"},kn:{en:"Kannada",ta:"கன்னடம்"},mr:{en:"Marathi",ta:"மராத்தி"},bn:{en:"Bengali",ta:"வங்காளம்"}};
+const hasMv = () => typeof MOVIES !== "undefined";
+const moviePath = m => `/movie/${m.num}/${m.slug}/`;
+const movieByNum = n => hasMv() ? MOVIES.find(m => String(m.num) === String(n)) : null;
+const movieScore = m => { const r = (m.critics || []).map(c => c.r).filter(x => typeof x === "number"); return r.length ? Math.round(r.reduce((a,b) => a + b, 0) / r.length * 10) / 10 : null; };
+const scoreBadge = (m, big) => { const sc = movieScore(m); return sc === null ? "" : `<span class="score${big ? " big" : ""}" title="${U("criticsAvg")}"><b>${sc.toFixed(1)}</b><small>/5</small></span>`; };
+function hotHtml(){
+  if (typeof HOT === "undefined" || !HOT.length) return "";
+  const t0 = today();
+  const items = HOT.filter(h => daysBetween(D(h.date), t0) <= 3).sort((a,b) => b.date.localeCompare(a.date)).slice(0, 2);
+  if (!items.length) return "";
+  return `<section class="hot" aria-label="${U("hotNow")}"><h2><span class="hotdot" aria-hidden="true"></span>${U("hotNow")}</h2><div class="hotgrid">${items.map(h => { const st = h.story ? story(h.story) : null;
+    return `<article class="hotcard"><div class="small muted">${fmt(h.date)}</div><h3>${esc(T(h.title))}</h3><p>${esc(T(h.text))}</p>
+      <div class="small muted">${U("source")}: ${srcList(h.sources)}${st ? ` · <a href="${storyLink(st)}">${U("followStory")}</a>` : ""}</div></article>`; }).join("")}</div></section>`;
+}
+function renderMovies(){
+  if (!hasMv()) return renderNotFound();
+  const list = MOVIES.slice().sort((a,b) => b.released.localeCompare(a.released) || (movieScore(b)||0) - (movieScore(a)||0));
+  return `<h1 class="page-h1">${U("movies")}</h1><p class="lead">${U("moviesSub")}</p>
+    <ul class="mvlist">${list.map(m => `<li class="mvrow">${scoreBadge(m)}<div>
+      <a href="${href(moviePath(m))}" class="cname">${esc(T(m.title))}</a>
+      <span class="small muted block">${esc(T(FILM_LANGS[m.lang]||{en:m.lang}))} · ${esc(T(m.genre))} · ${fmt(m.released)} · ${U("directorL")}: ${esc(T(m.director))}</span>
+      <p>${esc(T(m.verdict))}</p>
+      <span class="small muted">${U("fromN", (m.critics||[]).length)}: ${(m.critics||[]).map(c => `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)} ${c.r}</a>`).join(", ")}</span>
+    </div></li>`).join("")}</ul>`;
+}
+function renderMovie(n){
+  const m = movieByNum(n); if (!m) return renderNotFound();
+  return `<a href="${href("/movies/")}" class="back">${U("backMovies")}</a>
+    <div class="mvhead">${scoreBadge(m, true)}<div><h1 class="page-h1">${esc(T(m.title))}</h1>
+    <p class="small muted">${U("movieId")}: ${m.num} · ${U("criticsAvg")}, ${U("fromN", (m.critics||[]).length)}</p></div></div>
+    <div class="layout">
+      <div><h2>${U("whatCritics")}</h2><p class="lead" style="margin-top:0">${esc(T(m.verdict))}</p>
+        <section class="section"><h2>${U("ratingsH")}</h2><div class="tablewrap"><table><tbody>
+        ${(m.critics||[]).map(c => `<tr><td><a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a></td><td class="r"><strong>${c.r}</strong> / 5</td></tr>`).join("")}
+        </tbody></table></div></section></div>
+      <aside class="panel"><dl style="margin-top:0;border-top:0;padding-top:0">
+        <dt>${U("langL")}</dt><dd>${esc(T(FILM_LANGS[m.lang]||{en:m.lang}))}${m.dubbed ? `<span class="small muted block">${esc(T(m.dubbed))}</span>` : ""}</dd>
+        <dt>${U("releasedL")}</dt><dd>${fmt(m.released)}</dd>
+        <dt>${U("genreL")}</dt><dd>${esc(T(m.genre))}</dd>
+        <dt>${U("directorL")}</dt><dd>${esc(T(m.director))}</dd>
+        <dt>${U("castL")}</dt><dd>${esc(T(m.cast))}</dd>
+        ${m.runtime ? `<dt>${U("runtimeL")}</dt><dd>${m.runtime} ${U("mins")}</dd>` : ""}
+      </dl></aside>
+    </div>`;
+}
+
 function renderHeader(page, altHref){
   const cur = k => k === page ? ' aria-current="page"' : "";
   return `<div class="wrap top">
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("tagline")}</span></a>
-    <nav><a href="${href("/")}"${cur(page==="story"?"home":page==="home"?"home":"")}>${U("stories")}</a><a href="${href("/people/")}"${cur(page==="people"||page==="person"?"people":"")}>${U("people")}</a><a href="${href("/companies/")}"${cur(page==="companies"||page==="company"?page:"")}>${U("companies")}</a><a href="${href("/media/")}"${cur(page==="medialist"||page==="media"?page:"")}>${U("media")}</a><a href="${href("/coming-up/")}"${cur(page==="coming"?"coming":"")}>${U("coming")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a><a href="${href("/about/")}"${cur(page==="about"?"about":"")}>${U("rules")}</a>
+    <nav><a href="${href("/")}"${cur(page==="story"?"home":page==="home"?"home":"")}>${U("stories")}</a><a href="${href("/people/")}"${cur(page==="people"||page==="person"?"people":"")}>${U("people")}</a><a href="${href("/companies/")}"${cur(page==="companies"||page==="company"?page:"")}>${U("companies")}</a><a href="${href("/media/")}"${cur(page==="medialist"||page==="media"?page:"")}>${U("media")}</a><a href="${href("/movies/")}"${cur(page==="movies"||page==="movie"?page:"")}>${U("movies")}</a><a href="${href("/coming-up/")}"${cur(page==="coming"?"coming":"")}>${U("coming")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a><a href="${href("/about/")}"${cur(page==="about"?"about":"")}>${U("rules")}</a>
     <a class="lang" href="${altHref}" hreflang="${LANG==="en"?"ta":"en"}" lang="${LANG==="en"?"ta":"en"}" data-setlang="${LANG==="en"?"ta":"en"}">${U("switchTo")}</a></nav>
   </div>`;
 }
@@ -676,7 +740,7 @@ function renderFooter(){
   return `<div class="wrap fgrid">
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a>
     <div><p style="margin:0 0 8px;max-width:60ch">${U("footAbout")}</p><p style="margin:0">${U("foot")}</p></div>
-    <div class="fnav"><a href="${href("/")}">${U("stories")}</a><a href="${href("/people/")}">${U("people")}</a><a href="${href("/companies/")}">${U("companies")}</a><a href="${href("/media/")}">${U("media")}</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="${href("/about/")}">${U("rules")}</a></div>
+    <div class="fnav"><a href="${href("/")}">${U("stories")}</a><a href="${href("/people/")}">${U("people")}</a><a href="${href("/companies/")}">${U("companies")}</a><a href="${href("/media/")}">${U("media")}</a><a href="${href("/movies/")}">${U("movies")}</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="${href("/about/")}">${U("rules")}</a></div>
   </div>`;
 }
 
@@ -718,6 +782,10 @@ function pageMeta(page, id){
   if (page === "media") { const m = mediaByNum(id);
     return {path: mediaPath(m), type:"profile", title:`${T(m.name)}: ${U("media")} | 1value`, description: clip(`${T(m.name)}. ${T(MEDIA_KINDS[m.kind])}. ${U("recordSub")}`, 160),
       jsonld: {"@context":"https://schema.org","@type":"NewsMediaOrganization", name: T(m.name), url: m.site, identifier: String(m.num)}}; }
+  if (page === "movie") { const m = movieByNum(id); const sc = movieScore(m);
+    return {path: moviePath(m), type:"article", title:`${T(m.title)} (${T(FILM_LANGS[m.lang]||{en:""})}): ${U("whatCritics")} | 1value`, description: clip(`${sc !== null ? `${U("criticsAvg")} ${sc}/5. ` : ""}${T(m.verdict)}`, 160), published: m.released, modified: m.released,
+      jsonld: {"@context":"https://schema.org","@type":"Movie", name: T(m.title), dateCreated: m.released, director: {"@type":"Person", name: T(m.director)}, inLanguage: m.lang}}; }
+  if (page === "movies") return {path:"/movies/", type:"website", title:`${U("movies")} | 1value`, description: clip(U("moviesSub"),160)};
   if (page === "companies") return {path:"/companies/", type:"website", title:`${U("companies")} | 1value`, description: clip(U("companiesSub"),160)};
   if (page === "medialist") return {path:"/media/", type:"website", title:`${U("media")} | 1value`, description: clip(U("mediaSub"),160)};
   if (page === "people") return {path:"/people/", type:"website", title:`${U("people")} | 1value`, description: clip(U("peopleSub"),160)};
@@ -793,7 +861,7 @@ function hydrate(){
   }
 }
 
-const api = {renderCompanies, renderCompany, renderMediaList, renderMedia, companyPath, mediaPath, renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
+const api = {renderMovies, renderMovie, moviePath, renderCompanies, renderCompany, renderMediaList, renderMedia, companyPath, mediaPath, renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
 root.OneValue = api;
 if (typeof document !== "undefined" && document.body && document.body.dataset.page) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hydrate); else hydrate();
