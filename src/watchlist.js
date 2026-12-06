@@ -35,17 +35,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 7,
-  "scope": "tn",
-  "title": {
-   "en": "V. Senthil Balaji cash-for-jobs case",
-   "ta": "வி. செந்தில் பாலாஜி வேலைக்குப் பணம் வழக்கு"
-  },
-  "check": {
-   "en": "Trial stage and dates."
-  }
- },
- {
   "n": 8,
   "scope": "tn",
   "title": {
@@ -54,17 +43,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "Is the Supreme Court's stay on the ED probe still in place?"
-  }
- },
- {
-  "n": 9,
-  "scope": "tn",
-  "title": {
-   "en": "Thiruparankundram hill lamp (Deepathoon) dispute",
-   "ta": "திருப்பரங்குன்றம் மலை தீபத்தூண் சர்ச்சை"
-  },
-  "check": {
-   "en": "Contempt proceedings and final hearing."
   }
  },
  {
@@ -145,17 +123,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 18,
-  "scope": "tn",
-  "title": {
-   "en": "Kodanad estate heist and murder case (2017)",
-   "ta": "கொடநாடு கொள்ளை, கொலை வழக்கு (2017)"
-  },
-  "check": {
-   "en": "Trial; further investigation."
-  }
- },
- {
   "n": 19,
   "scope": "tn",
   "title": {
@@ -164,17 +131,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "Action against officers; status of the plant."
-  }
- },
- {
-  "n": 20,
-  "scope": "tn",
-  "title": {
-   "en": "Sathankulam custodial deaths (2020)",
-   "ta": "சாத்தான்குளம் காவல் மரணங்கள் (2020)"
-  },
-  "check": {
-   "en": "Trial verdict."
   }
  },
  {

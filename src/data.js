@@ -14,7 +14,10 @@
 var DISTRICTS = {
   statewide:{en:"Statewide",ta:"மாநிலம் முழுவதும்"},
   karur:{en:"Karur",ta:"கரூர்"},
-  chennai:{en:"Chennai",ta:"சென்னை"}
+  chennai:{en:"Chennai",ta:"சென்னை"},
+  madurai:{en:"Madurai",ta:"மதுரை"},
+  thoothukudi:{en:"Thoothukudi",ta:"தூத்துக்குடி"},
+  nilgiris:{en:"Nilgiris",ta:"நீலகிரி"}
 };
 
 var PEOPLE = {
@@ -46,6 +49,14 @@ var PEOPLE = {
   regupathy:{num:1026,slug:"s-regupathy",kind:"politician",name:{en:"S. Regupathy",ta:"எஸ். ரகுபதி"},detail:{en:"DMK MLA, former Law Minister",ta:"திமுக சட்டமன்ற உறுப்பினர், முன்னாள் சட்டத் துறை அமைச்சர்"}},
   shanmugam:{num:1027,slug:"p-shanmugam",kind:"politician",name:{en:"P. Shanmugam",ta:"பெ. சண்முகம்"},detail:{en:"CPI(M), State Secretary",ta:"சிபிஐ(எம்), மாநிலச் செயலாளர்"}},
   duraimurugan:{num:1028,slug:"duraimurugan",kind:"politician",name:{en:"Duraimurugan",ta:"துரைமுருகன்"},detail:{en:"DMK, General Secretary",ta:"திமுக, பொதுச் செயலாளர்"}},
+  ed:{num:1031,slug:"enforcement-directorate",kind:"agency",name:{en:"Enforcement Directorate (ED)",ta:"அமலாக்கத் துறை"},detail:{en:"Central agency that investigates money laundering",ta:"பணமோசடி வழக்குகளை விசாரிக்கும் மத்திய அமைப்பு"}},
+  tamilisai:{num:1032,slug:"tamilisai-soundararajan",kind:"politician",name:{en:"Tamilisai Soundararajan",ta:"தமிழிசை சௌந்தரராஜன்"},detail:{en:"BJP leader, former Governor of Telangana",ta:"பாஜக தலைவர், முன்னாள் தெலங்கானா ஆளுநர்"}},
+  arlekar:{num:1033,slug:"rajendra-arlekar",kind:"official",name:{en:"Rajendra Arlekar",ta:"ராஜேந்திர அர்லேகர்"},detail:{en:"Governor of Tamil Nadu",ta:"தமிழ்நாடு ஆளுநர்"}},
+  goyal:{num:1034,slug:"piyush-goyal",kind:"politician",name:{en:"Piyush Goyal",ta:"பியூஷ் கோயல்"},detail:{en:"BJP, Union Minister",ta:"பாஜக, மத்திய அமைச்சர்"}},
+  modi:{num:1035,slug:"narendra-modi",kind:"politician",name:{en:"Narendra Modi",ta:"நரேந்திர மோடி"},detail:{en:"BJP, Prime Minister of India",ta:"பாஜக, இந்தியப் பிரதமர்"}},
+  maduraisessions:{num:1036,slug:"first-additional-sessions-court-madurai",kind:"court",name:{en:"First Additional District and Sessions Court, Madurai",ta:"முதலாவது கூடுதல் மாவட்ட அமர்வு நீதிமன்றம், மதுரை"},detail:{en:"Trial court in the Sathankulam case",ta:"சாத்தான்குளம் வழக்கின் விசாரணை நீதிமன்றம்"}},
+  nilgirissessions:{num:1037,slug:"nilgiris-district-sessions-court",kind:"court",name:{en:"Nilgiris District Sessions Court, Udhagamandalam",ta:"நீலகிரி மாவட்ட அமர்வு நீதிமன்றம், உதகமண்டலம்"},detail:{en:"Trial court in the Kodanad case",ta:"கொடநாடு வழக்கின் விசாரணை நீதிமன்றம்"}},
+  cbcid:{num:1038,slug:"cb-cid-tamil-nadu",kind:"agency",name:{en:"CB-CID, Tamil Nadu Police",ta:"சிபிசிஐடி, தமிழ்நாடு காவல்துறை"},detail:{en:"Crime Branch, Criminal Investigation Department",ta:"குற்றப் புலனாய்வுத் துறை"}},
   sitv:{num:1029,slug:"sit-veeramani-case",kind:"agency",name:{en:"Special Investigation Team (Veeramani case)",ta:"சிறப்புப் புலனாய்வுக் குழு (வீரமணி வழக்கு)"},detail:{en:"Four-member, all-woman team of the Tamil Nadu Police, formed on 24 Sept 2026",ta:"24 செப் 2026 அன்று அமைக்கப்பட்ட, தமிழ்நாடு காவல்துறையின் நான்கு பெண் அதிகாரிகள் கொண்ட குழு"}},
   pocsoche:{num:1030,slug:"special-pocso-court-chennai",kind:"court",name:{en:"Special Court for POCSO cases, Chennai",ta:"போக்சோ வழக்குகளுக்கான சிறப்பு நீதிமன்றம், சென்னை"},detail:{en:"Trial court for cases under the POCSO Act",ta:"போக்சோ சட்ட வழக்குகளை விசாரிக்கும் நீதிமன்றம்"}},
 };
@@ -409,3 +420,248 @@ var HOT = [
   text:{en:"Prime Minister Narendra Modi prayed at the Subramaniaswamy temple in Thiruparankundram, Madurai, and said his government would work for a permanent solution to the dispute over lighting the lamp on the hill. The May 17 Movement held black flag protests in Chennai against the visit.",ta:"மதுரை திருப்பரங்குன்றம் சுப்பிரமணிய சுவாமி கோயிலில் பிரதமர் நரேந்திர மோடி வழிபட்டார். மலையில் தீபம் ஏற்றுவது தொடர்பான சர்ச்சைக்கு நிரந்தரத் தீர்வு காணத் தனது அரசு முயலும் என்றார். பிரதமரின் வருகைக்கு எதிராக மே 17 இயக்கம் சென்னையில் கருப்புக்கொடிப் போராட்டம் நடத்தியது."},
   sources:[{n:"India Blooms",u:"https://www.indiablooms.com/news/modi-makes-big-promise-on-tamil-nadus-deepathoon-row-says-will-find-permanent-solution/details"},{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"}]}
 ];
+
+/* ---------- Story 4: Thiruparankundram lamp dispute ----------
+   Care: a religious dispute involving a temple and a dargah on the same hill. Report court orders and what each side says. No side-taking. */
+var W = {
+  bbReview:{n:"Bar & Bench",u:"https://www.barandbench.com/news/litigation/tamil-nadu-files-review-petition-against-supreme-court-interim-order-allowing-lamp-lighting-at-thiruparannkundram"},
+  scoTp:{n:"Supreme Court Observer",u:"https://www.scobserver.in/cases/lighting-of-karthigai-deepam-at-thiruparankundram-hill/"},
+  llTp:{n:"LiveLaw",u:"https://www.livelaw.in/high-court/madras-high-court/madras-high-court-thiruparakundran-s-144-order-quashed-devotees-to-light-lamp-312231"},
+  dhTp1:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/deepam-row-india-bloc-likely-to-submit-impeachment-notice-against-tamil-nadu-judge-g-r-swaminathan-3824039"},
+  airTp:{n:"News On AIR",u:"https://www.newsonair.gov.in/madras-high-court-upholds-order-allowing-lighting-of-lamp-on-thirupparankundram-hill"},
+  dhTp2:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/deepam-row-madras-high-court-upholds-single-judges-ruling-allowing-lighting-of-lamp-on-deepathoon-atop-thiruparankundram-hills-3852910"},
+  airGoyal:{n:"News On AIR",u:"https://www.newsonair.gov.in/bjp-welcomes-madras-high-courts-decision-allowing-lighting-of-lamp-on-thirupparankundram-hill/"},
+  tnmTpSc:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/thiruparankundram-row-sc-stays-madras-hc-order-allows-one-time-deepathoon-lighting"},
+  bbTp24:{n:"Bar & Bench",u:"https://www.barandbench.com/news/litigation/couldnt-comply-with-thiruparankundram-deepam-lighting-order-because-of-temple-administration-tn-to-supreme-court"},
+  siasatTp:{n:"Siasat",u:"https://www.siasat.com/crpf-takes-over-thirupparankundram-hill-as-deepathoon-to-be-lit-today-3588762/"},
+  lawlexTp:{n:"LawLex",u:"https://lawlex.org/news/supreme-court-temple-trustees-suspended-contempt-notices-in-thiruparankundram-lamp-case/30185"},
+  wireTp27:{n:"The Wire",u:"https://m.thewire.in/article/law/sc-orders-lamp-to-be-lit-at-thiruparankundram-deepathoon-on-nov-28-suspends-temple-trustees"},
+  dhTp28:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/deepam-lit-at-thiruparankundram-hill-in-madurai-following-supreme-court-order-event-passes-off-peacefully-4234855"},
+  wireModi:{n:"The Wire",u:"https://m.thewire.in/article/politics/modi-turns-thiruparankundram-deepam-controversy-into-a-political-pitch-in-tamil-nadu"},
+  ibModi:{n:"India Blooms",u:"https://www.indiablooms.com/news/modi-makes-big-promise-on-tamil-nadus-deepathoon-row-says-will-find-permanent-solution/details"},
+  tnmProtest:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"}
+};
+STORIES.push({
+  id:"thiruparankundram-lamp", added:"2026-12-07", uid:"TN-2026-004", slug:"thiruparankundram-deepathoon-lamp-dispute", scope:"tn", district:"madurai", status:"court", court:"sc",
+  nextStepText:{en:"Supreme Court: contempt proceedings against officials and the final hearing on the appeals. Next date not yet reported.",ta:"உச்ச நீதிமன்றம்: அதிகாரிகள் மீதான அவமதிப்பு நடவடிக்கை, மேல்முறையீடுகளின் இறுதி விசாரணை. அடுத்த தேதி இன்னும் வெளியாகவில்லை."},
+  title:{en:"Thiruparankundram: the fight over where to light the Karthigai Deepam",ta:"திருப்பரங்குன்றம்: கார்த்திகை தீபத்தை எங்கே ஏற்றுவது என்ற சர்ச்சை"},
+  summary:{en:"For about a century the Karthigai Deepam on Thiruparankundram hill in Madurai was lit at a mandapam near the Uchipillaiyar temple. Petitioners asked the courts to have it lit at a stone pillar higher up, which they call a Deepathoon, near the Sikandar Badusha dargah. The High Court agreed; the DMK government and then the TVK government did not carry out the order, citing law and order and the temple trustees. The Supreme Court allowed a one-time lighting, and after it was not done, suspended the trustees and had the lamp lit under CRPF security on 28 November 2026.",ta:"சுமார் ஒரு நூற்றாண்டாக மதுரை திருப்பரங்குன்றம் மலையில் கார்த்திகை தீபம் உச்சிப்பிள்ளையார் கோயில் அருகே உள்ள மண்டபத்தில் ஏற்றப்பட்டு வந்தது. சிக்கந்தர் பாதுஷா தர்கா அருகே மேலே உள்ள ஒரு கல் தூணில், அதாவது தீபத்தூணில், அதை ஏற்ற வேண்டும் என மனுதாரர்கள் நீதிமன்றத்தை நாடினர். உயர் நீதிமன்றம் ஏற்றுக்கொண்டது; சட்டம் ஒழுங்கு, கோயில் அறங்காவலர்களைக் காரணம் காட்டி திமுக அரசும் பின்னர் தவெக அரசும் உத்தரவைச் செயல்படுத்தவில்லை. ஒருமுறை மட்டும் ஏற்ற உச்ச நீதிமன்றம் அனுமதித்தது; அது நடக்காததால் அறங்காவலர்களை இடைநீக்கம் செய்து, 28 நவம்பர் 2026 அன்று சிஆர்பிஎஃப் பாதுகாப்புடன் தீபம் ஏற்றச் செய்தது."},
+  notice:{en:"The hill has both a Murugan temple and a dargah. 1value records court orders and what each side says, and takes no side on the religious question.",ta:"இந்த மலையில் முருகன் கோயிலும் தர்காவும் உள்ளன. 1value நீதிமன்ற உத்தரவுகளையும் ஒவ்வொரு தரப்பின் கருத்தையும் மட்டுமே பதிவு செய்கிறது; மதம் சார்ந்த கேள்வியில் எந்தப் பக்கமும் சாயவில்லை."},
+  updates:[
+   {n:1,date:"2025-12-01",type:"court",person:"madurai",
+    text:{en:"Justice G.R. Swaminathan holds that the stone pillar is a Deepathoon and directs the temple to light the Karthigai Deepam there, in addition to the customary site near the Uchipillaiyar temple. The petition was filed by Rama Ravikumar and others.",ta:"அந்தக் கல் தூண் ஒரு தீபத்தூண் எனக் கூறி, வழக்கமான உச்சிப்பிள்ளையார் கோயில் அருகே உள்ள இடத்துடன் கூடுதலாக அங்கும் கார்த்திகை தீபம் ஏற்றுமாறு நீதிபதி ஜி.ஆர். சுவாமிநாதன் கோயிலுக்கு உத்தரவிடுகிறார். ராம ரவிக்குமார் உள்ளிட்டோர் மனு தாக்கல் செய்திருந்தனர்."},
+    sources:[W.bbReview,W.scoTp]},
+   {n:2,date:"2025-12-03",type:"event",
+    text:{en:"The lamp is lit only at the customary spot. The judge had allowed the petitioners to light it with CISF protection, but police stop them. The DMK government cites law and order, and a prohibitory order restricts access to the hill.",ta:"வழக்கமான இடத்தில் மட்டுமே தீபம் ஏற்றப்படுகிறது. சிஐஎஸ்எஃப் பாதுகாப்புடன் மனுதாரர்கள் ஏற்ற நீதிபதி அனுமதித்திருந்தும் காவல்துறை அவர்களைத் தடுக்கிறது. சட்டம் ஒழுங்கை திமுக அரசு காரணம் காட்டுகிறது; மலைக்குச் செல்லத் தடை உத்தரவு அமலில் உள்ளது."},
+    sources:[W.bbReview,W.dhTp1]},
+   {n:3,date:"2025-12-04",type:"court",person:"madurai",
+    text:{en:"Justice Swaminathan sets aside the prohibitory order, saying it was issued to get around the court's direction. A division bench upholds his earlier order the same day, and the state takes the matter to the Supreme Court.",ta:"நீதிமன்ற உத்தரவைத் தவிர்க்கவே தடை உத்தரவு பிறப்பிக்கப்பட்டதாகக் கூறி, நீதிபதி சுவாமிநாதன் அதை ரத்து செய்கிறார். அதே நாளில் இரு நீதிபதிகள் அமர்வு அவரது முந்தைய உத்தரவை உறுதி செய்கிறது; அரசு உச்ச நீதிமன்றத்தை நாடுகிறது."},
+    sources:[W.llTp,W.scoTp,W.dhTp1]},
+   {n:4,date:"2026-01-06",type:"court",person:"madurai",
+    text:{en:"Justices G. Jayachandran and K.K. Ramakrishnan dismiss the appeals and uphold the single judge. They hold that the spot with the pillar belongs to the temple, reject the law and order argument, and say the lamp may be lit every year, with the number of people fixed after consulting the Archaeological Survey of India.",ta:"நீதிபதிகள் ஜி. ஜெயச்சந்திரன், கே.கே. ராமகிருஷ்ணன் மேல்முறையீடுகளைத் தள்ளுபடி செய்து தனி நீதிபதியின் உத்தரவை உறுதி செய்கின்றனர். தூண் உள்ள இடம் கோயிலுக்குச் சொந்தமானது என்றும், சட்டம் ஒழுங்கு வாதத்தை ஏற்க முடியாது என்றும், இந்தியத் தொல்லியல் ஆய்வகத்துடன் கலந்தாலோசித்து ஆட்களின் எண்ணிக்கையை நிர்ணயித்து ஆண்டுதோறும் தீபம் ஏற்றலாம் என்றும் கூறுகின்றனர்."},
+    sources:[W.airTp,W.dhTp2,W.scoTp]},
+   {n:5,date:"2026-01-06",type:"reaction",person:"goyal",role:{en:"Union Minister, BJP",ta:"மத்திய அமைச்சர், பாஜக"},
+    text:{en:"Welcomes the ruling and criticises the DMK government for appealing against it, calling it an anti-Hindu mindset.",ta:"தீர்ப்பை வரவேற்று, அதை எதிர்த்து மேல்முறையீடு செய்த திமுக அரசை இந்து விரோத மனப்பான்மை என விமர்சிக்கிறார்."},
+    sources:[W.airGoyal]},
+   {n:6,date:"2026-01-09",type:"court",person:"madurai",
+    text:{en:"In contempt proceedings, Justice Swaminathan records that the Madurai Collector, the Police Commissioner and the temple's Executive Officer did not comply, and says charges will be framed unless they show proper cause.",ta:"அவமதிப்பு வழக்கில், மதுரை ஆட்சியர், காவல் ஆணையர், கோயில் செயல் அலுவலர் ஆகியோர் உத்தரவைப் பின்பற்றவில்லை என நீதிபதி சுவாமிநாதன் பதிவு செய்து, உரிய காரணம் காட்டாவிட்டால் குற்றச்சாட்டுகள் பதிவு செய்யப்படும் என்கிறார்."},
+    sources:[W.scoTp]},
+   {n:7,date:"2026-11-20",type:"court",person:"sc",
+    text:{en:"Justices Aravind Kumar and Vipul M. Pancholi stay the High Court's findings until further orders, but allow a restricted temple team to light the lamp at the pillar on 24 November as a one-time measure that sets no precedent. Worship at the customary sites and access to the dargah must continue.",ta:"நீதிபதிகள் அரவிந்த் குமார், விபுல் எம். பஞ்சோலி உயர் நீதிமன்றத்தின் முடிவுகளுக்கு மறு உத்தரவு வரை தடை விதிக்கின்றனர். ஆனால் முன்னுதாரணம் ஆகாத ஒருமுறை நடவடிக்கையாக, நவம்பர் 24 அன்று தூணில் தீபம் ஏற்ற கோயிலின் வரையறுக்கப்பட்ட குழுவுக்கு அனுமதி அளிக்கின்றனர். வழக்கமான இடங்களில் வழிபாடும் தர்காவுக்குச் செல்லும் வழியும் தொடர வேண்டும்."},
+    sources:[W.tnmTpSc,W.bbReview]},
+   {n:8,date:"2026-11-24",type:"event",mentions:["vijay"],
+    text:{en:"The lamp is again lit only at the customary spot. The TVK government tells the Supreme Court it could not comply because the temple's trustees decided against lighting at the pillar. Petitioners file contempt pleas, one seeking disclosure of any instructions from the Chief Minister or ministers.",ta:"மீண்டும் வழக்கமான இடத்தில் மட்டுமே தீபம் ஏற்றப்படுகிறது. தூணில் ஏற்ற வேண்டாம் எனக் கோயில் அறங்காவலர்கள் முடிவு செய்ததால் உத்தரவைச் செயல்படுத்த முடியவில்லை எனத் தவெக அரசு உச்ச நீதிமன்றத்தில் தெரிவிக்கிறது. மனுதாரர்கள் அவமதிப்பு மனுக்களைத் தாக்கல் செய்கின்றனர்; அவற்றில் ஒன்று முதலமைச்சர் அல்லது அமைச்சர்கள் ஏதேனும் அறிவுறுத்தல் வழங்கினார்களா என்பதை வெளிப்படுத்தக் கோருகிறது."},
+    sources:[W.bbTp24,W.siasatTp]},
+   {n:9,date:"2026-11-27",type:"court",person:"sc",
+    text:{en:"The Supreme Court calls the failure flagrant disobedience. It suspends the temple trustees, appoints retired judges S. Vaidyanathan and V. Parthiban as receivers, hands security of the hill to the CRPF, issues contempt notices to the Chief Secretary, the DGP, the Madurai Collector and temple authorities, and orders the lamp lit on 28 November, with devotees kept at least 50 metres from the dargah.",ta:"இது வெளிப்படையான உத்தரவு மீறல் என உச்ச நீதிமன்றம் கூறுகிறது. கோயில் அறங்காவலர்களை இடைநீக்கம் செய்து, ஓய்வுபெற்ற நீதிபதிகள் எஸ். வைத்தியநாதன், வி. பார்த்திபன் ஆகியோரைப் பொறுப்பாளர்களாக நியமிக்கிறது. மலையின் பாதுகாப்பைச் சிஆர்பிஎஃப்பிடம் ஒப்படைக்கிறது; தலைமைச் செயலாளர், டிஜிபி, மதுரை ஆட்சியர், கோயில் அதிகாரிகளுக்கு அவமதிப்பு நோட்டீஸ் அனுப்புகிறது. தர்காவிலிருந்து குறைந்தது 50 மீட்டர் தொலைவில் பக்தர்களை வைத்து நவம்பர் 28 அன்று தீபம் ஏற்ற உத்தரவிடுகிறது."},
+    result:{en:"Contempt notices are not a finding of guilt.",ta:"அவமதிப்பு நோட்டீஸ் குற்றம் உறுதி செய்யப்பட்டதாகப் பொருளல்ல."},
+    sources:[W.lawlexTp,W.wireTp27]},
+   {n:10,date:"2026-11-28",type:"event",
+    text:{en:"The lamp is lit at the pillar under the receivers' supervision and CRPF security, and the event passes off peacefully.",ta:"பொறுப்பாளர்களின் கண்காணிப்பிலும் சிஆர்பிஎஃப் பாதுகாப்பிலும் தூணில் தீபம் ஏற்றப்படுகிறது; நிகழ்வு அமைதியாக நடைபெறுகிறது."},
+    sources:[W.dhTp28]},
+   {n:11,date:"2026-12-06",type:"reaction",person:"modi",role:{en:"Prime Minister, BJP",ta:"பிரதமர், பாஜக"},
+    text:{en:"Prays at the Thiruparankundram temple, thanks the Supreme Court and says his government will work for a permanent solution. The May 17 Movement holds black flag protests in Chennai against the visit.",ta:"திருப்பரங்குன்றம் கோயிலில் வழிபட்டு, உச்ச நீதிமன்றத்துக்கு நன்றி தெரிவித்து, நிரந்தரத் தீர்வுக்குத் தனது அரசு முயலும் என்கிறார். அவரது வருகைக்கு எதிராக மே 17 இயக்கம் சென்னையில் கருப்புக்கொடிப் போராட்டம் நடத்துகிறது."},
+    sources:[W.ibModi,W.wireModi,W.tnmProtest]}
+  ],
+  questions:[
+   {status:"open",q:{en:"What will the Supreme Court finally decide on whether the pillar is a Deepathoon and who owns that part of the hill?",ta:"அந்தத் தூண் தீபத்தூணா, மலையின் அந்தப் பகுதி யாருக்குச் சொந்தம் என்பதில் உச்ச நீதிமன்றம் இறுதியாக என்ன முடிவு செய்யும்?"}},
+   {status:"open",q:{en:"Will the contempt proceedings lead to action against any official?",ta:"அவமதிப்பு நடவடிக்கைகள் எந்த அதிகாரி மீதாவது நடவடிக்கைக்கு வழிவகுக்குமா?"}},
+   {status:"open",q:{en:"Who decided not to light the lamp on 24 November, the trustees or the government?",ta:"நவம்பர் 24 அன்று தீபம் ஏற்ற வேண்டாம் என முடிவு செய்தது அறங்காவலர்களா, அரசா?"}}
+  ],
+  promises:[
+   {by:"modi",announced:"2026-12-06",status:"pending",what:{en:"A permanent solution to the Deepathoon dispute",ta:"தீபத்தூண் சர்ச்சைக்கு நிரந்தரத் தீர்வு"},note:{en:"No details given yet.",ta:"இன்னும் விவரங்கள் இல்லை."}}
+  ],
+  documents:[
+   {date:"2026-11-20",url:W.tnmTpSc.u,title:{en:"Supreme Court interim order (report by The News Minute)",ta:"உச்ச நீதிமன்ற இடைக்கால உத்தரவு (தி நியூஸ் மினிட் செய்தி)"}},
+   {date:"2026-11-27",url:W.lawlexTp.u,title:{en:"Supreme Court order suspending the trustees (report by LawLex)",ta:"அறங்காவலர்களை இடைநீக்கம் செய்த உச்ச நீதிமன்ற உத்தரவு (LawLex செய்தி)"}}
+  ],
+  related:[]
+});
+
+/* ---------- Story 5: Senthil Balaji cash-for-jobs case ---------- */
+var SB = {
+  dtArrest:{n:"DT Next",u:"https://www.dtnext.in/amp/story/news/tamilnadu/supreme-court-grants-bail-to-ex-tn-minister-senthilbalaji-in-money-laundering-case-805187"},
+  dhRelease:{n:"Deccan Herald (PTI)",u:"https://deccanherald.com/amp/story/india%2Ftamil-nadu%2Fsenthil-balaji-walks-out-of-puzhal-prison-after-getting-bail-in-pmla-case-3208404"},
+  tnmBail:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/major-relief-to-senthil-balaji-sc-grants-bail-after-14-months-of-incarceration"},
+  llBail:{n:"LiveLaw",u:"https://www.livelaw.in/amp/top-stories/supreme-court-grants-bail-to-former-tn-minister-senthil-balaji-in-money-laundering-case-270711"},
+  printFoisted:{n:"ThePrint (PTI)",u:"https://theprint.in/india/sc-grants-bail-to-senthil-balaji-in-money-laundering-case-ex-min-says-case-foisted/2285947"},
+  siasatT:{n:"Siasat",u:"https://www.siasat.com/bjp-slams-india-bloc-for-celebrating-senthil-balajis-bail-3103485/amp/"},
+  llChoice:{n:"LiveLaw",u:"https://www.livelaw.in/top-stories/supreme-court-hearing-bail-cancellation-plea-against-senthil-balaji-money-laundering-case-290128"},
+  tnmChoice:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/resign-as-minister-or-bail-will-be-cancelled-supreme-court-to-senthil-balaji"},
+  scoResign:{n:"Supreme Court Observer",u:"https://www.scobserver.in/journal/supreme-court-dismisses-plea-seeking-cancellation-of-senthil-balaji-bail/"},
+  dhDisposed:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/supreme-court-declines-to-cancel-senthil-balajis-bail-as-he-no-longer-holds-office-3514950"},
+  dhFraud:{n:"Deccan Herald",u:"https://www.deccanherald.com/amp/story/india%2Fcomplete-fraud-on-judicial-system-supreme-court-raps-tamil-nadu-govt-for-implicating-over-2000-as-accused-in-cash-for-jobs-scam-3654810"},
+  tnmSanction:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/tn-governor-clears-ed-plea-to-prosecute-senthil-balaji-in-cash-for-jobs-scam-case"},
+  pioneerSpp:{n:"The Pioneer",u:"https://dailypioneer.com/news/slug-lite/spp-to-conduct-trial-against-senthil-balaji-tn-to-sc?year=2026"},
+  llDefer:{n:"LiveLaw",u:"https://www.livelaw.in/top-stories/cash-for-jobs-case-supreme-court-directs-trial-court-to-defer-proceedings-against-ex-tn-minister-senthil-balaji-559942"},
+  lcDefer:{n:"Law Chakra",u:"https://lawchakra.in/supreme-court/senthil-balaji-defer-trial/"}
+};
+STORIES.push({
+  id:"senthil-balaji-cash-for-jobs", added:"2026-12-07", uid:"TN-2026-005", slug:"senthil-balaji-cash-for-jobs-case", scope:"tn", district:"statewide", status:"court", court:"sc",
+  nextStepText:{en:"The trial court is to take up the case in the week starting 14 December 2026, as the Supreme Court directed.",ta:"உச்ச நீதிமன்ற உத்தரவுப்படி, 14 டிசம்பர் 2026 தொடங்கும் வாரத்தில் விசாரணை நீதிமன்றம் வழக்கை எடுத்துக்கொள்ளும்."},
+  title:{en:"Senthil Balaji cash-for-jobs case: arrest, bail, resignation and a trial that keeps waiting",ta:"செந்தில் பாலாஜி பணம் பெற்று வேலை வழக்கு: கைது, ஜாமீன், ராஜினாமா, காத்திருக்கும் விசாரணை"},
+  summary:{en:"V. Senthil Balaji, a DMK leader, is accused of taking money from job seekers for posts in state transport corporations when he was Transport Minister in the AIADMK government (2011 to 2015). The ED arrested him in June 2023 in a money laundering case. He got bail in September 2024, became a minister again, and resigned in April 2025 after the Supreme Court told him to choose between his post and his bail. He says the case was foisted on him. The trial has still not reached the framing of charges.",ta:"திமுக தலைவர் வி. செந்தில் பாலாஜி, அதிமுக அரசில் (2011 முதல் 2015 வரை) போக்குவரத்து அமைச்சராக இருந்தபோது, அரசுப் போக்குவரத்துக் கழகங்களில் வேலைக்காக வேலை தேடுவோரிடம் பணம் பெற்றதாகக் குற்றம் சாட்டப்பட்டுள்ளார். பணமோசடி வழக்கில் ஜூன் 2023இல் அமலாக்கத் துறை அவரைக் கைது செய்தது. செப்டம்பர் 2024இல் ஜாமீன் பெற்று மீண்டும் அமைச்சரானார்; பதவியா ஜாமீனா எனத் தேர்வு செய்யுமாறு உச்ச நீதிமன்றம் கூறியதால் ஏப்ரல் 2025இல் ராஜினாமா செய்தார். வழக்கு தன்மீது புனையப்பட்டது என்கிறார். விசாரணை இன்னும் குற்றச்சாட்டுப் பதிவு நிலையை எட்டவில்லை."},
+  notice:{en:"Senthil Balaji is accused, not convicted.",ta:"செந்தில் பாலாஜி குற்றம் சாட்டப்பட்டவர்; தண்டிக்கப்படவில்லை."},
+  updates:[
+   {n:1,date:"2023-06-14",type:"event",person:"ed",mentions:["senthil"],
+    text:{en:"The ED arrests Senthil Balaji, then a minister in the DMK government, under the money laundering law in a case linked to the alleged cash-for-jobs scam in the Transport Department.",ta:"அப்போது திமுக அரசில் அமைச்சராக இருந்த செந்தில் பாலாஜியை, போக்குவரத்துத் துறையில் நடந்ததாகக் கூறப்படும் பணம் பெற்று வேலை மோசடியுடன் தொடர்புடைய வழக்கில், பணமோசடி தடுப்புச் சட்டத்தின் கீழ் அமலாக்கத் துறை கைது செய்கிறது."},
+    sources:[SB.dtArrest,SB.dhRelease]},
+   {n:2,date:"2024-09-26",type:"court",person:"sc",mentions:["senthil"],
+    text:{en:"Justices Abhay S. Oka and Augustine George Masih grant him bail after 471 days in prison, with strict conditions, saying the trial is unlikely to finish soon.",ta:"471 நாட்கள் சிறையில் இருந்த பிறகு, விசாரணை விரைவில் முடிய வாய்ப்பில்லை எனக் கூறி, கடுமையான நிபந்தனைகளுடன் நீதிபதிகள் அபய் எஸ். ஓகா, அகஸ்டின் ஜார்ஜ் மசீ அவருக்கு ஜாமீன் வழங்குகின்றனர்."},
+    sources:[SB.tnmBail,SB.llBail,SB.dhRelease]},
+   {n:3,date:"2024-09-26",type:"reaction",person:"stalin",role:{en:"Chief Minister, DMK",ta:"முதலமைச்சர், திமுக"},
+    text:{en:"Welcomes the bail and says even the Emergency did not keep people in prison this long. Senthil Balaji says the case was foisted on him.",ta:"ஜாமீனை வரவேற்று, அவசரநிலைக் காலத்தில்கூட இவ்வளவு நாள் சிறைவாசம் இல்லை என்கிறார். வழக்கு தன்மீது புனையப்பட்டது எனச் செந்தில் பாலாஜி கூறுகிறார்."},
+    sources:[SB.printFoisted]},
+   {n:4,date:"2024-09-26",type:"reaction",person:"tamilisai",role:{en:"BJP",ta:"பாஜக"},
+    text:{en:"Criticises INDIA bloc parties for celebrating, saying the bail is only in the ED case and that he stayed in prison because courts refused bail, not because of the Union government.",ta:"இது அமலாக்கத் துறை வழக்கில் மட்டுமான ஜாமீன் என்றும், நீதிமன்றங்கள் ஜாமீன் மறுத்ததால்தான் அவர் சிறையில் இருந்தார், மத்திய அரசால் அல்ல என்றும் கூறி, கொண்டாடும் இந்தியா கூட்டணிக் கட்சிகளை விமர்சிக்கிறார்."},
+    sources:[SB.siasatT]},
+   {n:5,date:"2025-04-23",type:"court",person:"sc",mentions:["senthil"],
+    text:{en:"Objecting to his return as a minister soon after bail, Justices Oka and Masih tell him to choose between his post and his freedom by 28 April, or the bail will be recalled.",ta:"ஜாமீன் கிடைத்த சிறிது நாளில் அவர் மீண்டும் அமைச்சரானதை ஆட்சேபித்து, ஏப்ரல் 28க்குள் பதவியா சுதந்திரமா எனத் தேர்வு செய்யுமாறும், இல்லையெனில் ஜாமீன் திரும்பப் பெறப்படும் என்றும் நீதிபதிகள் ஓகா, மசீ கூறுகின்றனர்."},
+    sources:[SB.llChoice,SB.tnmChoice]},
+   {n:6,date:"2025-04-27",type:"event",person:"senthil",
+    text:{en:"Resigns as Minister for Electricity and Prohibition to keep his bail.",ta:"ஜாமீனைத் தக்கவைக்க மின்சாரம், மதுவிலக்குத் துறை அமைச்சர் பதவியை ராஜினாமா செய்கிறார்."},
+    sources:[SB.scoResign]},
+   {n:7,date:"2025-04-28",type:"court",person:"sc",
+    text:{en:"The court disposes of the ED's and a witness's pleas to cancel his bail, noting that he no longer holds office.",ta:"அவர் இப்போது பதவியில் இல்லை எனக் குறிப்பிட்டு, ஜாமீனை ரத்து செய்யக் கோரிய அமலாக்கத் துறை, ஒரு சாட்சியின் மனுக்களை நீதிமன்றம் முடித்துவைக்கிறது."},
+    sources:[SB.dhDisposed]},
+   {n:8,date:"2025-07-29",type:"court",person:"sc",
+    text:{en:"Justices Surya Kant and Joymalya Bagchi criticise the state for naming more than 2,000 people, many of them job seekers who paid, as accused, saying this delays the trial, and ask who the brokers, officers and selection committee members were.",ta:"பணம் கொடுத்த வேலை தேடுவோர் உட்பட 2,000க்கும் மேற்பட்டோரைக் குற்றம் சாட்டப்பட்டவர்களாகச் சேர்த்து விசாரணையைத் தாமதப்படுத்துவதாக அரசை நீதிபதிகள் சூர்யா காந்த், ஜாய்மால்யா பக்சி விமர்சித்து, இடைத்தரகர்கள், அதிகாரிகள், தேர்வுக் குழு உறுப்பினர்கள் யார் எனக் கேட்கின்றனர்."},
+    sources:[SB.dhFraud]},
+   {n:9,date:"2026-06-07",type:"document",person:"arlekar",
+    text:{en:"Governor Rajendra Arlekar sanctions the ED's prosecution of Senthil Balaji, as reported on this date.",ta:"செந்தில் பாலாஜி மீது அமலாக்கத் துறை வழக்குத் தொடர ஆளுநர் ராஜேந்திர அர்லேகர் அனுமதி அளிக்கிறார் (இந்தத் தேதியில் வெளியான செய்தியின்படி)."},
+    sources:[SB.tnmSanction]},
+   {n:10,date:"2026-07-30",type:"court",person:"sc",mentions:["vijay"],
+    text:{en:"The TVK government tells the Supreme Court it has appointed a Special Public Prosecutor for the cash-for-jobs trials.",ta:"பணம் பெற்று வேலை வழக்குகளின் விசாரணைக்குச் சிறப்பு அரசு வழக்கறிஞரை நியமித்துள்ளதாகத் தவெக அரசு உச்ச நீதிமன்றத்தில் தெரிவிக்கிறது."},
+    sources:[SB.pioneerSpp]},
+   {n:11,date:"2026-11-25",type:"court",person:"sc",
+    text:{en:"A bench led by Chief Justice Surya Kant tells the trial court to defer proceedings to the week starting 14 December and not take hasty steps such as framing charges before he is heard. The bench remarks that a prosecution should not change with the government in power.",ta:"தலைமை நீதிபதி சூர்யா காந்த் தலைமையிலான அமர்வு, டிசம்பர் 14 தொடங்கும் வாரத்துக்கு விசாரணையைத் தள்ளிவைக்குமாறும், அவர் தரப்பைக் கேட்கும் முன் குற்றச்சாட்டுப் பதிவு போன்ற அவசர நடவடிக்கை எடுக்க வேண்டாம் எனவும் விசாரணை நீதிமன்றத்துக்கு உத்தரவிடுகிறது. ஆட்சியில் உள்ள அரசுக்கு ஏற்ப வழக்குத் தொடரும் முறை மாறக்கூடாது என அமர்வு கருத்துத் தெரிவிக்கிறது."},
+    sides:[{side:{en:"For Senthil Balaji",ta:"செந்தில் பாலாஜி சார்பில்"},text:{en:"Senior Advocate Kapil Sibal said the case was listed for framing of charges and asked for it to be deferred.",ta:"வழக்கு குற்றச்சாட்டுப் பதிவுக்குப் பட்டியலிடப்பட்டுள்ளதாகக் கூறி, தள்ளிவைக்க மூத்த வழக்கறிஞர் கபில் சிபல் கோரினார்."}},{side:{en:"For the state",ta:"அரசு சார்பில்"},text:{en:"Said the trial was progressing day to day and the case was not listed for framing of charges.",ta:"விசாரணை நாள்தோறும் நடைபெறுவதாகவும், குற்றச்சாட்டுப் பதிவுக்கு வழக்கு பட்டியலிடப்படவில்லை எனவும் கூறியது."}}],
+    sources:[SB.llDefer,SB.lcDefer]}
+  ],
+  questions:[
+   {status:"open",q:{en:"When will charges be framed and the trial begin in earnest?",ta:"குற்றச்சாட்டுகள் எப்போது பதிவு செய்யப்பட்டு, முழுமையான விசாரணை தொடங்கும்?"}},
+   {status:"open",q:{en:"Who were the brokers and officers involved, as the Supreme Court asked?",ta:"உச்ச நீதிமன்றம் கேட்டது போல், சம்பந்தப்பட்ட இடைத்தரகர்கள், அதிகாரிகள் யார்?"}},
+   {status:"open",q:{en:"What happens to the job seekers named as accused?",ta:"குற்றம் சாட்டப்பட்டவர்களாகச் சேர்க்கப்பட்ட வேலை தேடுவோரின் நிலை என்ன?"}}
+  ],
+  promises:[], documents:[
+   {date:"2024-09-26",url:SB.llBail.u,title:{en:"Supreme Court bail order (report by LiveLaw)",ta:"உச்ச நீதிமன்ற ஜாமீன் உத்தரவு (LiveLaw செய்தி)"}}
+  ], related:[]
+});
+
+/* ---------- Story 6: Sathankulam custodial deaths ----------
+   The nine police personnel were convicted by the trial court; appeals are pending. */
+var SK = {
+  alj:{n:"Al Jazeera",u:"https://www.aljazeera.com/news/2020/7/2/indian-policemen-arrested-over-custodial-deaths-of-father-and-son"},
+  ng:{n:"NewsGram (IANS)",u:"https://www.newsgram.com/india/2026/03/23/sathankulam-custodial-deaths-madurai-court-convicts-9-policemen-in-father-son-murder"},
+  ml:{n:"Moneylife",u:"https://moneylife.in/article/sathankulam-horror-a-conviction-and-a-reminder-on-indias-long-march-to-custodial-justice/80112.html"},
+  ht:{n:"Hindustan Times (via PressReader)",u:"https://www.pressreader.com/india/hindustan-times-st-noida/20200703/281505048497829"},
+  llGuilty:{n:"LiveLaw",u:"https://www.livelaw.in/news-updates/sathankulam-custodial-death-madurai-court-nine-police-officers-found-guilty-527520"},
+  nlGuilty:{n:"Newslaundry",u:"https://www.newslaundry.com/2026/07/15/2026/06/25/2026/03/24/sathankulam-horror-9-cops-convicted-for-brutal-father-son-custodial-killing"},
+  tnmDeath:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/death-sentence-for-9-cops-who-tortured-and-killed-benniks-and-jeyaraj-in-sathankulam"},
+  llDeath:{n:"LiveLaw",u:"https://www.livelaw.in/articles/nine-policemen-sentenced-death-sathankulam-custodial-killings-530281"},
+  ntAppeal:{n:"News Today",u:"https://newstodaynet.com/2026/05/02/sathankulam-hc-grants-time-for-appeals-against-death-sentence/"}
+};
+STORIES.push({
+  id:"sathankulam-custodial-deaths", added:"2026-12-07", uid:"TN-2026-006", slug:"sathankulam-custodial-deaths-jayaraj-bennix", scope:"tn", district:"thoothukudi", status:"court", court:"mhc",
+  nextStepText:{en:"The Madras High Court must decide the appeals and whether to confirm the death sentences. Next date not yet reported.",ta:"மேல்முறையீடுகள் குறித்தும், மரண தண்டனைகளை உறுதி செய்வது குறித்தும் சென்னை உயர் நீதிமன்றம் முடிவு செய்ய வேண்டும். அடுத்த தேதி இன்னும் வெளியாகவில்லை."},
+  title:{en:"Sathankulam custodial deaths: nine police personnel sentenced to death",ta:"சாத்தான்குளம் காவல் மரணங்கள்: ஒன்பது காவலர்களுக்கு மரண தண்டனை"},
+  summary:{en:"In June 2020, during the Covid lockdown, shopkeeper P. Jayaraj and his son J. Bennix were taken to Sathankulam police station in Thoothukudi district and died days later after being beaten in custody. The case went to the CBI. In March 2026 a Madurai court convicted nine police personnel of murder, and in April it sentenced all nine to death. Their appeals and the confirmation of the sentences are before the High Court.",ta:"கோவிட் ஊரடங்கின்போது ஜூன் 2020இல், தூத்துக்குடி மாவட்டம் சாத்தான்குளம் காவல் நிலையத்துக்கு அழைத்துச் செல்லப்பட்ட கடைக்காரர் பி. ஜெயராஜும் அவரது மகன் ஜே. பென்னிக்ஸும் காவலில் தாக்கப்பட்டு சில நாட்களில் உயிரிழந்தனர். வழக்கு சிபிஐக்கு மாற்றப்பட்டது. மார்ச் 2026இல் மதுரை நீதிமன்றம் ஒன்பது காவலர்களைக் கொலைக் குற்றவாளிகளாக அறிவித்து, ஏப்ரலில் ஒன்பது பேருக்கும் மரண தண்டனை விதித்தது. அவர்களின் மேல்முறையீடும் தண்டனை உறுதிப்படுத்தலும் உயர் நீதிமன்றத்தில் உள்ளன."},
+  updates:[
+   {n:1,date:"2020-06-19",type:"event",
+    text:{en:"Jayaraj, 59, is taken to Sathankulam police station over an alleged lockdown violation, and his son Bennix, 31, is held when he comes to the station. The CBI later says both were beaten through the night.",ta:"ஊரடங்கு மீறல் எனக் கூறி 59 வயது ஜெயராஜ் சாத்தான்குளம் காவல் நிலையத்துக்கு அழைத்துச் செல்லப்படுகிறார்; காவல் நிலையத்துக்கு வந்த அவரது 31 வயது மகன் பென்னிக்ஸும் பிடித்து வைக்கப்படுகிறார். இருவரும் இரவு முழுவதும் தாக்கப்பட்டதாகச் சிபிஐ பின்னர் கூறுகிறது."},
+    sources:[SK.ng,SK.nlGuilty]},
+   {n:2,date:"2020-06-23",type:"event",
+    text:{en:"Bennix dies on 22 June and Jayaraj the next day. Their deaths set off protests by shopkeepers and national outrage.",ta:"ஜூன் 22 அன்று பென்னிக்ஸும் மறுநாள் ஜெயராஜும் உயிரிழக்கின்றனர். அவர்களின் மரணம் வணிகர்களின் போராட்டங்களுக்கும் நாடு தழுவிய கொந்தளிப்புக்கும் வழிவகுக்கிறது."},
+    sources:[SK.alj]},
+   {n:3,date:"2020-06-24",type:"court",person:"madurai",
+    text:{en:"The Madurai Bench takes up the case on its own and orders steps to preserve evidence, including locking the police station.",ta:"மதுரைக் கிளை தானாக முன்வந்து வழக்கை எடுத்துக்கொண்டு, காவல் நிலையத்தைப் பூட்டுவது உட்பட ஆதாரங்களைப் பாதுகாக்க உத்தரவிடுகிறது."},
+    sources:[SK.ml]},
+   {n:4,date:"2020-07-02",type:"event",person:"cbcid",
+    text:{en:"The CB-CID arrests Inspector S. Sridhar and others while the case awaits transfer to the CBI.",ta:"வழக்கு சிபிஐக்கு மாற்றப்படுவதற்கு முன், ஆய்வாளர் எஸ். ஸ்ரீதர் உள்ளிட்டோரைச் சிபிசிஐடி கைது செய்கிறது."},
+    sources:[SK.ht]},
+   {n:5,date:"2020-07-07",type:"document",person:"cbi",mentions:["eps"],
+    text:{en:"The AIADMK government led by Edappadi K. Palaniswami hands the investigation to the CBI, which later charges ten police personnel. One dies of Covid-19 during the trial.",ta:"எடப்பாடி கே. பழனிசாமி தலைமையிலான அதிமுக அரசு விசாரணையைச் சிபிஐயிடம் ஒப்படைக்கிறது; சிபிஐ பின்னர் பத்து காவலர்கள் மீது குற்றம் சாட்டுகிறது. அவர்களில் ஒருவர் விசாரணையின்போது கோவிட்டால் உயிரிழக்கிறார்."},
+    sources:[SK.ml,SK.nlGuilty,SK.alj]},
+   {n:6,date:"2026-03-23",type:"court",person:"maduraisessions",
+    text:{en:"Judge G. Muthukumaran convicts all nine accused of murder, including Inspector S. Sridhar and Sub-Inspectors P. Raghu Ganesh and K. Balakrishnan, along with head constables and constables of the station.",ta:"ஆய்வாளர் எஸ். ஸ்ரீதர், உதவி ஆய்வாளர்கள் பி. ரகு கணேஷ், கே. பாலகிருஷ்ணன் உட்பட, அந்தக் காவல் நிலையத்தின் தலைமைக் காவலர்கள், காவலர்கள் என ஒன்பது பேரையும் நீதிபதி ஜி. முத்துக்குமரன் கொலைக் குற்றவாளிகளாக அறிவிக்கிறார்."},
+    sources:[SK.llGuilty,SK.nlGuilty]},
+   {n:7,date:"2026-04-06",type:"court",person:"maduraisessions",
+    text:{en:"The court sentences all nine to death and orders them to pay ₹1.40 crore as compensation to the family.",ta:"ஒன்பது பேருக்கும் மரண தண்டனை விதித்து, குடும்பத்துக்கு ₹1.40 கோடி இழப்பீடு வழங்க நீதிமன்றம் உத்தரவிடுகிறது."},
+    result:{en:"Death sentences, subject to confirmation by the High Court.",ta:"மரண தண்டனை; உயர் நீதிமன்ற உறுதிப்படுத்தலுக்கு உட்பட்டது."},
+    sources:[SK.tnmDeath,SK.llDeath]},
+   {n:8,date:"2026-05-02",type:"court",person:"mhc",
+    text:{en:"Justices N. Anand Venkatesh and K.K. Ramakrishnan give the convicts time to file appeals and post the matter for 4 June.",ta:"நீதிபதிகள் என். ஆனந்த் வெங்கடேஷ், கே.கே. ராமகிருஷ்ணன் மேல்முறையீடு செய்ய குற்றவாளிகளுக்கு அவகாசம் அளித்து, வழக்கை ஜூன் 4க்குப் பட்டியலிடுகின்றனர்."},
+    sources:[SK.ntAppeal]}
+  ],
+  questions:[
+   {status:"open",q:{en:"Will the High Court confirm the death sentences?",ta:"மரண தண்டனைகளை உயர் நீதிமன்றம் உறுதி செய்யுமா?"}},
+   {status:"open",q:{en:"Has the family received the ₹1.40 crore compensation?",ta:"₹1.40 கோடி இழப்பீடு குடும்பத்துக்குக் கிடைத்ததா?"}},
+   {status:"open",q:{en:"What changed in police custody rules after Sathankulam?",ta:"சாத்தான்குளத்துக்குப் பிறகு காவல் விதிகளில் என்ன மாற்றம் வந்தது?"}}
+  ],
+  promises:[], documents:[], related:[]
+});
+
+/* ---------- Story 7: Kodanad heist and murder case ----------
+   Care: do not repeat unproven allegations against named politicians. A court awarded damages to Edappadi K. Palaniswami over such statements. */
+var KD = {
+  dhHeist:{n:"Deccan Herald",u:"https://www.deccanherald.com/national/south/nilgiris-police-fast-track-kodanad-case-1028412.html"},
+  fedSudha:{n:"The Federal",u:"https://thefederal.com/category/states/south/tamil-nadu/kodanad-murder-heist-case-sit-quizzes-jayalalithaas-disowned-foster-son-178700"},
+  week:{n:"The Week",u:"https://www.theweek.in/news/india/2025/05/14/kodanand-case-stalin-promises-justice-but-slow-pace-of-trial-raises-concerns.html"},
+  tnmCbcid:{n:"The News Minute",u:"https://www.thenewsminute.com/article/kodanad-heist-and-murder-case-intimation-memo-filed-sessions-court-169368"},
+  dhDefam:{n:"Deccan Herald",u:"https://www.deccanherald.com/amp/story/india%2Ftamil-nadu%2Fedappadi-k-palaniswami-wins-defamation-case-against-brother-of-kodanad-heist-cum-murder-case-accused-3266828"},
+  dtNfsl:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/kodanad-murder-cum-heist-case-court-raps-delay-in-securing-forensic-records"}
+};
+STORIES.push({
+  id:"kodanad-heist", added:"2026-12-07", uid:"TN-2026-007", slug:"kodanad-estate-heist-murder-case", scope:"tn", district:"nilgiris", status:"court", court:"district",
+  nextStepText:{en:"Trial before the Nilgiris District Sessions Court; the court is waiting for forensic phone data. Next date not yet reported.",ta:"நீலகிரி மாவட்ட அமர்வு நீதிமன்றத்தில் விசாரணை; தொலைபேசித் தடயவியல் தரவுக்காக நீதிமன்றம் காத்திருக்கிறது. அடுத்த தேதி இன்னும் வெளியாகவில்லை."},
+  title:{en:"Kodanad heist and murder: nine years on, still no verdict",ta:"கொடநாடு கொள்ளை, கொலை: ஒன்பது ஆண்டுகளாகியும் தீர்ப்பு இல்லை"},
+  summary:{en:"In April 2017, months after J. Jayalalithaa's death, a gang broke into her Kodanad estate bungalow in the Nilgiris and a security guard was killed. The alleged prime accused, her former driver C. Kanagaraj, died in a road accident days later. Ten people were charged. Under the DMK government the case was reopened for further investigation and moved to the CB-CID. The trial in Udhagamandalam is still waiting for forensic reports.",ta:"ஜெ. ஜெயலலிதாவின் மறைவுக்குச் சில மாதங்களுக்குப் பிறகு, ஏப்ரல் 2017இல் நீலகிரியில் உள்ள அவரது கொடநாடு எஸ்டேட் பங்களாவில் ஒரு கும்பல் புகுந்தது; ஒரு காவலாளி கொல்லப்பட்டார். முக்கியக் குற்றம் சாட்டப்பட்டவரான அவரது முன்னாள் ஓட்டுநர் சி. கனகராஜ் சில நாட்களில் சாலை விபத்தில் உயிரிழந்தார். பத்து பேர் மீது குற்றப்பத்திரிகை தாக்கல் செய்யப்பட்டது. திமுக ஆட்சியில் மேல் விசாரணைக்காக வழக்கு மீண்டும் திறக்கப்பட்டு சிபிசிஐடிக்கு மாற்றப்பட்டது. உதகமண்டலத்தில் நடக்கும் விசாரணை இன்னும் தடயவியல் அறிக்கைகளுக்காகக் காத்திருக்கிறது."},
+  notice:{en:"Edappadi K. Palaniswami has denied any link to the case, and the Madras High Court has awarded him damages against a person who claimed one. 1value does not repeat unproven allegations.",ta:"இந்த வழக்குடன் தனக்கு எந்தத் தொடர்பும் இல்லை என எடப்பாடி கே. பழனிசாமி மறுத்துள்ளார்; அப்படித் தொடர்பு இருப்பதாகக் கூறிய ஒருவருக்கு எதிராக அவருக்குச் சென்னை உயர் நீதிமன்றம் இழப்பீடு வழங்கியுள்ளது. நிரூபிக்கப்படாத குற்றச்சாட்டுகளை 1value மீண்டும் வெளியிடுவதில்லை."},
+  updates:[
+   {n:1,date:"2017-04-24",type:"event",
+    text:{en:"A gang breaks into the Kodanad estate bungalow and a security guard is killed. Days later the alleged prime accused, C. Kanagaraj, a former driver at Jayalalithaa's residence, dies in a road accident. A chargesheet filed in 2017 names ten accused.",ta:"கொடநாடு எஸ்டேட் பங்களாவில் ஒரு கும்பல் புகுகிறது; ஒரு காவலாளி கொல்லப்படுகிறார். சில நாட்களில், முக்கியக் குற்றம் சாட்டப்பட்டவரும் ஜெயலலிதா இல்லத்தின் முன்னாள் ஓட்டுநருமான சி. கனகராஜ் சாலை விபத்தில் உயிரிழக்கிறார். 2017இல் தாக்கல் செய்யப்பட்ட குற்றப்பத்திரிகை பத்து பேரைக் குற்றம் சாட்டப்பட்டவர்களாகக் குறிப்பிடுகிறது."},
+    sources:[KD.dhHeist,KD.fedSudha,KD.week]},
+   {n:2,date:"2022-10-28",type:"document",person:"cbcid",
+    text:{en:"The special public prosecutor informs the Udhagamandalam sessions court that the CB-CID has taken over the case.",ta:"வழக்கைச் சிபிசிஐடி எடுத்துக்கொண்டதாக உதகமண்டலம் அமர்வு நீதிமன்றத்தில் சிறப்பு அரசு வழக்கறிஞர் தெரிவிக்கிறார்."},
+    sources:[KD.tnmCbcid]},
+   {n:3,date:"2024-11-07",type:"court",person:"mhc",mentions:["eps"],
+    text:{en:"Justice R.M.T. Teekaa Raman orders C. Dhanapal, Kanagaraj's elder brother who was also arrested in the case, to pay ₹1.10 crore in damages to Edappadi K. Palaniswami for defamatory statements linking him to the burglary, and bars further such statements.",ta:"இந்த வழக்கில் கைது செய்யப்பட்டவரும் கனகராஜின் அண்ணனுமான சி. தனபால், கொள்ளையுடன் எடப்பாடி கே. பழனிசாமியைத் தொடர்புபடுத்தி அவதூறாகப் பேசியதற்காக அவருக்கு ₹1.10 கோடி இழப்பீடு வழங்குமாறு நீதிபதி ஆர்.எம்.டி. டீக்கா ராமன் உத்தரவிட்டு, இனி அத்தகைய கருத்துகளைக் கூறத் தடை விதிக்கிறார்."},
+    sources:[KD.dhDefam]},
+   {n:4,date:"2025-03-26",type:"event",person:"cbcid",
+    text:{en:"The CB-CID's special team questions V.N. Sudhakaran, a shareholder in the estate, after the High Court asked it to examine 18 people named by arrested suspects. More than 200 people have been questioned.",ta:"கைதானவர்கள் குறிப்பிட்ட 18 பேரை விசாரிக்க உயர் நீதிமன்றம் கூறியதைத் தொடர்ந்து, எஸ்டேட்டின் பங்குதாரரான வி.என். சுதாகரனைச் சிபிசிஐடி சிறப்புக் குழு விசாரிக்கிறது. 200க்கும் மேற்பட்டோர் விசாரிக்கப்பட்டுள்ளனர்."},
+    sources:[KD.fedSudha]},
+   {n:5,date:"2025-05-14",type:"reaction",person:"stalin",role:{en:"Chief Minister, DMK",ta:"முதலமைச்சர், திமுக"},
+    text:{en:"Says the accused in the Kodanad case will be brought to justice soon, as in the Pollachi case. The Week reports the trial has made little progress in four years.",ta:"பொள்ளாச்சி வழக்கைப் போல், கொடநாடு வழக்கின் குற்றவாளிகளும் விரைவில் நீதியின் முன் நிறுத்தப்படுவர் என்கிறார். நான்கு ஆண்டுகளில் விசாரணை பெரிதாக முன்னேறவில்லை என தி வீக் செய்தி கூறுகிறது."},
+    sources:[KD.week]},
+   {n:6,date:"2026-08-14",type:"court",person:"nilgirissessions",
+    text:{en:"District Sessions Judge N. Muralidharan asks why the National Forensic Science Laboratory has not yet reported on data from 19 phones and 61 phone towers, seeks a written explanation, and advises the government to appoint a special public prosecutor. The hearing is adjourned to 16 September.",ta:"19 கைபேசிகள், 61 செல்போன் கோபுரங்களின் தரவு குறித்து தேசியத் தடயவியல் ஆய்வகம் ஏன் இன்னும் அறிக்கை தரவில்லை என மாவட்ட அமர்வு நீதிபதி என். முரளிதரன் கேட்டு, எழுத்துப்பூர்வ விளக்கம் கோருகிறார்; சிறப்பு அரசு வழக்கறிஞரை நியமிக்குமாறு அரசுக்கு அறிவுறுத்துகிறார். விசாரணை செப்டம்பர் 16க்கு ஒத்திவைக்கப்படுகிறது."},
+    sources:[KD.dtNfsl]}
+  ],
+  questions:[
+   {status:"open",q:{en:"When will the forensic phone data reach the court?",ta:"தடயவியல் தொலைபேசித் தரவு எப்போது நீதிமன்றத்தை அடையும்?"}},
+   {status:"open",q:{en:"Has the TVK government appointed a special public prosecutor, as the court advised?",ta:"நீதிமன்றம் அறிவுறுத்தியபடி தவெக அரசு சிறப்பு அரசு வழக்கறிஞரை நியமித்ததா?"}},
+   {status:"open",q:{en:"What did the further investigation find, nine years after the crime?",ta:"குற்றம் நடந்து ஒன்பது ஆண்டுகளுக்குப் பிறகு, மேல் விசாரணையில் என்ன கண்டறியப்பட்டது?"}}
+  ],
+  promises:[],
+  documents:[], related:[]
+});
