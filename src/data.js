@@ -17,7 +17,8 @@ var DISTRICTS = {
   chennai:{en:"Chennai",ta:"சென்னை"},
   madurai:{en:"Madurai",ta:"மதுரை"},
   thoothukudi:{en:"Thoothukudi",ta:"தூத்துக்குடி"},
-  nilgiris:{en:"Nilgiris",ta:"நீலகிரி"}
+  nilgiris:{en:"Nilgiris",ta:"நீலகிரி"},
+  tiruchirappalli:{en:"Tiruchirappalli",ta:"திருச்சி"}
 };
 
 var PEOPLE = {
@@ -57,6 +58,7 @@ var PEOPLE = {
   maduraisessions:{num:1036,slug:"first-additional-sessions-court-madurai",kind:"court",name:{en:"First Additional District and Sessions Court, Madurai",ta:"முதலாவது கூடுதல் மாவட்ட அமர்வு நீதிமன்றம், மதுரை"},detail:{en:"Trial court in the Sathankulam case",ta:"சாத்தான்குளம் வழக்கின் விசாரணை நீதிமன்றம்"}},
   nilgirissessions:{num:1037,slug:"nilgiris-district-sessions-court",kind:"court",name:{en:"Nilgiris District Sessions Court, Udhagamandalam",ta:"நீலகிரி மாவட்ட அமர்வு நீதிமன்றம், உதகமண்டலம்"},detail:{en:"Trial court in the Kodanad case",ta:"கொடநாடு வழக்கின் விசாரணை நீதிமன்றம்"}},
   cbcid:{num:1038,slug:"cb-cid-tamil-nadu",kind:"agency",name:{en:"CB-CID, Tamil Nadu Police",ta:"சிபிசிஐடி, தமிழ்நாடு காவல்துறை"},detail:{en:"Crime Branch, Criminal Investigation Department",ta:"குற்றப் புலனாய்வுத் துறை"}},
+  ravisankar:{num:1039,slug:"m-ravisankar",kind:"politician",name:{en:"M. Ravisankar",ta:"எம். ரவிசங்கர்"},detail:{en:"TVK MLA from Thuraiyur, Deputy Speaker of the Tamil Nadu Assembly since May 2026",ta:"துறையூர் தவெக சட்டமன்ற உறுப்பினர், மே 2026 முதல் சட்டப்பேரவைத் துணைத் தலைவர்"}},
   sitv:{num:1029,slug:"sit-veeramani-case",kind:"agency",name:{en:"Special Investigation Team (Veeramani case)",ta:"சிறப்புப் புலனாய்வுக் குழு (வீரமணி வழக்கு)"},detail:{en:"Four-member, all-woman team of the Tamil Nadu Police, formed on 24 Sept 2026",ta:"24 செப் 2026 அன்று அமைக்கப்பட்ட, தமிழ்நாடு காவல்துறையின் நான்கு பெண் அதிகாரிகள் கொண்ட குழு"}},
   pocsoche:{num:1030,slug:"special-pocso-court-chennai",kind:"court",name:{en:"Special Court for POCSO cases, Chennai",ta:"போக்சோ வழக்குகளுக்கான சிறப்பு நீதிமன்றம், சென்னை"},detail:{en:"Trial court for cases under the POCSO Act",ta:"போக்சோ சட்ட வழக்குகளை விசாரிக்கும் நீதிமன்றம்"}},
 };
@@ -663,5 +665,66 @@ STORIES.push({
    {status:"open",q:{en:"What did the further investigation find, nine years after the crime?",ta:"குற்றம் நடந்து ஒன்பது ஆண்டுகளுக்குப் பிறகு, மேல் விசாரணையில் என்ன கண்டறியப்பட்டது?"}}
   ],
   promises:[],
+  documents:[], related:[]
+});
+
+/* ---------- Story 8: Deputy Speaker assault allegation ----------
+   Care: an allegation, not a finding. Give the Deputy Speaker's response. */
+var RS = {
+  airDs:{n:"News On AIR",u:"https://newsonair.gov.in/tvk-legislator-jcd-prabhakar-elected-as-tamil-nadu-assembly-speaker/"},
+  anProtest:{n:"Asianet Newsable",u:"https://newsable.asianetnews.com/india/dmk-protests-over-alleged-assault-by-tn-deputy-speaker-ravi-shankar-articleshow-0aqodfs"},
+  dcVideo:{n:"Deccan Chronicle",u:"https://www.deccanchronicle.com/amp/southern-states/tamil-nadu/video-of-man-assaulted-by-deputy-speaker-goes-viral-2003062"},
+  tnmVideo:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/video-of-tn-deputy-speaker-slapping-man-goes-viral-victim-says-incident-misrepresented"},
+  aniFresh:{n:"ANI",u:"https://www.aninews.in/news/national/politics/fresh-allegations-levelled-at-tn-assembly-deputy-speaker-by-man-who-claimed-to-have-been-assaulted-by-him20261109144945/"},
+  anRajmohan:{n:"Asianet Newsable",u:"https://newsable.asianetnews.com/india/minister-promises-impartial-probe-into-deputy-speaker-assault-claims-articleshow-qwkdlg0"},
+  dtSummon:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/tn-tvk-mlas-summoned-to-chennai-cm-joseph-vijay-to-chair-key-meeting-on-november-11"},
+  pioSummon:{n:"The Pioneer",u:"https://dailypioneer.com/india/vijay-summons-all-tvk-mlas-as-deputy-speaker-assault-row-escalates"},
+  pioProtest:{n:"The Pioneer",u:"https://dailypioneer.com/india/dmk-protests-in-thuraiyur-as-assault-row-puts-deputy-speaker-under-pressure"},
+  iansHc:{n:"IANS (via HiIndia)",u:"https://hiindia.com/madras-hc-to-hear-today-plea-over-assault-by-tn-assembly-deputy-speaker/"},
+  pioHc:{n:"The Pioneer",u:"https://dailypioneer.com/india/thuraiyur-resident-moves-madras-hc-seeking-action-against-deputy-speaker-over-alleged-assault"},
+  oiTransfer:{n:"Oneindia Tamil",u:"https://tamil.oneindia.com/news/madurai/madras-high-court-transfers-case-against-deputy-speaker-ravi-shankar-to-special-court-850191.html"},
+  nmTransfer:{n:"Newsminimalist",u:"https://www.newsminimalist.com/articles/madurai-court-transfers-karthik-kumars-assault-petition-against-deputy-speaker-to-mp-mla-court-828eda25"}
+};
+STORIES.push({
+  id:"deputy-speaker-assault-allegation", added:"2026-12-07", uid:"TN-2026-008", slug:"deputy-speaker-ravisankar-assault-allegation", scope:"tn", district:"tiruchirappalli", status:"court", court:"mhc",
+  nextStepText:{en:"The petition is to be heard by the Madras High Court judge who hears cases involving MPs and MLAs, in Chennai. Date not yet reported."},
+  title:{en:"Deputy Speaker Ravisankar and the Thuraiyur assault allegation"},
+  summary:{en:"Karthik Kumar, a Thuraiyur resident and TVK member, says Tamil Nadu Assembly Deputy Speaker M. Ravisankar abused and assaulted him on 8 November 2026 when he raised drinking water and garbage problems. A video of the incident spread online. Hours later a second video showed him beside the Deputy Speaker saying it was misrepresented; he later said he was forced to record it. He has gone to the High Court seeking a case against the Deputy Speaker and action against a police inspector. The Deputy Speaker says the incident was a scuffle in a crowd."},
+  notice:{en:"This is an allegation. No court has ruled on it, and the Deputy Speaker denies assaulting anyone."},
+  updates:[
+   {n:1,date:"2026-05-12",type:"event",person:"ravisankar",
+    text:{en:"M. Ravisankar, TVK MLA from Thuraiyur in Tiruchirappalli district, is elected unopposed as Deputy Speaker of the Tamil Nadu Assembly."},
+    sources:[RS.airDs]},
+   {n:2,date:"2026-11-08",type:"event",mentions:["ravisankar"],
+    text:{en:"Karthik Kumar of Kannabiran Colony, Thuraiyur, who says he had complained for weeks about drinking water and garbage in his area, approaches the Deputy Speaker at Manachanallur with a petition. He says he was abused and beaten, and he is admitted to the government hospital at Manachanallur. Police record his statement."},
+    sources:[RS.anProtest,RS.dcVideo,RS.pioHc]},
+   {n:3,date:"2026-11-09",type:"event",person:"ravisankar",
+    text:{en:"A video of the incident spreads on social media. Within hours, another video shows Karthik Kumar sitting beside the Deputy Speaker and saying the incident was misrepresented and that a scuffle broke out because of the crowd."},
+    sources:[RS.tnmVideo,RS.aniFresh]},
+   {n:4,date:"2026-11-09",type:"reaction",person:"rajmohan",role:{en:"Minister, TVK"},
+    text:{en:"Says police will hold an impartial inquiry and act if the allegations are found true. DMK spokesperson T.K.S. Elangovan criticises the alleged assault."},
+    sources:[RS.anRajmohan]},
+   {n:5,date:"2026-11-10",type:"event",mentions:["vijay"],
+    text:{en:"Karthik Kumar is moved to Mahatma Gandhi Memorial Government Hospital in Tiruchirappalli and says he was threatened and forced to record the video withdrawing his complaint. Chief Minister Vijay summons all TVK MLAs to Chennai for a meeting on 11 November on the row and on the situation in Kallakurichi."},
+    sources:[RS.dtSummon,RS.pioSummon]},
+   {n:6,date:"2026-11-11",type:"reaction",
+    text:{en:"The DMK's Tiruchirappalli North unit protests near the Thuraiyur bus stand, demanding a case against the Deputy Speaker."},
+    sources:[RS.pioProtest,RS.anProtest]},
+   {n:7,date:"2026-11-17",type:"court",person:"madurai",
+    text:{en:"Karthik Kumar's petition seeking an FIR against the Deputy Speaker, and action against the Manachanallur police inspector for not acting on his complaint, comes up before the Madurai Bench. His lawyer, Pon Murugesan, says his client is being harassed for seeking action."},
+    sources:[RS.iansHc]},
+   {n:8,date:"2026-12-02",type:"court",person:"madurai",
+    text:{en:"After an earlier adjournment at the government's request, the Madurai Bench accepts the state's request to transfer the petition to the court that hears cases involving MPs and MLAs, before Justice Lakshminarayanan in Chennai. The petition says police registered his complaint against unidentified persons instead of the Deputy Speaker."},
+    sides:[{side:{en:"Petitioner"},text:{en:"Says he was abused, threatened and assaulted, that an inspector made him record a denial video, and that he and his family face threats."}},{side:{en:"The Deputy Speaker"},text:{en:"Has said the incident was misrepresented on social media and that he and Karthik Kumar work together for the party."}}],
+    sources:[RS.oiTransfer,RS.nmTransfer,RS.pioHc]}
+  ],
+  questions:[
+   {status:"open",q:{en:"Will the police register a case naming the Deputy Speaker?"}},
+   {status:"open",q:{en:"Who recorded the video in which the complainant withdrew his allegation, and was he pressured?"}},
+   {status:"open",q:{en:"Has the TVK taken any party action?"}}
+  ],
+  promises:[
+   {by:"rajmohan",announced:"2026-11-09",status:"pending",what:{en:"An impartial police inquiry, with action if the allegations are true"},note:{en:"The complainant says police have not acted against the Deputy Speaker."}}
+  ],
   documents:[], related:[]
 });
