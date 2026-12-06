@@ -22,6 +22,7 @@ const ctx = {console};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(SRC, "data.js"), "utf8"), ctx, {filename: "data.js"});
 if (fs.existsSync(path.join(SRC, "watchlist.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "watchlist.js"), "utf8"), ctx, {filename: "watchlist.js"});
+["companies.js", "media.js"].forEach(f => { if (fs.existsSync(path.join(SRC, f))) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, {filename: f}); });
 vm.runInContext(fs.readFileSync(path.join(SRC, "app.js"), "utf8"), ctx, {filename: "app.js"});
 const A = ctx.OneValue, STORIES = ctx.STORIES, PEOPLE = ctx.PEOPLE;
 A.setBase(BASE);
@@ -56,6 +57,19 @@ Object.entries(PEOPLE).forEach(([id, p]) => {
   if (!Number.isInteger(p.num)) problems.push(`Person ${id}: needs a number "num", e.g. 1013`);
   else if (seenNum.has(p.num)) problems.push(`Person ${id}: number ${p.num} is used twice`);
   seenNum.add(p.num);
+});
+/* Companies and media: unique numbers and slugs */
+[["Company", ctx.COMPANIES || [], 2001], ["Media", ctx.MEDIA || [], 3001]].forEach(([label, list, from]) => {
+  const nums = new Set();
+  list.forEach(x => {
+    if (!Number.isInteger(x.num) || x.num < from) problems.push(`${label} ${x.slug || "?"}: needs a number "num" from ${from} upwards`);
+    else if (nums.has(x.num)) problems.push(`${label} ${x.slug}: number ${x.num} is used twice`);
+    nums.add(x.num);
+    if (!x.slug || !/^[a-z0-9-]+$/.test(x.slug)) problems.push(`${label} ${x.num}: slug may only use a-z, 0-9 and "-"`);
+    (x.figures || []).forEach(f => { if (!f.sources || !f.sources.length) problems.push(`${label} ${x.slug}, ${f.fy}: figures need a source`); });
+    (x.cases || []).forEach(c => { if (!c.sources || !c.sources.length) problems.push(`${label} ${x.slug}, case ${c.date}: needs a source`); });
+    (x.stories || []).forEach(id => { if (!STORIES.find(s => s.id === id)) problems.push(`${label} ${x.slug}: unknown story "${id}"`); });
+  });
 });
 if (problems.length) { console.error("Fix these before building:\n- " + problems.join("\n- ")); process.exit(1); }
 
@@ -109,6 +123,7 @@ ${[meta.jsonld, meta.breadcrumb].filter(Boolean).map(j => `<script type="applica
 <footer>${A.renderFooter()}</footer>
 <script src="${BASE}/assets/data.js"></script>
 ${["home", "search", "coming"].includes(kind) ? `<script src="${BASE}/assets/watchlist.js"></script>` : ""}
+${["search", "companies", "company", "medialist", "media"].includes(kind) ? `<script src="${BASE}/assets/companies.js"></script>\n<script src="${BASE}/assets/media.js"></script>` : ""}
 <script src="${BASE}/assets/app.js"></script>
 ${GOATCOUNTER && kind !== "notfound" ? `<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : ""}
 </body>
@@ -125,7 +140,7 @@ function write(rel, html) {
 /* Build */
 fs.rmSync(OUT, {recursive: true, force: true});
 fs.mkdirSync(path.join(OUT, "assets"), {recursive: true});
-["data.js", "watchlist.js", "app.js", "styles.css", "favicon.svg", "og-default.png", "apple-touch-icon.png"]
+["data.js", "watchlist.js", "companies.js", "media.js", "app.js", "styles.css", "favicon.svg", "og-default.png", "apple-touch-icon.png"]
   .filter(f => fs.existsSync(path.join(SRC, f)))
   .forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(OUT, "assets", f)));
 fs.cpSync(path.join(SRC, "fonts"), path.join(OUT, "assets", "fonts"), {recursive: true});
@@ -148,6 +163,8 @@ for (const lang of ["en", "ta"]) {
   add("search", "", () => A.renderSearch(""));
   STORIES.forEach(s => add("story", s.id, () => A.renderStory(s.id)));
   Object.keys(PEOPLE).forEach(pid => add("person", pid, () => A.renderPerson(pid)));
+  if (ctx.COMPANIES) { add("companies", "", () => A.renderCompanies()); ctx.COMPANIES.forEach(c => add("company", String(c.num), () => A.renderCompany(c.num))); }
+  if (ctx.MEDIA) { add("medialist", "", () => A.renderMediaList()); ctx.MEDIA.forEach(m => add("media", String(m.num), () => A.renderMedia(m.num))); }
 }
 
 /* Short addresses (/story/tn-2026-001/ and /person/1002/) forward to the full address */
@@ -164,6 +181,8 @@ for (const lang of ["en", "ta"]) {
   const pre = lang === "ta" ? "/ta" : "";
   STORIES.forEach(s => write(pre + A.storyShortPath(s), redirect(BASE + pre + A.storyPath(s))));
   Object.keys(PEOPLE).forEach(id => write(pre + A.personShortPath(id), redirect(BASE + pre + A.personPath(id))));
+  (ctx.COMPANIES || []).forEach(c => write(`${pre}/company/${c.num}/`, redirect(BASE + pre + A.companyPath(c))));
+  (ctx.MEDIA || []).forEach(m => write(`${pre}/media/${m.num}/`, redirect(BASE + pre + A.mediaPath(m))));
 }
 
 /* 404 page, sitemap, robots, domain files */

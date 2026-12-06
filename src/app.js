@@ -294,7 +294,7 @@ function renderHome(state){
   STORIES.filter(s => state.scope === "all" || s.scope === state.scope).forEach(s => { const ids = updateIds(s); s.updates.forEach(u => latest.push({u, s, uid: ids.get(u)})); });
   latest.sort((x,y) => y.u.date.localeCompare(x.u.date) || (y.u.n||0) - (x.u.n||0));
   const latestHtml = latest.length ? `<section class="latest"><h2>${U("latestUpdates")} <span class="muted small">${U("latestSub")}</span></h2><ol class="latestlist">
-    ${latest.slice(0, 6).map(e => { const t = TYPES[e.u.type] || TYPES.event; const txt = T(e.u.text) || (e.u.quote ? T(e.u.quote) : "");
+    ${latest.slice(0, 8).map(e => { const t = TYPES[e.u.type] || TYPES.event; const txt = T(e.u.text) || (e.u.quote ? T(e.u.quote) : "");
       return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmtDM(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length > 150 ? txt.slice(0, 148).replace(/\s+\S*$/, "") + "…" : txt)}</span></a></li>`; }).join("")}
   </ol></section>` : "";
   return `<section class="hero"><h1>${U("hero")}</h1><p>${U("heroSub")}</p></section>${latestHtml}
@@ -438,6 +438,8 @@ function searchIndex(){
     s.updates.forEach(u => items.push({kind:"update", s, u, uid: ids.get(u), text: [both(u.text), u.quote ? both(u.quote) : "", both(u.result), (u.sides||[]).map(x => both(x.text)).join(" "), u.person && PEOPLE[u.person] ? both(PEOPLE[u.person].name) : ""].join(" ")}));
   });
   Object.entries(PEOPLE).forEach(([id, p]) => items.push({kind:"person", id, text: [both(p.name), both(p.detail), p.num].join(" ")}));
+  if (hasC()) COMPANIES.forEach(c => items.push({kind:"company", c, text: [both(c.name), both(c.about), both(c.hq), both(SECTORS[c.sector]), c.listed ? both(c.listed) : "", c.num].join(" ")}));
+  if (hasM()) MEDIA.forEach(m => items.push({kind:"mediao", m, text: [both(m.name), both(m.owner), both(MEDIA_KINDS[m.kind]), m.num].join(" ")}));
   (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).forEach(w => items.push({kind:"soon", w, text: [both(w.title), both(w.check), w.n].join(" ")}));
   return items;
 }
@@ -452,6 +454,8 @@ function renderSearchResults(q){
   return `<p class="small muted">${hits.length} ${U("results")}</p>` +
     sec(U("stories"), hits.filter(h => h.kind === "story"), h => `<li><a href="${storyLink(h.s)}">${esc(T(h.s.title))}</a><span class="muted">${placeOf(h.s)}</span></li>`) +
     sec(U("people"), hits.filter(h => h.kind === "person"), h => `<li class="pwa">${avatar(h.id, 30)}<div><a href="${href(personPath(h.id))}">${esc(T(PEOPLE[h.id].name))}</a><span class="muted">${esc(T(PEOPLE[h.id].detail))}</span></div></li>`) +
+    sec(U("companies"), hits.filter(h => h.kind === "company"), h => `<li><a href="${href(companyPath(h.c))}">${esc(T(h.c.name))}</a><span class="muted">${esc(T(SECTORS[h.c.sector]||{en:""}))} · ${esc(T(h.c.hq||{en:""}))}</span></li>`) +
+    sec(U("media"), hits.filter(h => h.kind === "mediao"), h => `<li><a href="${href(mediaPath(h.m))}">${esc(T(h.m.name))}</a><span class="muted">${esc(T(MEDIA_KINDS[h.m.kind]))}</span></li>`) +
     sec(U("inUpdates"), hits.filter(h => h.kind === "update"), h => `<li><a href="${storyLink(h.s)}#${h.uid}">${fmt(h.u.date)}: ${esc(T(h.s.title))}</a><span class="muted">${esc(clip2(T(h.u.text) || (h.u.quote ? T(h.u.quote) : "")))}</span></li>`) +
     sec(U("soonHead"), hits.filter(h => h.kind === "soon"), h => `<li><span>${h.w.n}. ${esc(T(h.w.title))}</span><span class="muted">${U("checking")}: ${esc(T(h.w.check))}</span></li>`);
 }
@@ -471,11 +475,199 @@ function renderNotFound(){
 }
 
 /* Header, banner and footer (same on every page, per language) */
+/* =====================================================
+   COMPANIES AND MEDIA
+   ===================================================== */
+Object.assign(UI, {
+  companies:{en:"Companies",ta:"நிறுவனங்கள்"},
+  media:{en:"Media",ta:"ஊடகங்கள்"},
+  companiesSub:{en:"Companies from Tamil Nadu, India and the world: what they make, how big they are, and the court cases and probes they face. Every figure links to its source.",ta:"தமிழ்நாடு, இந்தியா, உலக நிறுவனங்கள்: அவை என்ன செய்கின்றன, எவ்வளவு பெரியவை, அவை எதிர்கொள்ளும் வழக்குகள், விசாரணைகள். ஒவ்வொரு எண்ணும் அதன் மூலத்துடன் இணைக்கப்பட்டுள்ளது."},
+  mediaSub:{en:"Newspapers, TV news channels, news websites and YouTube channels: who owns them, their court cases, and every time 1value cites them.",ta:"நாளிதழ்கள், தொலைக்காட்சிச் செய்தி அலைவரிசைகள், செய்தி இணையதளங்கள், யூடியூப் அலைவரிசைகள்: அவற்றின் உரிமையாளர்கள், வழக்குகள், 1value அவற்றை மேற்கோள் காட்டிய ஒவ்வொரு முறையும்."},
+  filterPh:{en:"Filter by name, city or sector",ta:"பெயர், நகரம் அல்லது துறை மூலம் வடிகட்டவும்"},
+  product:{en:"Product",ta:"தயாரிப்பு"}, service:{en:"Service",ta:"சேவை"}, allTypes:{en:"Products and services",ta:"தயாரிப்பு, சேவை"},
+  allSectors:{en:"All sectors",ta:"அனைத்துத் துறைகள்"}, allLangs:{en:"All languages",ta:"அனைத்து மொழிகள்"},
+  colName:{en:"Company",ta:"நிறுவனம்"}, colSector:{en:"Sector",ta:"துறை"}, colHq:{en:"Based in",ta:"தலைமையகம்"},
+  colRevenue:{en:"Revenue",ta:"வருவாய்"}, colProfit:{en:"Profit or loss",ta:"லாபம் / நஷ்டம்"}, colEmp:{en:"Employees",ta:"ஊழியர்கள்"},
+  colYear:{en:"Year",ta:"ஆண்டு"}, colBasis:{en:"Basis",ta:"அடிப்படை"}, colStatus:{en:"Status",ta:"நிலை"},
+  founded:{en:"Founded",ta:"நிறுவப்பட்டது"}, listedL:{en:"Shares",ta:"பங்குகள்"}, groupL:{en:"Group",ta:"குழுமம்"}, typeL:{en:"Type",ta:"வகை"},
+  website:{en:"Website",ta:"இணையதளம்"}, ownerL:{en:"Owner",ta:"உரிமையாளர்"}, langL:{en:"Language",ta:"மொழி"}, kindL:{en:"Kind",ta:"வகை"},
+  st_active:{en:"Active",ta:"இயங்குகிறது"}, st_closed:{en:"Closed",ta:"மூடப்பட்டது"}, st_merged:{en:"Merged",ta:"இணைக்கப்பட்டது"}, st_insolvency:{en:"In insolvency",ta:"திவால் நடவடிக்கையில்"}, st_check:{en:"Being checked",ta:"சரிபார்க்கப்படுகிறது"},
+  figures:{en:"Money and people",ta:"நிதி, ஊழியர்கள்"}, crore:{en:"crore",ta:"கோடி"}, lakhCrore:{en:"lakh crore",ta:"லட்சம் கோடி"},
+  noFigures:{en:"No figures yet. We add them only from annual reports, stock exchange filings or company filings, with a link.",ta:"இன்னும் எண்கள் இல்லை. ஆண்டறிக்கைகள், பங்குச் சந்தைத் தாக்கல்கள், நிறுவனத் தாக்கல்களிலிருந்து மட்டுமே இணைப்புடன் சேர்க்கிறோம்."},
+  casesH:{en:"Court cases, probes and penalties",ta:"வழக்குகள், விசாரணைகள், அபராதங்கள்"},
+  noCases:{en:"None recorded by 1value yet. This does not mean there are none.",ta:"1value இதுவரை எதையும் பதிவு செய்யவில்லை. அப்படி எதுவும் இல்லை என்று பொருளல்ல."},
+  storiesH:{en:"In our stories",ta:"எங்கள் செய்திகளில்"},
+  notChecked:{en:"Profile not yet checked against sources",ta:"சுயவிவரம் இன்னும் மூலங்களுடன் சரிபார்க்கப்படவில்லை"},
+  checkedOn:{en:"Profile checked on",ta:"சுயவிவரம் சரிபார்த்த நாள்"},
+  recordH:{en:"Their record on our stories",ta:"எங்கள் செய்திகளில் அவர்களின் பங்கு"},
+  recordSub:{en:"Every 1value update that cites this outlet as a source.",ta:"இந்த ஊடகத்தை மூலமாகக் குறிப்பிடும் ஒவ்வொரு 1value புதுப்பிப்பும்."},
+  noRecord:{en:"Not cited in our stories yet.",ta:"எங்கள் செய்திகளில் இன்னும் மேற்கோள் காட்டப்படவில்லை."},
+  citedIn:{en:"cited {n} times",ta:"{n} முறை மேற்கோள்"}, citedOne:{en:"cited once",ta:"ஒரு முறை மேற்கோள்"},
+  latestH:{en:"Their latest stories",ta:"அவர்களின் சமீபத்திய செய்திகள்"},
+  mLatestSub:{en:"See what they are reporting now on their own site.",ta:"அவர்கள் தற்போது வெளியிடுவதை அவர்களின் தளத்திலேயே பாருங்கள்."},
+  open:{en:"Open",ta:"திற"}, backCompanies:{en:"All companies",ta:"அனைத்து நிறுவனங்கள்"}, backMedia:{en:"All media",ta:"அனைத்து ஊடகங்கள்"},
+  companyId:{en:"Company ID",ta:"நிறுவன எண்"}, mediaId:{en:"Media ID",ta:"ஊடக எண்"},
+  caseOpen:{en:"Open",ta:"நிலுவையில்"}, caseClosed:{en:"Closed",ta:"முடிந்தது"},
+  shown:{en:"{n} shown",ta:"{n} காட்டப்படுகின்றன"}
+});
+const hasC = () => typeof COMPANIES !== "undefined";
+const hasM = () => typeof MEDIA !== "undefined";
+const companyPath = c => `/company/${c.num}/${c.slug}/`;
+const mediaPath = m => `/media/${m.num}/${m.slug}/`;
+const companyByNum = n => hasC() ? COMPANIES.find(c => String(c.num) === String(n)) : null;
+const mediaByNum = n => hasM() ? MEDIA.find(m => String(m.num) === String(n)) : null;
+const scopeName = sc => U(sc === "tn" ? "scopeTN" : sc === "world" ? "scopeWorld" : "scopeIN");
+function money(v){
+  if (v === undefined || v === null || v === "") return "";
+  const neg = v < 0, a = Math.abs(v);
+  const s = a >= 100000 ? `₹${(a/100000).toLocaleString(loc(), {maximumFractionDigits:2})} ${U("lakhCrore")}`
+                        : `₹${a.toLocaleString("en-IN", {maximumFractionDigits:2})} ${U("crore")}`;
+  return neg ? `−${s}` : s;
+}
+const num = v => (v === undefined || v === null) ? "" : Number(v).toLocaleString("en-IN");
+const latestFig = c => (c.figures || []).slice().sort((a,b) => b.fy.localeCompare(a.fy))[0];
+const srcList = arr => (arr || []).map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join(", ");
+const checkTag = x => x.checked ? `<span class="pill ok">${U("checkedOn")} ${fmt(x.checked)}</span>` : `<span class="pill">${U("notChecked")}</span>`;
+function caseList(cases){
+  if (!cases || !cases.length) return `<p class="muted">${U("noCases")}</p>`;
+  return `<ul class="linklist">${cases.slice().sort((a,b) => b.date.localeCompare(a.date)).map(x => `<li><strong>${fmt(x.date)}</strong> <span class="pill ${x.status==="closed"?"ok":""}">${U(x.status==="closed"?"caseClosed":"caseOpen")}</span><div>${esc(T(x.text))}</div><span class="muted">${U("source")}: ${srcList(x.sources)}</span></li>`).join("")}</ul>`;
+}
+
+function companyRow(c){
+  const f = latestFig(c);
+  const text = [T(c.name), c.name.en, c.name.ta, T(c.hq||{}), T(SECTORS[c.sector]||{}), c.listed ? c.listed.en : ""].join(" ").toLowerCase();
+  return `<tr data-scope="${c.scope}" data-type="${c.type}" data-sector="${c.sector}" data-text="${esc(text)}">
+    <td><a href="${href(companyPath(c))}" class="cname">${esc(T(c.name))}</a><span class="muted small block">${esc(T(SECTORS[c.sector]||{en:""}))} · ${U(c.type)}</span></td>
+    <td>${esc(T(c.hq||{en:""}))}</td>
+    <td class="r">${f && f.revenue !== undefined ? money(f.revenue) : "<span class='muted'>–</span>"}</td>
+    <td class="r">${f && f.profit !== undefined ? money(f.profit) : "<span class='muted'>–</span>"}</td>
+    <td class="r">${f && f.employees ? num(f.employees) : "<span class='muted'>–</span>"}</td>
+    <td>${f ? esc(f.fy) : ""}</td>
+    <td><span class="st st-${c.status}">${U("st_" + c.status)}</span></td></tr>`;
+}
+function renderCompanies(){
+  if (!hasC()) return renderNotFound();
+  const sectors = [...new Set(COMPANIES.map(c => c.sector))];
+  return `<h1 class="page-h1">${U("companies")}</h1><p class="lead">${U("companiesSub")}</p>
+    <div class="controls cm">
+      <div class="seg" role="group">${[["all","all"],["tn","scopeTN"],["national","scopeIN"],["world","scopeWorld"]].map(([v,k],i) => `<button type="button" data-cscope="${v}" aria-pressed="${i===0}">${U(k)}</button>`).join("")}</div>
+      <select id="ctype" aria-label="${U("typeL")}"><option value="all">${U("allTypes")}</option><option value="product">${U("product")}</option><option value="service">${U("service")}</option></select>
+      <select id="csector" aria-label="${U("colSector")}"><option value="all">${U("allSectors")}</option>${sectors.map(s => `<option value="${s}">${esc(T(SECTORS[s]||{en:s}))}</option>`).join("")}</select>
+      <input id="cq" type="search" placeholder="${U("filterPh")}" aria-label="${U("filterPh")}">
+      <span class="spacer"></span><span class="small muted" id="ccount">${U("shown", COMPANIES.length)}</span>
+    </div>
+    <div class="tablewrap"><table class="ctable"><thead><tr><th>${U("colName")}</th><th>${U("colHq")}</th><th class="r">${U("colRevenue")}</th><th class="r">${U("colProfit")}</th><th class="r">${U("colEmp")}</th><th>${U("colYear")}</th><th>${U("colStatus")}</th></tr></thead>
+    <tbody>${COMPANIES.slice().sort((a,b) => (latestFig(b)?.revenue||0) - (latestFig(a)?.revenue||0) || T(a.name).localeCompare(T(b.name))).map(companyRow).join("")}</tbody></table></div>`;
+}
+function renderCompany(n){
+  const c = companyByNum(n); if (!c) return renderNotFound();
+  const figs = (c.figures || []).slice().sort((a,b) => b.fy.localeCompare(a.fy));
+  const linked = (c.stories || []).map(id => story(id)).filter(Boolean);
+  return `<a href="${href("/companies/")}" class="back">${U("backCompanies")}</a>
+    <div class="phead2"><div><h1 class="page-h1">${esc(T(c.name))}</h1>${c.about ? `<p class="lead">${esc(T(c.about))}</p>` : ""}
+      <p class="small muted">${U("companyId")}: ${c.num} · ${checkTag(c)}</p></div></div>
+    <div class="layout">
+      <div>
+        <h2>${U("figures")}</h2>
+        ${figs.length ? `<div class="tablewrap"><table><thead><tr><th>${U("colYear")}</th><th class="r">${U("colRevenue")}</th><th class="r">${U("colProfit")}</th><th class="r">${U("colEmp")}</th><th>${U("colBasis")}</th><th>${U("source")}</th></tr></thead><tbody>
+          ${figs.map(f => `<tr><td><strong>${esc(f.fy)}</strong></td><td class="r">${money(f.revenue)}</td><td class="r ${f.profit<0?"neg":""}">${money(f.profit)}</td><td class="r">${num(f.employees)}</td><td class="small">${esc(T(f.basis||{en:""}))}</td><td class="small">${srcList(f.sources)}</td></tr>`).join("")}
+          </tbody></table></div>` : `<p class="muted">${U("noFigures")}</p>`}
+        <section class="section"><h2>${U("casesH")}</h2>${caseList(c.cases)}</section>
+        ${linked.length ? `<section class="section"><h2>${U("storiesH")}</h2><ul class="linklist">${linked.map(s => `<li><a href="${storyLink(s)}">${esc(T(s.title))}</a><span class="muted">${s.uid} · ${placeOf(s)}</span></li>`).join("")}</ul></section>` : ""}
+      </div>
+      <aside class="panel"><dl style="margin-top:0;border-top:0;padding-top:0">
+        <dt>${U("typeL")}</dt><dd>${U(c.type)}</dd>
+        <dt>${U("colSector")}</dt><dd>${esc(T(SECTORS[c.sector]||{en:c.sector}))}</dd>
+        <dt>${U("colHq")}</dt><dd>${esc(T(c.hq||{en:""}))}</dd>
+        ${c.founded ? `<dt>${U("founded")}</dt><dd>${c.founded}</dd>` : ""}
+        <dt>${U("colStatus")}</dt><dd><span class="st st-${c.status}">${U("st_" + c.status)}</span></dd>
+        ${c.listed ? `<dt>${U("listedL")}</dt><dd>${esc(T(c.listed))}</dd>` : ""}
+        ${c.group ? `<dt>${U("groupL")}</dt><dd>${esc(T(c.group))}</dd>` : ""}
+        ${c.site ? `<dt>${U("website")}</dt><dd><a href="${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></dd>` : ""}
+      </dl></aside>
+    </div>`;
+}
+
+function mediaCitations(m){
+  const names = (m.match || []).map(x => x.toLowerCase());
+  const out = [];
+  if (!names.length) return out;
+  STORIES.forEach(s => { const ids = updateIds(s); s.updates.forEach(u => {
+    if ((u.sources || []).some(x => { const n = String(x.n || "").toLowerCase(); return names.some(k => n === k || n.startsWith(k + " ") || n.startsWith(k + "(")); }))
+      out.push({s, u, uid: ids.get(u)});
+  }); });
+  return out.sort((a,b) => b.u.date.localeCompare(a.u.date));
+}
+function renderMediaList(){
+  if (!hasM()) return renderNotFound();
+  const langs = [...new Set(MEDIA.flatMap(m => m.langs || []))];
+  return `<h1 class="page-h1">${U("media")}</h1><p class="lead">${U("mediaSub")}</p>
+    <div class="controls cm">
+      <div class="seg" role="group"><button type="button" data-mkind="all" aria-pressed="true">${U("all")}</button>${Object.keys(MEDIA_KINDS).map(k => `<button type="button" data-mkind="${k}" aria-pressed="false">${esc(T(MEDIA_KINDS[k]))}</button>`).join("")}</div>
+      <select id="mlang" aria-label="${U("langL")}"><option value="all">${U("allLangs")}</option>${langs.map(l => `<option value="${l}">${esc(T(LANGS[l]||{en:l}))}</option>`).join("")}</select>
+      <input id="mq" type="search" placeholder="${U("filterPh")}" aria-label="${U("filterPh")}">
+    </div>
+    ${Object.keys(MEDIA_KINDS).map(k => { const list = MEDIA.filter(m => m.kind === k); return list.length ? `<section class="section mgroup" data-group="${k}"><h2>${esc(T(MEDIA_KINDS[k]))} <span class="muted small">${list.length}</span></h2>
+      <ul class="mgrid">${list.map(m => { const n = mediaCitations(m).length; return `<li class="mcard" data-kind="${m.kind}" data-langs="${(m.langs||[]).join(" ")}" data-text="${esc([m.name.en, m.name.ta, T(m.owner||{}), T(m.hq||{})].join(" ").toLowerCase())}">
+        <a href="${href(mediaPath(m))}" class="cname">${esc(T(m.name))}</a>
+        <span class="small muted block">${(m.langs||[]).map(l => esc(T(LANGS[l]||{en:l}))).join(", ")}${m.hq ? ` · ${esc(T(m.hq))}` : ""}</span>
+        ${m.owner ? `<span class="small block">${U("ownerL")}: ${esc(T(m.owner))}</span>` : ""}
+        ${n ? `<span class="pill ok">${n === 1 ? U("citedOne") : U("citedIn", n)}</span>` : ""}</li>`; }).join("")}</ul></section>` : ""; }).join("")}`;
+}
+function renderMedia(n){
+  const m = mediaByNum(n); if (!m) return renderNotFound();
+  const cites = mediaCitations(m);
+  return `<a href="${href("/media/")}" class="back">${U("backMedia")}</a>
+    <h1 class="page-h1">${esc(T(m.name))}</h1>
+    <p class="small muted">${U("mediaId")}: ${m.num} · ${checkTag(m)}</p>
+    <div class="layout">
+      <div>
+        <h2>${U("recordH")}</h2><p class="small muted" style="margin-top:-6px">${U("recordSub")}</p>
+        ${cites.length ? `<ul class="linklist">${cites.map(e => `<li><a href="${storyLink(e.s)}#${e.uid}">${fmt(e.u.date)}: ${esc(T(e.s.title))}</a><span class="muted">${esc(clip(T(e.u.text) || "", 170))}</span></li>`).join("")}</ul>` : `<p class="muted">${U("noRecord")}</p>`}
+        <section class="section"><h2>${U("casesH")}</h2>${caseList(m.cases)}</section>
+        ${m.site ? `<section class="section"><h2>${U("latestH")}</h2><p><a class="btnlink" href="${esc(m.site)}" target="_blank" rel="noopener">${U("open")} ${esc(m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></p><p class="small muted">${U("mLatestSub")}</p></section>` : ""}
+      </div>
+      <aside class="panel"><dl style="margin-top:0;border-top:0;padding-top:0">
+        <dt>${U("kindL")}</dt><dd>${esc(T(MEDIA_KINDS[m.kind]))}</dd>
+        <dt>${U("langL")}</dt><dd>${(m.langs||[]).map(l => esc(T(LANGS[l]||{en:l}))).join(", ")}</dd>
+        ${m.hq ? `<dt>${U("colHq")}</dt><dd>${esc(T(m.hq))}</dd>` : ""}
+        ${m.founded ? `<dt>${U("founded")}</dt><dd>${m.founded}</dd>` : ""}
+        <dt>${U("ownerL")}</dt><dd>${m.owner ? esc(T(m.owner)) : `<span class="muted">${U("st_check")}</span>`}</dd>
+        ${m.site ? `<dt>${U("website")}</dt><dd><a href="${esc(m.site)}" target="_blank" rel="noopener">${esc(m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></dd>` : ""}
+      </dl></aside>
+    </div>`;
+}
+function hydrateCompanies(){
+  const st = {scope:"all"};
+  const apply = () => {
+    const t = document.getElementById("ctype").value, s = document.getElementById("csector").value, q = document.getElementById("cq").value.trim().toLowerCase();
+    let n = 0;
+    document.querySelectorAll(".ctable tbody tr").forEach(tr => {
+      const ok = (st.scope === "all" || tr.dataset.scope === st.scope) && (t === "all" || tr.dataset.type === t) && (s === "all" || tr.dataset.sector === s) && (!q || q.split(/\s+/).every(w => tr.dataset.text.includes(w)));
+      tr.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById("ccount").textContent = U("shown", n);
+  };
+  document.querySelectorAll("[data-cscope]").forEach(b => b.onclick = () => { st.scope = b.dataset.cscope; document.querySelectorAll("[data-cscope]").forEach(x => x.setAttribute("aria-pressed", x === b)); apply(); });
+  ["ctype","csector"].forEach(id => document.getElementById(id).onchange = apply);
+  document.getElementById("cq").oninput = apply;
+}
+function hydrateMediaList(){
+  const st = {kind:"all"};
+  const apply = () => {
+    const l = document.getElementById("mlang").value, q = document.getElementById("mq").value.trim().toLowerCase();
+    document.querySelectorAll(".mcard").forEach(li => { li.hidden = !((st.kind === "all" || li.dataset.kind === st.kind) && (l === "all" || li.dataset.langs.split(" ").includes(l)) && (!q || q.split(/\s+/).every(w => li.dataset.text.includes(w)))); });
+    document.querySelectorAll(".mgroup").forEach(g => { g.hidden = !g.querySelector(".mcard:not([hidden])"); });
+  };
+  document.querySelectorAll("[data-mkind]").forEach(b => b.onclick = () => { st.kind = b.dataset.mkind; document.querySelectorAll("[data-mkind]").forEach(x => x.setAttribute("aria-pressed", x === b)); apply(); });
+  document.getElementById("mlang").onchange = apply; document.getElementById("mq").oninput = apply;
+}
+
 function renderHeader(page, altHref){
   const cur = k => k === page ? ' aria-current="page"' : "";
   return `<div class="wrap top">
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("tagline")}</span></a>
-    <nav><a href="${href("/")}"${cur(page==="story"?"home":page==="home"?"home":"")}>${U("stories")}</a><a href="${href("/people/")}"${cur(page==="people"||page==="person"?"people":"")}>${U("people")}</a><a href="${href("/coming-up/")}"${cur(page==="coming"?"coming":"")}>${U("coming")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a><a href="${href("/about/")}"${cur(page==="about"?"about":"")}>${U("rules")}</a>
+    <nav><a href="${href("/")}"${cur(page==="story"?"home":page==="home"?"home":"")}>${U("stories")}</a><a href="${href("/people/")}"${cur(page==="people"||page==="person"?"people":"")}>${U("people")}</a><a href="${href("/companies/")}"${cur(page==="companies"||page==="company"?page:"")}>${U("companies")}</a><a href="${href("/media/")}"${cur(page==="medialist"||page==="media"?page:"")}>${U("media")}</a><a href="${href("/coming-up/")}"${cur(page==="coming"?"coming":"")}>${U("coming")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a><a href="${href("/about/")}"${cur(page==="about"?"about":"")}>${U("rules")}</a>
     <a class="lang" href="${altHref}" hreflang="${LANG==="en"?"ta":"en"}" lang="${LANG==="en"?"ta":"en"}" data-setlang="${LANG==="en"?"ta":"en"}">${U("switchTo")}</a></nav>
   </div>`;
 }
@@ -484,7 +676,7 @@ function renderFooter(){
   return `<div class="wrap fgrid">
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a>
     <div><p style="margin:0 0 8px;max-width:60ch">${U("footAbout")}</p><p style="margin:0">${U("foot")}</p></div>
-    <div class="fnav"><a href="${href("/")}">${U("stories")}</a><a href="${href("/people/")}">${U("people")}</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="${href("/about/")}">${U("rules")}</a></div>
+    <div class="fnav"><a href="${href("/")}">${U("stories")}</a><a href="${href("/people/")}">${U("people")}</a><a href="${href("/companies/")}">${U("companies")}</a><a href="${href("/media/")}">${U("media")}</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="${href("/about/")}">${U("rules")}</a></div>
   </div>`;
 }
 
@@ -520,6 +712,14 @@ function pageMeta(page, id){
       jsonld: {"@context":"https://schema.org","@type":"ProfilePage", mainEntity:{"@type":"Person", name: T(p.name), description: T(p.detail)}, publisher: site}
     };
   }
+  if (page === "company") { const c = companyByNum(id); const f = latestFig(c);
+    return {path: companyPath(c), type:"profile", title:`${T(c.name)}: ${U("companies")} | 1value`, description: clip(`${T(c.about||{en:""})} ${f && f.revenue ? `${U("colRevenue")} ${f.fy}: ${money(f.revenue)}.` : ""}`, 160),
+      jsonld: {"@context":"https://schema.org","@type":"Organization", name: T(c.name), foundingDate: c.founded ? String(c.founded) : undefined, url: c.site, identifier: String(c.num)}}; }
+  if (page === "media") { const m = mediaByNum(id);
+    return {path: mediaPath(m), type:"profile", title:`${T(m.name)}: ${U("media")} | 1value`, description: clip(`${T(m.name)}. ${T(MEDIA_KINDS[m.kind])}. ${U("recordSub")}`, 160),
+      jsonld: {"@context":"https://schema.org","@type":"NewsMediaOrganization", name: T(m.name), url: m.site, identifier: String(m.num)}}; }
+  if (page === "companies") return {path:"/companies/", type:"website", title:`${U("companies")} | 1value`, description: clip(U("companiesSub"),160)};
+  if (page === "medialist") return {path:"/media/", type:"website", title:`${U("media")} | 1value`, description: clip(U("mediaSub"),160)};
   if (page === "people") return {path:"/people/", type:"website", title:`${U("people")} | 1value`, description: clip(U("peopleSub"),160)};
   if (page === "search") return {path:"/search/", type:"website", title:`${U("search")} | 1value`, description: clip(U("searchHint"),160)};
   if (page === "coming") return {path:"/coming-up/", type:"website", title:`${U("comingTitle")} | 1value`, description: clip(U("comingSub"),160)};
@@ -579,6 +779,8 @@ function hydrate(){
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); el.querySelector(".body").style.outline = "3px solid var(--marker)"; } }
   }
   if (page === "person") app.innerHTML = renderPerson(id);
+  if (page === "companies") hydrateCompanies();
+  if (page === "medialist") hydrateMediaList();
   if (page === "search") {
     const q0 = new URLSearchParams(location.search).get("q") || "";
     app.innerHTML = renderSearch(q0);
@@ -591,7 +793,7 @@ function hydrate(){
   }
 }
 
-const api = {renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
+const api = {renderCompanies, renderCompany, renderMediaList, renderMedia, companyPath, mediaPath, renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
 root.OneValue = api;
 if (typeof document !== "undefined" && document.body && document.body.dataset.page) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hydrate); else hydrate();
