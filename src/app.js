@@ -74,8 +74,8 @@ const UI = {
   latestSub:{en:"The newest developments across all stories",ta:"அனைத்து செய்திகளின் புதிய முன்னேற்றங்கள்"},
   search:{en:"Search",ta:"தேடல்"},
   searchTitle:{en:"Search 1value",ta:"1value-ல் தேடுங்கள்"},
-  searchHint:{en:"Search stories, people and updates, in English or Tamil",ta:"செய்திகள், நபர்கள், புதுப்பிப்புகளை ஆங்கிலத்திலோ தமிழிலோ தேடுங்கள்"},
-  searchPlaceholder:{en:"For example: Karur, CBI, library, Rajmohan",ta:"எடுத்துக்காட்டு: கரூர், சிபிஐ, நூலகம்"},
+  searchHint:{en:"Search stories, people, places and updates",ta:"செய்திகள், நபர்கள், புதுப்பிப்புகளை ஆங்கிலத்திலோ தமிழிலோ தேடுங்கள்"},
+  searchPlaceholder:{en:"Search: Karur, CBI, Supreme Court, Madurai…",ta:"எடுத்துக்காட்டு: கரூர், சிபிஐ, நூலகம்"},
   noResults:{en:"Nothing found. Try another word, or a name in English or Tamil.",ta:"எதுவும் கிடைக்கவில்லை. வேறு சொல்லையோ பெயரையோ முயற்சிக்கவும்."},
   results:{en:"results",ta:"முடிவுகள்"},
   inUpdates:{en:"Updates",ta:"புதுப்பிப்புகள்"},
@@ -323,7 +323,8 @@ function renderHome(state){
     ${latest.slice(0, 8).map(e => { const t = TYPES[e.u.type] || TYPES.event; const txt = T(e.u.text) || (e.u.quote ? T(e.u.quote) : "");
       return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmtDM(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length > 150 ? txt.slice(0, 148).replace(/\s+\S*$/, "") + "…" : txt)}</span></a></li>`; }).join("")}
   </ol></section>` : "";
-  return `<h1 class="sr-only">1value: ${U("hero")}</h1>${hotHtml()}
+  return `<h1 class="sr-only">1value: ${U("hero")}</h1>
+    <form class="homesearch" role="search" action="${href("/search/")}" method="get"><input type="search" name="q" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off"><button type="submit">${U("search")}</button></form>${hotHtml()}
     <div class="controls">
       <div class="seg" role="group">${seg}</div>${stSel}${distSel}
       <span class="spacer"></span>
@@ -410,10 +411,10 @@ function renderStory(id, filter, order){
       </div>
     </div>
       <aside class="storyside" aria-label="${U("whereStands")}">
-        <div class="panel"><h2>${U("whereStands")}</h2>
+        <div class="panel p-where"><h2>${U("whereStands")}</h2>
           ${stampHtml(a, true)}${facts}</div>
-        ${qs ? `<div class="panel"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
-        <div class="panel"><h2>${U("peopleIn")}</h2><ul class="plist">${people}</ul></div>
+        ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
+        <div class="panel p-people"><h2>${U("peopleIn")}</h2><ul class="plist">${people}</ul></div>
       </aside>
     </article>`;
 }
