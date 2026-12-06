@@ -297,7 +297,7 @@ function renderHome(state){
     ${latest.slice(0, 8).map(e => { const t = TYPES[e.u.type] || TYPES.event; const txt = T(e.u.text) || (e.u.quote ? T(e.u.quote) : "");
       return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmtDM(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length > 150 ? txt.slice(0, 148).replace(/\s+\S*$/, "") + "…" : txt)}</span></a></li>`; }).join("")}
   </ol></section>` : "";
-  return `<section class="hero"><h1>${U("hero")}</h1><p>${U("heroSub")}</p></section>${hotHtml()}${latestHtml}
+  return `<section class="hero"><h1>${U("hero")}</h1><p>${U("heroSub")}</p></section>${hotHtml()}
     <div class="controls">
       <div class="seg" role="group">${seg}</div>${distSel}
       <span class="spacer"></span>
