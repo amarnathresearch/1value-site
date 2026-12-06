@@ -22,7 +22,7 @@ const ctx = {console};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(SRC, "data.js"), "utf8"), ctx, {filename: "data.js"});
 if (fs.existsSync(path.join(SRC, "watchlist.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "watchlist.js"), "utf8"), ctx, {filename: "watchlist.js"});
-["companies.js", "media.js"].forEach(f => { if (fs.existsSync(path.join(SRC, f))) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, {filename: f}); });
+["companies.js", "media.js", "movies.js"].forEach(f => { if (fs.existsSync(path.join(SRC, f))) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, {filename: f}); });
 vm.runInContext(fs.readFileSync(path.join(SRC, "app.js"), "utf8"), ctx, {filename: "app.js"});
 const A = ctx.OneValue, STORIES = ctx.STORIES, PEOPLE = ctx.PEOPLE;
 A.setBase(BASE);
@@ -59,7 +59,8 @@ Object.entries(PEOPLE).forEach(([id, p]) => {
   seenNum.add(p.num);
 });
 /* Companies and media: unique numbers and slugs */
-[["Company", ctx.COMPANIES || [], 2001], ["Media", ctx.MEDIA || [], 3001]].forEach(([label, list, from]) => {
+(ctx.MOVIES || []).forEach(m => (m.critics || []).forEach(c => { if (!c.u || typeof c.r !== "number" || c.r < 0 || c.r > 5) problems.push(`Movie ${m.slug}: each critic needs a link and a rating from 0 to 5`); }));
+[["Company", ctx.COMPANIES || [], 2001], ["Media", ctx.MEDIA || [], 3001], ["Movie", ctx.MOVIES || [], 4001]].forEach(([label, list, from]) => {
   const nums = new Set();
   list.forEach(x => {
     if (!Number.isInteger(x.num) || x.num < from) problems.push(`${label} ${x.slug || "?"}: needs a number "num" from ${from} upwards`);
@@ -124,6 +125,7 @@ ${[meta.jsonld, meta.breadcrumb].filter(Boolean).map(j => `<script type="applica
 <script src="${BASE}/assets/data.js"></script>
 ${["home", "search", "coming"].includes(kind) ? `<script src="${BASE}/assets/watchlist.js"></script>` : ""}
 ${["search", "companies", "company", "medialist", "media"].includes(kind) ? `<script src="${BASE}/assets/companies.js"></script>\n<script src="${BASE}/assets/media.js"></script>` : ""}
+${["search", "movies", "movie"].includes(kind) ? `<script src="${BASE}/assets/movies.js"></script>` : ""}
 <script src="${BASE}/assets/app.js"></script>
 ${GOATCOUNTER && kind !== "notfound" ? `<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : ""}
 </body>
@@ -140,7 +142,7 @@ function write(rel, html) {
 /* Build */
 fs.rmSync(OUT, {recursive: true, force: true});
 fs.mkdirSync(path.join(OUT, "assets"), {recursive: true});
-["data.js", "watchlist.js", "companies.js", "media.js", "app.js", "styles.css", "favicon.svg", "og-default.png", "apple-touch-icon.png"]
+["data.js", "watchlist.js", "companies.js", "media.js", "movies.js", "app.js", "styles.css", "favicon.svg", "og-default.png", "apple-touch-icon.png"]
   .filter(f => fs.existsSync(path.join(SRC, f)))
   .forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(OUT, "assets", f)));
 fs.cpSync(path.join(SRC, "fonts"), path.join(OUT, "assets", "fonts"), {recursive: true});
@@ -164,6 +166,7 @@ for (const lang of ["en", "ta"]) {
   STORIES.forEach(s => add("story", s.id, () => A.renderStory(s.id)));
   Object.keys(PEOPLE).forEach(pid => add("person", pid, () => A.renderPerson(pid)));
   if (ctx.COMPANIES) { add("companies", "", () => A.renderCompanies()); ctx.COMPANIES.forEach(c => add("company", String(c.num), () => A.renderCompany(c.num))); }
+  if (ctx.MOVIES) { add("movies", "", () => A.renderMovies()); ctx.MOVIES.forEach(m => add("movie", String(m.num), () => A.renderMovie(m.num))); }
   if (ctx.MEDIA) { add("medialist", "", () => A.renderMediaList()); ctx.MEDIA.forEach(m => add("media", String(m.num), () => A.renderMedia(m.num))); }
 }
 
@@ -182,6 +185,7 @@ for (const lang of ["en", "ta"]) {
   STORIES.forEach(s => write(pre + A.storyShortPath(s), redirect(BASE + pre + A.storyPath(s))));
   Object.keys(PEOPLE).forEach(id => write(pre + A.personShortPath(id), redirect(BASE + pre + A.personPath(id))));
   (ctx.COMPANIES || []).forEach(c => write(`${pre}/company/${c.num}/`, redirect(BASE + pre + A.companyPath(c))));
+  (ctx.MOVIES || []).forEach(m => write(`${pre}/movie/${m.num}/`, redirect(BASE + pre + A.moviePath(m))));
   (ctx.MEDIA || []).forEach(m => write(`${pre}/media/${m.num}/`, redirect(BASE + pre + A.mediaPath(m))));
 }
 
