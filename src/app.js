@@ -372,7 +372,7 @@ function renderStory(id, filter, order){
     <article>
     <div class="storyhead">
       <div class="where">${statusTag(s)}<span>${placeOf(s)}</span></div>
-      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>
+      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
     <div class="layout">
