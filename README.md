@@ -78,3 +78,12 @@ Then open http://localhost:8000
 - `HOT` at the end of `src/data.js`: one or two big items shown at the top of the home page. Items older than 3 days hide themselves.
 - `src/movies.js`: recent Indian films, numbered from 4001 (`/movie/4001/train-2026/`). The score is the plain average
   of published critics' ratings out of 5, each linked. 1value does not rate films itself. Summaries are in our own words.
+
+## Story files
+
+Stories can live in `src/data.js` or in separate files in `src/stories/` (for example `src/stories/batch-h1.js`).
+The build adds every file in `src/stories/` after `data.js`, in name order, and publishes them together.
+A story file can add people with `Object.assign(PEOPLE, {...})`, districts with `Object.assign(DISTRICTS, {...})`,
+and stories with `STORIES.push({...})`. To check one file on its own:
+
+    OUT=/tmp/check BATCH=src/stories/batch-h1.js node build.js

@@ -731,7 +731,7 @@ function renderHeader(page, altHref){
   const cur = k => k === page ? ' aria-current="page"' : "";
   return `<div class="wrap top">
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("tagline")}</span></a>
-    <nav><a href="${href("/")}"${cur(page==="story"?"home":page==="home"?"home":"")}>${U("stories")}</a><a href="${href("/people/")}"${cur(page==="people"||page==="person"?"people":"")}>${U("people")}</a><a href="${href("/companies/")}"${cur(page==="companies"||page==="company"?page:"")}>${U("companies")}</a><a href="${href("/media/")}"${cur(page==="medialist"||page==="media"?page:"")}>${U("media")}</a><a href="${href("/movies/")}"${cur(page==="movies"||page==="movie"?page:"")}>${U("movies")}</a><a href="${href("/coming-up/")}"${cur(page==="coming"?"coming":"")}>${U("coming")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a><a href="${href("/about/")}"${cur(page==="about"?"about":"")}>${U("rules")}</a>
+    <nav><a href="${href("/")}"${cur(page==="story"?"home":page==="home"?"home":"")}>${U("stories")}</a><a href="${href("/people/")}"${cur(page==="people"||page==="person"?"people":"")}>${U("people")}</a><a href="${href("/coming-up/")}"${cur(page==="coming"?"coming":"")}>${U("coming")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a><a href="${href("/about/")}"${cur(page==="about"?"about":"")}>${U("rules")}</a>
     <a class="lang" href="${altHref}" hreflang="${LANG==="en"?"ta":"en"}" lang="${LANG==="en"?"ta":"en"}" data-setlang="${LANG==="en"?"ta":"en"}">${U("switchTo")}</a></nav>
   </div>`;
 }
@@ -740,7 +740,7 @@ function renderFooter(){
   return `<div class="wrap fgrid">
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a>
     <div><p style="margin:0 0 8px;max-width:60ch">${U("footAbout")}</p><p style="margin:0">${U("foot")}</p></div>
-    <div class="fnav"><a href="${href("/")}">${U("stories")}</a><a href="${href("/people/")}">${U("people")}</a><a href="${href("/companies/")}">${U("companies")}</a><a href="${href("/media/")}">${U("media")}</a><a href="${href("/movies/")}">${U("movies")}</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="${href("/about/")}">${U("rules")}</a></div>
+    <div class="fnav"><a href="${href("/")}">${U("stories")}</a><a href="${href("/people/")}">${U("people")}</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="${href("/about/")}">${U("rules")}</a></div>
   </div>`;
 }
 
