@@ -395,3 +395,12 @@ html[lang="ta"] .tagline{font-size:15px;max-width:30ch;line-height:1.35}
 
 .hotcard h3 a{text-decoration:none;color:var(--ink)}
 .hotcard h3 a:hover{color:var(--violet);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* Stamp for stories older than a year: years, months, days */
+.stamp .num.ymd{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:inherit;letter-spacing:0;line-height:1}
+.stamp .ymdp{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.stamp .ymdp b{font-family:var(--display);font-stretch:75%;font-weight:800;font-size:30px;line-height:.95}
+.stamp .ymdp i{font-style:normal;font-size:12px;font-weight:600}
+.stamp.big .ymdp b{font-size:44px}
+.stamp.big .ymdp i{font-size:14px}
+@media (max-width:900px){.stamp .ymdp b{font-size:24px}.stamp .ymdp i{font-size:11px}}
