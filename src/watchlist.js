@@ -79,17 +79,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 11,
-  "scope": "tn",
-  "title": {
-   "en": "Veeramani POCSO case",
-   "ta": "வீரமணி போக்சோ வழக்கு"
-  },
-  "check": {
-   "en": "Has the chargesheet been filed?"
-  }
- },
- {
   "n": 12,
   "scope": "tn",
   "title": {
