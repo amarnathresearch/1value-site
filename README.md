@@ -62,3 +62,13 @@ add `noindex:true` to their entry in `PEOPLE`.
     python3 -m http.server -d site 8000
 
 Then open http://localhost:8000
+
+## Companies and media
+
+- `src/companies.js`: every company has a fixed number from 2001 upwards. Address: `/company/2011/tata-consultancy-services/`.
+- `src/media.js`: every newspaper, TV channel, news website or YouTube channel has a fixed number from 3001 upwards. Address: `/media/3041/the-news-minute/`.
+- Money figures (₹ crore), employee counts and court cases are added only with a source link from an annual report,
+  a stock exchange filing, a company filing or a published news report. Never estimate a figure.
+- A media page lists every 1value update that cites that outlet. This works through the `match` names,
+  which must match the publication names used in story sources.
+- Set `checked` to the date when someone has checked a profile against its sources.
