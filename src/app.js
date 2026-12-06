@@ -222,8 +222,23 @@ function updateIds(s){
 
 function ageBlock(s){
   const start = D(firstDate(s));
-  if (s.status === "closed") return {n: daysBetween(start, D(lastDate(s))), label: U("daysTook")};
-  return {n: daysBetween(start, today()), label: U("daysOpen")};
+  const end = s.status === "closed" ? D(lastDate(s)) : today();
+  return {n: daysBetween(start, end), ymd: ymdBetween(start, end), closed: s.status === "closed", label: U(s.status === "closed" ? "daysTook" : "daysOpen")};
+}
+/* Calendar difference in years, months and days */
+function ymdBetween(a, b){
+  let y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
+  if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+  if (m < 0) { y--; m += 12; }
+  return {y, m, d};
+}
+/* The rubber stamp: plain days under a year, otherwise years, months and days */
+function stampHtml(a, big){
+  const cls = `stamp${big ? " big" : ""}`;
+  if (a.n < 365) return `<span class="${cls}"><span class="num">${a.n.toLocaleString(loc())}</span><span class="lbl">${a.label}</span></span>`;
+  const {y, m, d} = a.ymd;
+  const part = (n, one, many) => `<span class="ymdp"><b>${n}</b> <i>${n === 1 ? one : many}</i></span>`;
+  return `<span class="${cls} long" title="${a.n.toLocaleString(loc())} days"><span class="num ymd">${part(y, "year", "years")}${m ? part(m, "month", "months") : ""}${d ? part(d, "day", "days") : ""}</span><span class="lbl">${U(a.closed ? "tookL" : "sinceL")}</span></span>`;
 }
 
 function sourceLinks(u){
@@ -294,7 +309,7 @@ function renderHome(state){
     const quietDays = daysBetween(D(lastDate(s)), today());
     const quiet = s.status !== "closed" && quietDays > 90 ? `<span class="tape">${U("quietFor", months(quietDays))}</span>` : "";
     return `<li><a class="row" href="${storyLink(s)}">
-      <div><span class="stamp"><span class="num">${a.n.toLocaleString(loc())}</span><span class="lbl">${a.label}</span></span></div>
+      <div>${stampHtml(a)}</div>
       <div><h3>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h3><p>${esc(T(s.summary))}</p>
         <div class="facts"><span>${placeOf(s)}</span><span>${s.updates.length} ${U("updates")}</span>${viewSpan(s)}${quiet}</div></div>
       ${statusTag(s)}
@@ -396,7 +411,7 @@ function renderStory(id, filter, order){
     </div>
       <aside class="storyside" aria-label="${U("whereStands")}">
         <div class="panel"><h2>${U("whereStands")}</h2>
-          <span class="stamp big"><span class="num">${a.n.toLocaleString(loc())}</span><span class="lbl">${a.label}</span></span>${facts}</div>
+          ${stampHtml(a, true)}${facts}</div>
         ${qs ? `<div class="panel"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
         <div class="panel"><h2>${U("peopleIn")}</h2><ul class="plist">${people}</ul></div>
       </aside>
@@ -681,6 +696,7 @@ function hydrateMediaList(){
    HOT NOW AND MOVIES
    ===================================================== */
 Object.assign(UI, {
+  sinceL:{en:"since it began",ta:"தொடங்கி"}, tookL:{en:"to close",ta:"முடிய"},
   hotNow:{en:"Hot now",ta:"இப்போது பரபரப்பு"},
   followStory:{en:"Follow the full story",ta:"முழுச் செய்தியைப் பின்தொடர"},
   movies:{en:"Movies",ta:"திரைப்படங்கள்"},
