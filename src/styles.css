@@ -367,3 +367,9 @@ html[lang="ta"] .cname{font-size:16px}
 .mvhead{display:flex;gap:24px;align-items:center}
 .prod{color:#2E3340;margin-top:4px;font-size:14.5px}
 .prodbig{font-size:18px;margin:0 0 8px;max-width:90ch}
+
+/* Language selector */
+.langsel{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;font-size:14.5px}
+.langsel>*{padding:5px 14px;text-decoration:none;border:0!important}
+.langsel .on{background:var(--ink);color:#fff;font-weight:600}
+.langsel a:hover{background:var(--violet-soft);color:var(--ink)}
