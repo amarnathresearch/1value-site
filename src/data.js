@@ -59,6 +59,7 @@ var PEOPLE = {
   nilgirissessions:{num:1037,slug:"nilgiris-district-sessions-court",kind:"court",name:{en:"Nilgiris District Sessions Court, Udhagamandalam",ta:"நீலகிரி மாவட்ட அமர்வு நீதிமன்றம், உதகமண்டலம்"},detail:{en:"Trial court in the Kodanad case",ta:"கொடநாடு வழக்கின் விசாரணை நீதிமன்றம்"}},
   cbcid:{num:1038,slug:"cb-cid-tamil-nadu",kind:"agency",name:{en:"CB-CID, Tamil Nadu Police",ta:"சிபிசிஐடி, தமிழ்நாடு காவல்துறை"},detail:{en:"Crime Branch, Criminal Investigation Department",ta:"குற்றப் புலனாய்வுத் துறை"}},
   ravisankar:{num:1039,slug:"m-ravisankar",kind:"politician",name:{en:"M. Ravisankar",ta:"எம். ரவிசங்கர்"},detail:{en:"TVK MLA from Thuraiyur, Deputy Speaker of the Tamil Nadu Assembly since May 2026",ta:"துறையூர் தவெக சட்டமன்ற உறுப்பினர், மே 2026 முதல் சட்டப்பேரவைத் துணைத் தலைவர்"}},
+  annamalai:{num:1040,slug:"k-annamalai",kind:"politician",name:{en:"K. Annamalai",ta:"கே. அண்ணாமலை"},detail:{en:"Founder and chief of We The Leaders",ta:"'வி தி லீடர்ஸ்' நிறுவனர், தலைவர்"}},
   sitv:{num:1029,slug:"sit-veeramani-case",kind:"agency",name:{en:"Special Investigation Team (Veeramani case)",ta:"சிறப்புப் புலனாய்வுக் குழு (வீரமணி வழக்கு)"},detail:{en:"Four-member, all-woman team of the Tamil Nadu Police, formed on 24 Sept 2026",ta:"24 செப் 2026 அன்று அமைக்கப்பட்ட, தமிழ்நாடு காவல்துறையின் நான்கு பெண் அதிகாரிகள் கொண்ட குழு"}},
   pocsoche:{num:1030,slug:"special-pocso-court-chennai",kind:"court",name:{en:"Special Court for POCSO cases, Chennai",ta:"போக்சோ வழக்குகளுக்கான சிறப்பு நீதிமன்றம், சென்னை"},detail:{en:"Trial court for cases under the POCSO Act",ta:"போக்சோ சட்ட வழக்குகளை விசாரிக்கும் நீதிமன்றம்"}},
 };
@@ -308,7 +309,8 @@ var V = {
   mano:{n:"Onmanorama",u:"https://www.onmanorama.com/news/india/2026/09/23/bizman-veeramani-pocso-investigation.html"},
   dhSecond:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/sit-files-second-chargesheet-in-veeramani-pocso-cases-identifies-18-minor-victims-4231367"},
   tnmSix:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-sit-files-chargesheets-in-six-of-nine-cases"},
-  etvOfficers:{n:"ETV Bharat",u:"https://www.etvbharat.com/en/state/veeramani-pocso-case-madras-hc-asks-sit-to-file-report-on-seven-accused-police-officers-enn26120502071"}
+  etvOfficers:{n:"ETV Bharat",u:"https://www.etvbharat.com/en/state/veeramani-pocso-case-madras-hc-asks-sit-to-file-report-on-seven-accused-police-officers-enn26120502071"},
+  nmAnnamalai:{n:"The News Mill (ANI)",u:"https://thenewsmill.com/2026/12/annamalai-urges-sit-to-submit-all-gem-veeramani-evidence-to-madras-hc/"}
 };
 
 STORIES.push({
@@ -392,7 +394,10 @@ STORIES.push({
     sources:[V.dhSecond]},
    {n:23,date:"2026-12-01",type:"document",person:"sitv",
     text:{en:"In its weekly statement, the SIT says chargesheets have been filed in six of the nine cases, each within the 90-day limit. The statement comes a day after the High Court questioned its delays and the special court granted statutory bail in the first case.",ta:"தனது வாராந்திர அறிக்கையில், ஒன்பது வழக்குகளில் ஆறில் குற்றப்பத்திரிகைகள் தாக்கல் செய்யப்பட்டுள்ளதாகவும், ஒவ்வொன்றும் 90 நாள் வரம்புக்குள் தாக்கல் செய்யப்பட்டதாகவும் சிறப்புப் புலனாய்வுக் குழு கூறுகிறது. தாமதம் குறித்து உயர் நீதிமன்றம் கேள்வி எழுப்பி, முதல் வழக்கில் சிறப்பு நீதிமன்றம் சட்டப்பூர்வ ஜாமீன் வழங்கிய மறுநாள் இந்த அறிக்கை வெளியானது."},
-    sources:[V.tnmSix]}
+    sources:[V.tnmSix]},
+   {n:24,date:"2026-12-05",type:"reaction",person:"annamalai",mentions:["sitv"],role:{en:"Founder, We The Leaders",ta:"நிறுவனர், வி தி லீடர்ஸ்"},
+    text:{en:"Speaking to reporters in Coimbatore, he asks the SIT to place all its evidence before the High Court, including the names, ranks and probe details of the seven police officers, and says officials who tried to shield the accused should themselves be treated as accused.",ta:"கோயம்புத்தூரில் செய்தியாளர்களிடம் பேசிய அவர், அந்த ஏழு காவல் அதிகாரிகளின் பெயர்கள், பதவிகள், விசாரணை விவரங்கள் உட்பட அனைத்து ஆதாரங்களையும் சிறப்புப் புலனாய்வுக் குழு உயர் நீதிமன்றத்தில் சமர்ப்பிக்க வேண்டும் என்கிறார். குற்றம் சாட்டப்பட்டவர்களைக் காப்பாற்ற முயன்ற அதிகாரிகளையும் குற்றம் சாட்டப்பட்டவர்களாகவே கருத வேண்டும் என்றும் கூறுகிறார்."},
+    sources:[V.nmAnnamalai]}
   ],
   questions:[
    {status:"open",q:{en:"Who are the seven police officers, who approved the closure report in February 2026, and what action will they face?",ta:"அந்த ஏழு காவல் அதிகாரிகள் யார்? பிப்ரவரி 2026 மூடல் அறிக்கைக்கு ஒப்புதல் அளித்தவர் யார்? அவர்கள் மீது என்ன நடவடிக்கை எடுக்கப்படும்?"}},
@@ -441,11 +446,12 @@ var W = {
   dhTp28:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/deepam-lit-at-thiruparankundram-hill-in-madurai-following-supreme-court-order-event-passes-off-peacefully-4234855"},
   wireModi:{n:"The Wire",u:"https://m.thewire.in/article/politics/modi-turns-thiruparankundram-deepam-controversy-into-a-political-pitch-in-tamil-nadu"},
   ibModi:{n:"India Blooms",u:"https://www.indiablooms.com/news/modi-makes-big-promise-on-tamil-nadus-deepathoon-row-says-will-find-permanent-solution/details"},
-  tnmProtest:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"}
+  tnmProtest:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"},
+  verdTp27:{n:"Verdictum",u:"https://www.verdictum.in/supreme-court/asks-trustees-thiruparankundram-temple-appear-person-1626610"}
 };
 STORIES.push({
   id:"thiruparankundram-lamp", added:"2026-12-07", uid:"TN-2026-004", slug:"thiruparankundram-deepathoon-lamp-dispute", scope:"tn", district:"madurai", status:"court", court:"sc",
-  nextStepText:{en:"Supreme Court: contempt proceedings against officials and the final hearing on the appeals. Next date not yet reported.",ta:"உச்ச நீதிமன்றம்: அதிகாரிகள் மீதான அவமதிப்பு நடவடிக்கை, மேல்முறையீடுகளின் இறுதி விசாரணை. அடுத்த தேதி இன்னும் வெளியாகவில்லை."},
+  nextStepText:{en:"Supreme Court, 15 Dec 2026: contempt hearing. The suspended trustees, the Chief Secretary, the DGP, the Madurai Collector and the temple's Executive Officer have been told to appear in person, according to Verdictum. The final hearing on the appeals is still to come.",ta:"உச்ச நீதிமன்றம், 15 டிச 2026: அவமதிப்பு வழக்கு விசாரணை. பணியிடைநீக்கம் செய்யப்பட்ட அறங்காவலர்கள், தலைமைச் செயலாளர், காவல்துறைத் தலைமை இயக்குநர், மதுரை ஆட்சியர், கோயில் செயல் அலுவலர் ஆகியோர் நேரில் ஆஜராக வேண்டும் என வெர்டிக்டம் தெரிவிக்கிறது. மேல்முறையீடுகளின் இறுதி விசாரணை இன்னும் நடைபெறவில்லை."},
   title:{en:"Thiruparankundram: the fight over where to light the Karthigai Deepam",ta:"திருப்பரங்குன்றம்: கார்த்திகை தீபத்தை எங்கே ஏற்றுவது என்ற சர்ச்சை"},
   summary:{en:"For about a century the Karthigai Deepam on Thiruparankundram hill in Madurai was lit at a mandapam near the Uchipillaiyar temple. Petitioners asked the courts to have it lit at a stone pillar higher up, which they call a Deepathoon, near the Sikandar Badusha dargah. The High Court agreed; the DMK government and then the TVK government did not carry out the order, citing law and order and the temple trustees. The Supreme Court allowed a one-time lighting, and after it was not done, suspended the trustees and had the lamp lit under CRPF security on 28 November 2026.",ta:"சுமார் ஒரு நூற்றாண்டாக மதுரை திருப்பரங்குன்றம் மலையில் கார்த்திகை தீபம் உச்சிப்பிள்ளையார் கோயில் அருகே உள்ள மண்டபத்தில் ஏற்றப்பட்டு வந்தது. சிக்கந்தர் பாதுஷா தர்கா அருகே மேலே உள்ள ஒரு கல் தூணில், அதாவது தீபத்தூணில், அதை ஏற்ற வேண்டும் என மனுதாரர்கள் நீதிமன்றத்தை நாடினர். உயர் நீதிமன்றம் ஏற்றுக்கொண்டது; சட்டம் ஒழுங்கு, கோயில் அறங்காவலர்களைக் காரணம் காட்டி திமுக அரசும் பின்னர் தவெக அரசும் உத்தரவைச் செயல்படுத்தவில்லை. ஒருமுறை மட்டும் ஏற்ற உச்ச நீதிமன்றம் அனுமதித்தது; அது நடக்காததால் அறங்காவலர்களை இடைநீக்கம் செய்து, 28 நவம்பர் 2026 அன்று சிஆர்பிஎஃப் பாதுகாப்புடன் தீபம் ஏற்றச் செய்தது."},
   notice:{en:"The hill has both a Murugan temple and a dargah. 1value records court orders and what each side says, and takes no side on the religious question.",ta:"இந்த மலையில் முருகன் கோயிலும் தர்காவும் உள்ளன. 1value நீதிமன்ற உத்தரவுகளையும் ஒவ்வொரு தரப்பின் கருத்தையும் மட்டுமே பதிவு செய்கிறது; மதம் சார்ந்த கேள்வியில் எந்தப் பக்கமும் சாயவில்லை."},
@@ -477,7 +483,7 @@ STORIES.push({
    {n:9,date:"2026-11-27",type:"court",person:"sc",
     text:{en:"The Supreme Court calls the failure flagrant disobedience. It suspends the temple trustees, appoints retired judges S. Vaidyanathan and V. Parthiban as receivers, hands security of the hill to the CRPF, issues contempt notices to the Chief Secretary, the DGP, the Madurai Collector and temple authorities, and orders the lamp lit on 28 November, with devotees kept at least 50 metres from the dargah.",ta:"இது வெளிப்படையான உத்தரவு மீறல் என உச்ச நீதிமன்றம் கூறுகிறது. கோயில் அறங்காவலர்களை இடைநீக்கம் செய்து, ஓய்வுபெற்ற நீதிபதிகள் எஸ். வைத்தியநாதன், வி. பார்த்திபன் ஆகியோரைப் பொறுப்பாளர்களாக நியமிக்கிறது. மலையின் பாதுகாப்பைச் சிஆர்பிஎஃப்பிடம் ஒப்படைக்கிறது; தலைமைச் செயலாளர், டிஜிபி, மதுரை ஆட்சியர், கோயில் அதிகாரிகளுக்கு அவமதிப்பு நோட்டீஸ் அனுப்புகிறது. தர்காவிலிருந்து குறைந்தது 50 மீட்டர் தொலைவில் பக்தர்களை வைத்து நவம்பர் 28 அன்று தீபம் ஏற்ற உத்தரவிடுகிறது."},
     result:{en:"Contempt notices are not a finding of guilt.",ta:"அவமதிப்பு நோட்டீஸ் குற்றம் உறுதி செய்யப்பட்டதாகப் பொருளல்ல."},
-    sources:[W.lawlexTp,W.wireTp27]},
+    sources:[W.lawlexTp,W.wireTp27,W.verdTp27]},
    {n:10,date:"2026-11-28",type:"event",
     text:{en:"The lamp is lit at the pillar under the receivers' supervision and CRPF security, and the event passes off peacefully.",ta:"பொறுப்பாளர்களின் கண்காணிப்பிலும் சிஆர்பிஎஃப் பாதுகாப்பிலும் தூணில் தீபம் ஏற்றப்படுகிறது; நிகழ்வு அமைதியாக நடைபெறுகிறது."},
     sources:[W.dhTp28]},

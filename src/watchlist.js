@@ -2,61 +2,6 @@
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
  {
-  "n": 4,
-  "scope": "tn",
-  "title": {
-   "en": "Anbil Mahesh ₹100 crore school approvals case",
-   "ta": "அன்பில் மகேஷ் ₹100 கோடி பள்ளி அனுமதி வழக்கு"
-  },
-  "check": {
-   "en": "High Court bail verdict; chargesheet."
-  }
- },
- {
-  "n": 5,
-  "scope": "tn",
-  "title": {
-   "en": "K.N. Nehru FIR based on ED material",
-   "ta": "கே.என். நேரு மீது அமலாக்கத் துறை ஆவணங்கள் அடிப்படையிலான வழக்கு"
-  },
-  "check": {
-   "en": "Progress of the investigation."
-  }
- },
- {
-  "n": 6,
-  "scope": "tn",
-  "title": {
-   "en": "K. Ponmudi red sand mining case appeal",
-   "ta": "க. பொன்முடி செம்மண் வழக்கு மேல்முறையீடு"
-  },
-  "check": {
-   "en": "Appeal hearings against his acquittal."
-  }
- },
- {
-  "n": 8,
-  "scope": "tn",
-  "title": {
-   "en": "TASMAC ₹1,000 crore ED case",
-   "ta": "டாஸ்மாக் ₹1,000 கோடி அமலாக்கத் துறை வழக்கு"
-  },
-  "check": {
-   "en": "Is the Supreme Court's stay on the ED probe still in place?"
-  }
- },
- {
-  "n": 10,
-  "scope": "tn",
-  "title": {
-   "en": "Election petition against CM Vijay (Perambur)",
-   "ta": "முதலமைச்சர் விஜய்க்கு எதிரான பெரம்பூர் தேர்தல் வழக்கு"
-  },
-  "check": {
-   "en": "Trial of the petition."
-  }
- },
- {
   "n": 12,
   "scope": "tn",
   "title": {
@@ -65,39 +10,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "Trial progress."
-  }
- },
- {
-  "n": 13,
-  "scope": "tn",
-  "title": {
-   "en": "Kallakurichi hooch tragedy (June 2024)",
-   "ta": "கள்ளக்குறிச்சி கள்ளச்சாராய உயிரிழப்புகள் (ஜூன் 2024)"
-  },
-  "check": {
-   "en": "CBI chargesheet; compensation; promised crackdown."
-  }
- },
- {
-  "n": 14,
-  "scope": "tn",
-  "title": {
-   "en": "Vengaivayal water tank case (2022)",
-   "ta": "வேங்கைவயல் குடிநீர்த் தொட்டி வழக்கு (2022)"
-  },
-  "check": {
-   "en": "Trial status; demands for a CBI probe."
-  }
- },
- {
-  "n": 15,
-  "scope": "tn",
-  "title": {
-   "en": "Murder of BSP leader K. Armstrong (July 2024)",
-   "ta": "பகுஜன் சமாஜ் தலைவர் கே. ஆம்ஸ்ட்ராங் கொலை வழக்கு (ஜூலை 2024)"
-  },
-  "check": {
-   "en": "Trial status."
   }
  },
  {
@@ -123,83 +35,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 19,
-  "scope": "tn",
-  "title": {
-   "en": "Thoothukudi Sterlite police firing (2018)",
-   "ta": "தூத்துக்குடி ஸ்டெர்லைட் துப்பாக்கிச் சூடு (2018)"
-  },
-  "check": {
-   "en": "Action against officers; status of the plant."
-  }
- },
- {
-  "n": 21,
-  "scope": "tn",
-  "title": {
-   "en": "Kallakurichi school student death (2022)",
-   "ta": "கள்ளக்குறிச்சி பள்ளி மாணவி மரணம் (2022)"
-  },
-  "check": {
-   "en": "Case status."
-  }
- },
- {
-  "n": 22,
-  "scope": "tn",
-  "title": {
-   "en": "Coimbatore car blast (Oct 2022)",
-   "ta": "கோவை கார் குண்டுவெடிப்பு (அக் 2022)"
-  },
-  "check": {
-   "en": "Trial status."
-  }
- },
- {
-  "n": 23,
-  "scope": "tn",
-  "title": {
-   "en": "Ennore ammonia gas leak (Dec 2023)",
-   "ta": "எண்ணூர் அம்மோனியா வாயுக் கசிவு (டிச 2023)"
-  },
-  "check": {
-   "en": "Green tribunal findings; compensation."
-  }
- },
- {
-  "n": 24,
-  "scope": "tn",
-  "title": {
-   "en": "Ennore oil spill after Cyclone Michaung (Dec 2023)",
-   "ta": "மிக்ஜாம் புயலுக்குப் பின் எண்ணூர் எண்ணெய்க் கசிவு (டிச 2023)"
-  },
-  "check": {
-   "en": "Compensation; cleanup."
-  }
- },
- {
-  "n": 25,
-  "scope": "tn",
-  "title": {
-   "en": "Parandur airport land acquisition",
-   "ta": "பரந்தூர் விமான நிலைய நில எடுப்பு"
-  },
-  "check": {
-   "en": "Land acquisition status; the new government's stand."
-  }
- },
- {
-  "n": 26,
-  "scope": "tn",
-  "title": {
-   "en": "Chennai Metro Phase 2",
-   "ta": "சென்னை மெட்ரோ இரண்டாம் கட்டம்"
-  },
-  "check": {
-   "en": "Which stretches opened, which are late."
-  }
- },
- {
   "n": 27,
   "scope": "tn",
   "title": {
@@ -211,50 +46,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 28,
-  "scope": "tn",
-  "title": {
-   "en": "Keeladi excavation report",
-   "ta": "கீழடி அகழாய்வு அறிக்கை"
-  },
-  "check": {
-   "en": "Has the report been published?"
-  }
- },
- {
-  "n": 29,
-  "scope": "tn",
-  "title": {
-   "en": "NEET exemption for Tamil Nadu",
-   "ta": "தமிழ்நாட்டுக்கு நீட் விலக்கு"
-  },
-  "check": {
-   "en": "The new government's next step."
-  }
- },
- {
-  "n": 30,
-  "scope": "tn",
-  "title": {
-   "en": "The Governor and the state's bills",
-   "ta": "ஆளுநரும் மாநில மசோதாக்களும்"
-  },
-  "check": {
-   "en": "Relations under the new government."
-  }
- },
- {
-  "n": 31,
-  "scope": "tn",
-  "title": {
-   "en": "Three-language policy and withheld school funds",
-   "ta": "மும்மொழிக் கொள்கையும் நிறுத்திவைக்கப்பட்ட கல்வி நிதியும்"
-  },
-  "check": {
-   "en": "Have the funds been released?"
-  }
- },
- {
   "n": 32,
   "scope": "tn",
   "title": {
@@ -263,17 +54,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "Census and delimitation timeline."
-  }
- },
- {
-  "n": 33,
-  "scope": "tn",
-  "title": {
-   "en": "Mekedatu dam on the Cauvery",
-   "ta": "காவிரியில் மேகதாது அணை"
-  },
-  "check": {
-   "en": "Any approvals for the project."
   }
  },
  {
@@ -706,28 +486,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 73,
-  "scope": "national",
-  "title": {
-   "en": "Bengaluru stadium stampede (June 2025)",
-   "ta": "பெங்களூரு மைதான நெரிசல் (ஜூன் 2025)"
-  },
-  "check": {
-   "en": "Action after the inquiry."
-  }
- },
- {
-  "n": 74,
-  "scope": "national",
-  "title": {
-   "en": "Maha Kumbh stampede (Jan 2025)",
-   "ta": "மகா கும்பமேளா நெரிசல் (ஜன 2025)"
-  },
-  "check": {
-   "en": "Inquiry commission report."
-  }
- },
- {
   "n": 75,
   "scope": "national",
   "title": {
@@ -736,17 +494,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "Trial; inquiry report."
-  }
- },
- {
-  "n": 76,
-  "scope": "national",
-  "title": {
-   "en": "Wayanad landslide rehabilitation (2024)",
-   "ta": "வயநாடு நிலச்சரிவு மறுவாழ்வு (2024)"
-  },
-  "check": {
-   "en": "Have homes been handed over?"
   }
  },
  {
@@ -849,17 +596,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 86,
-  "scope": "world",
-  "title": {
-   "en": "Chemmani mass grave, Jaffna",
-   "ta": "யாழ்ப்பாணம் செம்மணி மனிதப் புதைகுழி"
-  },
-  "check": {
-   "en": "Findings; accountability."
-  }
- },
- {
   "n": 87,
   "scope": "world",
   "title": {
@@ -868,17 +604,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "UN Human Rights Council action."
-  }
- },
- {
-  "n": 88,
-  "scope": "world",
-  "title": {
-   "en": "Indians trafficked to scam centres in Myanmar and Cambodia",
-   "ta": "மியான்மர், கம்போடியா மோசடி மையங்களுக்குக் கடத்தப்படும் இந்தியர்கள்"
-  },
-  "check": {
-   "en": "How many are still trapped?"
   }
  },
  {
