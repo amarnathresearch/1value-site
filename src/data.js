@@ -264,7 +264,7 @@ updates:[
     sources:[K.tnmStay,K.verdStay,K.nbStay]},
    {n:15,date:"2026-12-02",type:"document",person:"cbi",
     text:{en:"Reports say the CBI has completed its investigation. The final report goes first to the supervisory committee and then to the Supreme Court. A chargesheet is reportedly to be filed on 7 December before the Chief Judicial Magistrate Court in Tiruchirappalli; this comes from sources and is not officially confirmed.",ta:"சிபிஐ விசாரணையை முடித்துள்ளதாகச் செய்திகள் தெரிவிக்கின்றன. இறுதி அறிக்கை முதலில் கண்காணிப்புக் குழுவுக்கும், பின்னர் உச்ச நீதிமன்றத்துக்கும் செல்லும். டிசம்பர் 7 அன்று திருச்சி தலைமை நீதித்துறை நடுவர் நீதிமன்றத்தில் குற்றப்பத்திரிகை தாக்கல் செய்யப்படும் எனத் தகவல்; இது வட்டாரத் தகவல் மட்டுமே, அதிகாரப்பூர்வமாக உறுதிசெய்யப்படவில்லை."},
-    sources:[K.em,K.avenue]}
+    sources:[K.em,K.avenue]},
     {n:16,date:"2026-12-07",type:"document",
       text:{en:"TV9 Tamil reported on the morning of 7 December that the CBI was expected to file its chargesheet in the Tiruchirappalli court either that day or the following day. The report also said the case was not listed in that day's court schedule and described online filing as a possibility. The filing itself was not independently confirmed in the reports checked at the time of this update; the expected date must not be treated as proof that the chargesheet was filed."},
       sources:[S.karurDec7]}
@@ -629,7 +629,7 @@ updates:[
     sources:[SK.tnmDeath,SK.llDeath]},
    {n:8,date:"2026-05-02",type:"court",person:"mhc",
     text:{en:"Justices N. Anand Venkatesh and K.K. Ramakrishnan give the convicts time to file appeals and post the matter for 4 June.",ta:"நீதிபதிகள் என். ஆனந்த் வெங்கடேஷ், கே.கே. ராமகிருஷ்ணன் மேல்முறையீடு செய்ய குற்றவாளிகளுக்கு அவகாசம் அளித்து, வழக்கை ஜூன் 4க்குப் பட்டியலிடுகின்றனர்."},
-    sources:[SK.ntAppeal]}
+    sources:[SK.ntAppeal]},
     {n:9,date:"2026-07-16",type:"court",
       text:{en:"The Madras High Court bench hearing the nine appeals and the death-sentence reference permitted former inspector S. Sridhar to argue his appeal in person on 27 July. The court also sought a Registry report on appointing a senior advocate to assist in the death-sentence proceedings and directed the CBI to complete its arguments between 20 and 24 July. These were procedural directions, not a decision on the appeals or confirmation of the sentences."},
       sources:[S.sathankulamJul16]},
