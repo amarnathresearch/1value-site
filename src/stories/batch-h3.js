@@ -1,0 +1,360 @@
+/* ---------- Batch h3: Coimbatore car blast, Ennore ammonia leak, Ennore oil spill, Parandur airport, Chennai Metro Phase 2 ---------- */
+
+Object.assign(DISTRICTS, {
+  coimbatore:{en:"Coimbatore",ta:"கோயம்புத்தூர்"},
+  kancheepuram:{en:"Kancheepuram",ta:"காஞ்சிபுரம்"}
+});
+
+Object.assign(PEOPLE, {
+  h3_nia:{num:1201,slug:"national-investigation-agency",kind:"agency",name:{en:"National Investigation Agency (NIA)"},detail:{en:"Central agency that investigates terror cases"}},
+  h3_ngt:{num:1202,slug:"ngt-southern-bench",kind:"court",name:{en:"National Green Tribunal, Southern Bench"},detail:{en:"Environmental tribunal sitting in Chennai"}},
+  h3_tnpcb:{num:1203,slug:"tamil-nadu-pollution-control-board",kind:"agency",name:{en:"Tamil Nadu Pollution Control Board (TNPCB)"},detail:{en:"State pollution regulator"}},
+  h3_meyyanathan:{num:1204,slug:"siva-v-meyyanathan",kind:"politician",name:{en:"Siva V. Meyyanathan"},detail:{en:"DMK, Environment Minister until May 2026"}},
+  h3_keerthana:{num:1205,slug:"s-keerthana",kind:"politician",name:{en:"S. Keerthana"},detail:{en:"TVK, Industries Minister"}},
+  h3_cmrl:{num:1206,slug:"chennai-metro-rail-limited",kind:"agency",name:{en:"Chennai Metro Rail Limited (CMRL)"},detail:{en:"Builds and runs the Chennai Metro"}},
+  h3_coromandel:{num:1207,slug:"coromandel-international",kind:"company",name:{en:"Coromandel International Ltd"},detail:{en:"Murugappa Group fertiliser company with a plant at Ennore"}},
+  h3_cpcl:{num:1208,slug:"chennai-petroleum-corporation",kind:"company",name:{en:"Chennai Petroleum Corporation Ltd (CPCL)"},detail:{en:"Public sector refiner with a refinery at Manali, Chennai"}}
+});
+
+/* ---------- Story TN-2026-018: Coimbatore car blast (October 2022) ---------- */
+var H3_1 = {
+  prRec:{n:"ThePrint (ANI)",u:"https://theprint.in/india/tamil-nadu-govt-recommends-nia-probe-in-coimbatore-car-blast/1182972"},
+  prNia:{n:"ThePrint",u:"https://theprint.in/india/centre-tasks-nia-with-coimbatore-blast-probe-bjp-targets-dmk-regime/1184515/"},
+  tnmPolice:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/coimbatore-blast-tamil-nadu-police-accuse-bjp-s-annamalai-diverting-probe-169393"},
+  tnmCs:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/coimbatore-car-bomb-blast-nia-files-chargesheet-against-six-accused-176162"},
+  dh14:{n:"Deccan Herald",u:"https://deccanherald.com/india/nia-chargesheets-another-accused-in-2022-isis-inspired-coimbatore-car-bomb-blast-case-2997072"},
+  prArr:{n:"ThePrint (PTI)",u:"https://theprint.in/india/nia-arrests-3-more-accused-in-coimbatore-car-bomb-blast-case/2322153/"},
+  org4:{n:"Organiser",u:"https://organiser.org/2025/04/19/288250/bharat/tamil-nadu-nia-names-five-more-in-2022-coimbatore-isis-car-bomb-case/"},
+  llHc:{n:"LiveLaw",u:"https://www.livelaw.in/high-court/madras-high-court/madras-high-court-special-court-uapa-cases-central-state-government-response-547644"},
+  dtHc:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/set-up-special-nia-courts-in-tamil-nadu-madras-hc-tells-centre"},
+  lrHc:{n:"Legal Republic",u:"https://www.legalrepublic.in/high-courts/madras-hc/madras-hc-dismisses-bail-appeal-coimbatore-temple-blast-uapa-accused-exclusive-nia-courts-tamil-nadu/"}
+};
+STORIES.push({
+  id:"coimbatore-car-blast", added:"2026-12-07", uid:"TN-2026-018", slug:"coimbatore-car-blast-2022-nia-case", scope:"tn", district:"coimbatore", status:"court", court:"district",
+  nextStepText:{en:"The trial continues before the Special NIA Court at Poonamallee. The Madras High Court is following up on its call for exclusive courts for NIA and UAPA cases in Tamil Nadu."},
+  title:{en:"Coimbatore car blast: four years on, the NIA trial is still running"},
+  summary:{en:"Early on 23 October 2022, a car carrying gas cylinders exploded in front of the Kottai Sangameswarar temple at Ukkadam, Coimbatore, killing the driver, Jamesha Mubeen. Police found chemicals used to make explosives at his house, and the case was handed to the NIA within days. The NIA says Mubeen was inspired by the Islamic State and that others helped him with the car, explosives and money. By April 2025 it had charge-sheeted 17 accused. The trial before the Special Court at Poonamallee began in 2023 and is still going on; no accused has been convicted."},
+  notice:{en:"All living persons named here are accused, not convicted."},
+  updates:[
+   {n:1,date:"2022-10-23",type:"event",
+    text:{en:"At about 4 am, a Maruti 800 car carrying an LPG cylinder explodes near a temple at Ukkadam, Coimbatore. The driver, Jamesha Mubeen, 25, dies. The DGP says police found about 75 kg of potassium nitrate, charcoal, aluminium powder and sulphur at his house."},
+    sources:[H3_1.prRec]},
+   {n:2,date:"2022-10-25",type:"event",
+    text:{en:"Police announce the arrest of five associates of Mubeen, held on the night of 24 October, and add charges under the Unlawful Activities (Prevention) Act (UAPA)."},
+    sources:[H3_1.prRec]},
+   {n:3,date:"2022-10-26",type:"document",person:"stalin",
+    text:{en:"Chief Minister M.K. Stalin recommends that the Union government hand the case to the NIA, citing links across states and international angles, and asks for continued security in Coimbatore."},
+    sources:[H3_1.prRec]},
+   {n:4,date:"2022-10-27",type:"event",person:"h3_nia",
+    text:{en:"The Union government gives the case to the NIA. A sixth man, Afsar Khan, is arrested."},
+    sources:[H3_1.prNia]},
+   {n:5,date:"2022-10-27",type:"reaction",person:"h2_annamalai",role:{en:"Tamil Nadu BJP president"},
+    text:{en:"Says central intelligence sent the state a threat alert on 18 October and asks why the state was caught unprepared."},
+    sources:[H3_1.prNia]},
+   {n:6,date:"2022-10-27",type:"reaction",person:"senthil",role:{en:"Electricity Minister, DMK"},
+    text:{en:"Accuses the BJP of blowing up the incident for political gain and says the NIA should question Annamalai."},
+    sources:[H3_1.prNia]},
+   {n:7,date:"2022-10-29",type:"reaction",mentions:["h2_annamalai"],role:{en:"Tamil Nadu Police"},
+    text:{en:"In a press release, the police say the 18 October alert was a general circular that did not mention Coimbatore, and accuse Annamalai of trying to divert the probe. Annamalai says he will reply point by point."},
+    sources:[H3_1.tnmPolice]},
+   {n:8,date:"2023-04-20",type:"document",person:"h3_nia",
+    text:{en:"The NIA files its first charge sheet against six accused, including Mohammed Thalha, who it says arranged the car, and two cousins of Mubeen who it says prepared the chemicals. Charges are under the IPC, the Explosive Substances Act and the UAPA. Charges against Mubeen were dropped because he died."},
+    sources:[H3_1.tnmCs,H3_1.org4]},
+   {n:9,date:"2024-04-26",type:"document",person:"h3_nia",
+    text:{en:"The NIA files a further charge sheet naming Thaha Naseer, the 14th accused charge-sheeted in the case."},
+    sources:[H3_1.dh14]},
+   {n:10,date:"2024-10-21",type:"event",person:"h3_nia",
+    text:{en:"The NIA arrests three more people, including a former teacher at Kovai Arabic College, and alleges they helped fund the attack. It says 18 people have now been arrested."},
+    sources:[H3_1.prArr]},
+   {n:11,date:"2025-04-17",type:"document",person:"h3_nia",
+    text:{en:"The NIA files its fourth supplementary charge sheet against five more accused on terror-funding charges, taking the total charge-sheeted to 17. It alleges that money from a fake Covid vaccine certificate scheme was used to buy explosives."},
+    sources:[H3_1.org4]},
+   {n:12,date:"2026-08-27",type:"court",person:"mhc",
+    text:{en:"Justices Anita Sumanth and Sunder Mohan dismiss the bail appeal of Mohamed Thalha, in custody since October 2022. Noting that the trial has run since 2023, they ask the Union and state governments to report on setting up two courts that hear only NIA and UAPA cases."},
+    result:{en:"Bail refused. Union Home Ministry and state Home Department added as parties; compliance listed for 24 September 2026."},
+    sources:[H3_1.llHc,H3_1.dtHc,H3_1.lrHc]}
+  ],
+  questions:[
+   {status:"open",q:{en:"When will the trial at Poonamallee end?"}},
+   {status:"open",q:{en:"Will Tamil Nadu get exclusive courts for NIA and UAPA cases, as the High Court asked?"}},
+   {status:"open",q:{en:"Has the NIA finished its investigation, or are more charge sheets coming?"}}
+  ],
+  promises:[], documents:[], related:[]
+});
+
+/* ---------- Story TN-2026-019: Ennore ammonia gas leak (December 2023) ---------- */
+var H3_2 = {
+  dhLeak:{n:"Deccan Herald",u:"https://www.deccanherald.com/amp/story/india%2Ftamil-nadu%2Fwatch-ammonia-gas-leak-detected-in-sub-sea-pipe-in-tamil-nadu-2826106"},
+  tnmShut:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/chennai-ammonia-gas-leak-tn-govt-shuts-coromandel-international-ltd-temporarily"},
+  dtPol:{n:"DT Next",u:"https://www.dtnext.in/amp/story/news/tamilnadu/politicos-call-for-safety-audit-of-all-industries-in-ennore-757170"},
+  dtFish:{n:"DT Next",u:"https://www.dtnext.in/news/city/fisher-associations-urge-cm-stalin-to-shut-coromandel-plant-762214"},
+  sfComp:{n:"The South First",u:"https://thesouthfirst.com/tamilnadu/chennai-ammonia-leak-firm-asked-to-pay-₹5-92-crore-technical-committee-report-also-suggests-legal-action/"},
+  dhAgree:{n:"Deccan Herald",u:"https://www.deccanherald.com/amp/story/india%2Ftamil-nadu%2Fammonia-gas-leak-fertiliser-company-agrees-to-pay-rs-592-cr-compensation-says-tamil-nadu-minister-2903964"},
+  tnmReserve:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/ammonia-leak-coromandel-seeks-fresh-technical-inspection-ngt-reserves-verdict"},
+  tnmReopen:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/ennore-gas-leak-ngt-gives-nod-to-reopen-coromandel-international-places-conditions"},
+  tnmPaid:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/after-the-coromandel-ammonia-leak-villagers-in-chennais-ennore-paid-to-quell-resistance"},
+  tnmDeny:{n:"The News Minute",u:"https://thenewsminute.com/amp/story/tamil-nadu/coromandel-international-says-they-did-not-give-payouts-to-ennore-residents"},
+  tnmTwo:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/two-more-chennai-villages-that-protested-ammonia-leak-get-cash-payouts-but-not-everyone-accepts"},
+  dtPil:{n:"DT Next",u:"https://www.dtnext.in/news/chennai/shut-coromandels-ennore-ammonia-plant-seeks-plea-mhc-asks-centre-state-to-respond"}
+};
+STORIES.push({
+  id:"ennore-ammonia-leak", added:"2026-12-07", uid:"TN-2026-019", slug:"ennore-ammonia-gas-leak-coromandel", scope:"tn", district:"chennai", status:"court", court:"mhc",
+  nextStepText:{en:"A public interest case seeking permanent closure of the ammonia plant is pending in the Madras High Court, which has asked the Union and state governments to respond. Next date not yet reported."},
+  title:{en:"Ennore ammonia leak: plant reopened, residents still want it shut"},
+  summary:{en:"Near midnight on 26 December 2023, ammonia leaked from an undersea pipeline of Coromandel International's fertiliser plant at Ennore, Chennai, and dozens of people in nearby fishing villages were taken to hospital. The state shut the plant the next day. A technical committee found the company had broken its consent conditions, and it was told to pay ₹5.92 crore as environmental compensation. In May 2024 the National Green Tribunal allowed the plant to reopen with safety conditions, and it partly resumed work in August 2024. Residents' demand for permanent closure is now before the Madras High Court."},
+  updates:[
+   {n:1,date:"2023-12-26",type:"event",person:"h3_coromandel",
+    text:{en:"Around 11:30 pm, pressure drops in the company's undersea ammonia pipeline and gas spreads into Periyakuppam, Chinnakuppam and nearby hamlets. Residents report breathing trouble, eye irritation and fainting. At least 42 people are admitted to hospital; some reports put the number near 60."},
+    sources:[H3_2.dhLeak,H3_2.tnmShut,H3_2.tnmReopen]},
+   {n:2,date:"2023-12-27",type:"document",person:"h3_meyyanathan",mentions:["h3_tnpcb","h3_ngt"],
+    text:{en:"The state orders the plant shut until further notice. The TNPCB records ammonia in seawater at 49 mg per litre, against a limit of 5, and in the air at 2,090 µg per cubic metre, against a limit of 400. The NGT's Southern Bench takes up the leak on its own. Residents begin protests demanding permanent closure."},
+    sources:[H3_2.tnmShut,H3_2.dhLeak]},
+   {n:3,date:"2023-12-27",type:"reaction",person:"eps",mentions:["h2_annamalai"],role:{en:"Leader of the Opposition, AIADMK"},
+    text:{en:"Says the DMK government ignored his warnings and urges inspections of North Chennai industries. BJP state president K. Annamalai asks whether safety rules were followed in all Ennore factories, and PMK's Anbumani Ramadoss and the CPI(M) seek a wider pollution survey and relief for the affected."},
+    sources:[H3_2.dtPol]},
+   {n:4,date:"2024-01-19",type:"reaction",role:{en:"Fishermen's associations"},
+    text:{en:"More than 10 fishermen's associations petition the Chief Minister's Cell and the Chennai Collector to close the plant for good, warning that a cyclone could damage its 12,500-tonne ammonia storage tank near the shore."},
+    sources:[H3_2.dtFish]},
+   {n:5,date:"2024-02-05",type:"document",mentions:["h3_tnpcb","h3_coromandel"],
+    text:{en:"The state accepts its technical committee's report. The company is told to pay ₹5.92 crore for environmental damage, legal action is recommended for breaking its consent conditions, and it must install ammonia sensors, sirens and automatic shut-off systems and undergo a safety audit. Minister Siva V. Meyyanathan later tells the Assembly the company has agreed to pay."},
+    sources:[H3_2.sfComp,H3_2.dhAgree]},
+   {n:6,date:"2024-03-05",type:"court",person:"h3_ngt",mentions:["h3_coromandel"],
+    text:{en:"The company asks for a fresh technical inspection and permission to reopen, and disputes the estimate that about 68 tonnes leaked in 15 minutes. The bench says the TNPCB, not the tribunal, decides on reopening, and reserves orders."},
+    sources:[H3_2.tnmReserve]},
+   {n:7,date:"2024-05-21",type:"court",person:"h3_ngt",mentions:["h3_coromandel","h3_tnpcb"],
+    text:{en:"Justice Pushpa Sathyanarayana and expert member Satyagopal Korlapati allow the plant to reopen, subject to the technical committee's safety measures and clearances from industrial safety, shipping and maritime authorities before the pipeline is used again. The ₹5.92 crore is to be spent on environmental repair in Ennore."},
+    result:{en:"Conditional permission to reopen."},
+    sources:[H3_2.tnmReopen]},
+   {n:8,date:"2024-08-16",type:"event",person:"h3_coromandel",
+    text:{en:"The company partly resumes operations, restarting its acid plants that do not store ammonia, and says it has met the NGT's directions."},
+    sources:[H3_2.tnmDeny,H3_2.tnmPaid]},
+   {n:9,date:"2024-08-24",type:"reaction",person:"h3_coromandel",
+    text:{en:"After The News Minute reports that residents of four villages say they were each given cash to drop their protests, the company calls the claims baseless and untrue and denies making any payouts."},
+    sources:[H3_2.tnmPaid,H3_2.tnmDeny]},
+   {n:10,date:"2024-09-13",type:"event",
+    text:{en:"Village committees in Ernavur Kuppam and VOC Nagar reportedly hand out cash to families who had protested. Many families in VOC Nagar refuse it. A citizens' group asks the state to order an inquiry."},
+    sources:[H3_2.tnmTwo]},
+   {n:11,date:"2026-01-20",type:"court",person:"mhc",
+    text:{en:"Hearing a public interest case by former Tiruvottiyur MLA K. Kuppan seeking the sealing of the ammonia plant, Chief Justice M.M. Shrivastava and Justice G. Arul Murugan direct the Union and state governments to file replies, as reported on this date."},
+    sources:[H3_2.dtPil]}
+  ],
+  questions:[
+   {status:"open",q:{en:"Has the ₹5.92 crore been paid and spent on repairing Ennore's environment?"}},
+   {status:"open",q:{en:"Was legal action ever taken against the company for breaking its consent conditions?"}},
+   {status:"open",q:{en:"Will the High Court order the ammonia plant closed?"}}
+  ],
+  promises:[], documents:[], related:["ennore-oil-spill"]
+});
+
+/* ---------- Story TN-2026-020: Ennore oil spill after Cyclone Michaung (December 2023) ---------- */
+var H3_3 = {
+  tnmRelief:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/ennore-oil-spill-tn-govt-announces-rs-12500-relief-to-affected-fisherfolk-families"},
+  ntBlame:{n:"News Today",u:"https://newstodaynet.com/2023/12/15/tn-govt-blames-cpcl-for-ennore-oil-spillage/"},
+  dhDone:{n:"Deccan Herald",u:"https://www.deccanherald.com/amp/story/india%2Ftamil-nadu%2Femergency-oil-spill-recovery-work-in-ennore-completed-tamil-nadu-govt-2820079"},
+  icsf:{n:"ICSF (from The Hindu)",u:"https://icsf.net/newss/tamil-nadu-cpcl-to-pay-%E2%82%B97-5-crore-compensation-for-oil-spill-in-ennore/"},
+  sf868:{n:"The South First",u:"https://thesouthfirst.com/tamilnadu/tn-cm-stalin-announces-₹8-68-crore-in-cash-aid-to-9001-families-hit-by-oil-spill/"},
+  dtEps:{n:"DT Next",u:"https://www.dtnext.in/news/city/ennore-oil-spill-eps-demands-to-increase-the-compensation-to-fishermen-756659"},
+  nlLeft:{n:"Newslaundry",u:"https://www.newslaundry.com/2024/01/08/chennai-oil-spill-despite-promises-no-compensation-for-thousands-of-families-allege-residents"},
+  dtWrd:{n:"DT Next",u:"https://www.dtnext.in/news/city/cpcl-leaks-oil-deliberately-alleges-wrd-772580"},
+  dt73:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/ennore-oil-spill-tnpcb-seeks-rs-73-crore-compensation-from-cpcl-808631"},
+  dt15:{n:"DT Next",u:"https://www.dtnext.in/news/chennai/ennore-creek-oil-spill-pay-rs-74-crore-in-15-days-or-face-strict-action-tnpcb-warns-chennai-petroleum-corp-824869"},
+  dtStay:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/ennore-oil-spill-temporary-relief-to-cpcl-as-ngt-issues-stay-against-notice-seeking-rs-73-crore-compensation-826852"},
+  dtIit:{n:"DT Next",u:"https://www.dtnext.in/news/chennai/ennore-oil-spill-assessment-by-one-dept-debunked-by-another-of-same-institute-828325"},
+  snMangrove:{n:"Social News XYZ (IANS)",u:"https://www.socialnews.xyz/2025/11/16/tn-govt-launches-major-mangrove-push-to-restore-ennore-creek/"}
+};
+STORIES.push({
+  id:"ennore-oil-spill", added:"2026-12-07", uid:"TN-2026-020", slug:"ennore-oil-spill-cyclone-michaung-cpcl", scope:"tn", district:"chennai", status:"ongoing",
+  nextStepText:{en:"CPCL's appeal against the ₹73 crore compensation demand is pending before the National Green Tribunal's Southern Bench. No final order has been reported."},
+  title:{en:"Ennore oil spill: who pays for the damage after Cyclone Michaung?"},
+  summary:{en:"When Cyclone Michaung flooded Chennai on 4 December 2023, oil from Chennai Petroleum Corporation's Manali refinery mixed with floodwater and spread through Ennore Creek and the sea. Fishing stopped and thousands of homes were coated in oil. The state paid cash relief, partly funded by CPCL, and declared emergency cleanup over by 20 December. In 2025 the TNPCB demanded about ₹73 crore from CPCL in compensation, but the National Green Tribunal stayed the demand. Experts from the same institute disagree on how much oil spilled."},
+  updates:[
+   {n:1,date:"2023-12-04",type:"event",person:"h3_cpcl",
+    text:{en:"As Cyclone Michaung floods Chennai, oil from the CPCL refinery at Manali enters floodwater and flows through the Buckingham Canal into Ennore Creek and the sea, spreading over about 20 sq km. Fishing comes to a halt."},
+    sources:[H3_3.tnmRelief,H3_3.dhDone]},
+   {n:2,date:"2023-12-15",type:"court",person:"h3_ngt",mentions:["h3_cpcl","h3_tnpcb"],
+    text:{en:"In the tribunal's own case on the spill, the state holds CPCL responsible and calls it a man-made disaster. A TNPCB interim report says the oil came out through CPCL's south gate after water from Poondi and Puzhal lakes flooded its premises."},
+    sources:[H3_3.ntBlame]},
+   {n:3,date:"2023-12-20",type:"event",
+    text:{en:"The state says emergency recovery is complete after work by about 900 people from 12 December. It reports 105.82 kl of oily water and 393.5 tonnes of oily sludge removed. The next phase is cleaning the mangroves. The NGT had criticised the slow pace."},
+    sources:[H3_3.dhDone]},
+   {n:4,date:"2023-12-23",type:"document",person:"stalin",mentions:["h3_cpcl"],
+    text:{en:"Chief Minister M.K. Stalin orders ₹8.68 crore in relief for about 9,000 families: ₹12,500 per affected fishing family, ₹10,000 per damaged boat and ₹7,500 per affected house. CPCL is to bear about ₹7.53 crore of this."},
+    sources:[H3_3.tnmRelief,H3_3.icsf,H3_3.sf868]},
+   {n:5,date:"2023-12-25",type:"reaction",person:"eps",role:{en:"Leader of the Opposition, AIADMK"},
+    text:{en:"Calls the relief too low, asks for higher compensation for boats and nets, and seeks withdrawal of cases against fishermen arrested during protests."},
+    sources:[H3_3.dtEps]},
+   {n:6,date:"2024-01-08",type:"reaction",role:{en:"Ennore residents"},
+    text:{en:"Residents allege that thousands of affected families were left out of the compensation list."},
+    sources:[H3_3.nlLeft]},
+   {n:7,date:"2024-03-08",type:"document",person:"h3_ngt",mentions:["h3_cpcl"],
+    text:{en:"The state Water Resources Department tells the NGT that CPCL leaks oil through its pipelines during monsoons, and disputes CPCL's claim that reservoir releases flooded its refinery. These are the department's allegations, not findings."},
+    sources:[H3_3.dtWrd]},
+   {n:8,date:"2024-10-24",type:"court",person:"h3_ngt",mentions:["h3_tnpcb","h3_cpcl"],
+    text:{en:"The TNPCB tells the tribunal that CPCL should pay about ₹73 crore: ₹35.43 crore for social and economic damage and ₹38.24 crore for environmental damage. The figure is based on an IIT-Madras estimate that at least 517 tonnes of oil spilled."},
+    sources:[H3_3.dt73]},
+   {n:9,date:"2025-03-03",type:"document",person:"h3_tnpcb",mentions:["h3_cpcl"],
+    text:{en:"The TNPCB tells CPCL to pay ₹73.68 crore within 15 days or face action under the Environment (Protection) Act, which could include closure or power cuts."},
+    sources:[H3_3.dt15]},
+   {n:10,date:"2025-03-19",type:"court",person:"h3_ngt",mentions:["h3_cpcl"],
+    text:{en:"On CPCL's appeal, the tribunal stays the TNPCB notice. To keep the appeal alive, CPCL must deposit half of the ₹38.24 crore environmental damage amount, about ₹19 crore, or give a bank guarantee within four weeks."},
+    result:{en:"Interim stay. Hearing posted to 4 June 2025."},
+    sources:[H3_3.dtStay]},
+   {n:11,date:"2025-03-30",type:"factcheck",
+    text:{en:"A report by IIT-Madras's ocean engineering department, submitted to CPCL, puts the spill at 14.48 tonnes and calls the civil engineering department's 517-tonne estimate an overestimate."},
+    sources:[H3_3.dtIit]},
+   {n:12,date:"2025-11-16",type:"event",
+    text:{en:"The Forest Department starts a mangrove restoration project on 15 hectares in Ennore Creek, planting 20,000 saplings in an area hit by industrial pollution and an oil spill."},
+    sources:[H3_3.snMangrove]}
+  ],
+  questions:[
+   {status:"open",q:{en:"Will CPCL have to pay the ₹73 crore, and when will the NGT decide?"}},
+   {status:"open",q:{en:"How much oil really spilled: 14 tonnes or more than 500?"}},
+   {status:"open",q:{en:"Did all affected families get relief?"}}
+  ],
+  promises:[], documents:[], related:["ennore-ammonia-leak"]
+});
+
+/* ---------- Story TN-2026-021: Parandur airport land acquisition ---------- */
+var H3_4 = {
+  week22:{n:"The Week",u:"https://www.theweek.in/news/india/2022/08/02/chennai-to-get-second-airport-at-approx-rs-20000-crore.html"},
+  tnm22:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/chennai-s-second-airport-come-parandur-166396"},
+  dhVisit:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/vijay-meets-villagers-protesting-against-chennais-second-airport-at-parandur-takes-aim-at-dmk-3363658"},
+  dhAcq:{n:"Deccan Herald",u:"https://www.deccanherald.com/amp/story/india%2Ftamil-nadu%2Fland-acquisition-for-new-chennai-airport-accelerates-despite-protests-3790389"},
+  dhSpecial:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/govt-declares-parandur-greenfield-airport-as-special-project-activists-cry-foul-3923366"},
+  etvJan:{n:"ETV Bharat",u:"https://www.etvbharat.com/en/state/parandur-airport-central-govt-grants-temporary-environmental-approval-enn26010604801"},
+  sfScrap:{n:"The South First",u:"https://thesouthfirst.com/tamilnadu/vijay-announces-cancellation-of-parandur-airport-project-in-assembly-several-alternative-locations-identified/"},
+  prScrap:{n:"ThePrint",u:"https://theprint.in/politics/vijay-govt-scraps-predecessor-dmks-parandur-airport-project-to-safeguard-villages-livelihoods/3023237/"},
+  tnmJoy:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/victory-of-our-protests-parandur-protesters-celebrate-as-cm-vijay-scraps-airport"},
+  dtStalin:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/parandur-airport-stalin-slams-cm-vijay-says-tns-interests-cant-be-mortgaged-for-petty-political-considerations"},
+  olAnna:{n:"Outlook",u:"https://www.outlookindia.com/national/other-states-would-be-advancing-leaving-us-behind-annamalai-on-pandur-airport-cancellation"},
+  oiLand:{n:"Oneindia",u:"https://www.oneindia.com/chennai/what-happens-to-the-land-acquired-for-parandur-airport-after-project-is-dropped-minister-keerthana-8186267.html"},
+  sfSipcot:{n:"The South First",u:"https://thesouthfirst.com/tamilnadu/days-after-airport-project-cancellation-tn-government-notifies-land-acquisition-near-parandur-for-industrial-park/"},
+  dh75:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/75-days-after-scrapping-parandur-chennai-s-second-airport-project-remains-grounded-4212056"},
+  dtHc:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/how-can-parandur-airport-project-be-dropped-midway-after-land-acquisition-asks-madras-hc"},
+  llHc:{n:"LiveLaw",u:"https://www.livelaw.in/high-court/madras-high-court/madras-high-court-paradur-airport-discontinue-project-unconstitutional-plea-559257"}
+};
+STORIES.push({
+  id:"parandur-airport", added:"2026-12-07", uid:"TN-2026-021", slug:"parandur-airport-land-acquisition", scope:"tn", district:"kancheepuram", status:"court", court:"mhc",
+  nextStepText:{en:"The Madras High Court has issued notice to the state, TIDCO, the Civil Aviation Ministry and the Airports Authority of India on a plea against scrapping the airport. Next date not yet reported."},
+  title:{en:"Parandur airport: land bought, project scrapped, case in court"},
+  summary:{en:"In August 2022 the DMK government chose Parandur in Kancheepuram district for Chennai's second airport, needing about 5,746 acres from 20 villages. Villagers, led by Ekanapuram, protested for about four years over the loss of farmland, wetlands and homes. By May 2026 about 1,700 acres had been acquired. On 24 August 2026, Chief Minister Vijay of the TVK told the Assembly the project would be dropped and another site found. The DMK and BJP criticised the decision, and a public interest case challenging it is now before the Madras High Court."},
+  updates:[
+   {n:1,date:"2022-08-02",type:"document",person:"stalin",
+    text:{en:"Chief Minister M.K. Stalin announces that Chennai's second airport, with two runways and costing about ₹20,000 crore, will be built at Parandur, one of two sites suggested by the Airports Authority of India. Ekanapuram and nearby villages begin protests that month."},
+    sources:[H3_4.week22,H3_4.tnm22,H3_4.dhAcq]},
+   {n:2,date:"2025-01-20",type:"event",person:"vijay",role:{en:"TVK president"},
+    text:{en:"Vijay, then TVK president, meets the protesting villagers at Parandur after police refuse permission for the protest venue, and criticises the DMK government over the project."},
+    sources:[H3_4.dhVisit,H3_4.tnmJoy]},
+   {n:3,date:"2026-01-06",type:"court",person:"mhc",
+    text:{en:"A bench led by Chief Justice M.M. Shrivastava hears a challenge to the project. The petitioner says the Centre's environmental approval is only provisional and that the state has not inspected the site or held public consultations. Seven Union ministries are added as parties. By then the state had acquired a large share of the private land, offering several times the guideline value, and had declared the airport a special project under a 2023 land consolidation law."},
+    sources:[H3_4.etvJan,H3_4.dhAcq,H3_4.dhSpecial]},
+   {n:4,date:"2026-08-24",type:"document",person:"vijay",
+    text:{en:"Chief Minister Vijay tells the Assembly that the steps taken for the Parandur airport will be abandoned, citing displacement of farmers, loss of farmland and harm to lakes and ponds. He says other sites are being studied and Chennai's Meenambakkam airport will be expanded with the Airports Authority of India."},
+    sources:[H3_4.sfScrap,H3_4.prScrap]},
+   {n:5,date:"2026-08-24",type:"reaction",role:{en:"Parandur protest committee"},
+    text:{en:"Villagers celebrate. Protest committee president G. Subramanian thanks the Chief Minister for saving them from the project."},
+    sources:[H3_4.tnmJoy]},
+   {n:6,date:"2026-08-24",type:"reaction",person:"stalin",role:{en:"DMK president"},
+    text:{en:"Says the decision will set Tamil Nadu back by years and hurt jobs for young people, notes that land acquisition was nearly complete, and objects to the announcement being made without debate."},
+    sources:[H3_4.dtStalin]},
+   {n:7,date:"2026-08-24",type:"reaction",person:"h2_annamalai",role:{en:"BJP"},
+    text:{en:"Urges the state to pick a new site at once, warning that a new airport could take ten years and that other states would move ahead."},
+    sources:[H3_4.olAnna]},
+   {n:8,date:"2026-08-25",type:"reaction",person:"h3_keerthana",role:{en:"Industries Minister, TVK"},
+    text:{en:"Tells the Assembly that land already acquired, about 1,700 acres, could be given to industries that do not harm local livelihoods, while the search for another airport site goes on."},
+    sources:[H3_4.oiLand]},
+   {n:9,date:"2026-09-01",type:"document",
+    text:{en:"A gazette notification starts acquisition of 8.38 hectares at Maduramangalam near Parandur for a SIPCOT industrial park, drawing criticism that the state has opposed an airport on farmland but backs industry in the same area."},
+    sources:[H3_4.sfSipcot]},
+   {n:10,date:"2026-11-20",type:"court",person:"mhc",mentions:["ag"],
+    text:{en:"Chief Justice S.A. Dharmadhikari and Justice G. Arul Murugan hear a public interest case by G. Gouthaman, who says dropping the project was arbitrary and asks that acquired land not be reallotted. The bench remarks orally that an airport cannot depend on the whims of a government. Petitioners say more than ₹680 crore has been spent. Meanwhile, Deccan Herald reports that the Airports Authority has not yet replied to the state's request to study Cheyyur and Gummidipoondi."},
+    sides:[{side:{en:"Petitioner"},text:{en:"No technical or economic study was disclosed before the decision."}},{person:"ag",side:{en:"For the state"},text:{en:"Most acquired land is water bodies or farmland, making environmental clearance hard, and a government can correct a wrong decision."}}],
+    result:{en:"Notice issued to the state, TIDCO, the Civil Aviation Ministry and the Airports Authority of India."},
+    sources:[H3_4.dtHc,H3_4.llHc,H3_4.dh75]}
+  ],
+  questions:[
+   {status:"open",q:{en:"Where will Chennai's second airport be built?"}},
+   {status:"open",q:{en:"What will happen to the 1,700 acres already acquired, and to owners who were paid?"}},
+   {status:"open",q:{en:"Will the High Court uphold the decision to drop the project?"}}
+  ],
+  promises:[
+   {by:"vijay",announced:"2026-08-24",status:"pending",what:{en:"Find an alternative site for Chennai's second airport after studying its feasibility."},note:{en:"As of November 2026, the Airports Authority had not replied to the state's request to study Cheyyur and Gummidipoondi."}}
+  ],
+  documents:[], related:[]
+});
+
+/* ---------- Story TN-2026-022: Chennai Metro Phase 2 ---------- */
+var H3_5 = {
+  tnmLetter:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/stalin-writes-to-modi-criticising-delay-in-approvals-of-chennai-metro-rail-project"},
+  prFunds:{n:"ThePrint",u:"https://theprint.in/india/dmk-trains-guns-at-centre-over-promised-funds-for-chennai-metro-stalin-seeks-modis-intervention/2286927"},
+  dtAnna:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/chennai-metro-rail-phase-ii-annamalai-writes-to-pm-modi-seeks-funds-under-5050-ratio-805769"},
+  tnmCab:{n:"The News Minute",u:"https://thenewsminute.com/amp/story/tamil-nadu/union-cabinet-greenlights-rs-63000-crore-chennai-metro-rail-phase-ii-project"},
+  bsCab:{n:"Business Standard",u:"https://business-standard.com/india-news/cabinet-okays-rs-63-000-crore-chennai-metro-rail-phase-ii-project-124100301282_1.html"},
+  dtSep25:{n:"DT Next",u:"https://www.dtnext.in/news/chennai/chennai-metro-phase-ii-works-in-final-stages-new-routes-to-open-soon-847441"},
+  oiDec:{n:"Oneindia",u:"https://www.oneindia.com/chennai/chennai-metro-why-poonamallee-porur-stretch-is-not-opening-in-december-7939205.html"},
+  swFeb:{n:"Swarajya",u:"https://swarajyamag.com/news-brief/40-km-of-elevated-corridors-in-chennai-metro-phase-2-targeted-for-completion-by-march-2027-report"},
+  prCmrs:{n:"ThePrint (PTI)",u:"https://theprint.in/india/cmrl-gets-safety-nod-for-phase-ii-stretch-poonamallee-porur-line-set-for-launch/2866514"},
+  swJul:{n:"Swarajya",u:"https://swarajyamag.com/news-brief/six-stations-on-chennai-metros-poonamallee-vadapalani-corridor-remain-incomplete-despite-safety-clearance"},
+  uaProg:{n:"Urban Acres",u:"https://urbanacres.in/chennai-metro-phase-ii-progress-is-54-62-built-how-much-is-actually-passenger-ready/"},
+  vrKoy:{n:"Verified.RealEstate",u:"https://community.verified.realestate/article/koyambedu-chennai-trade-centre-metro-trial-run-targeted-for-november-2026/"},
+  dtOpen:{n:"DT Next",u:"https://www.dtnext.in/news/chennai/commercial-metro-operations-from-poonamallee-to-vadapalani-will-commence-from-4-pm-on-sunday"},
+  uaOpen:{n:"Urban Acres",u:"https://urbanacres.in/chennai-metro-phase-ii-opens-as-porur-poonamallee-services-begin/"},
+  swOct:{n:"Swarajya (from The Hindu)",u:"https://swarajyamag.com/news-brief/chennai-metro-misses-another-deadline-as-six-arcot-road-stations-slip-to-march-2027"},
+  dtCont:{n:"DT Next",u:"https://www.dtnext.in/news/chennai/porur-vadapalani-metro-services-to-continue-cmrl"}
+};
+STORIES.push({
+  id:"chennai-metro-phase-2", added:"2026-12-07", uid:"TN-2026-022", slug:"chennai-metro-phase-2-progress-delays", scope:"tn", district:"chennai", status:"ongoing",
+  nextStepText:{en:"Six unfinished stations on the Poonamallee–Vadapalani line are now expected by March 2027. The Koyambedu–Chennai Trade Centre stretch is in trials. The whole project is due by the end of 2028."},
+  title:{en:"Chennai Metro Phase 2: one stretch open, the rest running late"},
+  summary:{en:"Phase 2 of the Chennai Metro adds 118.9 km and 128 stations on three corridors at a cost of ₹63,246 crore. The Union Cabinet approved it only in October 2024, after the DMK government complained for years about delays in central funding. The first stretch, Poonamallee to Vadapalani on Arcot Road, opened on 11 October 2026, many months after its first target, and six of its stations are still unfinished. Other stretches have also missed early targets, and CMRL's deadline for the whole project is the end of 2028."},
+  updates:[
+   {n:1,date:"2024-02-10",type:"reaction",person:"stalin",role:{en:"Chief Minister, DMK"},
+    text:{en:"Writes to Prime Minister Modi that Union approval for Phase 2, planned as a 50:50 project like Phase 1, has been pending for over two years, and asks him to step in."},
+    sources:[H3_5.tnmLetter]},
+   {n:2,date:"2024-09-27",type:"event",person:"stalin",mentions:["modi"],
+    text:{en:"Meets Modi in Delhi and seeks central funds. He says the completion deadline has moved from December 2027 to December 2028 because of the state's money constraints; the DMK says the state has spent about ₹17,000 crore so far."},
+    sources:[H3_5.prFunds]},
+   {n:3,date:"2024-09-30",type:"reaction",person:"h2_annamalai",role:{en:"Tamil Nadu BJP president"},
+    text:{en:"Writes to Modi asking the Centre to take a 50% equity share in Phase 2."},
+    sources:[H3_5.dtAnna]},
+   {n:4,date:"2024-10-03",type:"document",person:"modi",
+    text:{en:"The Union Cabinet approves Phase 2: 118.9 km and 128 stations on three corridors, Madhavaram–SIPCOT, Light House–Poonamallee Bypass and Madhavaram–Sholinganallur. Of the ₹63,246 crore cost, the Centre gives ₹7,425 crore, the state ₹22,228 crore, and loans cover the rest."},
+    sources:[H3_5.tnmCab,H3_5.bsCab]},
+   {n:5,date:"2025-09-23",type:"event",person:"h3_cmrl",
+    text:{en:"CMRL aims to open Poonamallee–Porur by December 2025, Porur–Kodambakkam and Koyambedu–Nandanam by June 2026, and the Madhavaram–Sholinganallur line by March 2027."},
+    sources:[H3_5.dtSep25]},
+   {n:6,date:"2025-12-09",type:"event",person:"h3_cmrl",
+    text:{en:"The Poonamallee–Porur opening slips to January 2026 because station entrances are unfinished and Railway Board signalling approval and an RDSO speed certificate are pending."},
+    sources:[H3_5.oiDec]},
+   {n:7,date:"2026-02-08",type:"event",person:"h3_cmrl",
+    text:{en:"New targets are reported: Poonamallee–Vadapalani in February 2026, Koyambedu–Chennai Trade Centre in June 2026, about 40 km of elevated lines by March 2027, and underground sections in 2028."},
+    sources:[H3_5.swFeb]},
+   {n:8,date:"2026-02-28",type:"document",person:"h3_cmrl",
+    text:{en:"The Commissioner of Metro Rail Safety authorises services from Poonamallee Bypass to Porur Junction, with limited, slow trains allowed on to Vadapalani."},
+    sources:[H3_5.prCmrs]},
+   {n:9,date:"2026-07-27",type:"event",person:"h3_cmrl",
+    text:{en:"The Poonamallee–Vadapalani line has safety approval but still has not opened, as no inauguration date has been fixed by the Union government. Six stations are still being built."},
+    sources:[H3_5.swJul]},
+   {n:10,date:"2026-08-07",type:"document",
+    text:{en:"The Union government says it has released ₹14,545.91 crore for Phase 2 since October 2024. CMRL puts overall physical progress at 54.62% as of June 2026."},
+    sources:[H3_5.uaProg]},
+   {n:11,date:"2026-09-03",type:"event",
+    text:{en:"A trial run on the Koyambedu–Chennai Trade Centre stretch, earlier targeted to open in June 2026, is now targeted for November 2026; passenger service is unofficially expected only in early 2027."},
+    sources:[H3_5.vrKoy]},
+   {n:12,date:"2026-10-11",type:"outcome",person:"modi",mentions:["vijay"],
+    text:{en:"Prime Minister Modi and Chief Minister Vijay open the Poonamallee Bypass–Vadapalani line, about 15 km with 11 working stations. Passenger service starts at 4 pm, taking the network from 54 km to 68 km."},
+    sources:[H3_5.dtOpen,H3_5.uaOpen]},
+   {n:13,date:"2026-10-29",type:"event",person:"h3_cmrl",
+    text:{en:"Six Arcot Road stations, including Alapakkam, Valasaravakkam and Saligramam, are reported about ten months behind and now due by March 2027. Reasons given include a labour shortage during the election months and difficult double-decker station work. The Porur–Vadapalani section runs on a provisional approval valid until 31 October."},
+    sources:[H3_5.swOct]},
+   {n:14,date:"2026-10-31",type:"event",person:"h3_cmrl",
+    text:{en:"CMRL denies reports that its approval to run the line has expired and says services will continue as usual."},
+    sources:[H3_5.dtCont]}
+  ],
+  questions:[
+   {status:"open",q:{en:"When will the six unfinished Arcot Road stations open?"}},
+   {status:"open",q:{en:"When will the next stretches, such as Koyambedu–Chennai Trade Centre, carry passengers?"}},
+   {status:"open",q:{en:"Will the whole of Phase 2 be finished by the end of 2028?"}}
+  ],
+  promises:[], documents:[], related:[]
+});
