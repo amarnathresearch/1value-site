@@ -63,7 +63,7 @@ var I1 = {
   mullLease:{n:"Supreme Court of India",u:"https://api.sci.gov.in/jonew/judis/41511.pdf"},
   mull2014:{n:"Supreme Court of India",u:"https://api.sci.gov.in/jonew/judis/41511.pdf"},
   damSafetyAct:{n:"India Code",u:"https://www.indiacode.nic.in/bitstream/123456789/17002/1/A202141.pdf"},
-  mull2022:{n:"Supreme Court of India",u:"https://api.sci.gov.in/supremecourt/2020/17414/17414_2020_3_301_34940_Judgement_08-Apr-2022.pdf"},
+  mull2022:{n:"Supreme Court of India",u:"https://api.sci.gov.in/supremecourt/2020/17414/17414_2020_3_301_34940_Order_08-Apr-2022.pdf"},
   mullPanel:{n:"Ministry of Jal Shakti, Rajya Sabha",u:"https://sansad.in/getFile/annex/271/AU878_NFP6mv.pdf?source=pqars"},
   mullJune:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/kerala/2026/Jun/26/centre-directs-kerala-govt-to-nominate-new-representative-for-mullaperiyar-dam-safety-panel"},
   mullSep1:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/kerala/2026/Sep/01/mullaperiyar-dam-safety-evaluation-to-start-on-september-1"},
