@@ -123,8 +123,8 @@ ${extra}
 ${[meta.jsonld, meta.breadcrumb].filter(Boolean).map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 <link rel="icon" href="${BASE}/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${BASE}/assets/apple-touch-icon.png">
-<link rel="preload" href="${BASE}/assets/fonts/${lang === "ta" ? "anek-tamil" : "anek-latin"}.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#FFFFFF">
+
+<meta name="theme-color" content="#F7F6F2">
 <link rel="stylesheet" href="${BASE}/assets/styles.css">
 </head>
 <body data-page="${kind}" data-id="${esc(id || "")}" data-lang="${lang}" data-base="${BASE}" data-gc="${GOATCOUNTER}" data-gcmin="${SHOW_VIEWS_FROM}">
