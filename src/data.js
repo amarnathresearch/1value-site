@@ -59,6 +59,8 @@ var PEOPLE = {
   nilgirissessions:{num:1037,slug:"nilgiris-district-sessions-court",kind:"court",name:{en:"Nilgiris District Sessions Court, Udhagamandalam",ta:"நீலகிரி மாவட்ட அமர்வு நீதிமன்றம், உதகமண்டலம்"},detail:{en:"Trial court in the Kodanad case",ta:"கொடநாடு வழக்கின் விசாரணை நீதிமன்றம்"}},
   cbcid:{num:1038,slug:"cb-cid-tamil-nadu",kind:"agency",name:{en:"CB-CID, Tamil Nadu Police",ta:"சிபிசிஐடி, தமிழ்நாடு காவல்துறை"},detail:{en:"Crime Branch, Criminal Investigation Department",ta:"குற்றப் புலனாய்வுத் துறை"}},
   ravisankar:{num:1039,slug:"m-ravisankar",kind:"politician",name:{en:"M. Ravisankar",ta:"எம். ரவிசங்கர்"},detail:{en:"TVK MLA from Thuraiyur, Deputy Speaker of the Tamil Nadu Assembly since May 2026",ta:"துறையூர் தவெக சட்டமன்ற உறுப்பினர், மே 2026 முதல் சட்டப்பேரவைத் துணைத் தலைவர்"}},
+  annamalai:{num:1040,slug:"k-annamalai",kind:"politician",name:{en:"K. Annamalai",ta:"கே. அண்ணாமலை"},detail:{en:"Founder and chief of We The Leaders",ta:"'வி தி லீடர்ஸ்' நிறுவனர், தலைவர்"}},
+  anbil:{num:1041,slug:"anbil-mahesh-poyyamozhi",kind:"politician",noindex:true,name:{en:"Anbil Mahesh Poyyamozhi",ta:"அன்பில் மகேஷ் பொய்யாமொழி"},detail:{en:"DMK, former School Education Minister (2021 to 2026). Status: accused in the private school approvals case, arrested on 26 Oct 2026. Not convicted; he denies wrongdoing.",ta:"திமுக, முன்னாள் பள்ளிக் கல்வித் துறை அமைச்சர் (2021–2026). நிலை: தனியார் பள்ளி அனுமதி வழக்கில் குற்றம் சாட்டப்பட்டவர், 26 அக் 2026 அன்று கைது. தண்டிக்கப்படவில்லை; தவறு எதுவும் செய்யவில்லை என்கிறார்."}},
   sitv:{num:1029,slug:"sit-veeramani-case",kind:"agency",name:{en:"Special Investigation Team (Veeramani case)",ta:"சிறப்புப் புலனாய்வுக் குழு (வீரமணி வழக்கு)"},detail:{en:"Four-member, all-woman team of the Tamil Nadu Police, formed on 24 Sept 2026",ta:"24 செப் 2026 அன்று அமைக்கப்பட்ட, தமிழ்நாடு காவல்துறையின் நான்கு பெண் அதிகாரிகள் கொண்ட குழு"}},
   pocsoche:{num:1030,slug:"special-pocso-court-chennai",kind:"court",name:{en:"Special Court for POCSO cases, Chennai",ta:"போக்சோ வழக்குகளுக்கான சிறப்பு நீதிமன்றம், சென்னை"},detail:{en:"Trial court for cases under the POCSO Act",ta:"போக்சோ சட்ட வழக்குகளை விசாரிக்கும் நீதிமன்றம்"}},
 };
@@ -308,7 +310,8 @@ var V = {
   mano:{n:"Onmanorama",u:"https://www.onmanorama.com/news/india/2026/09/23/bizman-veeramani-pocso-investigation.html"},
   dhSecond:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/sit-files-second-chargesheet-in-veeramani-pocso-cases-identifies-18-minor-victims-4231367"},
   tnmSix:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-sit-files-chargesheets-in-six-of-nine-cases"},
-  etvOfficers:{n:"ETV Bharat",u:"https://www.etvbharat.com/en/state/veeramani-pocso-case-madras-hc-asks-sit-to-file-report-on-seven-accused-police-officers-enn26120502071"}
+  etvOfficers:{n:"ETV Bharat",u:"https://www.etvbharat.com/en/state/veeramani-pocso-case-madras-hc-asks-sit-to-file-report-on-seven-accused-police-officers-enn26120502071"},
+  nmAnnamalai:{n:"The News Mill (ANI)",u:"https://thenewsmill.com/2026/12/annamalai-urges-sit-to-submit-all-gem-veeramani-evidence-to-madras-hc/"}
 };
 
 STORIES.push({
@@ -392,7 +395,10 @@ STORIES.push({
     sources:[V.dhSecond]},
    {n:23,date:"2026-12-01",type:"document",person:"sitv",
     text:{en:"In its weekly statement, the SIT says chargesheets have been filed in six of the nine cases, each within the 90-day limit. The statement comes a day after the High Court questioned its delays and the special court granted statutory bail in the first case.",ta:"தனது வாராந்திர அறிக்கையில், ஒன்பது வழக்குகளில் ஆறில் குற்றப்பத்திரிகைகள் தாக்கல் செய்யப்பட்டுள்ளதாகவும், ஒவ்வொன்றும் 90 நாள் வரம்புக்குள் தாக்கல் செய்யப்பட்டதாகவும் சிறப்புப் புலனாய்வுக் குழு கூறுகிறது. தாமதம் குறித்து உயர் நீதிமன்றம் கேள்வி எழுப்பி, முதல் வழக்கில் சிறப்பு நீதிமன்றம் சட்டப்பூர்வ ஜாமீன் வழங்கிய மறுநாள் இந்த அறிக்கை வெளியானது."},
-    sources:[V.tnmSix]}
+    sources:[V.tnmSix]},
+   {n:24,date:"2026-12-05",type:"reaction",person:"annamalai",mentions:["sitv"],role:{en:"Founder, We The Leaders",ta:"நிறுவனர், வி தி லீடர்ஸ்"},
+    text:{en:"Speaking to reporters in Coimbatore, he asks the SIT to place all its evidence before the High Court, including the names, ranks and probe details of the seven police officers, and says officials who tried to shield the accused should themselves be treated as accused.",ta:"கோயம்புத்தூரில் செய்தியாளர்களிடம் பேசிய அவர், அந்த ஏழு காவல் அதிகாரிகளின் பெயர்கள், பதவிகள், விசாரணை விவரங்கள் உட்பட அனைத்து ஆதாரங்களையும் சிறப்புப் புலனாய்வுக் குழு உயர் நீதிமன்றத்தில் சமர்ப்பிக்க வேண்டும் என்கிறார். குற்றம் சாட்டப்பட்டவர்களைக் காப்பாற்ற முயன்ற அதிகாரிகளையும் குற்றம் சாட்டப்பட்டவர்களாகவே கருத வேண்டும் என்றும் கூறுகிறார்."},
+    sources:[V.nmAnnamalai]}
   ],
   questions:[
    {status:"open",q:{en:"Who are the seven police officers, who approved the closure report in February 2026, and what action will they face?",ta:"அந்த ஏழு காவல் அதிகாரிகள் யார்? பிப்ரவரி 2026 மூடல் அறிக்கைக்கு ஒப்புதல் அளித்தவர் யார்? அவர்கள் மீது என்ன நடவடிக்கை எடுக்கப்படும்?"}},
@@ -441,11 +447,12 @@ var W = {
   dhTp28:{n:"Deccan Herald",u:"https://www.deccanherald.com/india/tamil-nadu/deepam-lit-at-thiruparankundram-hill-in-madurai-following-supreme-court-order-event-passes-off-peacefully-4234855"},
   wireModi:{n:"The Wire",u:"https://m.thewire.in/article/politics/modi-turns-thiruparankundram-deepam-controversy-into-a-political-pitch-in-tamil-nadu"},
   ibModi:{n:"India Blooms",u:"https://www.indiablooms.com/news/modi-makes-big-promise-on-tamil-nadus-deepathoon-row-says-will-find-permanent-solution/details"},
-  tnmProtest:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"}
+  tnmProtest:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"},
+  verdTp27:{n:"Verdictum",u:"https://www.verdictum.in/supreme-court/asks-trustees-thiruparankundram-temple-appear-person-1626610"}
 };
 STORIES.push({
   id:"thiruparankundram-lamp", added:"2026-12-07", uid:"TN-2026-004", slug:"thiruparankundram-deepathoon-lamp-dispute", scope:"tn", district:"madurai", status:"court", court:"sc",
-  nextStepText:{en:"Supreme Court: contempt proceedings against officials and the final hearing on the appeals. Next date not yet reported.",ta:"உச்ச நீதிமன்றம்: அதிகாரிகள் மீதான அவமதிப்பு நடவடிக்கை, மேல்முறையீடுகளின் இறுதி விசாரணை. அடுத்த தேதி இன்னும் வெளியாகவில்லை."},
+  nextStepText:{en:"Supreme Court, 15 Dec 2026: contempt hearing. The suspended trustees, the Chief Secretary, the DGP, the Madurai Collector and the temple's Executive Officer have been told to appear in person, according to Verdictum. The final hearing on the appeals is still to come.",ta:"உச்ச நீதிமன்றம், 15 டிச 2026: அவமதிப்பு வழக்கு விசாரணை. பணியிடைநீக்கம் செய்யப்பட்ட அறங்காவலர்கள், தலைமைச் செயலாளர், காவல்துறைத் தலைமை இயக்குநர், மதுரை ஆட்சியர், கோயில் செயல் அலுவலர் ஆகியோர் நேரில் ஆஜராக வேண்டும் என வெர்டிக்டம் தெரிவிக்கிறது. மேல்முறையீடுகளின் இறுதி விசாரணை இன்னும் நடைபெறவில்லை."},
   title:{en:"Thiruparankundram: the fight over where to light the Karthigai Deepam",ta:"திருப்பரங்குன்றம்: கார்த்திகை தீபத்தை எங்கே ஏற்றுவது என்ற சர்ச்சை"},
   summary:{en:"For about a century the Karthigai Deepam on Thiruparankundram hill in Madurai was lit at a mandapam near the Uchipillaiyar temple. Petitioners asked the courts to have it lit at a stone pillar higher up, which they call a Deepathoon, near the Sikandar Badusha dargah. The High Court agreed; the DMK government and then the TVK government did not carry out the order, citing law and order and the temple trustees. The Supreme Court allowed a one-time lighting, and after it was not done, suspended the trustees and had the lamp lit under CRPF security on 28 November 2026.",ta:"சுமார் ஒரு நூற்றாண்டாக மதுரை திருப்பரங்குன்றம் மலையில் கார்த்திகை தீபம் உச்சிப்பிள்ளையார் கோயில் அருகே உள்ள மண்டபத்தில் ஏற்றப்பட்டு வந்தது. சிக்கந்தர் பாதுஷா தர்கா அருகே மேலே உள்ள ஒரு கல் தூணில், அதாவது தீபத்தூணில், அதை ஏற்ற வேண்டும் என மனுதாரர்கள் நீதிமன்றத்தை நாடினர். உயர் நீதிமன்றம் ஏற்றுக்கொண்டது; சட்டம் ஒழுங்கு, கோயில் அறங்காவலர்களைக் காரணம் காட்டி திமுக அரசும் பின்னர் தவெக அரசும் உத்தரவைச் செயல்படுத்தவில்லை. ஒருமுறை மட்டும் ஏற்ற உச்ச நீதிமன்றம் அனுமதித்தது; அது நடக்காததால் அறங்காவலர்களை இடைநீக்கம் செய்து, 28 நவம்பர் 2026 அன்று சிஆர்பிஎஃப் பாதுகாப்புடன் தீபம் ஏற்றச் செய்தது."},
   notice:{en:"The hill has both a Murugan temple and a dargah. 1value records court orders and what each side says, and takes no side on the religious question.",ta:"இந்த மலையில் முருகன் கோயிலும் தர்காவும் உள்ளன. 1value நீதிமன்ற உத்தரவுகளையும் ஒவ்வொரு தரப்பின் கருத்தையும் மட்டுமே பதிவு செய்கிறது; மதம் சார்ந்த கேள்வியில் எந்தப் பக்கமும் சாயவில்லை."},
@@ -477,7 +484,7 @@ STORIES.push({
    {n:9,date:"2026-11-27",type:"court",person:"sc",
     text:{en:"The Supreme Court calls the failure flagrant disobedience. It suspends the temple trustees, appoints retired judges S. Vaidyanathan and V. Parthiban as receivers, hands security of the hill to the CRPF, issues contempt notices to the Chief Secretary, the DGP, the Madurai Collector and temple authorities, and orders the lamp lit on 28 November, with devotees kept at least 50 metres from the dargah.",ta:"இது வெளிப்படையான உத்தரவு மீறல் என உச்ச நீதிமன்றம் கூறுகிறது. கோயில் அறங்காவலர்களை இடைநீக்கம் செய்து, ஓய்வுபெற்ற நீதிபதிகள் எஸ். வைத்தியநாதன், வி. பார்த்திபன் ஆகியோரைப் பொறுப்பாளர்களாக நியமிக்கிறது. மலையின் பாதுகாப்பைச் சிஆர்பிஎஃப்பிடம் ஒப்படைக்கிறது; தலைமைச் செயலாளர், டிஜிபி, மதுரை ஆட்சியர், கோயில் அதிகாரிகளுக்கு அவமதிப்பு நோட்டீஸ் அனுப்புகிறது. தர்காவிலிருந்து குறைந்தது 50 மீட்டர் தொலைவில் பக்தர்களை வைத்து நவம்பர் 28 அன்று தீபம் ஏற்ற உத்தரவிடுகிறது."},
     result:{en:"Contempt notices are not a finding of guilt.",ta:"அவமதிப்பு நோட்டீஸ் குற்றம் உறுதி செய்யப்பட்டதாகப் பொருளல்ல."},
-    sources:[W.lawlexTp,W.wireTp27]},
+    sources:[W.lawlexTp,W.wireTp27,W.verdTp27]},
    {n:10,date:"2026-11-28",type:"event",
     text:{en:"The lamp is lit at the pillar under the receivers' supervision and CRPF security, and the event passes off peacefully.",ta:"பொறுப்பாளர்களின் கண்காணிப்பிலும் சிஆர்பிஎஃப் பாதுகாப்பிலும் தூணில் தீபம் ஏற்றப்படுகிறது; நிகழ்வு அமைதியாக நடைபெறுகிறது."},
     sources:[W.dhTp28]},
@@ -727,4 +734,87 @@ STORIES.push({
    {by:"rajmohan",announced:"2026-11-09",status:"pending",what:{en:"An impartial police inquiry, with action if the allegations are true"},note:{en:"The complainant says police have not acted against the Deputy Speaker."}}
   ],
   documents:[], related:[]
+});
+
+/* ---------- Story 9: Anbil Mahesh private school approvals case ----------
+   Care: Anbil Mahesh is accused, not convicted, and denies wrongdoing. Other accused and the complainant are private
+   individuals: do not name them. Give the DMK's response and the prosecution's case side by side. */
+var AM = {
+  tnmAb:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/madras-hc-denies-anticipatory-bail-to-anbil-mahesh-in-alleged-school-approval-racket"},
+  week:{n:"The Week",u:"https://www.theweek.in/news/india/2026/10/26/anbil-mahesh-arrested-rivate-schools-scam.html"},
+  c360:{n:"Careers360 (PTI)",u:"https://news.careers360.com/anbil-mahesh-private-school-approval-fraud-case-tamil-nadu-former-education-minister-booked-rs-100-cr-fir-chennai-crime-branch"},
+  printAb:{n:"ThePrint (PTI)",u:"https://theprint.in/india/hc-rejects-dmk-leader-anbils-advance-bail-plea-flags-money-trail-destination-of-party-fund/3082289/"},
+  hans:{n:"The Hans India (IANS)",u:"https://www.thehansindia.com/news/cities/chennai/stalin-condemns-former-tn-ministers-arrest-accuses-vijay-govt-of-political-vendetta-1136108"},
+  nt:{n:"News Today",u:"https://newstodaynet.com/2026/10/27/anbil-maheshs-arrest-politically-motivated-alleges-udhayanidhi/"},
+  lcNotice:{n:"Law Chakra",u:"https://lawchakra.in/high-court/madras-high-court/anbil-mahesh-bail-plea/"},
+  llRes:{n:"LiveLaw",u:"https://www.livelaw.in/amp/high-court/madras-high-court/madras-high-court-anbil-mahesh-bail-plea-orders-reserved-561102"},
+  dtRes:{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/school-scam-madras-hc-reserves-order-on-anbil-maheshs-bail-plea"},
+  bbRes:{n:"Bar and Bench",u:"https://www.barandbench.com/news/madras-high-court-reserves-verdict-on-former-tn-education-minister-anbil-maheshs-bail-plea-in-corruption-case"}
+};
+STORIES.push({
+  id:"anbil-mahesh-school-approvals", added:"2026-12-07", uid:"TN-2026-009", slug:"anbil-mahesh-private-school-approvals-case", scope:"tn", district:"chennai", status:"court", court:"mhc",
+  nextStepText:{en:"Madras High Court: Justice V. Lakshminarayanan reserved orders on his bail plea on 3 Dec 2026. Date of the verdict not yet announced.",ta:"சென்னை உயர் நீதிமன்றம்: அவரது ஜாமீன் மனு மீதான உத்தரவை நீதிபதி வி. லட்சுமிநாராயணன் 3 டிச 2026 அன்று ஒத்திவைத்தார். தீர்ப்பு தேதி இன்னும் அறிவிக்கப்படவில்லை."},
+  title:{en:"Anbil Mahesh and the ₹100 crore private school approvals case",ta:"அன்பில் மகேஷ் மற்றும் ₹100 கோடி தனியார் பள்ளி அனுமதி வழக்கு"},
+  summary:{en:"Chennai police allege that more than ₹100 crore was collected from private school managements, described as party funds, with promises of government approvals such as permanent recognition and upgrades while the DMK was in power. Former School Education Minister Anbil Mahesh Poyyamozhi of the DMK was named in the case in September 2026 and arrested on 26 October after the High Court refused him anticipatory bail. He denies wrongdoing, and the DMK calls the case political vendetta by the TVK government. The ED has a separate money laundering case. The High Court has reserved orders on his bail plea.",ta:"திமுக ஆட்சிக் காலத்தில், நிரந்தர அங்கீகாரம், தரம் உயர்த்துதல் போன்ற அரசு அனுமதிகள் பெற்றுத் தருவதாகக் கூறி, தனியார் பள்ளி நிர்வாகங்களிடமிருந்து 'கட்சி நிதி' என்ற பெயரில் ₹100 கோடிக்கும் மேல் வசூலிக்கப்பட்டதாகச் சென்னை காவல்துறை குற்றம் சாட்டுகிறது. திமுகவைச் சேர்ந்த முன்னாள் பள்ளிக் கல்வித் துறை அமைச்சர் அன்பில் மகேஷ் பொய்யாமொழி செப்டம்பர் 2026இல் இந்த வழக்கில் சேர்க்கப்பட்டார்; உயர் நீதிமன்றம் முன்ஜாமீன் மறுத்ததையடுத்து அக்டோபர் 26 அன்று கைது செய்யப்பட்டார். அவர் குற்றச்சாட்டுகளை மறுக்கிறார்; இது தவெக அரசின் அரசியல் பழிவாங்கல் என்கிறது திமுக. அமலாக்கத் துறை தனியாகப் பணமோசடி வழக்கு பதிவு செய்துள்ளது. அவரது ஜாமீன் மனு மீதான உத்தரவை உயர் நீதிமன்றம் ஒத்திவைத்துள்ளது."},
+  notice:{en:"Anbil Mahesh is accused, not convicted, and denies the allegations. 1value does not name the other accused or the complainants, who are private individuals.",ta:"அன்பில் மகேஷ் குற்றம் சாட்டப்பட்டவர் மட்டுமே; தண்டிக்கப்படவில்லை. அவர் குற்றச்சாட்டுகளை மறுக்கிறார். தனிநபர்களான பிற குற்றம் சாட்டப்பட்டவர்களையும் புகார்தாரர்களையும் 1value பெயரிடுவதில்லை."},
+  updates:[
+   {n:1,date:"2026-06-27",type:"event",
+    text:{en:"Acting on a complaint from a federation of private school associations, the Central Crime Branch of the Chennai police arrests the head of an unregistered private schools association, described as a DMK spokesperson. The complaint says he collected money from school managements by promising approvals such as permanent recognition, upgrades and building plan clearances. He is later detained under the Goondas Act.",ta:"தனியார் பள்ளிச் சங்கங்களின் கூட்டமைப்பு அளித்த புகாரின் பேரில், பதிவு செய்யப்படாத தனியார் பள்ளிச் சங்கம் ஒன்றின் தலைவரும், திமுக செய்தித் தொடர்பாளர் எனக் கூறப்படுபவருமான ஒருவரைச் சென்னை மத்தியக் குற்றப்பிரிவு கைது செய்கிறது. நிரந்தர அங்கீகாரம், தரம் உயர்த்துதல், கட்டட வரைபட அனுமதி போன்றவற்றைப் பெற்றுத் தருவதாகக் கூறிப் பள்ளி நிர்வாகங்களிடம் அவர் பணம் வசூலித்ததாகப் புகார் கூறுகிறது. பின்னர் அவர் குண்டர் சட்டத்தின் கீழ்க் காவலில் வைக்கப்படுகிறார்."},
+    sources:[AM.tnmAb,AM.week]},
+   {n:2,date:"2026-09-16",type:"event",mentions:["anbil"],
+    text:{en:"The Central Crime Branch searches about nine places in Chennai and Tiruchirappalli, including premises linked to Anbil Mahesh, and seizes documents, phones and laptops. Police invoke the Prevention of Corruption Act and add his name to the FIR. They say 177 schools are linked to the case and more than 250 people, including education department officials, have been questioned. He is summoned for questioning.",ta:"சென்னை, திருச்சியில் அன்பில் மகேஷுடன் தொடர்புடைய இடங்கள் உட்பட சுமார் ஒன்பது இடங்களில் மத்தியக் குற்றப்பிரிவு சோதனை நடத்தி, ஆவணங்கள், கைபேசிகள், மடிக்கணினிகளைக் கைப்பற்றுகிறது. ஊழல் தடுப்புச் சட்டப் பிரிவுகளைச் சேர்த்து, முதல் தகவல் அறிக்கையில் அவரது பெயரைச் சேர்க்கிறது. 177 பள்ளிகள் இந்த வழக்குடன் தொடர்புடையவை என்றும், கல்வித் துறை அதிகாரிகள் உட்பட 250-க்கும் மேற்பட்டோரிடம் விசாரணை நடந்துள்ளது என்றும் காவல்துறை கூறுகிறது. விசாரணைக்கு ஆஜராக அவருக்கு அழைப்பாணை அனுப்பப்படுகிறது."},
+    sources:[AM.c360,AM.tnmAb,AM.week]},
+   {n:3,date:"2026-09-17",type:"reaction",person:"anbil",role:{en:"DMK, former School Education Minister",ta:"திமுக, முன்னாள் பள்ளிக் கல்வித் துறை அமைச்சர்"},
+    text:{en:"Says he has no guilt and no fear, and that the files taken in the search were routine records from his time as minister, such as exam results and district reviews.",ta:"தனக்குக் குற்ற உணர்வும் இல்லை, அச்சமும் இல்லை என்கிறார். சோதனையில் எடுக்கப்பட்ட கோப்புகள், தேர்வு முடிவுகள், மாவட்ட ஆய்வுகள் போன்ற தனது அமைச்சர் காலத்தின் வழக்கமான ஆவணங்கள் என்கிறார்."},
+    sources:[AM.c360]},
+   {n:4,date:"2026-09-29",type:"event",
+    text:{en:"A second round of searches is held at five places in Chennai. The same day, a special court grants statutory bail to the first accused because no final report was filed within 90 days.",ta:"சென்னையில் ஐந்து இடங்களில் இரண்டாம் கட்டச் சோதனை நடைபெறுகிறது. அதே நாளில், 90 நாட்களுக்குள் இறுதி அறிக்கை தாக்கல் செய்யப்படாததால், முதல் குற்றம் சாட்டப்பட்டவருக்குச் சிறப்பு நீதிமன்றம் சட்டப்படியான ஜாமீன் வழங்குகிறது."},
+    sources:[AM.tnmAb,AM.week]},
+   {n:5,date:"2026-10-01",type:"document",person:"ed",
+    text:{en:"The Enforcement Directorate registers a separate money laundering case linked to the allegations.",ta:"இந்தக் குற்றச்சாட்டுகள் தொடர்பாக அமலாக்கத் துறை தனியாகப் பணமோசடி வழக்கைப் பதிவு செய்கிறது."},
+    sources:[AM.tnmAb,AM.week]},
+   {n:6,date:"2026-10-26",type:"court",person:"mhc",mentions:["anbil"],
+    text:{en:"Justice V. Lakshminarayanan dismisses Anbil Mahesh's plea for anticipatory bail.",ta:"அன்பில் மகேஷின் முன்ஜாமீன் மனுவை நீதிபதி வி. லட்சுமிநாராயணன் தள்ளுபடி செய்கிறார்."},
+    sides:[
+     {side:{en:"For the state",ta:"அரசு சார்பில்"},text:{en:"State Public Prosecutor R. John Sathyan argued that questioning him in custody was needed, including to trace an accused who was absconding.",ta:"தலைமறைவாக உள்ள ஒரு குற்றம் சாட்டப்பட்டவரைக் கண்டுபிடிப்பது உட்பட, அவரைக் காவலில் எடுத்து விசாரிக்க வேண்டியது அவசியம் என அரசு தலைமை குற்றவியல் வழக்கறிஞர் ஆர். ஜான் சத்யன் வாதிட்டார்."}},
+     {side:{en:"For Anbil Mahesh",ta:"அன்பில் மகேஷ் சார்பில்"},text:{en:"Senior Advocate P. Wilson said custody was not needed because his client had cooperated, including more than eight hours of questioning, after searches and the collection of his tax returns.",ta:"சோதனைகள் நடந்து, வருமான வரிக் கணக்குகள் சேகரிக்கப்பட்ட பிறகு, எட்டு மணி நேரத்துக்கும் மேலான விசாரணை உட்பட அவர் முழுமையாக ஒத்துழைத்ததால் காவல் விசாரணை தேவையில்லை என மூத்த வழக்கறிஞர் பி. வில்சன் வாதிட்டார்."}}
+    ],
+    result:{en:"Anticipatory bail refused.",ta:"முன்ஜாமீன் மறுக்கப்பட்டது."},
+    sources:[AM.tnmAb,AM.week,AM.printAb]},
+   {n:7,date:"2026-10-26",type:"event",person:"anbil",
+    text:{en:"The Central Crime Branch arrests him later the same day and questions him at the Chennai Police Commissioner's office. He has denied wrongdoing, says there is no evidence he received any illegal payment, and has filed a petition to quash the FIR. His lawyers later object that he was arrested from an advocate's office.",ta:"அதே நாளில் பின்னர் மத்தியக் குற்றப்பிரிவு அவரைக் கைது செய்து, சென்னை காவல் ஆணையர் அலுவலகத்தில் விசாரிக்கிறது. அவர் தவறு எதுவும் செய்யவில்லை என்றும், சட்டவிரோதமாக எந்தப் பணமும் பெற்றதற்கு ஆதாரம் இல்லை என்றும் கூறி, முதல் தகவல் அறிக்கையை ரத்து செய்யக் கோரி மனு தாக்கல் செய்துள்ளார். ஒரு வழக்கறிஞர் அலுவலகத்திலிருந்து அவர் கைது செய்யப்பட்டதை அவரது வழக்கறிஞர்கள் பின்னர் எதிர்க்கின்றனர்."},
+    sources:[AM.week,AM.hans,AM.llRes]},
+   {n:8,date:"2026-10-26",type:"reaction",person:"stalin",role:{en:"DMK president",ta:"திமுக தலைவர்"},
+    text:{en:"Condemns the arrest as politically motivated and as vendetta by the Vijay government, says it is meant to divert attention from law and order problems, and says Anbil Mahesh was fully cooperating and the case will be fought in court.",ta:"இந்தக் கைது அரசியல் உள்நோக்கம் கொண்டது, விஜய் அரசின் பழிவாங்கல் நடவடிக்கை எனக் கண்டிக்கிறார். சட்டம் ஒழுங்குப் பிரச்சினைகளிலிருந்து கவனத்தைத் திசைதிருப்பவே இது என்றும், அன்பில் மகேஷ் விசாரணைக்கு முழுமையாக ஒத்துழைத்து வந்தார் என்றும், வழக்கைச் சட்டப்படி எதிர்கொள்வோம் என்றும் கூறுகிறார்."},
+    sources:[AM.hans]},
+   {n:9,date:"2026-10-27",type:"reaction",person:"udhay",role:{en:"Leader of the Opposition, DMK",ta:"எதிர்க்கட்சித் தலைவர், திமுக"},
+    text:{en:"In a post on X, calls the arrest politically motivated, accuses the TVK government of vendetta, and says Anbil Mahesh will face the allegations legally.",ta:"எக்ஸ் தளப் பதிவில், இந்தக் கைது அரசியல் உள்நோக்கம் கொண்டது எனக் கூறி, தவெக அரசு பழிவாங்குவதாகக் குற்றம் சாட்டுகிறார். அன்பில் மகேஷ் குற்றச்சாட்டுகளைச் சட்டப்படி எதிர்கொள்வார் என்கிறார்."},
+    sources:[AM.nt]},
+   {n:10,date:"2026-11-10",type:"court",mentions:["anbil"],
+    text:{en:"The special court for Prevention of Corruption Act cases in Chennai dismisses his bail plea. LiveLaw reports it found prima facie involvement and held that public interest outweighed bail at this early stage; DT Next reports it noted the investigation was still at a preliminary stage.",ta:"சென்னையில் உள்ள ஊழல் தடுப்புச் சட்ட வழக்குகளுக்கான சிறப்பு நீதிமன்றம் அவரது ஜாமீன் மனுவைத் தள்ளுபடி செய்கிறது. முதல்நோக்கில் அவருக்குத் தொடர்பு இருப்பதாகவும், இந்த ஆரம்பக் கட்டத்தில் ஜாமீனை விடப் பொதுநலனே முக்கியம் என்றும் நீதிமன்றம் கருதியதாக லைவ்லா தெரிவிக்கிறது; விசாரணை இன்னும் ஆரம்பக் கட்டத்திலேயே உள்ளது என நீதிமன்றம் குறிப்பிட்டதாக டிடி நெக்ஸ்ட் தெரிவிக்கிறது."},
+    sources:[AM.llRes,AM.dtRes,AM.lcNotice]},
+   {n:11,date:"2026-11-12",type:"court",person:"mhc",mentions:["anbil"],
+    text:{en:"On his bail plea, Justice V. Lakshminarayanan issues notice and gives the state until 17 November to file its reply. His lawyers tell the court the absconding second accused has since surrendered.",ta:"அவரது ஜாமீன் மனு மீது நீதிபதி வி. லட்சுமிநாராயணன் நோட்டீஸ் அனுப்பி, நவம்பர் 17-க்குள் பதில் தாக்கல் செய்ய அரசுக்கு அவகாசம் அளிக்கிறார். தலைமறைவாக இருந்த இரண்டாவது குற்றம் சாட்டப்பட்டவர் சரணடைந்துவிட்டதாக அவரது வழக்கறிஞர்கள் நீதிமன்றத்தில் தெரிவிக்கின்றனர்."},
+    sources:[AM.lcNotice]},
+   {n:12,date:"2026-12-03",type:"court",person:"mhc",mentions:["anbil"],
+    text:{en:"After hearing both sides, Justice V. Lakshminarayanan reserves orders on the bail plea. Asked whether the state wanted him kept in custody until it questioned 10,000 schools that had not yet come forward, the prosecution said it would if the situation demanded.",ta:"இரு தரப்பு வாதங்களையும் கேட்ட பின், ஜாமீன் மனு மீதான உத்தரவை நீதிபதி வி. லட்சுமிநாராயணன் ஒத்திவைக்கிறார். இதுவரை முன்வராத 10,000 பள்ளிகளிடம் விசாரணை முடியும் வரை அவரைக் காவலில் வைக்க அரசு விரும்புகிறதா என்ற கேள்விக்கு, தேவைப்பட்டால் அப்படிச் செய்ய வேண்டியிருக்கும் என அரசுத் தரப்பு பதிலளித்தது."},
+    sides:[
+     {side:{en:"For the state",ta:"அரசு சார்பில்"},text:{en:"Argued that he is influential and could threaten witnesses or shield other accused, that about 10,000 of 25,000 private schools had not come forward despite his arrest, and that it had material showing those schools paid money.",ta:"அவர் செல்வாக்கு மிக்கவர் என்பதால் சாட்சிகளை மிரட்டவோ பிற குற்றம் சாட்டப்பட்டவர்களைக் காப்பாற்றவோ கூடும் என்றும், அவர் கைது செய்யப்பட்ட பிறகும் 25,000 தனியார் பள்ளிகளில் சுமார் 10,000 பள்ளிகள் முன்வரவில்லை என்றும், அந்தப் பள்ளிகள் பணம் கொடுத்ததைக் காட்டும் ஆவணங்கள் தன்னிடம் உள்ளன என்றும் வாதிட்டது."}},
+     {side:{en:"For Anbil Mahesh",ta:"அன்பில் மகேஷ் சார்பில்"},text:{en:"Senior Advocate Neeraj Kishan Kaul argued that bail is the rule, that there is no evidence linking the money trail to him, and that the case is politically motivated.",ta:"ஜாமீன் என்பதே விதி என்றும், பணப் பரிமாற்றத்தை அவருடன் இணைக்கும் ஆதாரம் எதுவும் இல்லை என்றும், வழக்கு அரசியல் உள்நோக்கம் கொண்டது என்றும் மூத்த வழக்கறிஞர் நீரஜ் கிஷன் கவுல் வாதிட்டார்."}}
+    ],
+    result:{en:"Orders reserved.",ta:"உத்தரவு ஒத்திவைக்கப்பட்டது."},
+    sources:[AM.llRes,AM.dtRes,AM.bbRes]}
+  ],
+  questions:[
+   {status:"open",q:{en:"Will the High Court grant him bail?",ta:"உயர் நீதிமன்றம் அவருக்கு ஜாமீன் வழங்குமா?"}},
+   {status:"open",q:{en:"Where did the money collected as party funds go, and is there evidence that links it to him?",ta:"கட்சி நிதி என்ற பெயரில் வசூலிக்கப்பட்ட பணம் எங்கே சென்றது? அதை அவருடன் இணைக்கும் ஆதாரம் உள்ளதா?"}},
+   {status:"open",q:{en:"When will the police and the ED file chargesheets?",ta:"காவல்துறையும் அமலாக்கத் துறையும் எப்போது குற்றப்பத்திரிகை தாக்கல் செய்யும்?"}},
+   {status:"open",q:{en:"What happens to approvals given to schools that allegedly paid?",ta:"பணம் கொடுத்ததாகக் கூறப்படும் பள்ளிகளுக்கு வழங்கப்பட்ட அனுமதிகளின் நிலை என்ன?"}}
+  ],
+  promises:[],
+  documents:[
+   {date:"2026-10-26",url:AM.tnmAb.u,title:{en:"High Court refuses anticipatory bail (report by The News Minute)",ta:"உயர் நீதிமன்றம் முன்ஜாமீன் மறுப்பு (தி நியூஸ் மினிட் செய்தி)"}},
+   {date:"2026-12-03",url:AM.llRes.u,title:{en:"High Court reserves orders on bail (report by LiveLaw)",ta:"ஜாமீன் மனு மீதான உத்தரவு ஒத்திவைப்பு (லைவ்லா செய்தி)"}}
+  ],
+  related:[]
 });

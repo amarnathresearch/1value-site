@@ -2,17 +2,6 @@
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
  {
-  "n": 4,
-  "scope": "tn",
-  "title": {
-   "en": "Anbil Mahesh ₹100 crore school approvals case",
-   "ta": "அன்பில் மகேஷ் ₹100 கோடி பள்ளி அனுமதி வழக்கு"
-  },
-  "check": {
-   "en": "High Court bail verdict; chargesheet."
-  }
- },
- {
   "n": 5,
   "scope": "tn",
   "title": {
