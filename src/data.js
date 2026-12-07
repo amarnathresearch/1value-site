@@ -600,6 +600,8 @@ var SK = {
   nieAppealsJun:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Jun/05/sathankulam-case-two-convicts-yet-to-file-appeal-hearing-deferred"},
   nieConviction:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Mar/23/madurai-court-convicts-9-policemen-in-sathankulam-father-son-custodial-death-case"},
   nieReferenceApr:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/tamil-nadu/2026/Apr/25/sathankulam-case-madurai-bench-of-the-madras-hc-issues-notice-to-nine-cops-on-death-row"},
+  nieSentence:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Apr/06/sathankulam-father-son-custodial-death-case-court-awards-death-penalty-to-all-nine-cops"},
+  dinSentence:{n:"Dinamani",u:"https://www.dinamani.com/tamilnadu/2026/Apr/06/sathankulam-case-full-details-of-the-sentences-handed-down-to-9-individuals"},
   dailyThanthiAug:{n:"Daily Thanthi",u:"https://www.dailythanthi.com/amp/story/news/tamilnadu/court-grants-permission-to-raghu-ganeshsentenced-to-death-in-the-sathankulam-caseto-attend-his-fathers-funeral"}
 };
 STORIES.push({
@@ -628,25 +630,28 @@ updates:[
     text:{en:"Judge G. Muthukumaran convicts all nine accused of murder, including Inspector S. Sridhar and Sub-Inspectors P. Raghu Ganesh and K. Balakrishnan, along with head constables and constables of the station.",ta:"ஆய்வாளர் எஸ். ஸ்ரீதர், உதவி ஆய்வாளர்கள் பி. ரகு கணேஷ், கே. பாலகிருஷ்ணன் உட்பட, அந்தக் காவல் நிலையத்தின் தலைமைக் காவலர்கள், காவலர்கள் என ஒன்பது பேரையும் நீதிபதி ஜி. முத்துக்குமரன் கொலைக் குற்றவாளிகளாக அறிவிக்கிறார்."},
     sources:[SK.llGuilty,SK.nlGuilty]},
    {n:7,date:"2026-04-06",type:"court",person:"maduraisessions",
-    text:{en:"The court sentences all nine to death and orders them to pay ₹1.40 crore as compensation to the family.",ta:"ஒன்பது பேருக்கும் மரண தண்டனை விதித்து, குடும்பத்துக்கு ₹1.40 கோடி இழப்பீடு வழங்க நீதிமன்றம் உத்தரவிடுகிறது."},
+    text:{en:"The court sentences all nine to death. News reports differ in how they describe the financial penalty: The New Indian Express reported an overall fine of ₹1 crore, while LiveLaw reported ₹1.40 crore as total compensation payable to the family. The precise amount and its components should be checked against the sentencing order before being stated as settled.",ta:"ஒன்பது பேருக்கும் நீதிமன்றம் மரண தண்டனை விதிக்கிறது. நிதி அபராதம் குறித்து செய்திகளில் வேறுபாடு உள்ளது: மொத்த அபராதம் ₹1 கோடி என தி நியூ இந்தியன் எக்ஸ்பிரஸ் செய்தி வெளியிட்டது; குடும்பத்துக்கு ₹1.40 கோடி இழப்பீடு என லைவ்லா குறிப்பிட்டது. தண்டனை உத்தரவைச் சரிபார்க்காமல் துல்லியமான தொகையை உறுதியானதாகக் குறிப்பிடக் கூடாது."},
     result:{en:"Death sentences, subject to confirmation by the High Court.",ta:"மரண தண்டனை; உயர் நீதிமன்ற உறுதிப்படுத்தலுக்கு உட்பட்டது."},
-    sources:[SK.tnmDeath,SK.llDeath]},
-   {n:8,date:"2026-05-01",type:"court",person:"mhc",
+    sources:[SK.tnmDeath,SK.llDeath,SK.nieSentence,SK.dinSentence]},
+   {n:8,date:"2026-04-24",type:"court",person:"mhc",
+    text:{en:"After the trial court referred the nine death sentences for confirmation, the Madurai Bench issued notice to the convicts and asked whether they had filed appeals against their convictions and sentences. The reference hearing was adjourned to 30 April. This began the High Court's confirmation proceedings; it was not a decision to confirm the sentences.",ta:"விசாரணை நீதிமன்றம் ஒன்பது மரண தண்டனைகளையும் உறுதிப்படுத்தலுக்காக அனுப்பியதைத் தொடர்ந்து, மதுரைக் கிளை குற்றவாளிகளுக்கு நோட்டீஸ் அனுப்பி, தண்டனைகளுக்கு எதிராக மேல்முறையீடு செய்துள்ளனரா எனக் கேட்டது. உறுதிப்படுத்தல் வழக்கு ஏப்ரல் 30க்கு ஒத்திவைக்கப்பட்டது. இது உயர் நீதிமன்ற உறுதிப்படுத்தல் நடவடிக்கையின் தொடக்கம் மட்டுமே; தண்டனைகளை உறுதி செய்த தீர்ப்பு அல்ல."},
+    sources:[SK.nieReferenceApr]},
+   {n:9,date:"2026-05-01",type:"court",person:"mhc",
     text:{en:"Justices N. Anand Venkatesh and K.K. Ramakrishnan grant the nine convicts time to file appeals against their convictions and death sentences, and post the matter to 4 June. This is a procedural adjournment, not a decision on the appeals or the death-sentence reference.",ta:"நீதிபதிகள் என். ஆனந்த் வெங்கடேஷ், கே.கே. ராமகிருஷ்ணன் ஒன்பது குற்றவாளிகளும் தங்கள் தண்டனை மற்றும் மரண தண்டனைக்கு எதிராக மேல்முறையீடு செய்ய அவகாசம் அளித்து, வழக்கை ஜூன் 4க்கு ஒத்திவைக்கின்றனர். இது நடைமுறை ஒத்திவைப்பு மட்டுமே; மேல்முறையீடுகள் அல்லது மரண தண்டனை உறுதிப்படுத்தல் குறித்த முடிவு அல்ல."},
-    sources:[SK.ntAppeal]},
-    {n:11,date:"2026-06-04",type:"court",
+    sources:[SK.ntAppeal,SK.nieReferenceApr]},
+    {n:10,date:"2026-06-04",type:"court",
       text:{en:"At the hearing, the High Court was told that seven of the nine convicts had filed appeals. Former inspector S. Sridhar, who intended to argue in person, and constable X. Thomas Francis had not yet filed theirs. The bench adjourned the matter to 15 June and urged them to file promptly. The death-sentence reference remained pending."},
       sources:[SK.nieAppealsJun]},
-    {n:9,date:"2026-07-16",type:"court",
+    {n:11,date:"2026-07-16",type:"court",
       text:{en:"The Madras High Court bench hearing the nine appeals and the death-sentence reference permitted former inspector S. Sridhar to argue his appeal in person on 27 July. The court also sought a Registry report on appointing a senior advocate to assist in the death-sentence proceedings and directed the CBI to complete its arguments between 20 and 24 July. These were procedural directions, not a decision on the appeals or confirmation of the sentences."},
       sources:[S.sathankulamJul16]},
-    {n:10,date:"2026-08-24",type:"court",
+    {n:12,date:"2026-08-24",type:"court",
       text:{en:"The Madurai Bench granted P. Raghu Ganesh, one of the nine convicts, two days of emergency leave to attend his father's funeral, with police escort and a direction to return to Madurai Central Prison. The order concerned temporary leave only; it did not decide his appeal or the High Court's death-sentence reference."},
       sources:[S.sathankulamAug24,SK.dailyThanthiAug]}
   ],
   questions:[
    {status:"open",q:{en:"Will the High Court confirm the death sentences?",ta:"மரண தண்டனைகளை உயர் நீதிமன்றம் உறுதி செய்யுமா?"}},
-   {status:"open",q:{en:"Has the family received the ₹1.40 crore compensation?",ta:"₹1.40 கோடி இழப்பீடு குடும்பத்துக்குக் கிடைத்ததா?"}},
+   {status:"open",q:{en:"What exact fine or compensation did the sentencing order impose, and has the family received it?",ta:"தண்டனை உத்தரவில் துல்லியமாக எவ்வளவு அபராதம் அல்லது இழப்பீடு விதிக்கப்பட்டது? அது குடும்பத்துக்குக் கிடைத்ததா?"}},
    {status:"open",q:{en:"What changed in police custody rules after Sathankulam?",ta:"சாத்தான்குளத்துக்குப் பிறகு காவல் விதிகளில் என்ன மாற்றம் வந்தது?"}}
   ],
   promises:[], documents:[], related:[]
