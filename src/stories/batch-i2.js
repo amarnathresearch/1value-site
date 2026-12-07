@@ -62,7 +62,7 @@ STORIES.push({
     {n:8,date:"2024-12-17",type:"event",person:"savukku_police",mentions:["savukku"],
       text:{en:"Theni police arrested Shankar after a special NDPS court issued a non-bailable warrant for his failure to appear at a hearing. The report said he had previously been granted conditional bail in the ganja case. This arrest related to the court's warrant, not a new finding of guilt."},
       sources:[SAVUKKU_SOURCES.ndpsWarrant]},
-    {n:9,date:"2025-01-22",type:"court",person:"sc",mentions:["savukku","savukku_police"],
+    {n:9,date:"2026-01-16",type:"court",person:"sc",mentions:["savukku","savukku_police"],
       text:{en:"In proceedings concerning Shankar's complaints that police were filing cases against him and interfering with Savukku Media, the Supreme Court set aside the Madras High Court's directions requiring police to file charge sheets in 13 cases within four months and trial courts to conclude 24 cases within six months. The Supreme Court did not quash the underlying cases; it said investigations and trials must proceed according to law. The High Court's 2025 order had recorded a snapshot of 37 cases, with charge sheets filed in 24 and investigations continuing in 13."},
       sources:[SAVUKKU_SOURCES.scJan]},
     {n:10,date:"2025-12-13",type:"event",person:"savukku_police",mentions:["savukku"],
