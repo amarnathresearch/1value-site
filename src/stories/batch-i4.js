@@ -2,6 +2,10 @@
    Researched to 7 Dec 2026. These stories separate distinct proceedings;
    no allegation is treated as a finding unless a court has convicted.
 */
+Object.assign(PEOPLE, {
+  egmoremagistrate:{num:1426,slug:"egmore-additional-chief-metropolitan-magistrate-court",kind:"court",name:{en:"Egmore Additional Chief Metropolitan Magistrate Court"},detail:{en:"Trial court in the case arising from the former newsreader's complaint"}}
+});
+
 var SAVUKKU_CASE_SOURCES = {
   interviewScStay:{n:"LiveLaw",u:"https://www.livelaw.in/top-stories/supreme-court-stays-action-against-youtuber-savukku-shankar-in-16-tn-police-firs-266717"},
   interviewScOrder:{n:"Supreme Court of India",u:"https://www.sci.gov.in/sci-get-pdf/?diary_no=362012024&from=latest_judgements_order&order_date=2025-02-24&type=j"},
@@ -138,7 +142,7 @@ STORIES.push({
   notice:{en:"This is a separate case from the interview-related FIRs and other proceedings in the person-level tracker. The complainant is not named here. News reports describe the conviction and sentence differently: some report a three-year term, while The Times of India reports three years under each of two provisions and says the trial court did not specify whether the terms run concurrently or consecutively. The sentencing order and any appeal order are needed before stating the effective prison term as settled. The conviction is a court finding at trial, subject to appeal."},
   nextStepText:{en:"The next step is to obtain the magistrate court's judgment and sentencing order, then verify whether an appeal was filed within the 30-day period reported by the media and whether the sentence was suspended pending appeal. No appeal outcome was established in the sources checked to 7 December 2026."},
   updates:[
-    {n:1,date:"2026-09-29",type:"court",person:"maduraisessions",mentions:["savukku"],
+    {n:1,date:"2026-09-29",type:"court",person:"egmoremagistrate",mentions:["savukku"],
       text:{en:"The Egmore Additional Chief Metropolitan Magistrate court convicted Shankar in a case arising from a former newsreader's 2013 complaint and imposed imprisonment and a fine of ₹20,000. The News Minute reported a three-year sentence under IPC Section 509 and Section 4 of the Tamil Nadu Prohibition of Harassment of Women Act. The Times of India reported three years under each provision and said the order did not specify whether the terms would run concurrently or consecutively. Reports said Shankar was given 30 days to appeal. The precise effective sentence and any suspension must be checked against the court order."},
       sources:[SAVUKKU_CASE_SOURCES.newsreaderTNM,SAVUKKU_CASE_SOURCES.newsreaderTOI,SAVUKKU_CASE_SOURCES.newsreaderNDTV]}
   ],
