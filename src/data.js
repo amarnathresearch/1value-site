@@ -732,7 +732,8 @@ var RS = {
   iansHc:{n:"IANS (via HiIndia)",u:"https://hiindia.com/madras-hc-to-hear-today-plea-over-assault-by-tn-assembly-deputy-speaker/"},
   pioHc:{n:"The Pioneer",u:"https://dailypioneer.com/india/thuraiyur-resident-moves-madras-hc-seeking-action-against-deputy-speaker-over-alleged-assault"},
   oiTransfer:{n:"Oneindia Tamil",u:"https://tamil.oneindia.com/news/madurai/madras-high-court-transfers-case-against-deputy-speaker-ravi-shankar-to-special-court-850191.html"},
-  nmTransfer:{n:"Newsminimalist",u:"https://www.newsminimalist.com/articles/madurai-court-transfers-karthik-kumars-assault-petition-against-deputy-speaker-to-mp-mla-court-828eda25"}
+  nmTransfer:{n:"Newsminimalist",u:"https://www.newsminimalist.com/articles/madurai-court-transfers-karthik-kumars-assault-petition-against-deputy-speaker-to-mp-mla-court-828eda25"},
+  dcRecords:{n:"Deccan Chronicle",u:"https://www.deccanchronicle.com/southern-states/tamil-nadu/madras-hc-seeks-records-of-assault-charge-against-deputy-speaker-2008724"}
 };
 STORIES.push({
   id:"deputy-speaker-assault-allegation", added:"2026-12-07", uid:"TN-2026-008", slug:"deputy-speaker-ravisankar-assault-allegation", scope:"tn", district:"tiruchirappalli", status:"court", court:"mhc",
@@ -762,6 +763,9 @@ STORIES.push({
    {n:7,date:"2026-11-17",type:"court",person:"madurai",
     text:{en:"Karthik Kumar's petition seeking an FIR against the Deputy Speaker, and action against the Manachanallur police inspector for not acting on his complaint, comes up before the Madurai Bench. His lawyer, Pon Murugesan, says his client is being harassed for seeking action."},
     sources:[RS.iansHc]},
+   {n:9,date:"2026-11-27",type:"court",person:"madurai",mentions:["ravisankar"],
+    text:{en:"Justice Thilagavathy of the Madurai Bench directs the state to produce all records relating to the petition, after the government seeks time to file its response, as reported by Deccan Chronicle on 28 November. The petition also asks for action against the Manachanallur police inspector, whom the petitioner accuses of pressing him to record the denial video. The matter is adjourned to 1 December.",ta:"மனு தொடர்பான அனைத்து ஆவணங்களையும் தாக்கல் செய்யுமாறு மதுரைக் கிளை நீதிபதி திலகவதி அரசுக்கு உத்தரவிடுகிறார்; பதில் தாக்கல் செய்ய அரசு அவகாசம் கேட்டது (டெக்கான் க்ரோனிக்கல், நவம்பர் 28). மறுப்பு வீடியோ பதிவு செய்ய தன்னை நிர்ப்பந்தித்ததாக மனுதாரர் குற்றம் சாட்டும் மணச்சநல்லூர் காவல் ஆய்வாளர் மீதும் நடவடிக்கை கோரப்படுகிறது. வழக்கு டிசம்பர் 1-க்கு ஒத்திவைக்கப்படுகிறது."},
+    sources:[RS.dcRecords]},
    {n:8,date:"2026-12-02",type:"court",person:"madurai",
     text:{en:"After an earlier adjournment at the government's request, the Madurai Bench accepts the state's request to transfer the petition to the court that hears cases involving MPs and MLAs, before Justice Lakshminarayanan in Chennai. The petition says police registered his complaint against unidentified persons instead of the Deputy Speaker."},
     sides:[{side:{en:"Petitioner"},text:{en:"Says he was abused, threatened and assaulted, that an inspector made him record a denial video, and that he and his family face threats."}},{side:{en:"The Deputy Speaker"},text:{en:"Has said the incident was misrepresented on social media and that he and Karthik Kumar work together for the party."}}],

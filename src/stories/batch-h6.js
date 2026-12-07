@@ -235,11 +235,12 @@ var H6_4 = {
   jm:{n:"Jaffna Monitor",u:"https://www.jaffnamonitor.com/featured/chemmani-magistrate-says-court-need-not-rely-on-archaeologists-report/"},
   tgDec:{n:"Tamil Guardian",u:"https://www.tamilguardian.com/content/forensic-examinations-chemmani-mass-grave-remains-begin-7-december"},
   lnDec:{n:"Lanka Newspapers",u:"https://www.lankanewspapers.com/2026/12/04/chemmani-mass-grave-forensic-examination-of-skeletal-remains-to-begin-on-7-december"},
+  nwAnth:{n:"Newswire",u:"https://www.newswire.lk/2026/12/04/chemmani-mass-grave-case-jaffna-magistrate-orders-forensic-anthropology-report/"},
   wiki:{n:"Wikipedia (background)",u:"https://en.wikipedia.org/wiki/Chemmani_mass_graves"}
 };
 STORIES.push({
   id:"chemmani-mass-grave", added:"2026-12-07", uid:"WD-2026-001", slug:"chemmani-mass-grave-jaffna-sri-lanka", scope:"world", place:{en:"Jaffna, Sri Lanka"}, status:"court", court:"foreign",
-  nextStepText:{en:"Forensic examination of the adult remains runs from 7 to 17 December 2026. The Jaffna Magistrate's Court sits on 14 December to decide the next steps."},
+  nextStepText:{en:"Forensic examination of the adult remains runs from 7 to 17 December 2026. The Jaffna Magistrate's Court sits on 14 December to decide the next steps, reportedly including carbon dating and DNA identification."},
   title:{en:"Chemmani mass grave in Jaffna: nearly 600 bodies found, no one identified"},
   summary:{en:"Chemmani, near Jaffna, came to wide notice in 1998 when a soldier sentenced to death said hundreds of bodies were buried there; a 1999 excavation found 15 and a case against military personnel ended in 2006. In February 2025, construction workers found remains again at the Sindhupathi cemetery, and court-supervised digging began in May 2025. By late 2026, remains of close to 600 people had been recovered, including children. No victim has been identified and no one has been charged. Tamil families and rights groups want an international investigation; the Sri Lankan government says the process should stay domestic."},
   notice:{en:"This story concerns remains that include children. We do not describe them in detail."},
@@ -270,7 +271,10 @@ STORIES.push({
     sources:[H6_4.tgCourt,H6_4.jm]},
    {n:9,date:"2026-12-03",type:"court",person:"h6_jaffnamc",
     text:{en:"The court sets out how four Judicial Medical Officers will examine the remains, starting with adults, from 7 to 17 December. Children's remains have not yet been examined. The next hearing is on 14 December."},
-    sources:[H6_4.tgDec,H6_4.lnDec]}
+    sources:[H6_4.tgDec,H6_4.lnDec]},
+   {n:10,date:"2026-12-04",type:"document",person:"h6_jaffnamc",
+    text:{en:"Newswire reports that at an administrative meeting on 19 November chaired by Magistrate S. Lenin Kumar, the Jaffna Judicial Medical Officer was told to go ahead with a forensic anthropology report, for which funds had already been approved. In a statement on 2 December, Sri Lanka's Office on Missing Persons said decisions should not rest on a single report and called for forensic anthropology and studies of the site's history to be combined. The 14 December meeting is expected to take up carbon dating and DNA identification.",ta:"நவம்பர் 19 அன்று நீதவான் எஸ். லெனின் குமார் தலைமையில் நடைபெற்ற நிர்வாகக் கூட்டத்தில், ஏற்கனவே நிதி ஒதுக்கப்பட்ட தடயவியல் மானுடவியல் அறிக்கையைத் தயாரிக்க யாழ்ப்பாண சட்ட மருத்துவ அதிகாரிக்கு அறிவுறுத்தப்பட்டதாக நியூஸ்வயர் தெரிவிக்கிறது. ஒரே ஓர் அறிக்கையை வைத்து முடிவெடுக்கக் கூடாது என்றும், தடயவியல் மானுடவியலையும் அந்த இடத்தின் வரலாற்று ஆய்வையும் இணைத்து மேற்கொள்ள வேண்டும் என்றும் இலங்கையின் காணாமல் போனோர் அலுவலகம் டிசம்பர் 2 அறிக்கையில் கூறியது. டிசம்பர் 14 கூட்டத்தில் கார்பன் காலக்கணிப்பும் டிஎன்ஏ அடையாளம் காணலும் விவாதிக்கப்படும் என எதிர்பார்க்கப்படுகிறது."},
+    sources:[H6_4.nwAnth]}
   ],
   questions:[
    {status:"open",q:{en:"Will DNA testing be done so families can identify the dead?"}},

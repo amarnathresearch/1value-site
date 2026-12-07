@@ -2,17 +2,6 @@
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
  {
-  "n": 12,
-  "scope": "tn",
-  "title": {
-   "en": "Sulur child rape and murder case (May 2026)",
-   "ta": "சூலூர் சிறுமி பாலியல் வன்கொடுமை, கொலை வழக்கு (மே 2026)"
-  },
-  "check": {
-   "en": "Trial progress."
-  }
- },
- {
   "n": 16,
   "scope": "tn",
   "title": {
@@ -32,28 +21,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "Appeals; compensation to survivors."
-  }
- },
- {
-  "n": 27,
-  "scope": "tn",
-  "title": {
-   "en": "Chennai flood preparedness and stormwater drains",
-   "ta": "சென்னை வெள்ளத் தடுப்பும் மழைநீர் வடிகால்களும்"
-  },
-  "check": {
-   "en": "Was the drain work finished? Flooding this monsoon?"
-  }
- },
- {
-  "n": 32,
-  "scope": "tn",
-  "title": {
-   "en": "Delimitation of Lok Sabha seats",
-   "ta": "மக்களவைத் தொகுதி மறுசீரமைப்பு"
-  },
-  "check": {
-   "en": "Census and delimitation timeline."
   }
  },
  {
