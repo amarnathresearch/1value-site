@@ -7,7 +7,6 @@ Object.assign(DISTRICTS, {
 
 Object.assign(PEOPLE, {
   h2_mayawati:{num:1150,slug:"mayawati",kind:"politician",name:{en:"Mayawati"},detail:{en:"BSP national president, former Chief Minister of Uttar Pradesh"}},
-  h2_annamalai:{num:1151,slug:"k-annamalai",kind:"politician",name:{en:"K. Annamalai"},detail:{en:"BJP leader, former Tamil Nadu state president"}},
   h2_vaiko:{num:1152,slug:"vaiko",kind:"politician",name:{en:"Vaiko"},detail:{en:"MDMK general secretary"}},
   h2_thirumavalavan:{num:1153,slug:"thol-thirumavalavan",kind:"politician",name:{en:"Thol. Thirumavalavan"},detail:{en:"VCK president"}}
 });
@@ -40,13 +39,13 @@ STORIES.push({
    {n:1,date:"2024-06-20",type:"event",person:"stalin",
     text:{en:"At least 25 people are reported dead and more than 60 are in hospital after drinking illicit liquor in Kallakurichi. Chief Minister M.K. Stalin says those involved have been arrested and action has been taken against officials who failed to stop the sale."},
     sources:[H2_1.dd25]},
-   {n:2,date:"2024-06-21",type:"event",person:"stalin",mentions:["h2_annamalai"],
+   {n:2,date:"2024-06-21",type:"event",person:"stalin",mentions:["annamalai"],
     text:{en:"With the toll at 47, Stalin announces ₹10 lakh for the family of each person who died and ₹50,000 for those in treatment, and sets up a one-man inquiry led by retired High Court judge B. Gokuldas. Three accused are sent to judicial custody. BJP state president K. Annamalai asks Union Home Minister Amit Shah for a CBI probe."},
     sources:[H2_1.dd47]},
    {n:3,date:"2024-06-23",type:"reaction",person:"regupathy",role:{en:"Law Minister, DMK"},
     text:{en:"The government rejects the opposition's demand for a CBI probe. Law Minister S. Regupathy says the government is transparent and the earlier AIADMK government did not order a CBI probe in a similar case either."},
     sources:[H2_1.dtNoCbi]},
-   {n:4,date:"2024-06-24",type:"reaction",person:"eps",role:{en:"Leader of the Opposition, AIADMK"},mentions:["h2_annamalai","tamilisai"],
+   {n:4,date:"2024-06-24",type:"reaction",person:"eps",role:{en:"Leader of the Opposition, AIADMK"},mentions:["annamalai","tamilisai"],
     text:{en:"Edappadi K. Palaniswami says he has no faith in the CB-CID inquiry, seeks a CBI probe and asks the Chief Minister to resign, taking moral responsibility. Annamalai and Tamilisai Soundararajan meet the Governor with the same demand. The toll reaches 57."},
     sources:[H2_1.dhCbiDemand]},
    {n:5,date:"2024-06-25",type:"reaction",person:"stalin",mentions:["eps"],role:{en:"Chief Minister, DMK"},
@@ -128,7 +127,7 @@ STORIES.push({
     text:{en:"The CB-CID tells the High Court it has charged three men from the same colony, saying the act came from personal enmity with the husband of the panchayat president. Petitioners seeking a CBI probe say the chargesheet leaves out offences under the SC/ST Act. The court gives them time to reply."},
     result:{en:"Adjourned to 27 March 2025."},
     sources:[H2_2.llChg,H2_2.sf]},
-   {n:5,date:"2025-01-25",type:"reaction",person:"h2_annamalai",mentions:["h2_thirumavalavan","vijay"],role:{en:"BJP state president"},
+   {n:5,date:"2025-01-25",type:"reaction",person:"annamalai",mentions:["h2_thirumavalavan","vijay"],role:{en:"BJP state president"},
     text:{en:"The DMK government backs the CB-CID, which says it studied data from 87 mobile towers and nearly 400 witnesses. Annamalai seeks a CBI probe. VCK leader Thol. Thirumavalavan says he suspects three residents were implicated to close the case, and the CPI(M) calls the probe flawed. In the following days, TVK president Vijay asks for a special team supervised by the High Court."},
     sources:[H2_2.dhReact,H2_2.dtVijay]},
    {n:6,date:"2025-02-03",type:"court",
@@ -183,7 +182,7 @@ STORIES.push({
    {n:1,date:"2024-07-05",type:"event",
     text:{en:"Armstrong is attacked by a group of men near his home in Perambur, Chennai, and dies. His brother is hurt trying to shield him."},
     sources:[H2_3.tnmHc,H2_3.dhReact]},
-   {n:2,date:"2024-07-06",type:"reaction",person:"eps",mentions:["stalin","h2_annamalai","vijay"],role:{en:"Leader of the Opposition, AIADMK"},
+   {n:2,date:"2024-07-06",type:"reaction",person:"eps",mentions:["stalin","annamalai","vijay"],role:{en:"Leader of the Opposition, AIADMK"},
     text:{en:"Police arrest eight people, including relatives of 'Arcot' Suresh, and say there is no political motive. Chief Minister M.K. Stalin says the culprits were arrested overnight. Palaniswami says there is no fear of the law in the state, Annamalai questions Stalin's moral right to continue, and Vijay urges the government to keep law and order. Congress and the VCK say the real killers have not been caught."},
     sources:[H2_3.dhReact]},
    {n:3,date:"2024-07-07",type:"reaction",person:"h2_mayawati",role:{en:"BSP national president"},
