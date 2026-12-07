@@ -270,7 +270,10 @@ STORIES.push({
     text:{en:"Chief Justice S.A. Dharmadhikari and Justice G. Arul Murugan hear a public interest case by G. Gouthaman, who says dropping the project was arbitrary and asks that acquired land not be reallotted. The bench remarks orally that an airport cannot depend on the whims of a government. Petitioners say more than ₹680 crore has been spent. Meanwhile, Deccan Herald reports that the Airports Authority has not yet replied to the state's request to study Cheyyur and Gummidipoondi."},
     sides:[{side:{en:"Petitioner"},text:{en:"No technical or economic study was disclosed before the decision."}},{person:"ag",side:{en:"For the state"},text:{en:"Most acquired land is water bodies or farmland, making environmental clearance hard, and a government can correct a wrong decision."}}],
     result:{en:"Notice issued to the state, TIDCO, the Civil Aviation Ministry and the Airports Authority of India."},
-    sources:[H3_4.dtHc,H3_4.llHc,H3_4.dh75]}
+    sources:[H3_4.dtHc,H3_4.llHc,H3_4.dh75]},
+   {n:11,date:"2026-12-02",type:"event",person:"h3_keerthana",
+    text:{en:"After meeting Union Civil Aviation Minister K. Ram Mohan Naidu in New Delhi, as reported on 2 and 3 December, the state's Industries Minister says the Airports Authority of India will send a technical team to study two other shortlisted sites: Cheyyur in Chengalpattu district and Manellore near Gummidipoondi in Tiruvallur district. She proposes a joint panel of the AAI, the ministry and state agencies. No dates for the visits have been announced."},
+    sources:[{n:"DT Next",u:"https://www.dtnext.in/news/chennai/aai-to-conduct-feasibility-studies-for-chennais-second-airport-at-two-sites"},{n:"Swarajya",u:"https://swarajyamag.com/news-brief/chennais-second-airport-gains-momentum-as-centre-clears-feasibility-study-at-two-sites"}]}
   ],
   questions:[
    {status:"open",q:{en:"Where will Chennai's second airport be built?"}},
