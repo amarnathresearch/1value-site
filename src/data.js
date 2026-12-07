@@ -78,7 +78,10 @@ var S = {
   ll16:{n:"LiveLaw",u:"https://www.livelaw.in/high-court/madras-high-court/madras-high-court-book-procurement-scam-white-paper-past-20-years-book-procedure-558670"},
   verd:{n:"Verdictum",u:"https://www.verdictum.in/madras-high-court/ramasubbu-v-k-gopal-ias-cont-pmd-no-3763-of-2026-libraries-book-procurement-scam-1625900"},
   ll20:{n:"LiveLaw",u:"https://www.livelaw.in/high-court/madras-high-court/madras-high-court-book-procurement-scam-contempt-notice-ias-officers-559281"},
-  etv20:{n:"ETV Bharat",u:"https://www.etvbharat.com/en/state/tamil-nadu-library-book-procurement-row-madurai-bench-of-madras-hc-issues-notices-to-three-ias-officers-enn26112006333"}
+  etv20:{n:"ETV Bharat",u:"https://www.etvbharat.com/en/state/tamil-nadu-library-book-procurement-row-madurai-bench-of-madras-hc-issues-notices-to-three-ias-officers-enn26112006333"},
+  karurDec7:{n:"TV9 Tamil",u:"https://www.tv9tamilnews.com/tamil-nadu/karur-stampede-case-cbi-likely-to-file-chargesheet-today-or-tomorrow-in-trichy-court-125700.html"},
+  sathankulamJul16:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/tamil-nadu/2026/Jul/16/sathankulam-custodial-death-case-madras-hc-permits-death-row-convict-to-argue-appeal"},
+  sathankulamAug24:{n:"Daily Thanthi",u:"https://www.dailythanthi.com/amp/story/news/tamilnadu/court-grants-permission-to-raghu-ganeshsentenced-to-death-in-the-sathankulam-caseto-attend-his-fathers-funeral"},
 };
 
 var STORIES = [
@@ -87,7 +90,9 @@ var STORIES = [
   nextHearingText:{en:"About four weeks after 20 Nov 2026. Exact date not yet confirmed.",ta:"20 நவ 2026-லிருந்து சுமார் நான்கு வாரங்கள். சரியான தேதி இன்னும் உறுதிசெய்யப்படவில்லை."},
   title:{en:"Fake and AI-generated books in Tamil Nadu's public libraries",ta:"தமிழ்நாடு பொது நூலகங்களில் போலி, AI மூலம் உருவாக்கப்பட்ட நூல்கள்"},
   summary:{en:"Thousands of books with fictitious authors and false content, allegedly produced with AI, were bought for public libraries, starting with Periyar Arivulagam in Coimbatore. The TVK government blames the previous DMK government. The DMK denies it and says the books arrived after the TVK took office. The Madurai Bench of the High Court is hearing the case, and the DVAC has registered an FIR.",ta:"கற்பனையான ஆசிரியர்களுடனும் தவறான தகவல்களுடனும், AI மூலம் உருவாக்கப்பட்டதாகக் கூறப்படும் ஆயிரக்கணக்கான நூல்கள் பொது நூலகங்களுக்காக வாங்கப்பட்டன. இது கோயம்புத்தூர் பெரியார் அறிவுலகத்தில் தொடங்கியது. முந்தைய திமுக அரசே காரணம் என தவெக அரசு குற்றம் சாட்டுகிறது. திமுக இதை மறுத்து, தவெக ஆட்சிக்கு வந்த பிறகே நூல்கள் வந்தன என்கிறது. உயர் நீதிமன்ற மதுரைக் கிளை வழக்கை விசாரிக்கிறது; லஞ்ச ஒழிப்புத் துறை முதல் தகவல் அறிக்கை பதிவு செய்துள்ளது."},
-  updates:[
+    notice:{en:"The allegations concern procurement, authorship, ISBNs, content and possible use of AI. They remain matters for investigation and court proceedings; the existence of an FIR, interim directions or contempt notices does not establish criminal guilt. Political claims about which administration was responsible are disputed. A book being AI-assisted is not by itself proof of fraud; the relevant questions include false attribution, fabricated content, procurement compliance and misuse of public funds."},
+  nextStepText:{en:"The next development to verify is the Madurai Bench hearing expected roughly four weeks after 20 November 2026. The exact listing date and any subsequent DVAC or government filing were not established in the sources checked to 7 December 2026."},
+updates:[
    {n:1,date:"2026-11-06",type:"event",person:"perumal",role:{en:"Tamil writer",ta:"தமிழ் எழுத்தாளர்"},
     text:{en:"Publishes an essay on his platform Sindhai about books at Periyar Arivulagam, Coimbatore. He points to factual errors, doubtful publishers and authors, and possible AI-generated content, and identifies about 1,800 Agal Vilakku books and over 100 Phoenix books.",ta:"தனது 'சிந்தை' தளத்தில், கோயம்புத்தூர் பெரியார் அறிவுலகத்தில் உள்ள நூல்கள் குறித்துக் கட்டுரை வெளியிடுகிறார். தகவல் பிழைகள், சந்தேகத்துக்குரிய பதிப்பகங்கள் மற்றும் ஆசிரியர்கள், AI மூலம் உருவாக்கப்பட்டிருக்கக்கூடிய உள்ளடக்கம் ஆகியவற்றைச் சுட்டிக்காட்டி, சுமார் 1,800 அகல் விளக்கு நூல்களையும் 100-க்கும் மேற்பட்ட ஃபீனிக்ஸ் நூல்களையும் அடையாளம் காட்டுகிறார்."},
     sources:[S.bs,S.tnm]},
@@ -206,7 +211,8 @@ STORIES.push({
   nextStepText:{en:"The CBI's chargesheet is reportedly due on 7 Dec 2026 before the Chief Judicial Magistrate Court, Tiruchirappalli. Not officially confirmed.",ta:"சிபிஐ குற்றப்பத்திரிகை 7 டிச 2026 அன்று திருச்சி தலைமை நீதித்துறை நடுவர் நீதிமன்றத்தில் தாக்கல் செய்யப்படும் எனத் தகவல். அதிகாரப்பூர்வமாக உறுதிசெய்யப்படவில்லை."},
   title:{en:"Karur stampede at a TVK rally: 41 dead, CBI probe",ta:"தவெக பேரணியில் கரூர் கூட்ட நெரிசல்: 41 பேர் உயிரிழப்பு, சிபிஐ விசாரணை"},
   summary:{en:"On 27 September 2025, 41 people, including nine children, died in a crush at a TVK rally in Karur addressed by Vijay, who is now Chief Minister. The Supreme Court handed the probe to the CBI under a committee led by a retired judge. Two courts have disagreed over government jobs for the families. The CBI has finished its investigation, and a chargesheet is expected.",ta:"27 செப்டம்பர் 2025 அன்று, தற்போதைய முதலமைச்சர் விஜய் உரையாற்றிய கரூர் தவெக பேரணியில் ஏற்பட்ட கூட்ட நெரிசலில் ஒன்பது குழந்தைகள் உட்பட 41 பேர் உயிரிழந்தனர். ஓய்வுபெற்ற நீதிபதி தலைமையிலான குழுவின் கண்காணிப்பில் விசாரணையை உச்ச நீதிமன்றம் சிபிஐயிடம் ஒப்படைத்தது. குடும்பங்களுக்கான அரசு வேலைகள் குறித்து இரு நீதிமன்றங்கள் மாறுபட்ட முடிவுகளை எடுத்துள்ளன. சிபிஐ விசாரணையை முடித்துள்ளது; குற்றப்பத்திரிகை எதிர்பார்க்கப்படுகிறது."},
-  updates:[
+    notice:{en:"The CBI investigation and any chargesheet must be distinguished from a court finding of guilt. The reported 7 December filing date was not officially confirmed in the reports checked that morning. Do not infer that any named person is an accused, or that the chargesheet has been filed, until the court record or an official agency statement is available."},
+updates:[
    {n:1,date:"2025-09-27",type:"event",
     text:{en:"A crowd crush at a TVK campaign rally in Velusamypuram, Karur, addressed by party president Vijay. Police said about 27,000 people attended against the 10,000 expected. Vijay arrived more than seven hours late. 41 people died, including nine children, and more than 100 were injured.",ta:"கரூர் வேலுசாமிபுரத்தில் கட்சித் தலைவர் விஜய் உரையாற்றிய தவெக பிரச்சாரப் பேரணியில் கூட்ட நெரிசல். எதிர்பார்க்கப்பட்ட 10,000 பேருக்குப் பதிலாக சுமார் 27,000 பேர் கூடியதாகக் காவல்துறை தெரிவித்தது. விஜய் ஏழு மணி நேரத்துக்கும் மேல் தாமதமாக வந்தார். ஒன்பது குழந்தைகள் உட்பட 41 பேர் உயிரிழந்தனர்; 100-க்கும் மேற்பட்டோர் காயமடைந்தனர்."},
     sources:[K.tribune,K.oneindia,K.dh27]},
@@ -260,6 +266,9 @@ STORIES.push({
     text:{en:"Reports say the CBI has completed its investigation. The final report goes first to the supervisory committee and then to the Supreme Court. A chargesheet is reportedly to be filed on 7 December before the Chief Judicial Magistrate Court in Tiruchirappalli; this comes from sources and is not officially confirmed.",ta:"சிபிஐ விசாரணையை முடித்துள்ளதாகச் செய்திகள் தெரிவிக்கின்றன. இறுதி அறிக்கை முதலில் கண்காணிப்புக் குழுவுக்கும், பின்னர் உச்ச நீதிமன்றத்துக்கும் செல்லும். டிசம்பர் 7 அன்று திருச்சி தலைமை நீதித்துறை நடுவர் நீதிமன்றத்தில் குற்றப்பத்திரிகை தாக்கல் செய்யப்படும் எனத் தகவல்; இது வட்டாரத் தகவல் மட்டுமே, அதிகாரப்பூர்வமாக உறுதிசெய்யப்படவில்லை."},
     sources:[K.em,K.avenue]}
   ],
+    {n:16,date:"2026-12-07",type:"document",
+      text:{en:"TV9 Tamil reported on the morning of 7 December that the CBI was expected to file its chargesheet in the Tiruchirappalli court either that day or the following day. The report also said the case was not listed in that day's court schedule and described online filing as a possibility. The filing itself was not independently confirmed in the reports checked at the time of this update; the expected date must not be treated as proof that the chargesheet was filed."},
+      sources:[S.karurDec7]},
   questions:[
    {status:"open",q:{en:"What does the CBI's chargesheet say, and who is charged?",ta:"சிபிஐ குற்றப்பத்திரிகையில் என்ன உள்ளது? யார் மீது குற்றம் சாட்டப்படுகிறது?"}},
    {status:"open",q:{en:"Why was the TVK allowed to hold the rally at a venue where the AIADMK had been refused permission, as the Supreme Court asked?",ta:"உச்ச நீதிமன்றம் கேட்டது போல், அதிமுகவுக்கு அனுமதி மறுக்கப்பட்ட இடத்தில் தவெகவுக்கு ஏன் அனுமதி வழங்கப்பட்டது?"}},
@@ -594,7 +603,8 @@ STORIES.push({
   nextStepText:{en:"The Madras High Court must decide the appeals and whether to confirm the death sentences. Next date not yet reported.",ta:"மேல்முறையீடுகள் குறித்தும், மரண தண்டனைகளை உறுதி செய்வது குறித்தும் சென்னை உயர் நீதிமன்றம் முடிவு செய்ய வேண்டும். அடுத்த தேதி இன்னும் வெளியாகவில்லை."},
   title:{en:"Sathankulam custodial deaths: nine police personnel sentenced to death",ta:"சாத்தான்குளம் காவல் மரணங்கள்: ஒன்பது காவலர்களுக்கு மரண தண்டனை"},
   summary:{en:"In June 2020, during the Covid lockdown, shopkeeper P. Jayaraj and his son J. Bennix were taken to Sathankulam police station in Thoothukudi district and died days later after being beaten in custody. The case went to the CBI. In March 2026 a Madurai court convicted nine police personnel of murder, and in April it sentenced all nine to death. Their appeals and the confirmation of the sentences are before the High Court.",ta:"கோவிட் ஊரடங்கின்போது ஜூன் 2020இல், தூத்துக்குடி மாவட்டம் சாத்தான்குளம் காவல் நிலையத்துக்கு அழைத்துச் செல்லப்பட்ட கடைக்காரர் பி. ஜெயராஜும் அவரது மகன் ஜே. பென்னிக்ஸும் காவலில் தாக்கப்பட்டு சில நாட்களில் உயிரிழந்தனர். வழக்கு சிபிஐக்கு மாற்றப்பட்டது. மார்ச் 2026இல் மதுரை நீதிமன்றம் ஒன்பது காவலர்களைக் கொலைக் குற்றவாளிகளாக அறிவித்து, ஏப்ரலில் ஒன்பது பேருக்கும் மரண தண்டனை விதித்தது. அவர்களின் மேல்முறையீடும் தண்டனை உறுதிப்படுத்தலும் உயர் நீதிமன்றத்தில் உள்ளன."},
-  updates:[
+    notice:{en:"The nine police personnel were convicted and sentenced by the trial court, but the death sentences are not final or executable unless confirmed by the High Court. The appeals and mandatory death-sentence reference remain separate appellate proceedings. A grant of temporary or emergency leave to a convict does not alter the conviction, sentence or appeal status."},
+updates:[
    {n:1,date:"2020-06-19",type:"event",
     text:{en:"Jayaraj, 59, is taken to Sathankulam police station over an alleged lockdown violation, and his son Bennix, 31, is held when he comes to the station. The CBI later says both were beaten through the night.",ta:"ஊரடங்கு மீறல் எனக் கூறி 59 வயது ஜெயராஜ் சாத்தான்குளம் காவல் நிலையத்துக்கு அழைத்துச் செல்லப்படுகிறார்; காவல் நிலையத்துக்கு வந்த அவரது 31 வயது மகன் பென்னிக்ஸும் பிடித்து வைக்கப்படுகிறார். இருவரும் இரவு முழுவதும் தாக்கப்பட்டதாகச் சிபிஐ பின்னர் கூறுகிறது."},
     sources:[SK.ng,SK.nlGuilty]},
@@ -621,6 +631,12 @@ STORIES.push({
     text:{en:"Justices N. Anand Venkatesh and K.K. Ramakrishnan give the convicts time to file appeals and post the matter for 4 June.",ta:"நீதிபதிகள் என். ஆனந்த் வெங்கடேஷ், கே.கே. ராமகிருஷ்ணன் மேல்முறையீடு செய்ய குற்றவாளிகளுக்கு அவகாசம் அளித்து, வழக்கை ஜூன் 4க்குப் பட்டியலிடுகின்றனர்."},
     sources:[SK.ntAppeal]}
   ],
+    {n:9,date:"2026-07-16",type:"court",
+      text:{en:"The Madras High Court bench hearing the nine appeals and the death-sentence reference permitted former inspector S. Sridhar to argue his appeal in person on 27 July. The court also sought a Registry report on appointing a senior advocate to assist in the death-sentence proceedings and directed the CBI to complete its arguments between 20 and 24 July. These were procedural directions, not a decision on the appeals or confirmation of the sentences."},
+      sources:[S.sathankulamJul16]},
+    {n:10,date:"2026-08-24",type:"court",
+      text:{en:"The Madurai Bench granted P. Raghu Ganesh, one of the nine convicts, two days of emergency leave to attend his father's funeral, with police escort and a direction to return to Madurai Central Prison. The order concerned temporary leave only; it did not decide his appeal or the High Court's death-sentence reference."},
+      sources:[S.sathankulamAug24]},
   questions:[
    {status:"open",q:{en:"Will the High Court confirm the death sentences?",ta:"மரண தண்டனைகளை உயர் நீதிமன்றம் உறுதி செய்யுமா?"}},
    {status:"open",q:{en:"Has the family received the ₹1.40 crore compensation?",ta:"₹1.40 கோடி இழப்பீடு குடும்பத்துக்குக் கிடைத்ததா?"}},
