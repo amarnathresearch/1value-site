@@ -1,0 +1,300 @@
+/* ===== Batch i1: four public-interest stories researched to 7 Dec 2026 =====
+   Sources are article/document URLs. Dates are used only where the source gives an exact date.
+   English-only records; existing story IDs and URL slugs are left unchanged.
+*/
+
+Object.assign(PEOPLE, {
+  i1_gcc:{num:1400,slug:"greater-chennai-corporation",kind:"agency",name:{en:"Greater Chennai Corporation"},detail:{en:"Municipal administration responsible for Chennai's stormwater drains and civic works"}},
+  i1_cag:{num:1401,slug:"comptroller-and-auditor-general-of-india",kind:"agency",name:{en:"Comptroller and Auditor General of India"},detail:{en:"Constitutional audit institution; audited Chennai flood management"}},
+  i1_aai:{num:1402,slug:"airports-authority-of-india",kind:"agency",name:{en:"Airports Authority of India"},detail:{en:"Central government authority responsible for airport infrastructure"}},
+  i1_gagandeep:{num:1403,slug:"gagandeep-singh-bedi",kind:"official",name:{en:"Gagandeep Singh Bedi"},detail:{en:"Tamil Nadu government Additional Chief Secretary; chaired the 2026 Chennai monsoon-preparedness review"}},
+  i1_sameeran:{num:1404,slug:"g-s-sameeran",kind:"official",name:{en:"G S Sameeran"},detail:{en:"Greater Chennai Corporation Commissioner"}},
+  i1_uniongov:{num:1405,slug:"union-government-of-india",kind:"agency",name:{en:"Union government of India"},detail:{en:"Central government; responsible for the delimitation bills and national water-management framework"}},
+  i1_lok:{num:1406,slug:"lok-sabha",kind:"agency",name:{en:"Lok Sabha"},detail:{en:"Lower House of the Parliament of India"}},
+  i1_rajya:{num:1407,slug:"rajya-sabha",kind:"agency",name:{en:"Rajya Sabha"},detail:{en:"Upper House of the Parliament of India"}},
+  i1_lawmin:{num:1408,slug:"ministry-of-law-and-justice",kind:"agency",name:{en:"Ministry of Law and Justice"},detail:{en:"Union ministry responsible for the delimitation legislation"}},
+  i1_cwma:{num:1409,slug:"cauvery-water-management-authority",kind:"agency",name:{en:"Cauvery Water Management Authority (CWMA)"},detail:{en:"Authority established to implement the Cauvery water-sharing framework"}},
+  i1_cwrc:{num:1410,slug:"cauvery-water-regulation-committee",kind:"agency",name:{en:"Cauvery Water Regulation Committee (CWRC)"},detail:{en:"Committee that monitors and regulates Cauvery water releases"}},
+  i1_ndsa:{num:1411,slug:"national-dam-safety-authority",kind:"agency",name:{en:"National Dam Safety Authority (NDSA)"},detail:{en:"National statutory authority responsible for dam-safety oversight"}},
+  i1_balraj:{num:1412,slug:"balraj-joshi",kind:"official",name:{en:"Balraj Joshi"},detail:{en:"Former NHPC chairman and managing director; chairman of the Mullaperiyar comprehensive safety evaluation panel"}},
+  i1_mons:{num:1413,slug:"mons-joseph",kind:"politician",name:{en:"Mons Joseph"},detail:{en:"Kerala Water Resources Minister; Kerala Congress (Joseph)"}},
+  i1_james:{num:1414,slug:"james-wilson",kind:"official",name:{en:"James Wilson"},detail:{en:"Kerala government's adviser on interstate water disputes"}},
+  i1_kerala:{num:1415,slug:"government-of-kerala",kind:"agency",name:{en:"Government of Kerala"},detail:{en:"State government; dam-site jurisdiction at Mullaperiyar and Cauvery basin stakeholder"}},
+  i1_tn:{num:1416,slug:"government-of-tamil-nadu",kind:"agency",name:{en:"Government of Tamil Nadu"},detail:{en:"State government; operator of Mullaperiyar dam and Cauvery basin stakeholder"}},
+  i1_karnataka:{num:1417,slug:"government-of-karnataka",kind:"agency",name:{en:"Government of Karnataka"},detail:{en:"State government and Cauvery basin stakeholder"}},
+  i1_puducherry:{num:1418,slug:"government-of-puducherry",kind:"agency",name:{en:"Government of Puducherry"},detail:{en:"Union Territory administration and Cauvery basin stakeholder"}},
+  i1_eci:{num:1419,slug:"election-commission-of-india",kind:"agency",name:{en:"Election Commission of India"},detail:{en:"Constitutional body; provides information on delimitation commissions"}},
+  i1_govt:{num:1420,slug:"government-of-india",kind:"agency",name:{en:"Government of India"},detail:{en:"Union government and constitutional administration"}},
+  i1_gjassembly:{num:1421,slug:"gujarat-legislative-assembly",kind:"agency",name:{en:"Gujarat Legislative Assembly"},detail:{en:"State legislature; announced a special sitting to consider ratification of the 132nd Amendment Bill"}},
+  i1_balrajpanel:{num:1422,slug:"mullaperiyar-independent-expert-panel",kind:"agency",name:{en:"Mullaperiyar Independent Panel of Experts"},detail:{en:"Five-member panel constituted by the National Dam Safety Authority on 6 January 2026 to conduct a comprehensive dam-safety evaluation"}}
+});
+
+var I1 = {
+  cag:{n:"Comptroller and Auditor General of India",u:"https://cag.gov.in/ag1/tamil-nadu/en/audit-report/details/45722"},
+  cagPdf:{n:"Comptroller and Auditor General of India",u:"https://saiindia.gov.in/uploads/download_audit_report/2017/Report_No_4_of_2017_-_Performance_Audit_of_Flood_Management_and_Response_in_Chennai_and_its_Suburban_Area.pdf"},
+  gcc:{n:"Greater Chennai Corporation",u:"https://www.chennaicorporation.gov.in/gcc/department/storm-water/"},
+  gccBond:{n:"Greater Chennai Corporation",u:"https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2029.10.2024.pdf"},
+  tnieFeb:{n:"The New Indian Express",u:"https://www.dtnext.in/amp/story/news/chennai/88-of-swd-works-finished-claims-gcc-denizens-flag-inconsistencies"},
+  tnieAug:{n:"The New Indian Express",u:"https://www.newindianexpress.com/cities/chennai/2026/Aug/30/september-deadline-for-finishing-desilting-drain-works-in-chennai"},
+  dtSep:{n:"DT Next",u:"https://www.dtnext.in/amp/story/news/chennai/only-5-of-swd-works-remain-says-greater-chennai-corporation"},
+  tnieRain:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Oct/18/chennai-hit-by-cloudburst-like-rain-1st-300-mm-event-of-northeast-monsoon"},
+  tnieReview:{n:"The New Indian Express",u:"https://www.newindianexpress.com/preview/story/BYtjxXn3sISDj89gG1O5PXjRJYNcxTEBwEebiM2kwLV76XUHQCppGCcsNe0qEsiP"},
+  airport:{n:"DT Next",u:"https://www.dtnext.in/news/chennai/incomplete-swd-works-leave-chennai-airport-at-risk-of-inundation"},
+  gccResume:{n:"DT Next",u:"https://www.dtnext.in/amp/story/news/chennai/monsoon-recedes-greater-chennai-corporation-lifts-ban-on-road-cut"},
+
+  amendment42:{n:"The Gazette of India",u:"https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/act/ACT/C042Act.pdf"},
+  amendment84:{n:"Election Commission of India",u:"https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIkUUk1%2FbEz08TZsBJYa7KYiD6fc5WP82eVqGNz6rwrpO6%2F6MY7V%2BPcBWH7VSs7beLi2nK52HV9N%2BrRh75NpLfdyaMyreWFqwnJitGD6vl96zZk5eO54dSTNI2e5obuRelQ%3D%3D"},
+  delimitationEci:{n:"Election Commission of India",u:"https://www.eci.gov.in/delimitation-2002"},
+  amendment87:{n:"Parliament of India",u:"https://eparlib.sansad.in/bitstream/123456789/63/1/Constitution_Amendment_India_LS_2008.pdf"},
+  womenAct:{n:"Sansad",u:"https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/const%20128th%20amend104202340415PM.pdf?source=legislation"},
+  bill131:{n:"PRS Legislative Research",u:"https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026"},
+  withdrawal:{n:"Sansad",u:"https://sansad.in/getFile/dms/fetch/81aab012-c5f0-4653-997b-a57eb5415033?source=dsp2"},
+  bill132:{n:"PRS Legislative Research",u:"https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026"},
+  billSecond:{n:"PRS Legislative Research",u:"https://prsindia.org/billtrack/the-delimitation-second-bill-2026"},
+  ratify:{n:"Akashvani News",u:"https://newsonair.gov.in/rajya-sabha-secretariat-seeks-ratification-of-132nd-constitution-amendment-bill-by-states/"},
+  gujarat:{n:"The Indian Express",u:"https://indianexpress.com/article/cities/ahmedabad/in-special-session-on-dec-10-state-assembly-to-discuss-ratify-132nd-constitutional-amendment-bill-10993933/"},
+
+  cauveryTribunal:{n:"Supreme Court of India",u:"https://api.sci.gov.in/jonew/judis/12741.pdf"},
+  cauveryAward:{n:"Ministry of Jal Shakti",u:"https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=93648"},
+  cauvery2018:{n:"Supreme Court of India",u:"https://api.sci.gov.in/supremecourt/2007/11993/11993_2007_Judgement_16-Feb-2018.pdf"},
+  cauveryScheme:{n:"India Code",u:"https://indiacode.ecourtsindia.com/rules/cauvery-water-disputes-tribunal-under-section-6a-dated-01-06-2018-c354bdb1/"},
+  cauvery2026:{n:"Supreme Court of India",u:"https://api.sci.gov.in/supremecourt/2026/46527/46527_2026_2_1502_76378_Judgement_20-Nov-2026.pdf"},
+
+  mullLease:{n:"Supreme Court of India",u:"https://api.sci.gov.in/jonew/judis/41511.pdf"},
+  mull2014:{n:"Supreme Court of India",u:"https://api.sci.gov.in/jonew/judis/41511.pdf"},
+  damSafetyAct:{n:"India Code",u:"https://www.indiacode.nic.in/bitstream/123456789/17002/1/A202141.pdf"},
+  mull2022:{n:"Supreme Court of India",u:"https://api.sci.gov.in/supremecourt/2020/17414/17414_2020_3_301_34940_Judgement_08-Apr-2022.pdf"},
+  mullPanel:{n:"Ministry of Jal Shakti, Rajya Sabha",u:"https://sansad.in/getFile/annex/271/AU878_NFP6mv.pdf?source=pqars"},
+  mullJune:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/kerala/2026/Jun/26/centre-directs-kerala-govt-to-nominate-new-representative-for-mullaperiyar-dam-safety-panel"},
+  mullSep1:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/kerala/2026/Sep/01/mullaperiyar-dam-safety-evaluation-to-start-on-september-1"},
+  mullSep2:{n:"Onmanorama",u:"https://www.onmanorama.com/news/kerala/2026/09/02/mullaperiyar-dam-safety-inspection-report.html"},
+  mullSep3:{n:"Hindusthan Samachar",u:"https://english.hindusthansamachar.in/Encyc/2026/9/3/Kerala-seeks-Mullaperiyar-safe.php"},
+  mullSep29:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/kerala/2026/Sep/29/mullaperiyar-dam-keralam-seeks-fresh-safety-review"}
+};
+
+/* ---------- TN-2026-029: Chennai flood preparedness ---------- */
+STORIES.push({
+  id:"chennai-flood-preparedness", added:"2026-12-07", uid:"TN-2026-029", slug:"chennai-flood-preparedness-stormwater-drains",
+  scope:"tn", district:"chennai", status:"ongoing",
+  nextStepText:{en:"The Greater Chennai Corporation lifted its monsoon road-cutting restrictions from 7 December 2026 so pending stormwater-drain and road-restoration works can resume. No final date for completion of every citywide drainage package has been reported."},
+  title:{en:"Chennai flood preparedness: stormwater drains, monsoon flooding and unfinished works"},
+  summary:{en:"Chennai has expanded its stormwater-drain network after repeated monsoon flooding, with the CAG's audit of the 2015 floods identifying weak drainage coverage, missing links and delayed desilting. In 2026, the corporation reported substantial progress across several drainage programmes, but heavy October rain caused fresh waterlogging and a separate airport drainage project remained incomplete. The corporation lifted its monsoon road-cutting restrictions on 7 December, allowing pending works to resume."},
+  notice:{en:"Drainage progress figures refer to different schemes and network scopes. They should not be added together or treated as one citywide completion percentage. Flooding at a particular location does not by itself establish which agency or project caused it."},
+  updates:[
+    {n:1,date:"2017-06-22",type:"document",person:"i1_cag",
+      text:{en:"The Comptroller and Auditor General sent its performance audit on flood management and response in Chennai and its suburban areas to the Tamil Nadu government. The audit examined the November–December 2015 floods, including planning, waterbody management, encroachments, drainage, disaster response and monitoring."},
+      sources:[I1.cag,I1.cagPdf]},
+    {n:2,date:"2018-07-09",type:"document",person:"i1_cag",
+      text:{en:"The CAG report was tabled in the Tamil Nadu Legislative Assembly. It identified inadequate stormwater-drain coverage, poor design, missing network links and delays in desilting as factors that had contributed to flooding in 2015."},
+      sources:[I1.cag,I1.cagPdf]},
+    {n:3,date:"2024-10-29",type:"document",person:"i1_gcc",
+      text:{en:"A Greater Chennai Corporation council resolution recorded progress on the Kosasthalaiyar Basin integrated stormwater-drain project. It said 573 km of the planned 769-km network had been completed and proposed a municipal bond to help fund the remaining work. This was one basin-specific project, not the entire Chennai drainage network."},
+      sources:[I1.gccBond]},
+    {n:4,date:"2026-02-23",type:"statement",person:"i1_gcc",
+      text:{en:"The corporation said about 1,235 km of a 1,398-km stormwater-drain programme had been completed, with around 88% progress. Residents and civic observers raised concerns about drains that were not properly connected. The figures and the concerns were reported by DT Next."},
+      sources:[I1.tnieFeb]},
+    {n:5,date:"2026-08-30",type:"statement",person:"i1_gagandeep",mentions:["i1_gcc"],
+      text:{en:"At a monsoon-preparedness review, officials were directed to complete desilting and related works by the end of September. The official release cited work across 1,671 km of drains and 1.1 lakh silt catch pits, and said the corporation had identified 207 vulnerable locations. The government allocated ₹100 crore for preparedness measures."},
+      sources:[I1.tnieAug]},
+    {n:6,date:"2026-09-24",type:"statement",person:"i1_gcc",
+      text:{en:"The corporation told DT Next that about 1,314 km of a 1,385-km stormwater-drain programme had been completed, or around 95%. The remaining work was targeted for the end of September. The report described separate projects under different funding schemes, so this figure is not directly comparable with every other published drainage total."},
+      sources:[I1.dtSep]},
+    {n:7,date:"2026-10-18",type:"event",person:"i1_gcc",
+      text:{en:"Intense northeast-monsoon rain caused waterlogging across parts of Chennai, particularly in the north. The New Indian Express reported that some neighbourhoods received more than 150 mm in a few hours and two rainfall stations crossed 300 mm cumulative rainfall since the onset of the monsoon."},
+      sources:[I1.tnieRain]},
+    {n:8,date:"2026-10-19",type:"statement",person:"i1_gagandeep",mentions:["i1_sameeran"],
+      text:{en:"Chief Minister C Joseph Vijay reviewed rain relief and flood-prevention operations at the corporation's control centre. Officials reported 219 flood-prone locations, 1,189 pieces of equipment deployed for mitigation and 217 relief centres kept ready. These were preparedness figures reported by the corporation, not a finding that all flood risks had been eliminated."},
+      sources:[I1.tnieReview]},
+    {n:9,date:"2026-11-05",type:"event",person:"i1_aai",
+      text:{en:"A DT Next report found that the stormwater-drain project at Chennai airport remained incomplete. Of the planned 4.3-km network, 2.3 km had been completed and about 2 km remained. The project had been launched in June 2025 and was originally expected to finish by December 2025."},
+      sources:[I1.airport]},
+    {n:10,date:"2026-12-07",type:"statement",person:"i1_sameeran",mentions:["i1_gcc"],
+      text:{en:"The Greater Chennai Corporation lifted restrictions on road-cutting work after the northeast monsoon rainfall receded. Chennai Metro Rail, the water and sewerage board and the electricity utility can resume pending road-cutting, stormwater-drain construction and road-restoration work, subject to safety barricades."},
+      sources:[I1.gccResume]}
+  ],
+  questions:[
+    {status:"open",q:{en:"How many kilometres of the current stormwater-drain programme are actually complete, using one consistent definition of the network?"}},
+    {status:"open",q:{en:"Which of the 207 vulnerable locations still depend on pumps or temporary measures rather than permanent drainage links?"}},
+    {status:"open",q:{en:"When will the remaining Chennai airport drainage work be completed?"}},
+    {status:"open",q:{en:"Will an independent review identify why waterlogging persisted in parts of Chennai during the October 2026 rainfall?"}}
+  ],
+  promises:[], documents:[], related:[]
+});
+
+/* ---------- IN-2026-009: Delimitation and Lok Sabha seats ---------- */
+STORIES.push({
+  id:"lok-sabha-delimitation-2026", added:"2026-12-07", uid:"IN-2026-009", slug:"lok-sabha-delimitation-seat-redistribution",
+  scope:"national", place:{en:"India"}, status:"ongoing",
+  nextStepText:{en:"The Gujarat Legislative Assembly has announced a special sitting for 10 December 2026 to consider ratification. The Constitution (132nd Amendment) Bill needs ratification by at least 14 of the 28 State Legislatures and then Presidential assent before it becomes law."},
+  title:{en:"Lok Sabha delimitation: Parliament passes revised bills, state ratification begins"},
+  summary:{en:"The 2026 delimitation debate concerns how parliamentary and Assembly constituencies will be redrawn and how many seats each state will receive. Parliament passed a revised package in December 2026, including a proposed 50% increase in seats and a freeze on the relative share of states in Lok Sabha seats until 2051. The constitutional amendment is not yet law: at least half of the State Legislatures must ratify it before it can be sent to the President for assent."},
+  notice:{en:"The 50% increase and the proposed seat arrangements are provisions of bills, not an implemented constituency map. No state-specific final seat allocation should be presented as settled until the constitutional process and delimitation exercise are completed."},
+  updates:[
+    {n:1,date:"1976-12-18",type:"document",person:"i1_uniongov",
+      text:{en:"The Constitution (42nd Amendment) Act received Presidential assent. It introduced a freeze on the readjustment of seats among states based on population, using the 1971 Census as the reference. The relevant provisions came into force on 3 January 1977."},
+      sources:[I1.amendment42]},
+    {n:2,date:"2002-02-21",type:"document",person:"i1_uniongov",
+      text:{en:"The Constitution (84th Amendment) Act received Presidential assent. It extended the freeze on the allocation of Lok Sabha seats among states until publication of the first Census after 2026."},
+      sources:[I1.amendment84]},
+    {n:3,date:"2002-07-12",type:"event",person:"i1_eci",
+      text:{en:"The Delimitation Commission was constituted under the Delimitation Act, 2002. Its task was to redraw parliamentary and Assembly constituency boundaries using the 2001 Census, without changing the state-wise allocation of Lok Sabha seats."},
+      sources:[I1.delimitationEci]},
+    {n:4,date:"2003-06-22",type:"document",person:"i1_uniongov",
+      text:{en:"The Constitution (87th Amendment) Act received Presidential assent. It allowed constituency boundaries within states to be redrawn using the 2001 Census while retaining the state-wise allocation of Lok Sabha seats based on the 1971 Census."},
+      sources:[I1.amendment87]},
+    {n:5,date:"2023-09-28",type:"document",person:"i1_uniongov",
+      text:{en:"The Constitution (106th Amendment) Act received Presidential assent. It provided for one-third reservation for women in the Lok Sabha and State Assemblies, with implementation linked to a subsequent Census and delimitation process."},
+      sources:[I1.womenAct]},
+    {n:6,date:"2026-04-16",type:"document",person:"i1_lawmin",
+      text:{en:"The Union government introduced the Constitution (131st Amendment) Bill, 2026, along with two related delimitation bills. The package proposed expanding the size of legislatures and linking women's reservation to the proposed delimitation exercise."},
+      sources:[I1.bill131]},
+    {n:7,date:"2026-04-17",type:"event",person:"i1_lok",
+      text:{en:"The Lok Sabha voted down the Constitution (131st Amendment) Bill. The bill received 298 votes in favour and 230 against, failing to secure the required special majority. The two related bills were not proceeded with."},
+      sources:[I1.bill131,I1.withdrawal]},
+    {n:8,date:"2026-11-30",type:"document",person:"i1_lawmin",
+      text:{en:"The earlier April bills were withdrawn and a revised three-bill package was introduced in the Lok Sabha: the Constitution (132nd Amendment) Bill, the Delimitation (Second) Bill and the Union Territories Laws (Amendment) Second Bill. The revised package proposed a 50% increase in Lok Sabha and State Assembly seats, a freeze on each state's relative share until 2051, and delimitation based on the latest published Census, then the 2011 Census."},
+      sources:[I1.bill132,I1.billSecond,I1.withdrawal]},
+    {n:9,date:"2026-12-01",type:"event",person:"i1_lok",
+      text:{en:"The Lok Sabha passed the Constitution (132nd Amendment) Bill by 363 votes to 166. The bill had secured the special majority required in that House, but still required approval by the Rajya Sabha and ratification by at least half of the State Legislatures."},
+      sources:[I1.bill132]},
+    {n:10,date:"2026-12-03",type:"event",person:"i1_rajya",
+      text:{en:"The Rajya Sabha passed the Constitution (132nd Amendment) Bill by 177 votes to 65. The two related bills also cleared Parliament. The constitutional amendment still required ratification by at least 14 State Legislatures and Presidential assent."},
+      sources:[I1.bill132,I1.billSecond]},
+    {n:11,date:"2026-12-05",type:"statement",person:"i1_rajya",
+      text:{en:"The Rajya Sabha Secretariat asked State Legislatures to ratify the Constitution (132nd Amendment) Bill. The Union government said the amendment would be submitted to the President only after the required number of states had ratified it."},
+      sources:[I1.ratify]},
+    {n:12,date:"2026-12-07",type:"statement",person:"i1_gjassembly",
+      text:{en:"Gujarat announced a special Legislative Assembly sitting for 10 December to consider ratification of the 132nd Amendment. The announcement is a scheduled debate and vote, not a completed ratification."},
+      sources:[I1.gujarat]}
+  ],
+  questions:[
+    {status:"open",q:{en:"Which State Legislatures will ratify the 132nd Amendment, and when will 14 approvals be reached?"}},
+    {status:"open",q:{en:"Will Tamil Nadu's Legislative Assembly support or oppose the constitutional amendment?"}},
+    {status:"open",q:{en:"When will the President give assent, if the required state ratifications are secured?"}},
+    {status:"open",q:{en:"How will the Delimitation Commission resolve the interaction between the proposed 50% increase and constituency-boundary rules?"}},
+    {status:"open",q:{en:"What final seat allocation and constituency boundaries will be notified for each state?"}}
+  ],
+  promises:[], documents:[], related:[]
+});
+
+/* ---------- IN-2026-010: Cauvery water releases ---------- */
+STORIES.push({
+  id:"cauvery-water-releases", added:"2026-12-07", uid:"IN-2026-010", slug:"cauvery-water-sharing-releases-tamil-nadu-karnataka",
+  scope:"national", place:{en:"Cauvery basin: Tamil Nadu, Karnataka, Kerala and Puducherry"}, status:"ongoing",
+  nextStepText:{en:"The CWMA and CWRC continue to monitor the water-sharing schedule and reservoir flows. No next court hearing or specific new release direction was identified in the sources checked as of 7 December 2026."},
+  title:{en:"Cauvery water dispute: Supreme Court leaves release monitoring to the CWMA"},
+  summary:{en:"The Cauvery dispute involves Tamil Nadu, Karnataka, Kerala and Puducherry. The Supreme Court's 2018 judgment set the operative allocation framework and the Centre established the CWMA and CWRC to oversee releases. In November 2026, the Supreme Court rejected Tamil Nadu's applications for further directions, after noting that Karnataka said the initial shortfall had been made good and that the CWMA had found no backlog shortfall. Monitoring remains with the designated authorities."},
+  notice:{en:"The November 2026 judgment concerns the applications before the Court and the record available for the 2026 irrigation year. It does not remove the states' underlying water-sharing obligations or resolve future distress-year disputes."},
+  updates:[
+    {n:1,date:"1990-06-02",type:"document",person:"i1_uniongov",mentions:["i1_tn","i1_karnataka","i1_kerala","i1_puducherry"],
+      text:{en:"The Union government constituted the Cauvery Water Disputes Tribunal to adjudicate the interstate dispute involving Tamil Nadu, Karnataka, Kerala and the Union Territory of Puducherry."},
+      sources:[I1.cauveryTribunal]},
+    {n:2,date:"1991-06-25",type:"court",person:"sc",
+      text:{en:"The tribunal issued an interim order directing Karnataka to ensure that 205 TMC of water was available in Tamil Nadu's Mettur reservoir over a water year. Karnataka challenged aspects of the interim arrangement, and the dispute continued through further proceedings."},
+      sources:[I1.cauvery2018]},
+    {n:3,date:"2007-02-05",type:"document",person:"i1_uniongov",
+      text:{en:"The Cauvery Water Disputes Tribunal delivered its final award. It allocated 419 TMC to Tamil Nadu, 270 TMC to Karnataka, 30 TMC to Kerala and 7 TMC to Puducherry, alongside separate provisions for environmental protection and unavoidable flows to the sea."},
+      sources:[I1.cauveryAward,I1.cauvery2018]},
+    {n:4,date:"2013-02-19",type:"document",person:"i1_uniongov",
+      text:{en:"The Union government published the tribunal's final award in the Gazette of India. Under the Inter-State River Water Disputes Act, publication gave the award the force of an order or decree of the Supreme Court."},
+      sources:[I1.cauveryAward]},
+    {n:5,date:"2018-02-16",type:"court",person:"sc",
+      text:{en:"The Supreme Court modified the tribunal's allocation. Karnataka's share was increased from 270 TMC to 284.75 TMC, while Tamil Nadu's share was reduced from 419 TMC to 404.25 TMC. Kerala's 30 TMC and Puducherry's 7 TMC allocations were retained."},
+      sides:[
+        {side:{en:"Tamil Nadu"},text:{en:"Sought to preserve the allocation made by the tribunal and raised concerns about the impact of Karnataka's projects and water use."}},
+        {side:{en:"Karnataka"},text:{en:"Sought a larger allocation, including for drinking and domestic requirements."}},
+        {side:{en:"Supreme Court"},text:{en:"Modified the allocations, increasing Karnataka's share by 14.75 TMC and reducing Tamil Nadu's share by the same amount."}}
+      ],
+      result:{en:"The Supreme Court's modified allocation became the operative framework for sharing Cauvery water."},
+      sources:[I1.cauvery2018]},
+    {n:6,date:"2018-06-01",type:"document",person:"i1_uniongov",
+      text:{en:"The Union government notified the Cauvery Water Management Scheme, establishing the CWMA and CWRC to oversee and regulate implementation of the tribunal's award as modified by the Supreme Court."},
+      sources:[I1.cauveryScheme,I1.cauvery2026]},
+    {n:7,date:"2026-07-14",type:"statement",person:"i1_tn",mentions:["i1_cwma"],
+      text:{en:"Tamil Nadu wrote to the CWMA seeking directions for Karnataka to release water from its reservoirs and make good an alleged shortfall. The state cited a rainfall deficit during the 2026 irrigation year."},
+      sources:[I1.cauvery2026]},
+    {n:8,date:"2026-07-30",type:"document",person:"i1_cwma",mentions:["i1_cwrc","i1_karnataka"],
+      text:{en:"At its 54th meeting, the CWMA directed Karnataka to ensure releases from the Krishnaraja Sagara and Kabini reservoirs so that flows of 3,500 cusecs would be recorded at Billigundulu for 15 days, starting on 29 July. It also called on the basin states to conserve water and manage reservoirs carefully."},
+      sources:[I1.cauvery2026]},
+    {n:9,date:"2026-09-24",type:"document",person:"i1_cwma",mentions:["i1_cwrc","i1_karnataka"],
+      text:{en:"At its 58th meeting, the CWMA concluded that there was no backlog shortfall in the water releases. It issued further directions for Karnataka to maintain the stipulated daily average flows, with compliance to be monitored by the CWMA and CWRC."},
+      sources:[I1.cauvery2026]},
+    {n:10,date:"2026-11-20",type:"court",person:"sc",mentions:["i1_tn","i1_karnataka","i1_cwma","i1_cwrc"],
+      text:{en:"The Supreme Court dismissed Tamil Nadu's applications seeking directions on water releases and alleged shortfalls. The Court noted Karnataka's submission that an initial deficit had been made good after rainfall improved in Wayanad, and that Tamil Nadu had acknowledged this position in its response. It also relied on the CWMA's September finding that there was no backlog shortfall. The Court left disputed calculations and routine monitoring to the CWMA and CWRC. A separate DMK application was dismissed because the party was not a party to the original tribunal proceedings."},
+      sides:[
+        {side:{en:"Tamil Nadu"},text:{en:"Argued that Karnataka had not complied with CWMA directions and that a shortfall remained in the 2026 irrigation year."}},
+        {side:{en:"Karnataka"},text:{en:"Said the initial shortfall had been made good through subsequent releases and that the annual release schedule could account for temporary deficits."}},
+        {side:{en:"Supreme Court"},text:{en:"Dismissed the applications, finding that the designated expert authorities were already monitoring the releases and should assess disputed flow calculations."}}
+      ],
+      result:{en:"No additional release direction was issued by the Supreme Court. Monitoring remained with the CWMA and CWRC."},
+      sources:[I1.cauvery2026]}
+  ],
+  questions:[
+    {status:"open",q:{en:"Will the CWMA and CWRC publish the reservoir and Billigundulu flow data needed to independently verify compliance?"}},
+    {status:"open",q:{en:"How will the authorities determine distress-year adjustments if rainfall and inflows remain deficient?"}},
+    {status:"open",q:{en:"Will the annual allocations be met in the 2026–27 water year?"}},
+    {status:"open",q:{en:"Will the four basin governments agree on a more predictable process for handling future shortages?"}}
+  ],
+  promises:[], documents:[], related:["mekedatu-dam"]
+});
+
+/* ---------- IN-2026-011: Mullaperiyar dam safety ---------- */
+STORIES.push({
+  id:"mullaperiyar-dam-safety", added:"2026-12-07", uid:"IN-2026-011", slug:"mullaperiyar-dam-safety-review-kerala-tamil-nadu",
+  scope:"national", state:"kerala", place:{en:"Idukki, Kerala; interstate implications for Tamil Nadu"}, status:"ongoing",
+  nextStepText:{en:"The comprehensive dam-safety evaluation is subject to a statutory December 2026 completion timeline, according to the Union government's July parliamentary answer. No final report or confirmed submission date was found in the sources checked as of 7 December 2026."},
+  title:{en:"Mullaperiyar dam safety: expert review underway amid Kerala–Tamil Nadu differences"},
+  summary:{en:"Mullaperiyar dam is located in Kerala and operated by Tamil Nadu under a long-term lease arrangement. The Supreme Court's 2014 judgment allowed the reservoir level to be raised to 142 feet and established a supervisory committee; a fresh comprehensive safety evaluation was later directed under the Dam Safety Act framework. An NDSA expert panel began its field assessment in September 2026. Kerala has submitted technical objections and sought a rigorous review, while Tamil Nadu's position has been that the dam can continue operating with maintenance and strengthening."},
+  notice:{en:"The 2014 Supreme Court ruling addressed the evidence and issues before it at that time; it should not be described as a guarantee of future safety. Kerala's safety concerns and Tamil Nadu's position are competing state submissions, not final findings of the 2026 expert panel. The Union government's July answer lists five panel members, while some September media reports describe the panel as six-member; the official composition is used here."},
+  updates:[
+    {n:1,date:"1886-10-29",type:"document",person:"i1_tn",mentions:["i1_kerala"],
+      text:{en:"The governments of Travancore and the Madras Presidency executed a 999-year lease agreement concerning the Periyar lands and water. The agreement later became the basis for Tamil Nadu's rights to operate the Mullaperiyar dam, which is located in present-day Kerala."},
+      sources:[I1.mullLease]},
+    {n:2,date:"2014-05-07",type:"court",person:"sc",mentions:["i1_tn","i1_kerala"],
+      text:{en:"The Supreme Court ruled in the interstate dispute and allowed the Mullaperiyar reservoir level to be restored to 142 feet. It held that Kerala's legislation restricting the level to 136 feet could not override the Court's earlier decision. The Court also provided for a three-member supervisory committee with representatives from the Centre, Kerala and Tamil Nadu."},
+      sides:[
+        {side:{en:"Tamil Nadu"},text:{en:"Argued that the dam had been strengthened and that it should be allowed to operate at the 142-foot level."}},
+        {side:{en:"Kerala"},text:{en:"Raised concerns about dam safety and downstream risk, and opposed raising the reservoir level."}},
+        {side:{en:"Supreme Court"},text:{en:"Allowed restoration to 142 feet and established a supervisory committee to monitor safety and implementation."}}
+      ],
+      result:{en:"The 142-foot operating level was permitted, subject to the supervisory and safety arrangements set out by the Court."},
+      sources:[I1.mull2014]},
+    {n:3,date:"2021-12-13",type:"document",person:"i1_uniongov",
+      text:{en:"The Dam Safety Act, 2021 received Presidential assent. It created a national framework for the surveillance, inspection, maintenance and safety oversight of specified dams, including Mullaperiyar."},
+      sources:[I1.damSafetyAct]},
+    {n:4,date:"2022-04-08",type:"court",person:"sc",mentions:["i1_ndsa","i1_tn","i1_kerala"],
+      text:{en:"The Supreme Court considered the new Dam Safety Act and the existing supervisory arrangements for Mullaperiyar. It addressed the need for the statutory National Dam Safety Authority structure and a comprehensive safety evaluation, while maintaining interim oversight arrangements during the transition."},
+      sides:[
+        {side:{en:"Tamil Nadu"},text:{en:"Raised issues concerning the statutory safety framework and its responsibilities as the dam owner and operator."}},
+        {side:{en:"Kerala"},text:{en:"Sought effective oversight and a comprehensive assessment of the dam's safety."}},
+        {side:{en:"Supreme Court"},text:{en:"Directed the statutory safety framework to be put in place and provided for a comprehensive safety evaluation under the applicable law."}}
+      ],
+      sources:[I1.mull2022]},
+    {n:5,date:"2026-01-06",type:"document",person:"i1_ndsa",mentions:["i1_balrajpanel"],
+      text:{en:"The National Dam Safety Authority constituted a five-member Independent Panel of Experts to carry out the Comprehensive Dam Safety Evaluation of Mullaperiyar. The panel was chaired by former NHPC chairman and managing director Balraj Joshi."},
+      sources:[I1.mullPanel]},
+    {n:6,date:"2026-06-25",type:"statement",person:"i1_ndsa",mentions:["i1_kerala","i1_balrajpanel"],
+      text:{en:"The NDSA wrote to Kerala asking the state to nominate an independent expert to represent it on the Mullaperiyar evaluation panel. The request followed the replacement of a Kerala-nominated member who, according to the Union government's later explanation, had said he could not continue for personal reasons. Kerala had objected to the way the replacement was handled."},
+      sources:[I1.mullPanel,I1.mullJune]},
+    {n:7,date:"2026-07-27",type:"document",person:"i1_uniongov",mentions:["i1_ndsa","i1_kerala","i1_balrajpanel"],
+      text:{en:"The Ministry of Jal Shakti told the Rajya Sabha that the panel had been constituted on 6 January, that the Kerala-nominated member had expressed an inability to continue, and that a replacement expert had been nominated. The answer listed five members and said the comprehensive evaluation had a statutory completion timeline of December 2026."},
+      sources:[I1.mullPanel]},
+    {n:8,date:"2026-09-01",type:"event",person:"i1_balraj",mentions:["i1_balrajpanel","i1_ndsa"],
+      text:{en:"The NDSA's expert panel began its field evaluation at Mullaperiyar. The inspection covered the main dam and related structures, with the panel examining structural, hydrological and seismic safety. Its chairman said the first phase had been completed and that the panel would decide whether further inspection was required."},
+      sources:[I1.mullSep1,I1.mullSep2]},
+    {n:9,date:"2026-09-03",type:"statement",person:"i1_james",mentions:["i1_kerala","i1_balrajpanel"],
+      text:{en:"Kerala's adviser on interstate water disputes said the state wanted the evaluation to follow the terms of reference fixed in August 2025. Kerala said it had submitted concerns covering hydrological safety, structural condition, seismic risk, seepage and the need for detailed examination."},
+      sources:[I1.mullSep3]},
+    {n:10,date:"2026-09-29",type:"statement",person:"i1_kerala",mentions:["i1_balrajpanel","i1_tn"],
+      text:{en:"Kerala submitted a detailed note to the expert panel seeking what it called an independent and technically rigorous safety examination. The state cited differences between earlier IIT Roorkee and Central Water Commission assessments and repeated its objection to the 142-foot rule-curve level. These are Kerala's submissions; the panel's final findings have not been reported."},
+      sources:[I1.mullSep29]}
+  ],
+  questions:[
+    {status:"open",q:{en:"What are the final findings of the NDSA panel's structural, hydrological and seismic evaluation?"}},
+    {status:"open",q:{en:"Did the panel accept Kerala's request to re-examine differences between earlier technical assessments?"}},
+    {status:"open",q:{en:"What additional maintenance or strengthening work will Tamil Nadu be permitted or required to carry out?"}},
+    {status:"open",q:{en:"Will the panel's report be submitted within the December 2026 statutory timeline?"}},
+    {status:"open",q:{en:"Will Kerala and Tamil Nadu agree on a long-term safety and water-management arrangement?"}}
+  ],
+  promises:[], documents:[], related:[]
+});
