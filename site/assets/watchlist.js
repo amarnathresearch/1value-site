@@ -354,17 +354,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 61,
-  "scope": "national",
-  "title": {
-   "en": "NEET-UG 2026 paper leak",
-   "ta": "நீட் 2026 வினாத்தாள் கசிவு"
-  },
-  "check": {
-   "en": "CBI chargesheet; changes to the exam."
-  }
- },
- {
   "n": 62,
   "scope": "national",
   "title": {
@@ -376,28 +365,6 @@ var WATCHLIST = [
   }
  },
  {
-  "n": 63,
-  "scope": "national",
-  "title": {
-   "en": "Air India Flight 171 crash (June 2025)",
-   "ta": "ஏர் இந்தியா விமானம் 171 விபத்து (ஜூன் 2025)"
-  },
-  "check": {
-   "en": "Final investigation report; compensation."
-  }
- },
- {
-  "n": 64,
-  "scope": "national",
-  "title": {
-   "en": "Pahalgam terror attack (April 2025)",
-   "ta": "பஹல்காம் பயங்கரவாதத் தாக்குதல் (ஏப் 2025)"
-  },
-  "check": {
-   "en": "NIA chargesheet."
-  }
- },
- {
   "n": 65,
   "scope": "national",
   "title": {
@@ -406,28 +373,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "Trial progress."
-  }
- },
- {
-  "n": 66,
-  "scope": "national",
-  "title": {
-   "en": "Manipur violence",
-   "ta": "மணிப்பூர் வன்முறை"
-  },
-  "check": {
-   "en": "Relief camps; cases; return of displaced people."
-  }
- },
- {
-  "n": 67,
-  "scope": "national",
-  "title": {
-   "en": "Waqf Amendment Act 2025",
-   "ta": "வக்ஃபு திருத்தச் சட்டம் 2025"
-  },
-  "check": {
-   "en": "Supreme Court verdict."
   }
  },
  {
