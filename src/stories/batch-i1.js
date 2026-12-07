@@ -38,7 +38,7 @@ var I1 = {
   tnieAug:{n:"The New Indian Express",u:"https://www.newindianexpress.com/cities/chennai/2026/Aug/30/september-deadline-for-finishing-desilting-drain-works-in-chennai"},
   dtSep:{n:"DT Next",u:"https://www.dtnext.in/amp/story/news/chennai/only-5-of-swd-works-remain-says-greater-chennai-corporation"},
   tnieRain:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Oct/18/chennai-hit-by-cloudburst-like-rain-1st-300-mm-event-of-northeast-monsoon"},
-  tnieReview:{n:"The New Indian Express",u:"https://www.newindianexpress.com/preview/story/BYtjxXn3sISDj89gG1O5PXjRJYNcxTEBwEebiM2kwLV76XUHQCppGCcsNe0qEsiP"},
+  tnieReview:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Oct/19/tn-cm-reviews-rain-relief-work-asks-ministers-to-return-to-city"},
   airport:{n:"DT Next",u:"https://www.dtnext.in/news/chennai/incomplete-swd-works-leave-chennai-airport-at-risk-of-inundation"},
   gccResume:{n:"DT Next",u:"https://www.dtnext.in/amp/story/news/chennai/monsoon-recedes-greater-chennai-corporation-lifts-ban-on-road-cut"},
 
@@ -57,7 +57,7 @@ var I1 = {
   cauveryTribunal:{n:"Supreme Court of India",u:"https://api.sci.gov.in/jonew/judis/12741.pdf"},
   cauveryAward:{n:"Ministry of Jal Shakti",u:"https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=93648"},
   cauvery2018:{n:"Supreme Court of India",u:"https://api.sci.gov.in/supremecourt/2007/11993/11993_2007_Judgement_16-Feb-2018.pdf"},
-  cauveryScheme:{n:"India Code",u:"https://indiacode.ecourtsindia.com/rules/cauvery-water-disputes-tribunal-under-section-6a-dated-01-06-2018-c354bdb1/"},
+  cauveryScheme:{n:"India Code",u:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=1541735&lang=2&reg=48"},
   cauvery2026:{n:"Supreme Court of India",u:"https://api.sci.gov.in/supremecourt/2026/46527/46527_2026_2_1502_76378_Judgement_20-Nov-2026.pdf"},
 
   mullLease:{n:"Supreme Court of India",u:"https://api.sci.gov.in/jonew/judis/41511.pdf"},
@@ -67,7 +67,7 @@ var I1 = {
   mullPanel:{n:"Ministry of Jal Shakti, Rajya Sabha",u:"https://sansad.in/getFile/annex/271/AU878_NFP6mv.pdf?source=pqars"},
   mullJune:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/kerala/2026/Jun/26/centre-directs-kerala-govt-to-nominate-new-representative-for-mullaperiyar-dam-safety-panel"},
   mullSep1:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/kerala/2026/Sep/01/mullaperiyar-dam-safety-evaluation-to-start-on-september-1"},
-  mullSep2:{n:"Onmanorama",u:"https://www.onmanorama.com/news/kerala/2026/09/02/mullaperiyar-dam-safety-inspection-report.html"},
+  mullSep2:{n:"Onmanorama",u:"https://www.onmanorama.com/news/kerala/2026/09/02/mullaperiyar-dam-safety-inspection-report.amp.html"},
   mullSep3:{n:"Hindusthan Samachar",u:"https://english.hindusthansamachar.in/Encyc/2026/9/3/Kerala-seeks-Mullaperiyar-safe.php"},
   mullSep29:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/kerala/2026/Sep/29/mullaperiyar-dam-keralam-seeks-fresh-safety-review"}
 };
@@ -102,8 +102,8 @@ STORIES.push({
     {n:7,date:"2026-10-18",type:"event",person:"i1_gcc",
       text:{en:"Intense northeast-monsoon rain caused waterlogging across parts of Chennai, particularly in the north. The New Indian Express reported that some neighbourhoods received more than 150 mm in a few hours and two rainfall stations crossed 300 mm cumulative rainfall since the onset of the monsoon."},
       sources:[I1.tnieRain]},
-    {n:8,date:"2026-10-19",type:"reaction",person:"i1_gagandeep",mentions:["i1_sameeran"],
-      text:{en:"Chief Minister C Joseph Vijay reviewed rain relief and flood-prevention operations at the corporation's control centre. Officials reported 219 flood-prone locations, 1,189 pieces of equipment deployed for mitigation and 217 relief centres kept ready. These were preparedness figures reported by the corporation, not a finding that all flood risks had been eliminated."},
+    {n:8,date:"2026-10-18",type:"reaction",person:"i1_gagandeep",mentions:["i1_sameeran"],
+      text:{en:"Chief Minister C Joseph Vijay reviewed rain relief and flood-prevention operations at the corporation's control centre. Officials reported 219 flood-prone locations, 1,189 vehicles and machines kept on standby, and 217 relief centres ready. These were preparedness figures reported by the corporation, not a finding that all flood risks had been eliminated."},
       sources:[I1.tnieReview]},
     {n:9,date:"2026-11-05",type:"event",person:"i1_aai",
       text:{en:"A DT Next report found that the stormwater-drain project at Chennai airport remained incomplete. Of the planned 4.3-km network, 2.3 km had been completed and about 2 km remained. The project had been launched in June 2025 and was originally expected to finish by December 2025."},
@@ -245,7 +245,7 @@ STORIES.push({
   nextStepText:{en:"The comprehensive dam-safety evaluation is subject to a statutory December 2026 completion timeline, according to the Union government's July parliamentary answer. No final report or confirmed submission date was found in the sources checked as of 7 December 2026."},
   title:{en:"Mullaperiyar dam safety: expert review underway amid Kerala–Tamil Nadu differences"},
   summary:{en:"Mullaperiyar dam is located in Kerala and operated by Tamil Nadu under a long-term lease arrangement. The Supreme Court's 2014 judgment allowed the reservoir level to be raised to 142 feet and established a supervisory committee; a fresh comprehensive safety evaluation was later directed under the Dam Safety Act framework. An NDSA expert panel began its field assessment in September 2026. Kerala has submitted technical objections and sought a rigorous review, while Tamil Nadu's position has been that the dam can continue operating with maintenance and strengthening."},
-  notice:{en:"The 2014 Supreme Court ruling addressed the evidence and issues before it at that time; it should not be described as a guarantee of future safety. Kerala's safety concerns and Tamil Nadu's position are competing state submissions, not final findings of the 2026 expert panel. The Union government's July answer lists five panel members, while some September media reports describe the panel as six-member; the official composition is used here."},
+  notice:{en:"The 2014 Supreme Court ruling addressed the evidence and issues before it at that time; it should not be described as a guarantee of future safety. Kerala's safety concerns and Tamil Nadu's position are competing state submissions, not final findings of the 2026 expert panel. The 27 July 2026 Rajya Sabha answer lists five members of the NDSA-appointed Independent Panel of Experts. Some September reports describe a six-member supervisory committee or inspection group and give different membership descriptions. The sources checked do not clearly reconcile whether these are the same body or separate arrangements, so the reported six-member group is not treated here as the formal NDSA panel composition."},
   updates:[
     {n:1,date:"1886-10-29",type:"document",person:"i1_tn",mentions:["i1_kerala"],
       text:{en:"The governments of Travancore and the Madras Presidency executed a 999-year lease agreement concerning the Periyar lands and water. The agreement later became the basis for Tamil Nadu's rights to operate the Mullaperiyar dam, which is located in present-day Kerala."},
@@ -279,14 +279,14 @@ STORIES.push({
     {n:7,date:"2026-07-27",type:"document",person:"i1_uniongov",mentions:["i1_ndsa","i1_kerala","i1_balrajpanel"],
       text:{en:"The Ministry of Jal Shakti told the Rajya Sabha that the panel had been constituted on 6 January, that the Kerala-nominated member had expressed an inability to continue, and that a replacement expert had been nominated. The answer listed five members and said the comprehensive evaluation had a statutory completion timeline of December 2026."},
       sources:[I1.mullPanel]},
-    {n:8,date:"2026-09-01",type:"event",person:"i1_balraj",mentions:["i1_balrajpanel","i1_ndsa"],
-      text:{en:"The NDSA's expert panel began its field evaluation at Mullaperiyar. The inspection covered the main dam and related structures, with the panel examining structural, hydrological and seismic safety. Its chairman said the first phase had been completed and that the panel would decide whether further inspection was required."},
-      sources:[I1.mullSep1,I1.mullSep2]},
+    {n:8,date:"2026-09-02",type:"event",person:"i1_balraj",mentions:["i1_balrajpanel","i1_ndsa"],
+      text:{en:"The five-member NDSA-appointed expert panel completed the first phase of its field evaluation at Mullaperiyar. The inspection covered the main dam, gallery and Baby Dam, and examined structural condition and seismic vulnerability. Panel chairman Balraj Joshi said further inspections would be decided after a meeting with representatives of Kerala and Tamil Nadu."},
+      sources:[I1.mullPanel,I1.mullSep2]},
     {n:9,date:"2026-09-03",type:"reaction",person:"i1_james",mentions:["i1_kerala","i1_balrajpanel"],
       text:{en:"Kerala's adviser on interstate water disputes said the state wanted the evaluation to follow the terms of reference fixed in August 2025. Kerala said it had submitted concerns covering hydrological safety, structural condition, seismic risk, seepage and the need for detailed examination."},
       sources:[I1.mullSep3]},
     {n:10,date:"2026-09-29",type:"reaction",person:"i1_kerala",mentions:["i1_balrajpanel","i1_tn"],
-      text:{en:"Kerala submitted a detailed note to the expert panel seeking what it called an independent and technically rigorous safety examination. The state cited differences between earlier IIT Roorkee and Central Water Commission assessments and repeated its objection to the 142-foot rule-curve level. These are Kerala's submissions; the panel's final findings have not been reported."},
+      text:{en:"The New Indian Express reported that Kerala's chief engineer (interstate water) submitted a detailed note to a six-member committee described in the report as an independent supervisory committee. Kerala cited differences between earlier IIT Roorkee and Central Water Commission assessments and objected to the 142-foot rule-curve level. The July parliamentary answer separately lists a five-member NDSA-appointed expert panel; the available reports do not clearly explain the relationship between the two committee descriptions. These are Kerala's submissions, not findings of the safety evaluation."},
       sources:[I1.mullSep29]}
   ],
   questions:[
