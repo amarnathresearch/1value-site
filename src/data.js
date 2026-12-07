@@ -596,7 +596,11 @@ var SK = {
   nlGuilty:{n:"Newslaundry",u:"https://www.newslaundry.com/2026/07/15/2026/06/25/2026/03/24/sathankulam-horror-9-cops-convicted-for-brutal-father-son-custodial-killing"},
   tnmDeath:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/death-sentence-for-9-cops-who-tortured-and-killed-benniks-and-jeyaraj-in-sathankulam"},
   llDeath:{n:"LiveLaw",u:"https://www.livelaw.in/articles/nine-policemen-sentenced-death-sathankulam-custodial-killings-530281"},
-  ntAppeal:{n:"News Today",u:"https://newstodaynet.com/2026/05/02/sathankulam-hc-grants-time-for-appeals-against-death-sentence/"}
+  ntAppeal:{n:"News Today",u:"https://newstodaynet.com/2026/05/02/sathankulam-hc-grants-time-for-appeals-against-death-sentence/"},
+  nieAppealsJun:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Jun/05/sathankulam-case-two-convicts-yet-to-file-appeal-hearing-deferred"},
+  nieConviction:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Mar/23/madurai-court-convicts-9-policemen-in-sathankulam-father-son-custodial-death-case"},
+  nieReferenceApr:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/tamil-nadu/2026/Apr/25/sathankulam-case-madurai-bench-of-the-madras-hc-issues-notice-to-nine-cops-on-death-row"},
+  dailyThanthiAug:{n:"Daily Thanthi",u:"https://www.dailythanthi.com/amp/story/news/tamilnadu/court-grants-permission-to-raghu-ganeshsentenced-to-death-in-the-sathankulam-caseto-attend-his-fathers-funeral"}
 };
 STORIES.push({
   id:"sathankulam-custodial-deaths", added:"2026-12-07", uid:"TN-2026-006", slug:"sathankulam-custodial-deaths-jayaraj-bennix", scope:"tn", district:"thoothukudi", status:"court", court:"mhc",
@@ -618,8 +622,8 @@ updates:[
     text:{en:"The CB-CID arrests Inspector S. Sridhar and others while the case awaits transfer to the CBI.",ta:"வழக்கு சிபிஐக்கு மாற்றப்படுவதற்கு முன், ஆய்வாளர் எஸ். ஸ்ரீதர் உள்ளிட்டோரைச் சிபிசிஐடி கைது செய்கிறது."},
     sources:[SK.ht]},
    {n:5,date:"2020-07-07",type:"document",person:"cbi",mentions:["eps"],
-    text:{en:"The AIADMK government led by Edappadi K. Palaniswami hands the investigation to the CBI, which later charges ten police personnel. One dies of Covid-19 during the trial.",ta:"எடப்பாடி கே. பழனிசாமி தலைமையிலான அதிமுக அரசு விசாரணையைச் சிபிஐயிடம் ஒப்படைக்கிறது; சிபிஐ பின்னர் பத்து காவலர்கள் மீது குற்றம் சாட்டுகிறது. அவர்களில் ஒருவர் விசாரணையின்போது கோவிட்டால் உயிரிழக்கிறார்."},
-    sources:[SK.ml,SK.nlGuilty,SK.alj]},
+    text:{en:"The AIADMK government led by Edappadi K. Palaniswami formally transfers the investigation to the CBI, which takes over on this date. Ten police personnel had been arrested during the state investigation; Special Sub-Inspector Pauldurai later died of Covid-19 in August 2020. The CBI filed its chargesheet against the remaining nine on 25 September 2020.",ta:"எடப்பாடி கே. பழனிசாமி தலைமையிலான அதிமுக அரசு விசாரணையை சிபிஐக்கு ஒப்படைக்கிறது; அன்றே சிபிஐ விசாரணையை ஏற்கிறது. மாநில விசாரணையின்போது பத்து காவலர்கள் கைது செய்யப்பட்டிருந்தனர். சிறப்பு உதவி ஆய்வாளர் பால்துரை 2020 ஆகஸ்டில் கோவிட் தொற்றால் உயிரிழந்தார். மீதமிருந்த ஒன்பது பேருக்கு எதிராக 2020 செப்டம்பர் 25 அன்று சிபிஐ குற்றப்பத்திரிகை தாக்கல் செய்தது."},
+    sources:[SK.ml,SK.nlGuilty,SK.alj,SK.nieConviction]},
    {n:6,date:"2026-03-23",type:"court",person:"maduraisessions",
     text:{en:"Judge G. Muthukumaran convicts all nine accused of murder, including Inspector S. Sridhar and Sub-Inspectors P. Raghu Ganesh and K. Balakrishnan, along with head constables and constables of the station.",ta:"ஆய்வாளர் எஸ். ஸ்ரீதர், உதவி ஆய்வாளர்கள் பி. ரகு கணேஷ், கே. பாலகிருஷ்ணன் உட்பட, அந்தக் காவல் நிலையத்தின் தலைமைக் காவலர்கள், காவலர்கள் என ஒன்பது பேரையும் நீதிபதி ஜி. முத்துக்குமரன் கொலைக் குற்றவாளிகளாக அறிவிக்கிறார்."},
     sources:[SK.llGuilty,SK.nlGuilty]},
@@ -627,15 +631,18 @@ updates:[
     text:{en:"The court sentences all nine to death and orders them to pay ₹1.40 crore as compensation to the family.",ta:"ஒன்பது பேருக்கும் மரண தண்டனை விதித்து, குடும்பத்துக்கு ₹1.40 கோடி இழப்பீடு வழங்க நீதிமன்றம் உத்தரவிடுகிறது."},
     result:{en:"Death sentences, subject to confirmation by the High Court.",ta:"மரண தண்டனை; உயர் நீதிமன்ற உறுதிப்படுத்தலுக்கு உட்பட்டது."},
     sources:[SK.tnmDeath,SK.llDeath]},
-   {n:8,date:"2026-05-02",type:"court",person:"mhc",
-    text:{en:"Justices N. Anand Venkatesh and K.K. Ramakrishnan give the convicts time to file appeals and post the matter for 4 June.",ta:"நீதிபதிகள் என். ஆனந்த் வெங்கடேஷ், கே.கே. ராமகிருஷ்ணன் மேல்முறையீடு செய்ய குற்றவாளிகளுக்கு அவகாசம் அளித்து, வழக்கை ஜூன் 4க்குப் பட்டியலிடுகின்றனர்."},
+   {n:8,date:"2026-05-01",type:"court",person:"mhc",
+    text:{en:"Justices N. Anand Venkatesh and K.K. Ramakrishnan grant the nine convicts time to file appeals against their convictions and death sentences, and post the matter to 4 June. This is a procedural adjournment, not a decision on the appeals or the death-sentence reference.",ta:"நீதிபதிகள் என். ஆனந்த் வெங்கடேஷ், கே.கே. ராமகிருஷ்ணன் ஒன்பது குற்றவாளிகளும் தங்கள் தண்டனை மற்றும் மரண தண்டனைக்கு எதிராக மேல்முறையீடு செய்ய அவகாசம் அளித்து, வழக்கை ஜூன் 4க்கு ஒத்திவைக்கின்றனர். இது நடைமுறை ஒத்திவைப்பு மட்டுமே; மேல்முறையீடுகள் அல்லது மரண தண்டனை உறுதிப்படுத்தல் குறித்த முடிவு அல்ல."},
     sources:[SK.ntAppeal]},
+    {n:11,date:"2026-06-04",type:"court",
+      text:{en:"At the hearing, the High Court was told that seven of the nine convicts had filed appeals. Former inspector S. Sridhar, who intended to argue in person, and constable X. Thomas Francis had not yet filed theirs. The bench adjourned the matter to 15 June and urged them to file promptly. The death-sentence reference remained pending."},
+      sources:[SK.nieAppealsJun]},
     {n:9,date:"2026-07-16",type:"court",
       text:{en:"The Madras High Court bench hearing the nine appeals and the death-sentence reference permitted former inspector S. Sridhar to argue his appeal in person on 27 July. The court also sought a Registry report on appointing a senior advocate to assist in the death-sentence proceedings and directed the CBI to complete its arguments between 20 and 24 July. These were procedural directions, not a decision on the appeals or confirmation of the sentences."},
       sources:[S.sathankulamJul16]},
     {n:10,date:"2026-08-24",type:"court",
       text:{en:"The Madurai Bench granted P. Raghu Ganesh, one of the nine convicts, two days of emergency leave to attend his father's funeral, with police escort and a direction to return to Madurai Central Prison. The order concerned temporary leave only; it did not decide his appeal or the High Court's death-sentence reference."},
-      sources:[S.sathankulamAug24]}
+      sources:[S.sathankulamAug24,SK.dailyThanthiAug]}
   ],
   questions:[
    {status:"open",q:{en:"Will the High Court confirm the death sentences?",ta:"மரண தண்டனைகளை உயர் நீதிமன்றம் உறுதி செய்யுமா?"}},
