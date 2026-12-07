@@ -306,7 +306,7 @@ function renderHome(state){
     </div><div class="home-feature-mark" aria-hidden="true"><span class="feature-line"></span><span class="feature-node node-one"></span><span class="feature-node node-two"></span><span class="feature-node node-three"></span></div></div>
   </section>` : "";
   const latest = [];
-  STORIES.filter(s => inScope(s)).forEach(s => { const ids = updateIds(s); s.updates.forEach(u => latest.push({u,s,uid:ids.get(u)})); });
+  STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district)).forEach(s => { const ids = updateIds(s); s.updates.forEach(u => latest.push({u,s,uid:ids.get(u)})); });
   latest.sort((x,y) => y.u.date.localeCompare(x.u.date) || (y.u.n||0)-(x.u.n||0));
   const latestHtml = latest.length ? `<section class="home-section home-latest" aria-labelledby="latest-heading">
     <div class="home-section-head"><div><p class="home-kicker">Across the stories</p><h2 id="latest-heading">${U("latestUpdates")}</h2></div><span class="home-section-note">Dated developments, linked to their stories</span></div>
@@ -865,7 +865,7 @@ function hydrate(){
   document.querySelectorAll("[data-setlang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.setlang); } catch(e) {} }));
 
   if (page === "home") {
-    const state = {scope:"all", st:"all", district:"all", sort:"recent"};
+    const state = {scope:"tn", st:"all", district:"all", sort:"recent"};
     const draw = () => {
       app.innerHTML = renderHome(state);
       app.querySelectorAll("[data-scope]").forEach(x => x.onclick = () => { state.scope = x.dataset.scope; state.st = "all"; state.district = "all"; draw(); });
