@@ -636,7 +636,7 @@ updates:[
    {n:8,date:"2026-04-24",type:"court",person:"mhc",
     text:{en:"After the trial court referred the nine death sentences for confirmation, the Madurai Bench issued notice to the convicts and asked whether they had filed appeals against their convictions and sentences. The reference hearing was adjourned to 30 April. This began the High Court's confirmation proceedings; it was not a decision to confirm the sentences.",ta:"விசாரணை நீதிமன்றம் ஒன்பது மரண தண்டனைகளையும் உறுதிப்படுத்தலுக்காக அனுப்பியதைத் தொடர்ந்து, மதுரைக் கிளை குற்றவாளிகளுக்கு நோட்டீஸ் அனுப்பி, தண்டனைகளுக்கு எதிராக மேல்முறையீடு செய்துள்ளனரா எனக் கேட்டது. உறுதிப்படுத்தல் வழக்கு ஏப்ரல் 30க்கு ஒத்திவைக்கப்பட்டது. இது உயர் நீதிமன்ற உறுதிப்படுத்தல் நடவடிக்கையின் தொடக்கம் மட்டுமே; தண்டனைகளை உறுதி செய்த தீர்ப்பு அல்ல."},
     sources:[SK.nieReferenceApr]},
-   {n:9,date:"2026-05-01",type:"court",person:"mhc",
+   {n:9,date:"2026-04-30",type:"court",person:"mhc",
     text:{en:"Justices N. Anand Venkatesh and K.K. Ramakrishnan grant the nine convicts time to file appeals against their convictions and death sentences, and post the matter to 4 June. This is a procedural adjournment, not a decision on the appeals or the death-sentence reference.",ta:"நீதிபதிகள் என். ஆனந்த் வெங்கடேஷ், கே.கே. ராமகிருஷ்ணன் ஒன்பது குற்றவாளிகளும் தங்கள் தண்டனை மற்றும் மரண தண்டனைக்கு எதிராக மேல்முறையீடு செய்ய அவகாசம் அளித்து, வழக்கை ஜூன் 4க்கு ஒத்திவைக்கின்றனர். இது நடைமுறை ஒத்திவைப்பு மட்டுமே; மேல்முறையீடுகள் அல்லது மரண தண்டனை உறுதிப்படுத்தல் குறித்த முடிவு அல்ல."},
     sources:[SK.ntAppeal,SK.nieReferenceApr]},
     {n:10,date:"2026-06-04",type:"court",
