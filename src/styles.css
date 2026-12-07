@@ -594,3 +594,62 @@ footer .footer-contact{margin:0;color:#C9C6BE}
  .home-method-grid{grid-template-columns:1fr;gap:18px}.home-watch-list li{flex-direction:column;gap:3px}
  .fgrid{grid-template-columns:1fr;gap:20px}.footer-brand{grid-column:auto}
 }
+
+
+/* Story pages — carry the homepage editorial typography through the full reading experience */
+.storygrid{gap:clamp(32px,4vw,56px)}
+.storyhead{max-width:900px}
+.storyhead .where{font-family:var(--body);font-size:12px;font-weight:650;letter-spacing:.045em;color:var(--soft);text-transform:uppercase;gap:8px 14px}
+.storyhead h1{
+  font-family:var(--display);font-size:clamp(40px,4.8vw,58px);font-weight:500;
+  letter-spacing:-.04em;line-height:1.04;margin:18px 0 20px;max-width:19ch;
+  text-wrap:pretty;
+}
+.storyhead>p:not(.notice){font-family:var(--body);font-size:18px;line-height:1.68;color:#555B65;max-width:72ch}
+.storyhead .notice{font-family:var(--body);font-size:14px;line-height:1.6}
+.storyimg{margin-top:28px}
+.storyimg img{border-radius:3px}
+.storytl{margin-top:46px}
+.storytl>h2,.storytl .section>h2{font-family:var(--display);font-size:30px;font-weight:500;letter-spacing:-.025em;margin-bottom:18px}
+.tlbar{padding-bottom:12px;border-bottom:1px solid var(--rule);align-items:center}
+.filters button,.order button{font-family:var(--body);font-size:12px;letter-spacing:.01em}
+.year{font-family:var(--display);font-size:29px;font-weight:500;letter-spacing:-.035em;color:#96938C;margin:18px 0 8px}
+.entry{column-gap:16px}
+.date{font-family:var(--body);font-size:12px;font-weight:650;letter-spacing:.01em;color:var(--soft);padding-top:20px}
+.body{background:#fff;border:1px solid var(--rule);border-left:2px solid var(--c);border-radius:3px;padding:19px 22px;margin:8px 0 18px;box-shadow:0 1px 2px rgba(27,31,42,.025)}
+.kind{font-family:var(--body);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+.by{font-family:var(--body);font-size:12px}
+.head{gap:5px 14px;margin-bottom:9px}
+blockquote{font-family:var(--body);font-size:16px;line-height:1.7;color:#343944;border-left-color:var(--rule-strong)}
+.tr,.src{font-family:var(--body);font-size:12px;line-height:1.55}
+.side{font-family:var(--body);font-size:14px}
+.panel{border-radius:3px;box-shadow:none}
+.panel h2{font-family:var(--display);font-size:21px;font-weight:500;letter-spacing:-.02em}
+.p-where dl,.panel .plist,.panel .qlist{font-family:var(--body)}
+.qlist li{font-size:13px;line-height:1.6}
+.plist li{font-size:13px;line-height:1.55}
+.storytl .section{margin-top:44px}
+.storytl table,.storytl .linklist{border-radius:3px}
+.storytl table{font-family:var(--body);font-size:13px}
+.storytl th{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.storytl td,.storytl th{padding:14px 16px}
+.storytl .linklist li{padding:15px 18px}
+.storytl .linklist a{font-size:14px}
+
+@media(max-width:900px){
+  .storygrid{gap:24px}
+  .storyhead h1{font-size:clamp(36px,6vw,48px);max-width:22ch}
+  .storytl{margin-top:30px}
+}
+@media(max-width:700px){
+  .storyhead h1{font-size:clamp(34px,9vw,43px);line-height:1.08;letter-spacing:-.035em;margin:14px 0 15px}
+  .storyhead>p:not(.notice){font-size:16px;line-height:1.65}
+  .storytl{margin-top:24px}
+  .storytl>h2,.storytl .section>h2{font-size:26px}
+  .body{padding:15px 16px;border-radius:3px}
+  .entry .date{font-size:11px}
+  .year{font-size:25px}
+  blockquote{font-size:15px}
+  .storytl td,.storytl th{padding:11px 12px}
+}
+html[lang="ta"] .storyhead h1{font-size:clamp(30px,4vw,46px);line-height:1.3;letter-spacing:0}
