@@ -263,7 +263,7 @@ var h5_4 = {
 
 STORIES.push({
   id:"manipur-violence", added:"2026-12-07", uid:"IN-2026-004", slug:"manipur-violence-relief-camps-return", scope:"national", state:"manipur", place:{en:"Imphal, Manipur"}, status:"ongoing",
-  nextStepText:{en:"About 24,000 people were still in relief camps in September 2026. Watch for progress on resettlement and on the CBI cases being tried in Assam, and for steps after fresh killings in Ukhrul in November 2026."},
+  nextStepText:{en:"About 24,000 people were still in relief camps in September 2026. Watch for progress on resettlement and on the CBI cases being tried in Assam, for steps after fresh killings in Ukhrul in November 2026, and for any response to displaced people's demand for a resettlement roadmap by 22 December 2026."},
   title:{en:"Manipur violence: three and a half years on, 24,000 still in relief camps"},
   summary:{en:"Ethnic violence broke out in Manipur on 3 May 2023. At least 260 people have been killed and about 60,000 displaced, according to official figures. The Supreme Court set up a committee of former judges to oversee relief and moved the CBI cases to Assam for trial. Chief Minister N. Biren Singh resigned in February 2025 and the state was under President's Rule for about a year, until a new government under Yumnam Khemchand Singh took office on 4 February 2026. In September 2026 the government said about 36,000 displaced people had returned home and about 24,000 were still in camps, while fresh violence has been reported in some districts."},
   notice:{en:"This is a sensitive story about a conflict between communities. We report only official figures, court orders, government actions and public statements, and we do not assign blame to any community. Everyone accused is presumed innocent until a court decides."},
@@ -298,7 +298,16 @@ STORIES.push({
     sources:[h5_4.hpIdp,h5_4.btIdp]},
    {n:10,date:"2026-11-14",type:"event",person:"h5_khemchand",
     text:{en:"After four civilians are killed in an ambush on NH-202 in Ukhrul district on 13 November, the Chief Minister holds a security review and orders combing operations. Who carried out the attack has not been confirmed. Earlier, police reported five men killed in two separate incidents in Noney and Kangpokpi districts around 1 November."},
-    sources:[h5_4.erUkhrul,h5_4.dsNov]}
+    sources:[h5_4.erUkhrul,h5_4.dsNov]},
+   {n:11,date:"2026-11-29",type:"event",
+    text:{en:"Thousands of displaced people march in Imphal, organised by the Apex Committee of Meitei IDPs, and send a memorandum to the Prime Minister through Governor Ajay Kumar Bhalla. They demand a time-bound resettlement roadmap by 22 December, compensation, and the return of displaced Kuki families too, and warn of agitation if no roadmap comes."},
+    sources:[{n:"Imphal Times",u:"https://www.imphaltimes.com/news/idps-march-after-three-years-in-relief-camps-demand-resettlement-roadmap-by-december-22/"}]},
+   {n:12,date:"2026-12-04",type:"document",
+    text:{en:"The NIA files a chargesheet before its special court in Thoubal over the abduction of Naga civilians in Kangpokpi district on 13 May 2026, in which six men were killed. It names ten accused, four arrested and six wanted, under the BNS, the UAPA and the Arms Act. They are accused; nothing has been proven."},
+    sources:[{n:"ThePrint",u:"https://theprint.in/ground-reports/the-days-are-empty-in-manipur-naga-families-remain-stuck-in-relief-camps-6-months-after-killings/3117581/"}]},
+   {n:13,date:"2026-12-06",type:"event",person:"h5_khemchand",
+    text:{en:"The Chief Minister reviews law and order and the resettlement of displaced people with NDA MLAs. The state has paid ₹1,000 each by direct transfer to 58,863 displaced people, more than ₹5.88 crore from the State Emergency Fund."},
+    sources:[{n:"Nation Press",u:"https://nationpress.com/all/manipur-cm-reviews-idp-resettlement-with-nda-mlas"}]}
   ],
   questions:[
    {status:"open",q:{en:"When will the remaining 24,000 people in relief camps be able to return home safely?"}},

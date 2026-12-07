@@ -274,7 +274,10 @@ STORIES.push({
     sources:[H6_4.tgDec,H6_4.lnDec]},
    {n:10,date:"2026-12-04",type:"document",person:"h6_jaffnamc",
     text:{en:"Newswire reports that at an administrative meeting on 19 November chaired by Magistrate S. Lenin Kumar, the Jaffna Judicial Medical Officer was told to go ahead with a forensic anthropology report, for which funds had already been approved. In a statement on 2 December, Sri Lanka's Office on Missing Persons said decisions should not rest on a single report and called for forensic anthropology and studies of the site's history to be combined. The 14 December meeting is expected to take up carbon dating and DNA identification.",ta:"நவம்பர் 19 அன்று நீதவான் எஸ். லெனின் குமார் தலைமையில் நடைபெற்ற நிர்வாகக் கூட்டத்தில், ஏற்கனவே நிதி ஒதுக்கப்பட்ட தடயவியல் மானுடவியல் அறிக்கையைத் தயாரிக்க யாழ்ப்பாண சட்ட மருத்துவ அதிகாரிக்கு அறிவுறுத்தப்பட்டதாக நியூஸ்வயர் தெரிவிக்கிறது. ஒரே ஓர் அறிக்கையை வைத்து முடிவெடுக்கக் கூடாது என்றும், தடயவியல் மானுடவியலையும் அந்த இடத்தின் வரலாற்று ஆய்வையும் இணைத்து மேற்கொள்ள வேண்டும் என்றும் இலங்கையின் காணாமல் போனோர் அலுவலகம் டிசம்பர் 2 அறிக்கையில் கூறியது. டிசம்பர் 14 கூட்டத்தில் கார்பன் காலக்கணிப்பும் டிஎன்ஏ அடையாளம் காணலும் விவாதிக்கப்படும் என எதிர்பார்க்கப்படுகிறது."},
-    sources:[H6_4.nwAnth]}
+    sources:[H6_4.nwAnth]},
+   {n:11,date:"2026-12-07",type:"event",person:"h6_jaffnamc",
+    text:{en:"A forensic anthropology team, Dr Selliah Pranavan, Dr Tharanga De Silva and Dr K.A. Kiriella, begins a ten-day examination of selected skeletal remains at the University of Jaffna's medical faculty, to estimate age, sex, height and cause of death. Officials of the Office on Missing Persons and the police CID attend, and access is restricted by court order. A lawyer for the families says two skeletons were examined on the first day."},
+    sources:[{n:"Newswire",u:"https://www.newswire.lk/2026/12/07/forensic-anthropologists-begin-10-day-examination-of-chemmani-mass-grave/"}]}
   ],
   questions:[
    {status:"open",q:{en:"Will DNA testing be done so families can identify the dead?"}},

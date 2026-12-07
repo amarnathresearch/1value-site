@@ -2,17 +2,6 @@
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
  {
-  "n": 16,
-  "scope": "tn",
-  "title": {
-   "en": "Anna University sexual assault case (Dec 2024)",
-   "ta": "அண்ணா பல்கலைக்கழக பாலியல் வன்கொடுமை வழக்கு (டிச 2024)"
-  },
-  "check": {
-   "en": "Appeal; were the promised campus safety measures put in place?"
-  }
- },
- {
   "n": 17,
   "scope": "tn",
   "title": {
@@ -21,28 +10,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "Appeals; compensation to survivors."
-  }
- },
- {
-  "n": 34,
-  "scope": "tn",
-  "title": {
-   "en": "Cauvery water releases",
-   "ta": "காவிரி நீர் திறப்பு"
-  },
-  "check": {
-   "en": "This year's releases compared with the orders."
-  }
- },
- {
-  "n": 35,
-  "scope": "tn",
-  "title": {
-   "en": "Mullaiperiyar dam safety",
-   "ta": "முல்லைப் பெரியாறு அணைப் பாதுகாப்பு"
-  },
-  "check": {
-   "en": "Supreme Court hearings."
   }
  },
  {
@@ -65,17 +32,6 @@ var WATCHLIST = [
   },
   "check": {
    "en": "How many fishermen and boats are still held?"
-  }
- },
- {
-  "n": 38,
-  "scope": "tn",
-  "title": {
-   "en": "Free bus travel for women, expanded in 2026",
-   "ta": "மகளிருக்கு இலவசப் பேருந்துப் பயணம், 2026 விரிவாக்கம்"
-  },
-  "check": {
-   "en": "Coverage and funding."
   }
  },
  {
