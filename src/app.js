@@ -86,6 +86,11 @@ const UI = {
   coming:{en:"Coming up",ta:"அடுத்து வருபவை"},
   comingTitle:{en:"Stories we are following next",ta:"நாங்கள் அடுத்துப் பின்தொடரும் செய்திகள்"},
   comingSub:{en:"These stories are not published yet. Each one gets a full timeline, with every update linked to its sources, once it has been checked. Want one sooner? Write to stories@1value.in",ta:"இந்தச் செய்திகள் இன்னும் வெளியிடப்படவில்லை. சரிபார்க்கப்பட்டவுடன், ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்ட முழுக் காலவரிசை வெளியாகும். ஏதேனும் ஒன்று விரைவில் வேண்டுமா? எழுதவும்: stories@1value.in"},
+  comingSearchLabel:{en:"Search planned stories",ta:"திட்டமிடப்பட்ட செய்திகளைத் தேடுங்கள்"},
+  comingSearchPlaceholder:{en:"Search a topic, place or question…",ta:"தலைப்பு, இடம் அல்லது கேள்வியைத் தேடுங்கள்…"},
+  comingFilterLabel:{en:"Filter by region",ta:"பகுதி வாரியாக வடிகட்டவும்"},
+  comingShown:{en:"{n} stories shown",ta:"{n} செய்திகள் காட்டப்படுகின்றன"},
+  comingNoMatch:{en:"No stories match this search. Try another term or choose another region.",ta:"இந்தத் தேடலுக்கு செய்திகள் இல்லை. வேறு சொல்லை முயற்சிக்கவும் அல்லது வேறு பகுதியைத் தேர்ந்தெடுக்கவும்."},
   checking:{en:"We are checking",ta:"சரிபார்ப்பது"},
   comingCount:{en:"{n} more stories we are following",ta:"நாங்கள் பின்தொடரும் மேலும் {n} செய்திகள்"},
   seeList:{en:"See the list",ta:"பட்டியலைப் பார்க்க"},
@@ -687,11 +692,22 @@ function renderPerson(id){
 
 function renderComing(){
   const groups = [["tn","scopeTN"],["national","scopeIN"],["world","scopeWorld"]];
+  const total = WATCHLIST.length;
+  const filters = [["all","all"],["tn","scopeTN"],["national","scopeIN"],["world","scopeWorld"]];
   return `<h1 class="page-h1">${U("comingTitle")}</h1><p class="lead">${U("comingSub")}</p>
-    ${groups.map(([sc,k]) => { const list = WATCHLIST.filter(w => w.scope === sc); return list.length ? `<section class="section"><h2>${U(k)} <span class="muted small">${list.length}</span></h2>
-      <ol class="coming">${list.map(w => `<li><span class="cnum">${w.n}</span><div><div class="ctitle">${esc(T(w.title))}</div><div class="small muted">${U("checking")}: ${esc(T(w.check))}</div></div></li>`).join("")}</ol></section>` : ""; }).join("")}`;
+    <section class="coming-tools" aria-label="${U("comingFilterLabel")}">
+      <form class="searchbox coming-search" role="search" onsubmit="return false">
+        <input id="coming-q" type="search" name="q" placeholder="${U("comingSearchPlaceholder")}" aria-label="${U("comingSearchLabel")}" autocomplete="off">
+      </form>
+      <div class="filters coming-filters" role="group" aria-label="${U("comingFilterLabel")}">
+        ${filters.map(([v,k]) => `<button type="button" data-coming-filter="${v}" aria-pressed="${v==="all"}">${U(k)}</button>`).join("")}
+      </div>
+      <p class="coming-count" id="coming-count" aria-live="polite">${U("comingShown").replace("{n}", total)}</p>
+    </section>
+    <p class="notice coming-empty" id="coming-empty" hidden>${U("comingNoMatch")}</p>
+    ${groups.map(([sc,k]) => { const list = WATCHLIST.filter(w => w.scope === sc); return list.length ? `<section class="section coming-section" data-coming-group="${sc}"><h2>${U(k)} <span class="muted small">${list.length}</span></h2>
+      <ol class="coming">${list.map(w => { const title=T(w.title), check=T(w.check); const search=`${title} ${check} ${w.n}`.toLocaleLowerCase(); return `<li class="coming-item" data-coming-scope="${sc}" data-coming-search="${esc(search)}"><span class="cnum">${w.n}</span><div><div class="ctitle">${esc(title)}</div><div class="small muted">${U("checking")}: ${esc(check)}</div></div></li>`; }).join("")}</ol></section>` : ""; }).join("")}`;
 }
-
 function searchIndex(){
   const items = [];
   const both = x => (x && typeof x === "object") ? [x.en, x.ta].filter(Boolean).join(" ") : (x || "");
@@ -1157,6 +1173,34 @@ function hydrate(){
   }
   if (page === "companies") hydrateCompanies();
   if (page === "medialist") hydrateMediaList();
+  if (page === "coming") {
+    const input = document.getElementById("coming-q");
+    const items = [...app.querySelectorAll(".coming-item")];
+    const groups = [...app.querySelectorAll("[data-coming-group]")];
+    const buttons = [...app.querySelectorAll("[data-coming-filter]")];
+    const count = document.getElementById("coming-count");
+    const empty = document.getElementById("coming-empty");
+    let scope = "all";
+    const draw = () => {
+      const query = (input.value || "").trim().toLocaleLowerCase();
+      let shown = 0;
+      items.forEach(item => {
+        const visible = (scope === "all" || item.dataset.comingScope === scope) &&
+          (!query || item.dataset.comingSearch.includes(query));
+        item.hidden = !visible;
+        if (visible) shown++;
+      });
+      groups.forEach(group => {
+        group.hidden = !group.querySelector(".coming-item:not([hidden])");
+      });
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.comingFilter === scope)));
+      count.textContent = U("comingShown").replace("{n}", shown);
+      empty.hidden = shown !== 0;
+    };
+    buttons.forEach(button => button.addEventListener("click", () => { scope = button.dataset.comingFilter; draw(); }));
+    input.addEventListener("input", draw);
+    draw();
+  }
   if (page === "search") {
     const q0 = new URLSearchParams(location.search).get("q") || "";
     app.innerHTML = renderSearch(q0);
