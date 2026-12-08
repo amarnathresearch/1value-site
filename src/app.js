@@ -630,13 +630,13 @@ function personStoryGroups(id){
 function personStoryCard(g){
   const s=g.s, latest=g.latest, excerpt=T(latest.u.text || latest.u.quote || latest.u.result || {en:"A dated development involving this person."});
   const clipped=excerpt.length>220?excerpt.slice(0,217).replace(/\s+\S*$/,"")+"…":excerpt;
-  return `<button type="button" class="person-story-card" data-person-story="${esc(s.id)}" aria-haspopup="dialog">
+  return `<a class="person-story-card" href="${href(storyPath(s))}">
     <span class="person-story-card-meta">${statusTag(s)}<span>${esc(placeOf(s))}</span><span>Last activity ${fmt(latest.u.date)}</span></span>
     <span class="person-story-card-title">${esc(T(s.title))}</span>
     <span class="person-story-relations">${g.relations.map(r=>`<span>${esc(r)}</span>`).join("")}</span>
     <span class="person-story-excerpt">${esc(clipped)}</span>
-    <span class="person-story-card-foot"><span>${g.entries.length} ${U("personStoryEntries")}</span><strong>${U("personOpenTimeline")} <span aria-hidden="true">→</span></strong></span>
-  </button>`;
+    <span class="person-story-card-foot"><span>${g.entries.length} ${U("personStoryEntries")}</span><strong>${U("personFullStory")} <span aria-hidden="true">→</span></strong></span>
+  </a>`;
 }
 function renderPersonStoryPanel(storyId,personId){
   const s=story(storyId); if(!s) return "";
@@ -670,7 +670,7 @@ function renderPerson(id){
     ${personAnalytics(entries)}
     <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
       ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
-    </section><div id="person-story-drawer-host"></div>`;
+    </section>`;
 }
 
 function renderComing(){
@@ -1111,23 +1111,6 @@ function hydrate(){
   }
   if (page === "person") {
     app.innerHTML = renderPerson(id);
-    const host=document.getElementById("person-story-drawer-host");
-    let opener=null;
-    const closeDrawer=()=>{
-      if(!host||!host.firstElementChild)return;
-      host.innerHTML="";document.body.classList.remove("person-drawer-open");
-      if(opener&&document.contains(opener))opener.focus();
-      opener=null;
-    };
-    app.querySelectorAll("[data-person-story]").forEach(btn=>btn.addEventListener("click",()=>{
-      opener=btn;host.innerHTML=renderPersonStoryPanel(btn.dataset.personStory,id);
-      document.body.classList.add("person-drawer-open");
-      const close=host.querySelector("[data-drawer-close]");if(close)close.focus();
-    }));
-    host.addEventListener("click",e=>{
-      if(e.target.matches("[data-drawer-close]")||e.target.matches("[data-drawer-backdrop]"))closeDrawer();
-    });
-    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&host&&host.firstElementChild)closeDrawer();});
   }
   if (page === "companies") hydrateCompanies();
   if (page === "medialist") hydrateMediaList();
