@@ -414,25 +414,57 @@ function analyticsPanel(title,note,rows){
 function monthRows(entries){
   const counts=new Map();
   entries.forEach(e=>{const k=String(e.date||"").slice(0,7);if(/^\\d{4}-\\d{2}$/.test(k))counts.set(k,(counts.get(k)||0)+1);});
-  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([k,count])=>({label:new Date(k+"-01T00:00:00").toLocaleDateString(LANG==="ta"?"ta-IN":"en-IN",{month:"short",year:"2-digit"}),count}));
+  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([k,count])=>({label:new Date(k+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"}),count}));
+}
+function activityRows(entries,period){
+  const valid=entries.filter(e=>/^\\d{4}-\\d{2}-\\d{2}$/.test(e.date||""));
+  if(!valid.length)return [];
+  const end=today(),start=new Date(end);
+  if(period==="30d")start.setDate(start.getDate()-29);
+  else if(period==="90d")start.setDate(start.getDate()-89);
+  else if(period==="1y")start.setFullYear(start.getFullYear()-1);
+  else if(period==="5y")start.setFullYear(start.getFullYear()-5);
+  else start.setFullYear(1);
+  const filtered=valid.filter(e=>D(e.date)>=start&&D(e.date)<=end),counts=new Map();
+  filtered.forEach(e=>{
+    const d=D(e.date);let key,label;
+    if(period==="30d"||period==="90d"){const day=new Date(d);day.setDate(day.getDate()-day.getDay());key=day.toISOString().slice(0,10);label=day.toLocaleDateString(loc(),{day:"numeric",month:"short"});}
+    else if(period==="5y"||(period==="all"&&filtered.length>24)){key=String(d.getFullYear());label=key;}
+    else{key=e.date.slice(0,7);label=new Date(key+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"});}
+    counts.set(key,{label,count:(counts.get(key)?.count||0)+1});
+  });
+  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([,v])=>v);
 }
 function typeRows(entries){
   const counts=new Map();entries.forEach(e=>{const k=e.type||"other";counts.set(k,(counts.get(k)||0)+1);});
   return [...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,count])=>({label:T(TYPES[k]||{en:k}),count}));
 }
-function storyAnalytics(s){
-  const entries=s.updates.map(u=>({date:u.date,type:u.type})), people=new Set();
-  s.updates.forEach(u=>{[u.person,...(u.mentions||[])].forEach(id=>{if(PEOPLE[id]&&!["court","agency","company"].includes(PEOPLE[id].kind))people.add(id);});});
-  return `<section class="analytics-wrap" aria-label="Story analytics"><div class="analytics-summary"><div><b>${s.updates.length}</b><span>Recorded updates</span></div><div><b>${monthRows(entries).length}</b><span>Active months</span></div><div><b>${people.size}</b><span>People named</span></div></div><div class="analytics-grid">${analyticsPanel("Activity over time","Updates recorded by 1value, grouped by month.",monthRows(entries))}${analyticsPanel("Types of development","Categories assigned to updates in this tracker.",typeRows(entries))}</div><p class="analytics-disclaimer">These figures describe this tracker’s documented coverage, not all real-world activity.</p></section>`;
+function storyAnalytics(s,period){
+  period=period||"all";
+  const entries=s.updates.map(u=>({date:u.date,type:u.type})),people=new Set();
+  s.updates.forEach(u=>{[u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean).forEach(id=>{if(PEOPLE[id])people.add(id);});});
+  const dates=entries.map(e=>D(e.date)).sort((a,b)=>a-b),gaps=dates.slice(1).map((d,i)=>daysBetween(dates[i],d));
+  const currentGap=Math.max(0,daysBetween(D(lastDate(s)),today())),longestGap=Math.max(0,...gaps),rows=activityRows(entries,period);
+  const opts=[["30d","Last 30 days"],["90d","Last 90 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
+  const select=`<label class="analytics-period">Time range <select id="story-activity-period">${opts.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></label>`;
+  return `<section class="analytics-wrap" aria-label="Story analytics"><div class="analytics-heading"><div><h2>Activity over time</h2><p class="analytics-note">Dated developments recorded by 1value. Counts describe this timeline, not all real-world activity.</p></div>${select}</div><div class="analytics-summary"><div><b>${s.updates.length}</b><span>Recorded developments</span></div><div><b>${longestGap}</b><span>Longest gap between updates (days)</span></div><div><b>${currentGap}</b><span>Days since last recorded update</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity","Timeline entries in the selected period.",rows)}${analyticsPanel("Types of development","Categories assigned to recorded updates.",typeRows(entries))}</div><p class="analytics-disclaimer">${people.size} people and organisations appear in the timeline. A mention does not imply wrongdoing, endorsement or responsibility.</p></section>`;
 }
 function personAnalytics(entries){
   const clean=entries.filter(e=>e.u&&e.u.date), stories=new Set(clean.map(e=>e.s.id)), months=monthRows(clean.map(e=>({date:e.u.date})));
   return `<section class="analytics-wrap person-analytics" aria-label="Person analytics"><div class="analytics-summary"><div><b>${clean.length}</b><span>Recorded entries</span></div><div><b>${stories.size}</b><span>Tracked stories</span></div><div><b>${months.length}</b><span>Active months</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity over time","Entries involving this person in 1value’s tracked updates.",months)}${analyticsPanel("Types of recorded entries","Categories assigned to those entries; not an assessment of the person.",typeRows(clean.map(e=>({type:e.u.type}))))}</div><p class="analytics-disclaimer">Counts reflect 1value’s records only. A mention or appearance does not imply wrongdoing, endorsement or responsibility.</p></section>`;
 }
 
-function renderStory(id, filter, order){
+const STORY_ROLE_LABELS={accused:"Accused and charged",convicted:"Convicted",acquitted:"Acquitted",investigated:"Under investigation",court:"Courts and judicial officers",lawyer:"Lawyers",agency:"Investigating agencies",government:"Government and officials",company:"Companies and organisations",media:"Media and journalists",affected:"Victims and affected parties",other:"Other participants"};
+function storyRole(p){if(p.storyRole&&STORY_ROLE_LABELS[p.storyRole])return p.storyRole;const map={court:"court",lawyer:"lawyer",agency:"agency",company:"company",publisher:"company",politician:"government",official:"government",factchecker:"media",writer:"media"};return map[p.kind]||"other";}
+function renderStoryPeople(s,ids){
+ const groups=new Map();ids.forEach(id=>{const p=PEOPLE[id];if(!p)return;const k=storyRole(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(id);});
+ const order=["accused","convicted","acquitted","investigated","court","lawyer","agency","government","company","media","affected","other"];
+ const sections=order.filter(k=>groups.has(k)).map(k=>`<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3><ul class="plist">${groups.get(k).map(id=>{const p=PEOPLE[id],st=(s.personStatuses||[]).filter(x=>x.person===id).sort((a,b)=>b.date.localeCompare(a.date))[0];const status=st?`<span class="legal-status">${esc(st.status)} · ${fmt(st.date)}${st.source?` · <a href="${esc(st.source)}" target="_blank" rel="noopener">Source</a>`:""}</span>`:"";return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span>${status}</div></li>`;}).join("")}</ul></section>`).join("");
+ return sections+`<p class="people-status-note">Legal status is separate from role and appears only when a dated, sourced status is recorded. An investigation or allegation is not a finding of guilt.</p>`;
+}
+\nfunction renderStory(id, filter, order, period){
   const s = story(id); if (!s) return renderNotFound();
-  filter = filter || "all"; order = order || "newest";
+  filter = filter || "all"; order = order || "newest"; period = period || "all";
   const ups = sorted(s), ids = updateIds(s);
   const shownAsc = filter === "all" ? ups : ups.filter(u => u.type === filter);
   const shown = order === "newest" ? [...shownAsc].reverse() : shownAsc;
@@ -460,11 +492,11 @@ function renderStory(id, filter, order){
 
   const pids = new Set();
   ups.forEach(u => { if (u.person) pids.add(u.person); (u.mentions || []).forEach(m => pids.add(m)); (u.sides || []).forEach(x => { if (x.person) pids.add(x.person); }); });
-  const people = [...pids].map(p => `<li class="pwa">${avatar(p, 34)}<div>${personLink(p)}<span class="muted">${esc(T(PEOPLE[p].detail))}</span></div></li>`).join("");
+  const people = renderStoryPeople(s,[...pids]);
   const qs = (s.questions || []).map(q => `<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note ? `<span class="qnote">${esc(T(q.note))}</span>` : ""}</li>`).join("");
 
   const a = ageBlock(s);
-  const analytics = storyAnalytics(s);
+  const analytics = storyAnalytics(s,period);
   const facts = `<dl>
       <dt>${U("storyId")}</dt><dd>${esc(s.uid)}</dd>
       <dt class="vrow" hidden>${U("viewsLabel")}</dt><dd class="vrow" hidden><span class="views-big" data-vpath="${storyPath(s)}"></span></dd>
@@ -505,7 +537,7 @@ function renderStory(id, filter, order){
         <div class="panel p-where"><h2>${U("whereStands")}</h2>
           ${stampHtml(a, true)}${facts}</div>
         ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
-        <div class="panel p-people"><h2>${U("peopleIn")}</h2><ul class="plist">${people}</ul></div>
+        <div class="panel p-people"><h2>${U("peopleIn")}</h2>${people}</div>
       </aside>
     </article>`;
 }
