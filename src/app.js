@@ -403,7 +403,8 @@ function personAnalytics(entries){
   const clean=entries.filter(e=>e.u&&e.u.date), stories=new Set(clean.map(e=>e.s.id)), months=monthRows(clean.map(e=>({date:e.u.date})));
   return `<section class="analytics-wrap person-analytics" aria-label="Person analytics"><div class="analytics-summary"><div><b>${clean.length}</b><span>Recorded entries</span></div><div><b>${stories.size}</b><span>Tracked stories</span></div><div><b>${months.length}</b><span>Active months</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity over time","Entries involving this person in 1value’s tracked updates.",months)}${analyticsPanel("Types of recorded entries","Categories assigned to those entries; not an assessment of the person.",typeRows(clean.map(e=>({type:e.u.type}))))}</div><p class="analytics-disclaimer">Counts reflect 1value’s records only. A mention or appearance does not imply wrongdoing, endorsement or responsibility.</p></section>`;
 }
-\nfunction renderStory(id, filter, order){
+
+function renderStory(id, filter, order){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest";
   const ups = sorted(s), ids = updateIds(s);
