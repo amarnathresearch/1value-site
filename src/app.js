@@ -341,7 +341,7 @@ function renderHome(state){
   const trendingPeople = [...peopleActivity.entries()]
     .filter(([,v]) => v.count >= 2)
     .sort((a,b) => b[1].count - a[1].count || b[1].latest.localeCompare(a[1].latest))
-    .slice(0,5);
+    .slice(0,2);
   const peopleFocusHtml = trendingPeople.length ? `<section class="home-section home-trending" aria-labelledby="trending-people-heading">
     <div class="home-section-head"><div><p class="home-kicker">People connected to developing stories</p><h2 id="trending-people-heading">Trending people</h2></div>
       <a class="home-text-link" href="${href("/people/")}">All people →</a></div>
