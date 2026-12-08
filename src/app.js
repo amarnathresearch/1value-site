@@ -379,6 +379,31 @@ function renderHome(state){
     </section>
     `;
 }
+/* Shared evidence-based activity summaries for story and person pages. */
+function analyticsPanel(title,note,rows){
+  if(!rows.length)return `<section class="analytics panel"><h3>${title}</h3><p class="analytics-note">${note}</p><p class="muted">Not enough dated records to chart yet.</p></section>`;
+  const max=Math.max(1,...rows.map(x=>x.count));
+  return `<section class="analytics panel"><h3>${title}</h3><p class="analytics-note">${note}</p><div class="analytics-bars" role="img" aria-label="${title}: ${rows.map(x=>x.label+", "+x.count).join("; ")}">${rows.map(x=>`<div class="analytics-row"><span class="analytics-label">${esc(x.label)}</span><span class="analytics-track"><span class="analytics-fill" style="width:${Math.max(4,x.count/max*100)}%"></span></span><b class="analytics-value">${x.count}</b></div>`).join("")}</div></section>`;
+}
+function monthRows(entries){
+  const counts=new Map();
+  entries.forEach(e=>{const k=String(e.date||"").slice(0,7);if(/^\\d{4}-\\d{2}$/.test(k))counts.set(k,(counts.get(k)||0)+1);});
+  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([k,count])=>({label:new Date(k+"-01T00:00:00").toLocaleDateString(LANG==="ta"?"ta-IN":"en-IN",{month:"short",year:"2-digit"}),count}));
+}
+function typeRows(entries){
+  const counts=new Map();entries.forEach(e=>{const k=e.type||"other";counts.set(k,(counts.get(k)||0)+1);});
+  return [...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,count])=>({label:T(TYPES[k]||{en:k}),count}));
+}
+function storyAnalytics(s){
+  const entries=s.updates.map(u=>({date:u.date,type:u.type})), people=new Set();
+  s.updates.forEach(u=>{[u.person,...(u.mentions||[])].forEach(id=>{if(PEOPLE[id]&&!["court","agency","company"].includes(PEOPLE[id].kind))people.add(id);});});
+  return `<section class="analytics-wrap" aria-label="Story analytics"><div class="analytics-summary"><div><b>${s.updates.length}</b><span>Recorded updates</span></div><div><b>${monthRows(entries).length}</b><span>Active months</span></div><div><b>${people.size}</b><span>People named</span></div></div><div class="analytics-grid">${analyticsPanel("Activity over time","Updates recorded by 1value, grouped by month.",monthRows(entries))}${analyticsPanel("Types of development","Categories assigned to updates in this tracker.",typeRows(entries))}</div><p class="analytics-disclaimer">These figures describe this tracker’s documented coverage, not all real-world activity.</p></section>`;
+}
+function personAnalytics(entries){
+  const clean=entries.filter(e=>e.u&&e.u.date), stories=new Set(clean.map(e=>e.s.id)), months=monthRows(clean.map(e=>({date:e.u.date})));
+  return `<section class="analytics-wrap person-analytics" aria-label="Person analytics"><div class="analytics-summary"><div><b>${clean.length}</b><span>Recorded entries</span></div><div><b>${stories.size}</b><span>Tracked stories</span></div><div><b>${months.length}</b><span>Active months</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity over time","Entries involving this person in 1value’s tracked updates.",months)}${analyticsPanel("Types of recorded entries","Categories assigned to those entries; not an assessment of the person.",typeRows(clean.map(e=>({type:e.u.type}))))}</div><p class="analytics-disclaimer">Counts reflect 1value’s records only. A mention or appearance does not imply wrongdoing, endorsement or responsibility.</p></section>`;
+}
+
 function renderStory(id, filter, order){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest";
@@ -413,6 +438,7 @@ function renderStory(id, filter, order){
   const qs = (s.questions || []).map(q => `<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note ? `<span class="qnote">${esc(T(q.note))}</span>` : ""}</li>`).join("");
 
   const a = ageBlock(s);
+  const analytics = storyAnalytics(s);
   const facts = `<dl>
       <dt>${U("storyId")}</dt><dd>${esc(s.uid)}</dd>
       <dt class="vrow" hidden>${U("viewsLabel")}</dt><dd class="vrow" hidden><span class="views-big" data-vpath="${storyPath(s)}"></span></dd>
@@ -443,7 +469,7 @@ function renderStory(id, filter, order){
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
       <div class="storytl">
-        <h2>${U("timeline")}</h2>
+        ${analytics}\n        <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
         <ol class="tl">${tl}</ol>
         ${promises}${docs}${rel}
@@ -479,12 +505,13 @@ function personEntries(id){
 
 function renderPerson(id){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
+  const entries = personEntries(id);
   let tl = "", year = null;
-  personEntries(id).forEach(e => { const y = D(e.u.date).getFullYear(); if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; } tl += entryHtml(e.u, e.s, {showStory:true, uid:e.uid}); });
+  entries.forEach(e => { const y = D(e.u.date).getFullYear(); if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; } tl += entryHtml(e.u, e.s, {showStory:true, uid:e.uid}); });
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
     <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
     ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
-    <h2 style="margin-top:36px">${U("allEntries")}</h2>
+    ${personAnalytics(entries)}\n    <h2 style="margin-top:36px">${U("allEntries")}</h2>
     <div style="max-width:780px">${tl ? `<ol class="tl">${tl}</ol>` : `<p class="muted">${U("noEntries")}</p>`}</div>`;
 }
 
