@@ -428,7 +428,7 @@ function activityRows(entries,period){
   const filtered=valid.filter(e=>D(e.date)>=start&&D(e.date)<=end),counts=new Map();
   filtered.forEach(e=>{
     const d=D(e.date);let key,label;
-    if(period==="30d"||period==="90d"){const day=new Date(d);day.setDate(day.getDate()-day.getDay());key=day.toISOString().slice(0,10);label=day.toLocaleDateString(loc(),{day:"numeric",month:"short"});}
+    if(period==="30d"||period==="90d"){const day=new Date(d);day.setDate(day.getDate()-day.getDay());key=String(day.getFullYear())+"-"+String(day.getMonth()+1).padStart(2,"0")+"-"+String(day.getDate()).padStart(2,"0");label=day.toLocaleDateString(loc(),{day:"numeric",month:"short"});}
     else if(period==="5y"||(period==="all"&&filtered.length>24)){key=String(d.getFullYear());label=key;}
     else{key=e.date.slice(0,7);label=new Date(key+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"});}
     counts.set(key,{label,count:(counts.get(key)?.count||0)+1});
@@ -1016,10 +1016,11 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest";
-    const draw = () => { app.innerHTML = renderStory(id, f, o);
+    let f = "all", o = "newest", period = "all";
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
+      const ps=document.getElementById("story-activity-period");if(ps)ps.onchange=()=>{period=ps.value;draw();};
       loadViews(); };
     draw();
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); el.querySelector(".body").style.outline = "3px solid var(--marker)"; } }
