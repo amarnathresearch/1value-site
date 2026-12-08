@@ -30,7 +30,7 @@ var VANDALUR_S = {
 STORIES.push({
   id:"vandalur-tiger-escape",
   added:"2026-12-08",
-  uid:"TN-2026-009",
+  uid:"TN-2026-039",
   slug:"vandalur-tiger-escape-t37-capture-alive",
   scope:"tn",
   district:"chengalpattu",
