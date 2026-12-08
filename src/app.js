@@ -458,11 +458,13 @@ const STORY_ROLE_LABELS={accused:"Accused and charged",convicted:"Convicted",acq
 function storyRole(p){if(p.storyRole&&STORY_ROLE_LABELS[p.storyRole])return p.storyRole;const map={court:"court",lawyer:"lawyer",agency:"agency",company:"company",publisher:"company",politician:"government",official:"government",factchecker:"media",writer:"media"};return map[p.kind]||"other";}
 function renderStoryPeople(s,ids){
  const groups=new Map();ids.forEach(id=>{const p=PEOPLE[id];if(!p)return;const k=storyRole(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(id);});
- const order=["accused","convicted","acquitted","investigated","court","lawyer","agency","government","company","media","affected","other"];
- const sections=order.filter(k=>groups.has(k)).map(k=>`<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3><ul class="plist">${groups.get(k).map(id=>{const p=PEOPLE[id],st=(s.personStatuses||[]).filter(x=>x.person===id).sort((a,b)=>b.date.localeCompare(a.date))[0];const status=st?`<span class="legal-status">${esc(st.status)} · ${fmt(st.date)}${st.source?` · <a href="${esc(st.source)}" target="_blank" rel="noopener">Source</a>`:""}</span>`:"";return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span>${status}</div></li>`;}).join("")}</ul></section>`).join("");
- return sections+`<p class="people-status-note">Legal status is separate from role and appears only when a dated, sourced status is recorded. An investigation or allegation is not a finding of guilt.</p>`;
-}
-\nfunction renderStory(id, filter, order, period){
+ const order=["court","lawyer","agency","government","company","media","affected","other"];
+ const sections=order.filter(k=>groups.has(k)).map(k=>`<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3><ul class="plist">${groups.get(k).map(id=>{const p=PEOPLE[id];return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span></div></li>`;}).join("")}</ul></section>`).join("");
+ const legal=(s.personStatuses||[]).filter(x=>x.person&&ids.includes(x.person)&&x.status&&x.date&&x.source).sort((a,b)=>b.date.localeCompare(a.date));
+ const legalGroups=new Map();legal.forEach(x=>{const key=String(x.status).toLowerCase();if(!legalGroups.has(key))legalGroups.set(key,[]);if(!legalGroups.get(key).some(y=>y.person===x.person))legalGroups.get(key).push(x);});
+ const legalHtml=legalGroups.size?`<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>${[...legalGroups.entries()].map(([status,list])=>`<div class="legal-status-group"><h4>${esc(list[0].status)}</h4><ul class="plist">${list.map(x=>{const p=PEOPLE[x.person];return `<li class="pwa">${avatar(x.person,34)}<div>${personLink(x.person)}<span class="muted">${esc(T(p.detail))}</span><span class="legal-status">As of ${fmt(x.date)} · <a href="${esc(x.source)}" target="_blank" rel="noopener">Source</a></span></div></li>`;}).join("")}</ul></div>`).join("")}</section>`:"";
+ return sections+legalHtml+`<p class="people-status-note">Role and legal status are separate. Legal-status categories appear only when a dated source is recorded. An allegation or investigation is not a finding of guilt.</p>`;
+}\nfunction renderStory(id, filter, order, period){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest"; period = period || "all";
   const ups = sorted(s), ids = updateIds(s);
