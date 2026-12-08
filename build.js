@@ -31,7 +31,8 @@ const storyFiles = process.env.BATCH ? [path.resolve(process.env.BATCH)]
 const DATA_JS = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")].concat(storyFiles.map(f => `\n/* ---- ${path.basename(f)} ---- */\n` + fs.readFileSync(f, "utf8"))).join("\n");
 vm.runInContext(DATA_JS, ctx, {filename: "data.js"});
 if (fs.existsSync(path.join(SRC, "watchlist.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "watchlist.js"), "utf8"), ctx, {filename: "watchlist.js"});
-if (MEDIA_SECTION && fs.existsSync(path.join(SRC, "media.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "media.js"), "utf8"), ctx, {filename: "media.js"});\nif (MEDIA_SECTION && fs.existsSync(path.join(SRC, "media-archive.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "media-archive.js"), "utf8"), ctx, {filename: "media-archive.js"});
+if (MEDIA_SECTION && fs.existsSync(path.join(SRC, "media.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "media.js"), "utf8"), ctx, {filename: "media.js"});
+if (MEDIA_SECTION && fs.existsSync(path.join(SRC, "media-archive.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "media-archive.js"), "utf8"), ctx, {filename: "media-archive.js"});
 (EXTRA_SECTIONS ? ["companies.js", "movies.js"] : []).forEach(f => { if (fs.existsSync(path.join(SRC, f))) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, {filename: f}); });
 vm.runInContext(fs.readFileSync(path.join(SRC, "app.js"), "utf8"), ctx, {filename: "app.js"});
 const A = ctx.OneValue, STORIES = ctx.STORIES, PEOPLE = ctx.PEOPLE;
