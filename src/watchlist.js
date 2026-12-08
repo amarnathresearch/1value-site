@@ -2,50 +2,6 @@
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
  {
-  "n": 39,
-  "scope": "tn",
-  "title": {
-   "en": "The TVK government's election promises",
-   "ta": "தவெக அரசின் தேர்தல் வாக்குறுதிகள்"
-  },
-  "check": {
-   "en": "Each promise: done, pending or dropped."
-  }
- },
- {
-  "n": 40,
-  "scope": "tn",
-  "title": {
-   "en": "Magalir Urimai Thogai (₹1,000 for women)",
-   "ta": "மகளிர் உரிமைத் தொகை (₹1,000)"
-  },
-  "check": {
-   "en": "Payments and coverage under the new government."
-  }
- },
- {
-  "n": 41,
-  "scope": "tn",
-  "title": {
-   "en": "Tamil Nadu's debt",
-   "ta": "தமிழ்நாட்டின் கடன்"
-  },
-  "check": {
-   "en": "Budget figures; white paper."
-  }
- },
- {
-  "n": 42,
-  "scope": "tn",
-  "title": {
-   "en": "Pending corruption cases and special courts",
-   "ta": "நிலுவையில் உள்ள ஊழல் வழக்குகளும் சிறப்பு நீதிமன்றங்களும்"
-  },
-  "check": {
-   "en": "Have the special courts been set up?"
-  }
- },
- {
   "n": 43,
   "scope": "tn",
   "title": {
