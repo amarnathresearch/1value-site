@@ -884,55 +884,53 @@ function renderMedia(n){
   const m = mediaByNum(n); if (!m) return renderNotFound();
   const cites = mediaCitations(m);
   if (m.kind === "youtube") {
-    const source = m.site ? `<a class="btnlink" href="${esc(m.site)}" target="_blank" rel="noopener">Open original YouTube channel ↗</a>` : "";
-    return `<a href="${href("/media/")}" class="back">${U("backMedia")}</a>
-      <section class="media-profile-head">
-        <div><p class="home-kicker">Media network profile</p><h1 class="page-h1">${esc(T(m.name))}</h1>
-          ${m.about ? `<p class="lead">${esc(T(m.about))}</p>` : ""}
-          <p class="small muted">${esc((m.langs||[]).map(l=>T(LANGS[l]||{en:l})).join(", "))} · YouTube · ${U("mediaId")}: ${m.num}</p>
-          ${source}
-        </div>
-      </section>
-      <div class="media-profile-grid">
-        <section class="panel media-profile-section"><h2>Trending on this channel</h2>
-          <p class="muted">Trend rankings will appear after the channel's video archive is indexed. Rankings will be based on dated publishing and available public video metrics, not editorial importance.</p>
-          <span class="pill">Trend data not yet available</span>
-        </section>
-        <section class="panel media-profile-section"><h2>Stories discussed</h2>
-          ${cites.length ? `<ul class="linklist">${cites.map(e => `<li><a href="${storyLink(e.s)}#${e.uid}">${fmt(e.u.date)}: ${esc(T(e.s.title))}</a><span class="muted">${esc(clip(T(e.u.text) || "", 170))}</span></li>`).join("")}</ul>` : `<p class="muted">No 1value story updates are linked to this channel yet. Story links will be added when video segments are reviewed and matched.</p>`}
-        </section>
-        <section class="panel media-profile-section"><h2>Video archive</h2>
-          <p class="muted">The channel is listed, but its video catalogue has not yet been imported. Once indexed, every video will link to its original YouTube page, and each discussion segment will link to the relevant timestamp.</p>
-          ${source}
-        </section>
-        <section class="panel media-profile-section"><h2>Claims and verification</h2>
-          <p class="muted">No claims have been assessed for this channel yet. Individual claims will be linked to their original video timestamps and assessed against multiple independent sources, including primary documents and official proceedings.</p>
-          <span class="pill">No assessments published</span>
-        </section>
-      </div>
-      <section class="section media-record"><h2>${U("recordH")}</h2><p class="small muted">${U("recordSub")}</p>
-        ${cites.length ? `<ul class="linklist">${cites.map(e => `<li><a href="${storyLink(e.s)}#${e.uid}">${fmt(e.u.date)}: ${esc(T(e.s.title))}</a><span class="muted">${esc(clip(T(e.u.text) || "", 170))}</span></li>`).join("")}</ul>` : `<p class="muted">${U("noRecord")}</p>`}
-      </section>`;
+    const source = m.site ? '<a class="btnlink" href="' + esc(m.site) + '" target="_blank" rel="noopener">Open original YouTube channel ↗</a>' : "";
+    const archive = (typeof MEDIA_ARCHIVE !== "undefined" && MEDIA_ARCHIVE[m.num]) || null;
+    const videos = archive ? archive.videos.slice().sort((a,b) => b.date.localeCompare(a.date)) : [];
+    const ranked = videos.filter(v => Number.isFinite(v.vph)).slice().sort((a,b) => b.vph-a.vph).slice(0,3);
+    const linkedStories = [...new Set(videos.flatMap(v => (v.segments||[]).map(x => x.storyId).filter(Boolean)))]
+      .map(id => STORIES.find(s => s.id === id)).filter(Boolean);
+    const segmentCount = videos.reduce((n,v) => n + (v.segments||[]).length, 0);
+    const tc = sec => Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0");
+    const videoCards = videos.map(v => {
+      const yt = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id);
+      const segments = (v.segments||[]).map(seg => {
+        const linked = seg.storyId ? STORIES.find(s => s.id === seg.storyId) : null;
+        return '<li><a href="' + yt + '&t=' + seg.start + 's" target="_blank" rel="noopener">' + tc(seg.start) + '–' + tc(seg.end) + ' · ' + esc(seg.title) + '</a>' +
+          (linked ? '<span class="block"><a href="' + storyLink(linked) + '">' + esc(T(linked.title)) + ' ↗</a></span>' : '') +
+          '<span class="small muted block">' + esc(seg.note||"") + '</span></li>';
+      }).join("");
+      return '<article class="ma-video"><a class="ma-thumb" href="' + yt + '" target="_blank" rel="noopener"><img src="' + esc(v.thumbnail) + '" alt="" loading="lazy"><span class="ma-duration">' + esc(v.duration) + '</span></a>' +
+        '<div class="ma-video-body"><p class="small muted">' + fmt(v.date) + ' · ' + num(v.views) + ' views</p><h3><a href="' + yt + '" target="_blank" rel="noopener">' + esc(v.title) + '</a></h3>' +
+        '<p class="small muted">' + num(v.likes) + ' likes · ' + num(v.comments) + ' comments</p>' +
+        (segments ? '<div class="ma-segments"><strong>Topics identified from transcript</strong><ul>' + segments + '</ul></div>' :
+          '<p class="small muted ma-transcript">' + (v.transcript === "reviewed" ? "Transcript reviewed" : "Transcript not yet indexed") + '</p>') +
+        '</div></article>';
+    }).join("");
+    const trending = ranked.length ? '<ol class="ma-trending">' + ranked.map(v => '<li><a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' + esc(v.title) + '</a><span class="small muted block">' + num(Math.round(v.vph)) + ' views/hour at snapshot</span></li>').join("") + '</ol><p class="small muted">Point-in-time views-per-hour snapshot; not a measure of editorial importance.</p>' : '<p class="muted">No trend data available.</p>';
+    const stories = linkedStories.length ? '<ul class="linklist">' + linkedStories.map(s => '<li><a href="' + storyLink(s) + '">' + esc(T(s.title)) + '</a><span class="muted">' + s.uid + '</span></li>').join("") + '</ul>' : '<p class="muted">No video segments have been linked to 1value stories yet.</p>';
+    return '<a href="' + href("/media/") + '" class="back">' + U("backMedia") + '</a>' +
+      '<section class="media-profile-head"><div><p class="home-kicker">Media network profile</p><h1 class="page-h1">' + esc(T(m.name)) + '</h1>' +
+      (m.about ? '<p class="lead">' + esc(T(m.about)) + '</p>' : '') +
+      '<p class="small muted">' + esc((m.langs||[]).map(l=>T(LANGS[l]||{en:l})).join(", ")) + ' · YouTube · ' + U("mediaId") + ': ' + m.num + '</p>' + source + '</div></section>' +
+      '<div class="media-profile-grid">' +
+      '<section class="panel media-profile-section"><h2>Trending on this channel</h2>' + trending + '</section>' +
+      '<section class="panel media-profile-section"><h2>Stories discussed</h2>' + stories + '</section>' +
+      '<section class="panel media-profile-section"><h2>Video archive</h2><p class="ma-stat"><strong>' + videos.length + '</strong> political and public-affairs long-form videos <span class="muted">· metadata snapshot ' + (archive ? fmt(archive.snapshotDate) : '') + '</span></p>' +
+      '<p class="small muted">Public metadata and view counts are a dated snapshot. Videos open on YouTube; transcript-derived timestamps open the relevant segment. Entertainment and non-current-affairs uploads are excluded.</p></section>' +
+      '<section class="panel media-profile-section"><h2>Claims and verification</h2><p class="ma-stat"><strong>0</strong> claims independently assessed so far</p>' +
+      '<p class="muted">Transcript segments are not fact-checks. Claims will be published only after their wording, context and evidence are checked independently. Allegations and commentary will not be presented as established facts.</p><span class="pill">Verification in progress</span></section></div>' +
+      '<section class="section media-archive-section"><div class="ma-section-head"><h2>Recent video archive</h2><span class="small muted">' + videos.length + ' videos · ' + segmentCount + ' topic segments indexed</span></div>' +
+      '<div class="ma-video-grid">' + (videoCards || '<p class="muted">No videos imported yet.</p>') + '</div>' +
+      '<p class="small muted ma-source">Source: ' + esc(archive ? archive.source : "Public channel metadata") + '. View, like and comment counts can change after retrieval.</p></section>' +
+      '<section class="section media-record"><h2>' + U("recordH") + '</h2><p class="small muted">' + U("recordSub") + '</p>' +
+      (cites.length ? '<ul class="linklist">' + cites.map(e => '<li><a href="' + storyLink(e.s) + '#' + e.uid + '">' + fmt(e.u.date) + ': ' + esc(T(e.s.title)) + '</a><span class="muted">' + esc(clip(T(e.u.text)||"",170)) + '</span></li>').join("") + '</ul>' : '<p class="muted">' + U("noRecord") + '</p>') + '</section>';
   }
-  return `<a href="${href("/media/")}" class="back">${U("backMedia")}</a>
-    <h1 class="page-h1">${esc(T(m.name))}</h1>${m.about ? `<p class="lead">${esc(T(m.about))}</p>` : ""}
-    <p class="small muted">${U("mediaId")}: ${m.num} · ${checkTag(m)}</p>
-    <div class="layout">
-      <div>
-        <h2>${U("recordH")}</h2><p class="small muted" style="margin-top:-6px">${U("recordSub")}</p>
-        ${cites.length ? `<ul class="linklist">${cites.map(e => `<li><a href="${storyLink(e.s)}#${e.uid}">${fmt(e.u.date)}: ${esc(T(e.s.title))}</a><span class="muted">${esc(clip(T(e.u.text) || "", 170))}</span></li>`).join("")}</ul>` : `<p class="muted">${U("noRecord")}</p>`}
-        <section class="section"><h2>${U("casesH")}</h2>${caseList(m.cases)}</section>
-        ${m.site ? `<section class="section"><h2>${U("latestH")}</h2><p><a class="btnlink" href="${esc(m.site)}" target="_blank" rel="noopener">${U("open")} ${esc(m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></p><p class="small muted">${U("mLatestSub")}</p></section>` : ""}
-      </div>
-      <aside class="panel"><dl style="margin-top:0;border-top:0;padding-top:0">
-        <dt>${U("kindL")}</dt><dd>${esc(T(MEDIA_KINDS[m.kind]))}</dd>
-        <dt>${U("langL")}</dt><dd>${(m.langs||[]).map(l => esc(T(LANGS[l]||{en:l}))).join(", ")}</dd>
-        ${m.hq ? `<dt>${U("colHq")}</dt><dd>${esc(T(m.hq))}</dd>` : ""}
-        ${m.founded ? `<dt>${U("founded")}</dt><dd>${m.founded}</dd>` : ""}
-        <dt>${U("ownerL")}</dt><dd>${m.owner ? esc(T(m.owner)) : `<span class="muted">${U("st_check")}</span>`}</dd>
-        ${m.site ? `<dt>${U("website")}</dt><dd><a href="${esc(m.site)}" target="_blank" rel="noopener">${esc(m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></dd>` : ""}
-      </dl></aside>
-    </div>`;
+  return '<a href="' + href("/media/") + '" class="back">' + U("backMedia") + '</a><h1 class="page-h1">' + esc(T(m.name)) + '</h1>' +
+    (m.about ? '<p class="lead">' + esc(T(m.about)) + '</p>' : '') + '<p class="small muted">' + U("mediaId") + ': ' + m.num + ' · ' + checkTag(m) + '</p>' +
+    '<div class="layout"><div><h2>' + U("recordH") + '</h2><p class="small muted">' + U("recordSub") + '</p>' +
+    (cites.length ? '<ul class="linklist">' + cites.map(e => '<li><a href="' + storyLink(e.s) + '#' + e.uid + '">' + fmt(e.u.date) + ': ' + esc(T(e.s.title)) + '</a></li>').join("") + '</ul>' : '<p class="muted">' + U("noRecord") + '</p>') +
+    '<section class="section"><h2>' + U("casesH") + '</h2>' + caseList(m.cases) + '</section></div></div>';
 }
 function hydrateCompanies(){
   const st = {scope:"all"};
