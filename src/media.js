@@ -18,6 +18,7 @@ var MEDIA_KINDS = {
 var LANGS = {ta:{en:"Tamil",ta:"தமிழ்"},en:{en:"English",ta:"ஆங்கிலம்"},hi:{en:"Hindi",ta:"இந்தி"},ml:{en:"Malayalam",ta:"மலையாளம்"}};
 
 var MEDIA = [
+ {num:3086,slug:"savukku-media-network",kind:"youtube",langs:["ta"],name:{en:"Savukku Media Network",ta:"சவுக்கு மீடியா நெட்வொர்க்"},site:"https://www.youtube.com/@savukkumedianetwork",about:{en:"Tamil-language YouTube channel covering news, politics and current affairs.",ta:"செய்திகள், அரசியல் மற்றும் நடப்பு நிகழ்வுகளை உள்ளடக்கும் தமிழ் யூடியூப் அலைவரிசை."},match:["Savukku Media Network"]},
  {num:3001,slug:"the-hindu",kind:"print",langs:["en"],name:{en:"The Hindu",ta:"தி இந்து"},hq:{en:"Chennai",ta:"சென்னை"},founded:1878,site:"https://www.thehindu.com",match:["The Hindu"]},
  {num:3002,slug:"dinamani",kind:"print",langs:["ta"],name:{en:"Dinamani",ta:"தினமணி"},hq:{en:"Chennai",ta:"சென்னை"},founded:1934,site:"https://www.dinamani.com",match:["Dinamani"]},
  {num:3003,slug:"daily-thanthi",kind:"print",langs:["ta"],name:{en:"Daily Thanthi",ta:"தினத்தந்தி"},hq:{en:"Chennai",ta:"சென்னை"},founded:1942,site:"https://www.dailythanthi.com",match:["Daily Thanthi","Dina Thanthi"]},
