@@ -3,12 +3,12 @@
    the websites were betting-related; the central public-interest issue is the
    use of forged judicial documents in a government blocking process. */
 Object.assign(PEOPLE, {
-  fakeorders_dot:{num:1431,slug:"department-of-telecommunications",kind:"agency",name:{en:"Department of Telecommunications (DoT)"},detail:{en:"Union government department that issued the website-blocking directions"}},
-  fakeorders_allahabad:{num:1432,slug:"allahabad-high-court",kind:"court",name:{en:"Allahabad High Court"},detail:{en:"The court whose name appeared on one of the forged orders"}},
-  fakeorders_rajasthan:{num:1433,slug:"rajasthan-high-court",kind:"court",name:{en:"Rajasthan High Court"},detail:{en:"The court whose name appeared on one of the forged orders"}},
-  fakeorders_pmo:{num:1434,slug:"prime-ministers-office",kind:"agency",name:{en:"Prime Minister's Office"},detail:{en:"The Prime Minister's Office"}},
-  fakeorders_meity:{num:1435,slug:"ministry-of-electronics-and-information-technology",kind:"agency",name:{en:"Ministry of Electronics and Information Technology"},detail:{en:"Union ministry asked to examine how forged orders were produced and circulated"}},
-  fakeorders_prayagrajpolice:{num:1436,slug:"prayagraj-police",kind:"agency",name:{en:"Prayagraj Police"},detail:{en:"Police investigating the complaint filed by the Allahabad High Court"}}
+  fakeorders_dot:{num:1431,slug:"department-of-telecommunications",kind:"agency",storyRole:"government",name:{en:"Department of Telecommunications (DoT)"},detail:{en:"Union government department that issued the website-blocking directions"}},
+  fakeorders_allahabad:{num:1432,slug:"allahabad-high-court",kind:"court",storyRole:"court",name:{en:"Allahabad High Court"},detail:{en:"The court whose name appeared on one of the forged orders"}},
+  fakeorders_rajasthan:{num:1433,slug:"rajasthan-high-court",kind:"court",storyRole:"court",name:{en:"Rajasthan High Court"},detail:{en:"The court whose name appeared on one of the forged orders"}},
+  fakeorders_pmo:{num:1434,slug:"prime-ministers-office",kind:"agency",storyRole:"government",name:{en:"Prime Minister's Office"},detail:{en:"The Prime Minister's Office"}},
+  fakeorders_meity:{num:1435,slug:"ministry-of-electronics-and-information-technology",kind:"agency",storyRole:"government",name:{en:"Ministry of Electronics and Information Technology"},detail:{en:"Union ministry asked to examine how forged orders were produced and circulated"}},
+  fakeorders_prayagrajpolice:{num:1436,slug:"prayagraj-police",kind:"agency",storyRole:"agency",name:{en:"Prayagraj Police"},detail:{en:"Police investigating the complaint filed by the Allahabad High Court"}}
 });
 
 var FAKE_ORDERS_S = {
