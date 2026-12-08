@@ -97,6 +97,20 @@ const UI = {
   siteTitle:{en:"1value — Every story. Followed through.",ta:"1value — ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
   personMetaTail:{en:"Everything they said or argued in our stories, in date order, with sources.",ta:"எங்கள் செய்திகளில் அவர் சொன்னவை அல்லது வாதிட்டவை அனைத்தும், தேதி வரிசையில், மூலங்களுடன்."},
   personTitleTail:{en:"statements and record",ta:"கூற்றுகளும் பதிவுகளும்"},
+  personStories:{en:"Stories involving this person",ta:"இந்த நபர் தொடர்புடைய செய்திகள்"},
+  personStoriesSub:{en:"Open a story to see its complete timeline. Entries involving this person are highlighted.",ta:"ஒரு செய்தியைத் திறந்து அதன் முழுக் காலவரிசையையும் பார்க்கவும். இந்த நபர் தொடர்புடைய பதிவுகள் தனியாகக் காட்டப்படும்."},
+  personNoStories:{en:"No tracked stories are linked to this person yet.",ta:"இந்த நபருடன் தொடர்புடைய செய்திகள் இன்னும் பதிவாகவில்லை."},
+  personStoryEntries:{en:"recorded entries",ta:"பதிவுகள்"},
+  personOpenTimeline:{en:"View timeline",ta:"காலவரிசையைப் பார்க்க"},
+  personDrawerClose:{en:"Close timeline",ta:"காலவரிசையை மூடவும்"},
+  personFullStory:{en:"Open full story",ta:"முழுச் செய்தியைத் திற"},
+  personMentioned:{en:"Mentioned in development",ta:"முன்னேற்றத்தில் குறிப்பிடப்பட்டவர்"},
+  personReaction:{en:"Reaction recorded",ta:"எதிர்வினை பதிவு செய்யப்பட்டது"},
+  personStatement:{en:"Statement recorded",ta:"கூற்று பதிவு செய்யப்பட்டது"},
+  personCourtAction:{en:"Named in court development",ta:"நீதிமன்ற முன்னேற்றத்தில் பெயர் குறிப்பிடப்பட்டது"},
+  personDocumentAction:{en:"Named in official document or update",ta:"அதிகாரப்பூர்வ ஆவணம் அல்லது புதுப்பிப்பில் பெயர் குறிப்பிடப்பட்டது"},
+  personDirect:{en:"Primary person in this update",ta:"இந்தப் புதுப்பிப்பின் முதன்மை நபர்"},
+  personCourtArgument:{en:"Court argument recorded",ta:"நீதிமன்ற வாதம் பதிவு செய்யப்பட்டது"},
   notStated:{en:"Not stated",ta:"குறிப்பிடப்படவில்லை"},
   sourcesLabel:{en:"Sources",ta:"மூலங்கள்"},
   notFound:{en:"We could not find that page. It may have moved.",ta:"அந்தப் பக்கம் கிடைக்கவில்லை. அது இடம் மாறியிருக்கலாம்."}
@@ -268,7 +282,7 @@ function entryHtml(u, s, opts){
   const who = u.person ? `<span class="by">${personLink(u.person)}${u.role ? ", " + esc(T(u.role)) : ""}</span>` : "";
   const inStory = opts.showStory ? `<span class="by">${U("inStory")}: <a href="${storyLink(s)}">${esc(T(s.title))}</a></span>` : "";
   const anchor = opts.uid ? `<a class="ulink" href="${opts.showStory ? storyLink(s) : ""}#${opts.uid}" title="${U("linkUpdateTitle")}">${U("linkUpdate")}</a>` : "";
-  return `<li class="entry${opts.latest ? " latest" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
+  return `<li class="entry${opts.latest ? " latest" : ""}${opts.related ? " person-related" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
     <div class="date">${fmtDM(u.date)}</div>
     <div class="spine"><span class="dot"></span></div>
     <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${body}${sourceLinks(u)}</div>
@@ -283,6 +297,27 @@ function gapHtml(text, note){
 /* =====================================================
    4. PAGE RENDERERS (return HTML strings)
    ===================================================== */
+
+/* Activity charts use only dated, source-linked updates already recorded in 1value. */
+function annualActivityRows(stories){
+ const counts=new Map();
+ stories.forEach(s=>(s.updates||[]).forEach(u=>{const y=String(u.date||"").slice(0,4);if(/^\d{4}$/.test(y))counts.set(y,(counts.get(y)||0)+1);}));
+ return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([label,count])=>({label,count}));
+}
+function homepageActivity(stories){
+ const rows=annualActivityRows(stories);if(!rows.length)return "";
+ const max=Math.max(1,...rows.map(x=>x.count)),total=stories.reduce((n,s)=>n+(s.updates||[]).length,0);
+ return '<section class="home-activity" aria-labelledby="home-activity-title"><div class="home-activity-head"><div><p class="home-kicker">The record so far</p><h2 id="home-activity-title">Activity over time</h2><p>Source-linked developments recorded across all tracked stories, by year.</p></div><strong>'+total+'<span> recorded updates</span></strong></div><div class="home-year-chart" role="img" aria-label="Recorded updates by year: '+rows.map(x=>x.label+", "+x.count).join("; ")+'">'+rows.map(x=>'<div class="home-year-column"><b>'+x.count+'</b><span class="home-year-track"><i style="height:'+Math.max(4,x.count/max*100)+'%"></i></span><small>'+esc(x.label)+'</small></div>').join("")+'</div><p class="home-activity-note">Counts reflect 1value’s published timeline entries, not the total number of real-world events or news reports.</p></section>';
+}
+function storySparkBars(s){
+ const dated=(s.updates||[]).filter(u=>/^\d{4}-\d{2}-\d{2}$/.test(u.date||""));if(!dated.length)return "";
+ const end=dated.map(u=>u.date.slice(0,7)).sort().slice(-1)[0],parts=end.split("-").map(Number),start=new Date(parts[0],parts[1]-12,1),counts=new Map();
+ dated.forEach(u=>{const k=u.date.slice(0,7);counts.set(k,(counts.get(k)||0)+1);});
+ const months=Array.from({length:12},(_,i)=>{const d=new Date(start.getFullYear(),start.getMonth()+i,1),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");return {key:k,count:counts.get(k)||0};});
+ const max=Math.max(1,...months.map(x=>x.count));
+ return '<span class="story-spark" role="img" aria-label="Monthly recorded updates: '+months.map(x=>x.key+", "+x.count).join("; ")+'" title="Monthly updates in the 12-month period ending '+end+'">'+months.map(x=>'<i style="height:'+(x.count?Math.max(8,x.count/max*100):3)+'%;" class="'+(x.count?"has-activity":"")+'"></i>').join("")+'</span>';
+}
+
 function renderHome(state){
   state = state || {scope:"tn", district:"all", sort:"recent"};
   const inScope = s => state.scope === "tn" ? s.scope === "tn" : s.scope === "national";
@@ -294,6 +329,7 @@ function renderHome(state){
   const districtSelect = state.scope === "tn" ? `<label class="small muted" for="dist">${U("districtLabel")}</label>
     <select id="dist"><option value="all">${U("allDistricts")}</option>${districts.map(d =>
       `<option value="${d}" ${state.district===d?"selected":""}>${esc(T(DISTRICTS[d]))}</option>`).join("")}</select>` : "";
+  const siteActivityHtml = homepageActivity(STORIES);
   const lead = list[0];
   const leadHtml = lead ? `<section class="home-feature" aria-labelledby="home-feature-title">
     <div class="home-kicker">Recently updated story</div>
@@ -301,37 +337,72 @@ function renderHome(state){
       <div class="home-feature-meta">${statusTag(lead)} <span>${placeOf(lead)}</span></div>
       <h2 id="home-feature-title"><a href="${storyLink(lead)}">${esc(T(lead.title))}</a></h2>
       <p>${esc(T(lead.summary))}</p>
-      <div class="home-feature-facts"><span>${lead.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(lead))}</span></div>
+      <div class="home-feature-facts"><span>${lead.updates.length} recorded updates</span><span>${new Set(lead.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size} active months</span><span>Last recorded: ${fmt(lastDate(lead))}</span></div>
       <a class="home-text-link" href="${storyLink(lead)}">Read the story <span aria-hidden="true">→</span></a>
     </div><div class="home-feature-mark" aria-hidden="true"><span class="feature-line"></span><span class="feature-node node-one"></span><span class="feature-node node-two"></span><span class="feature-node node-three"></span></div></div>
   </section>` : "";
   const latest = [];
-  STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district)).forEach(s => { const ids = updateIds(s); s.updates.forEach(u => latest.push({u,s,uid:ids.get(u)})); });
+  STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district)).forEach(s => {
+    const ids = updateIds(s);
+    const u = [...(s.updates||[])].sort((x,y)=>y.date.localeCompare(x.date)||(y.n||0)-(x.n||0))[0];
+    if (u) latest.push({u,s,uid:ids.get(u)});
+  });
   latest.sort((x,y) => y.u.date.localeCompare(x.u.date) || (y.u.n||0)-(x.u.n||0));
   const latestHtml = latest.length ? `<section class="home-section home-latest" aria-labelledby="latest-heading">
-    <div class="home-section-head"><div><p class="home-kicker">Across the stories</p><h2 id="latest-heading">${U("latestUpdates")}</h2></div><span class="home-section-note">Dated developments, linked to their stories</span></div>
-    <ol class="latestlist">${latest.slice(0,6).map(e => { const t=TYPES[e.u.type]||TYPES.event; const txt=T(e.u.text)||(e.u.quote?T(e.u.quote):"");
-      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmt(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length>145?txt.slice(0,143).replace(/\s+\S*$/,"")+"…":txt)}</span></a></li>`; }).join("")}</ol>
+    <div class="home-section-head"><div><p class="home-kicker">Across the stories</p><h2 id="latest-heading">${U("latestUpdates")}</h2></div><span class="home-section-note">Latest update from each story, with its activity record</span></div>
+    <ol class="latestlist">${latest.slice(0,3).map(e => { const t=TYPES[e.u.type]||TYPES.event; const txt=T(e.u.text)||(e.u.quote?T(e.u.quote):""); const active=new Set(e.s.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size;
+      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmt(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length>145?txt.slice(0,143).replace(/\s+\S*$/,"")+"…":txt)}</span><span class="latest-story-stats">${e.s.updates.length} updates · ${active} active months · Last: ${fmt(lastDate(e.s))}</span></a></li>`; }).join("")}</ol>
   </section>` : "";
   const rows = list.map(s => `<li><a class="home-story" href="${storyLink(s)}">
     <div class="home-story-main"><div class="home-story-meta">${statusTag(s)} <span>${placeOf(s)}</span></div>
-      <h3>${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}</h3>
+      <div class="home-story-title-row"><h3>${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}</h3>${storySparkBars(s)}</div>
       <p>${esc(T(s.summary))}</p>
       <div class="home-story-facts"><span>${s.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(s))}</span></div>
     </div><span class="home-story-arrow" aria-hidden="true">→</span></a></li>`).join("");
   const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w => w.scope === (state.scope === "tn" ? "tn" : "national"));
+  /* People appearing most often in recent, source-linked story updates.
+     This is an internal 1value activity ranking, not a measure of public popularity. */
+  const peopleActivity = new Map();
+  const cutoffDate = new Date(today());
+  cutoffDate.setDate(cutoffDate.getDate() - 30);
+  const cutoff = cutoffDate.toISOString().slice(0,10);
+  STORIES.forEach(s => (s.updates || []).forEach(u => {
+    if (u.date < cutoff) return;
+    const ids = new Set([u.person, ...(u.mentions || []), ...((u.sides || []).map(x => x.person))].filter(Boolean));
+    ids.forEach(id => {
+      if (!PEOPLE[id]) return;
+      const item = peopleActivity.get(id) || {count:0, stories:new Map(), latest:""};
+      item.count += 1;
+      item.stories.set(s.id, s);
+      if (u.date > item.latest) item.latest = u.date;
+      peopleActivity.set(id, item);
+    });
+  }));
+  const trendingPeople = [...peopleActivity.entries()]
+    .filter(([id,v]) => v.count >= 2 && PEOPLE[id] && !["court","agency","company"].includes(PEOPLE[id].kind))
+    .sort((a,b) => b[1].count - a[1].count || b[1].latest.localeCompare(a[1].latest))
+    .slice(0,2);
+  const peopleFocusHtml = trendingPeople.length ? `<section class="home-section home-trending" aria-labelledby="trending-people-heading">
+    <div class="home-section-head"><div><h2 id="trending-people-heading">Trending people</h2></div>
+      <a class="home-text-link" href="${href("/people/")}">All people →</a></div>
+    <p class="home-trending-note">Based on mentions in 1value's source-linked updates over the last 30 days.</p>
+    <ol class="home-trending-list">${trendingPeople.map(([id,v],i) => {
+      const reason = `Mentioned in ${v.count} recent updates across ${v.stories.size} stories.`;
+      return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<p>${reason}</p><small class="home-person-last">Last recorded: ${fmt(v.latest)}</small></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
+    }).join("")}</ol>
+  </section>` : "";
   const soonHtml = soonList.length ? `<section class="home-section home-watchlist"><div class="home-section-head"><div><p class="home-kicker">In preparation</p><h2>${U("soonHead")}</h2></div><a class="home-text-link" href="${href("/coming-up/")}">${U("seeList")} →</a></div>
     <p class="home-section-note">${U("soonSub")}</p><ul class="home-watch-list">${soonList.slice(0,5).map(w=>`<li><span>${esc(T(w.title))}</span><span class="muted small">${U("checking")}: ${esc(T(w.check))}</span></li>`).join("")}</ul></section>` : "";
-  return `<section class="home-intro">
+  return `<div class="home-top-grid"><section class="home-intro">
       <p class="home-eyebrow">Independent story tracking <span>·</span> Tamil Nadu &amp; India</p>
       <h1>Every story.<br><span>Followed through.</span></h1>
       <p class="home-description">${U("heroSub")}</p>
-    </section>
+    </section>${siteActivityHtml}</div>
     <form class="homesearch" role="search" action="${href("/search/")}" method="get">
       <input type="search" name="q" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off">
       <button type="submit" aria-label="${U("search")}">${U("search")}</button>
     </form>
-    ${leadHtml}${latestHtml}
+    ${leadHtml}<div class="home-updates-grid">${latestHtml}${peopleFocusHtml}</div>
     <section class="home-section home-directory" aria-labelledby="stories-heading">
       <div class="home-section-head"><div><p class="home-kicker">The continuing record</p><h2 id="stories-heading">Stories we're following</h2></div>
         <div class="home-filters"><div class="seg" role="group" aria-label="Choose geographical coverage">${scopeButtons}</div>${districtSelect}
@@ -345,11 +416,72 @@ function renderHome(state){
       <p class="home-kicker">Our approach</p><h2 id="method-heading">A story doesn't end with the headline.</h2>
       <div class="home-method-grid"><div><b>01</b><h3>Follow</h3><p>Identify important public-interest stories.</p></div><div><b>02</b><h3>Record</h3><p>Connect dated developments to their original sources.</p></div><div><b>03</b><h3>Explain</h3><p>Show the current position and what remains unresolved.</p></div></div>
       <a class="home-text-link" href="${href("/about/")}">How 1value works →</a>
-    </section>`;
+    </section>
+    `;
 }
-function renderStory(id, filter, order){
+/* Shared evidence-based activity summaries for story and person pages. */
+function analyticsPanel(title,note,rows){
+  if(!rows.length)return `<section class="analytics panel"><h3>${title}</h3><p class="analytics-note">${note}</p><p class="muted">Not enough dated records to chart yet.</p></section>`;
+  const max=Math.max(1,...rows.map(x=>x.count));
+  return `<section class="analytics panel"><h3>${title}</h3><p class="analytics-note">${note}</p><div class="analytics-bars" role="img" aria-label="${title}: ${rows.map(x=>x.label+", "+x.count).join("; ")}">${rows.map(x=>`<div class="analytics-row"><span class="analytics-label">${esc(x.label)}</span><span class="analytics-track"><span class="analytics-fill" style="width:${Math.max(4,x.count/max*100)}%"></span></span><b class="analytics-value">${x.count}</b></div>`).join("")}</div></section>`;
+}
+function monthRows(entries){
+  const counts=new Map();
+  entries.forEach(e=>{const k=String(e.date||"").slice(0,7);if(/^\\d{4}-\\d{2}$/.test(k))counts.set(k,(counts.get(k)||0)+1);});
+  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([k,count])=>({label:new Date(k+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"}),count}));
+}
+function activityRows(entries,period){
+  const valid=entries.filter(e=>/^\\d{4}-\\d{2}-\\d{2}$/.test(e.date||""));
+  if(!valid.length)return [];
+  const end=today(),start=new Date(end);
+  if(period==="30d")start.setDate(start.getDate()-29);
+  else if(period==="90d")start.setDate(start.getDate()-89);
+  else if(period==="1y")start.setFullYear(start.getFullYear()-1);
+  else if(period==="5y")start.setFullYear(start.getFullYear()-5);
+  else start.setFullYear(1);
+  const filtered=valid.filter(e=>D(e.date)>=start&&D(e.date)<=end),counts=new Map();
+  filtered.forEach(e=>{
+    const d=D(e.date);let key,label;
+    if(period==="30d"||period==="90d"){const day=new Date(d);day.setDate(day.getDate()-day.getDay());key=String(day.getFullYear())+"-"+String(day.getMonth()+1).padStart(2,"0")+"-"+String(day.getDate()).padStart(2,"0");label=day.toLocaleDateString(loc(),{day:"numeric",month:"short"});}
+    else if(period==="5y"||(period==="all"&&filtered.length>24)){key=String(d.getFullYear());label=key;}
+    else{key=e.date.slice(0,7);label=new Date(key+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"});}
+    counts.set(key,{label,count:(counts.get(key)?.count||0)+1});
+  });
+  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([,v])=>v);
+}
+function typeRows(entries){
+  const counts=new Map();entries.forEach(e=>{const k=e.type||"other";counts.set(k,(counts.get(k)||0)+1);});
+  return [...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,count])=>({label:T(TYPES[k]||{en:k}),count}));
+}
+function storyAnalytics(s,period){
+  period=period||"all";
+  const entries=s.updates.map(u=>({date:u.date,type:u.type})),people=new Set();
+  s.updates.forEach(u=>{[u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean).forEach(id=>{if(PEOPLE[id])people.add(id);});});
+  const dates=entries.map(e=>D(e.date)).sort((a,b)=>a-b),gaps=dates.slice(1).map((d,i)=>daysBetween(dates[i],d));
+  const currentGap=Math.max(0,daysBetween(D(lastDate(s)),today())),longestGap=Math.max(0,...gaps),rows=activityRows(entries,period);
+  const opts=[["30d","Last 30 days"],["90d","Last 90 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
+  const select=`<label class="analytics-period">Time range <select id="story-activity-period">${opts.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></label>`;
+  return `<section class="analytics-wrap" aria-label="Story analytics"><div class="analytics-heading"><div><h2>Activity over time</h2><p class="analytics-note">Dated developments recorded by 1value. Counts describe this timeline, not all real-world activity.</p></div>${select}</div><div class="analytics-summary"><div><b>${s.updates.length}</b><span>Recorded developments</span></div><div><b>${longestGap}</b><span>Longest gap between updates (days)</span></div><div><b>${currentGap}</b><span>Days since last recorded update</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity","Timeline entries in the selected period.",rows)}${analyticsPanel("Types of development","Categories assigned to recorded updates.",typeRows(entries))}</div><p class="analytics-disclaimer">${people.size} people and organisations appear in the timeline. A mention does not imply wrongdoing, endorsement or responsibility.</p></section>`;
+}
+function personAnalytics(entries){
+  const clean=entries.filter(e=>e.u&&e.u.date), stories=new Set(clean.map(e=>e.s.id)), months=monthRows(clean.map(e=>({date:e.u.date})));
+  return `<section class="analytics-wrap person-analytics" aria-label="Person analytics"><div class="analytics-summary"><div><b>${clean.length}</b><span>Recorded entries</span></div><div><b>${stories.size}</b><span>Tracked stories</span></div><div><b>${months.length}</b><span>Active months</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity over time","Entries involving this person in 1value’s tracked updates.",months)}${analyticsPanel("Types of recorded entries","Categories assigned to those entries; not an assessment of the person.",typeRows(clean.map(e=>({type:e.u.type}))))}</div><p class="analytics-disclaimer">Counts reflect 1value’s records only. A mention or appearance does not imply wrongdoing, endorsement or responsibility.</p></section>`;
+}
+
+const STORY_ROLE_LABELS={court:"Courts and judicial officers",lawyer:"Lawyers",agency:"Investigating agencies",government:"Government and officials",company:"Companies and organisations",media:"Media and journalists",affected:"Victims and affected parties",other:"Other participants"};
+function storyRole(p){if(p.storyRole&&STORY_ROLE_LABELS[p.storyRole])return p.storyRole;const map={court:"court",lawyer:"lawyer",agency:"agency",company:"company",publisher:"company",politician:"government",official:"government",factchecker:"media",writer:"media"};return map[p.kind]||"other";}
+function renderStoryPeople(s,ids){
+ const groups=new Map();ids.forEach(id=>{const p=PEOPLE[id];if(!p)return;const k=storyRole(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(id);});
+ const order=["court","lawyer","agency","government","company","media","affected","other"];
+ const sections=order.filter(k=>groups.has(k)).map(k=>`<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3><ul class="plist">${groups.get(k).map(id=>{const p=PEOPLE[id];return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span></div></li>`;}).join("")}</ul></section>`).join("");
+ const legal=(s.personStatuses||[]).filter(x=>x.person&&ids.includes(x.person)&&x.status&&x.date&&x.source).sort((a,b)=>b.date.localeCompare(a.date));
+ const legalGroups=new Map();legal.forEach(x=>{const key=String(x.status).toLowerCase();if(!legalGroups.has(key))legalGroups.set(key,[]);if(!legalGroups.get(key).some(y=>y.person===x.person))legalGroups.get(key).push(x);});
+ const legalHtml=legalGroups.size?`<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>${[...legalGroups.entries()].map(([status,list])=>`<div class="legal-status-group"><h4>${esc(list[0].status)}</h4><ul class="plist">${list.map(x=>{const p=PEOPLE[x.person];return `<li class="pwa">${avatar(x.person,34)}<div>${personLink(x.person)}<span class="muted">${esc(T(p.detail))}</span><span class="legal-status">As of ${fmt(x.date)} · <a href="${esc(x.source)}" target="_blank" rel="noopener">Source</a></span></div></li>`;}).join("")}</ul></div>`).join("")}</section>`:"";
+ return sections+legalHtml+`<p class="people-status-note">Role and legal status are separate. Legal-status categories appear only when a dated source is recorded. An allegation or investigation is not a finding of guilt.</p>`;
+}
+function renderStory(id, filter, order, period){
   const s = story(id); if (!s) return renderNotFound();
-  filter = filter || "all"; order = order || "newest";
+  filter = filter || "all"; order = order || "newest"; period = period || "all";
   const ups = sorted(s), ids = updateIds(s);
   const shownAsc = filter === "all" ? ups : ups.filter(u => u.type === filter);
   const shown = order === "newest" ? [...shownAsc].reverse() : shownAsc;
@@ -377,10 +509,11 @@ function renderStory(id, filter, order){
 
   const pids = new Set();
   ups.forEach(u => { if (u.person) pids.add(u.person); (u.mentions || []).forEach(m => pids.add(m)); (u.sides || []).forEach(x => { if (x.person) pids.add(x.person); }); });
-  const people = [...pids].map(p => `<li class="pwa">${avatar(p, 34)}<div>${personLink(p)}<span class="muted">${esc(T(PEOPLE[p].detail))}</span></div></li>`).join("");
+  const people = renderStoryPeople(s,[...pids]);
   const qs = (s.questions || []).map(q => `<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note ? `<span class="qnote">${esc(T(q.note))}</span>` : ""}</li>`).join("");
 
   const a = ageBlock(s);
+  const analytics = storyAnalytics(s,period);
   const facts = `<dl>
       <dt>${U("storyId")}</dt><dd>${esc(s.uid)}</dd>
       <dt class="vrow" hidden>${U("viewsLabel")}</dt><dd class="vrow" hidden><span class="views-big" data-vpath="${storyPath(s)}"></span></dd>
@@ -411,7 +544,7 @@ function renderStory(id, filter, order){
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
       <div class="storytl">
-        <h2>${U("timeline")}</h2>
+        ${analytics}\n        <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
         <ol class="tl">${tl}</ol>
         ${promises}${docs}${rel}
@@ -421,19 +554,40 @@ function renderStory(id, filter, order){
         <div class="panel p-where"><h2>${U("whereStands")}</h2>
           ${stampHtml(a, true)}${facts}</div>
         ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
-        <div class="panel p-people"><h2>${U("peopleIn")}</h2><ul class="plist">${people}</ul></div>
+        <div class="panel p-people"><h2>${U("peopleIn")}</h2>${people}</div>
       </aside>
     </article>`;
 }
 
-function renderPeople(){
-  const groups = {};
-  Object.keys(KINDS).forEach(k => groups[k] = []);
-  Object.entries(PEOPLE).forEach(([id,p]) => (groups[p.kind] = groups[p.kind] || []).push(id));
+function peoplePeriodStart(period){
+  const d=today();
+  if(period==="30d"){d.setDate(d.getDate()-29);return d.toISOString().slice(0,10);}
+  if(period==="1y"){d.setFullYear(d.getFullYear()-1);return d.toISOString().slice(0,10);}
+  if(period==="5y"){d.setFullYear(d.getFullYear()-5);return d.toISOString().slice(0,10);}
+  return "0000-01-01";
+}
+function renderPeople(period){
+  period=period||"all";
+  const start=peoplePeriodStart(period),stats=new Map();
+  Object.keys(PEOPLE).forEach(id=>{
+    const entries=personEntries(id).filter(e=>e.u.date>=start);
+    const stories=new Set(entries.map(e=>e.s.id));
+    const latest=entries.reduce((d,e)=>e.u.date>d?e.u.date:d,"");
+    stats.set(id,{count:entries.length,stories:stories.size,latest});
+  });
+  const ranked=Object.keys(PEOPLE).sort((a,b)=>{
+    const x=stats.get(a),y=stats.get(b);
+    return y.count-x.count||y.latest.localeCompare(x.latest)||T(PEOPLE[a].name).localeCompare(T(PEOPLE[b].name));
+  });
+  const ranks=new Map(ranked.map((id,i)=>[id,stats.get(id).count?i+1:null]));
+  const groups={};Object.keys(KINDS).forEach(k=>groups[k]=[]);
+  ranked.forEach(id=>{const p=PEOPLE[id];(groups[p.kind]=groups[p.kind]||[]).push(id);});
+  const options=[["30d","Last 30 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
   return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>
-    <div class="pgrid">${Object.entries(groups).filter(([,l]) => l.length).map(([k,list]) =>
-      `<div class="panel"><h2>${esc(T(KINDS[k] || {en:k}))}</h2><ul class="plist">
-      ${list.map(id => `<li class="pwa">${avatar(id, 34)}<div>${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span></div></li>`).join("")}</ul></div>`).join("")}</div>`;
+    <div class="people-ranking-head"><div><label for="people-period">Rank and activity period</label><select id="people-period">${options.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></div><p>Ranked by 1value timeline entries in the selected period. Ties are ordered by latest recorded activity.</p></div>
+    <div class="pgrid">${Object.entries(groups).filter(([,l])=>l.length).map(([k,list])=>`<div class="panel"><h2>${esc(T(KINDS[k]||{en:k}))}</h2><ul class="plist">
+      ${list.map(id=>{const v=stats.get(id),rank=ranks.get(id);return `<li class="pwa people-ranked-row"><span class="people-rank">${rank?String(rank).padStart(2,"0"):"—"}</span>${avatar(id,34)}<div class="people-ranked-main">${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span><small>${v.count} entries · ${v.stories} stories · Last: ${v.latest?fmt(v.latest):"No activity in this period"}</small></div></li>`;}).join("")}</ul></div>`).join("")}</div>
+    <p class="people-rank-note">These rankings measure appearances in 1value’s source-linked records only. They do not measure public importance, popularity, influence, or responsibility.</p>`;
 }
 
 function personEntries(id){
@@ -445,15 +599,78 @@ function personEntries(id){
   return entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0) - (a.u.n||0));
 }
 
+function personStoryGroups(id){
+  const groups = new Map();
+  STORIES.forEach(s => {
+    const ids = updateIds(s);
+    s.updates.forEach(u => {
+      const sides = (u.sides || []).filter(x => x.person === id);
+      const primary = u.person === id;
+      const mentioned = (u.mentions || []).includes(id);
+      if (!primary && !mentioned && !sides.length) return;
+      if (!groups.has(s.id)) groups.set(s.id, {s, entries:[]});
+      let relation;
+      if (sides.length) relation = U("personCourtArgument");
+      else if (primary && u.type === "reaction") relation = U("personReaction");
+      else if (primary && u.quote) relation = U("personStatement");
+      else if (primary && u.type === "court") relation = U("personCourtAction");
+      else if (primary && u.type === "document") relation = U("personDocumentAction");
+      else if (primary) relation = U("personDirect");
+      else relation = U("personMentioned");
+      groups.get(s.id).entries.push({u,s,uid:ids.get(u),relation});
+    });
+  });
+  return [...groups.values()].map(g => {
+    g.entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0)-(a.u.n||0));
+    g.latest = g.entries[0];
+    g.relations = [...new Set(g.entries.map(e=>e.relation))];
+    return g;
+  }).sort((a,b)=>b.latest.u.date.localeCompare(a.latest.u.date) || T(a.s.title).localeCompare(T(b.s.title)));
+}
+function personStoryCard(g){
+  const s=g.s, latest=g.latest, excerpt=T(latest.u.text || latest.u.quote || latest.u.result || {en:"A dated development involving this person."});
+  const clipped=excerpt.length>220?excerpt.slice(0,217).replace(/\s+\S*$/,"")+"…":excerpt;
+  return `<button type="button" class="person-story-card" data-person-story="${esc(s.id)}" aria-haspopup="dialog">
+    <span class="person-story-card-meta">${statusTag(s)}<span>${esc(placeOf(s))}</span><span>Last activity ${fmt(latest.u.date)}</span></span>
+    <span class="person-story-card-title">${esc(T(s.title))}</span>
+    <span class="person-story-relations">${g.relations.map(r=>`<span>${esc(r)}</span>`).join("")}</span>
+    <span class="person-story-excerpt">${esc(clipped)}</span>
+    <span class="person-story-card-foot"><span>${g.entries.length} ${U("personStoryEntries")}</span><strong>${U("personOpenTimeline")} <span aria-hidden="true">→</span></strong></span>
+  </button>`;
+}
+function renderPersonStoryPanel(storyId,personId){
+  const s=story(storyId); if(!s) return "";
+  const ids=updateIds(s), updates=s.updates.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.n||0)-(a.n||0));
+  let timeline="",year=null;
+  updates.forEach(u=>{
+    const y=D(u.date).getFullYear();
+    if(y!==year){timeline+=`<li class="year" aria-hidden="true">${y}</li>`;year=y;}
+    const related=u.person===personId||(u.mentions||[]).includes(personId)||(u.sides||[]).some(x=>x.person===personId);
+    timeline+=entryHtml(u,s,{uid:ids.get(u),related});
+  });
+  return `<div class="person-drawer-backdrop" data-drawer-backdrop>
+    <section class="person-story-drawer" role="dialog" aria-modal="true" aria-labelledby="person-drawer-title" aria-describedby="person-drawer-summary">
+      <header class="person-drawer-head">
+        <div><p class="person-drawer-kicker">${esc(s.uid)} · ${esc(placeOf(s))}</p><h2 id="person-drawer-title">${esc(T(s.title))}</h2><p id="person-drawer-summary">${esc(T(s.summary))}</p></div>
+        <button type="button" class="person-drawer-close" data-drawer-close aria-label="${U("personDrawerClose")}">×</button>
+      </header>
+      <div class="person-drawer-content"><div class="person-drawer-status">${statusTag(s)}<span>Latest update: ${fmt(lastDate(s))}</span><span>${s.updates.length} recorded developments</span></div>
+        <h3>${U("timeline")}</h3><ol class="tl person-drawer-timeline">${timeline}</ol>
+      </div>
+      <footer class="person-drawer-foot"><a href="${storyLink(s)}" class="person-drawer-full">${U("personFullStory")} <span aria-hidden="true">→</span></a></footer>
+    </section>
+  </div>`;
+}
 function renderPerson(id){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
-  let tl = "", year = null;
-  personEntries(id).forEach(e => { const y = D(e.u.date).getFullYear(); if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; } tl += entryHtml(e.u, e.s, {showStory:true, uid:e.uid}); });
+  const entries = personEntries(id), groups=personStoryGroups(id);
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
     <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
     ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
-    <h2 style="margin-top:36px">${U("allEntries")}</h2>
-    <div style="max-width:780px">${tl ? `<ol class="tl">${tl}</ol>` : `<p class="muted">${U("noEntries")}</p>`}</div>`;
+    ${personAnalytics(entries)}
+    <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
+      ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
+    </section><div id="person-story-drawer-host"></div>`;
 }
 
 function renderComing(){
@@ -769,6 +986,7 @@ function renderHeader(page, altHref){
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("tagline")}</span></a>
     <nav aria-label="Main navigation">
       <a href="${href("/")}"${cur(storyPage)}>Stories</a>
+      <a href="${href("/people/")}"${cur(page==="people" || page==="person")}>People</a>
       <a href="${href("/about/")}"${cur(page==="about")}>How we work</a>
       <a href="${href("/search/")}"${cur(page==="search")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search</a>
     </nav>
@@ -877,15 +1095,40 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest";
-    const draw = () => { app.innerHTML = renderStory(id, f, o);
+    let f = "all", o = "newest", period = "all";
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
+      const ps=document.getElementById("story-activity-period");if(ps)ps.onchange=()=>{period=ps.value;draw();};
       loadViews(); };
     draw();
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); el.querySelector(".body").style.outline = "3px solid var(--marker)"; } }
   }
-  if (page === "person") app.innerHTML = renderPerson(id);
+  if (page === "people") {
+    let period="all";
+    const draw=()=>{app.innerHTML=renderPeople(period);const sel=document.getElementById("people-period");if(sel)sel.onchange=()=>{period=sel.value;draw();};};
+    draw();
+  }
+  if (page === "person") {
+    app.innerHTML = renderPerson(id);
+    const host=document.getElementById("person-story-drawer-host");
+    let opener=null;
+    const closeDrawer=()=>{
+      if(!host||!host.firstElementChild)return;
+      host.innerHTML="";document.body.classList.remove("person-drawer-open");
+      if(opener&&document.contains(opener))opener.focus();
+      opener=null;
+    };
+    app.querySelectorAll("[data-person-story]").forEach(btn=>btn.addEventListener("click",()=>{
+      opener=btn;host.innerHTML=renderPersonStoryPanel(btn.dataset.personStory,id);
+      document.body.classList.add("person-drawer-open");
+      const close=host.querySelector("[data-drawer-close]");if(close)close.focus();
+    }));
+    host.addEventListener("click",e=>{
+      if(e.target.matches("[data-drawer-close]")||e.target.matches("[data-drawer-backdrop]"))closeDrawer();
+    });
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&host&&host.firstElementChild)closeDrawer();});
+  }
   if (page === "companies") hydrateCompanies();
   if (page === "medialist") hydrateMediaList();
   if (page === "search") {
