@@ -61,7 +61,7 @@ var PEOPLE = {
   ravisankar:{num:1039,slug:"m-ravisankar",kind:"politician",name:{en:"M. Ravisankar",ta:"எம். ரவிசங்கர்"},detail:{en:"TVK MLA from Thuraiyur, Deputy Speaker of the Tamil Nadu Assembly since May 2026",ta:"துறையூர் தவெக சட்டமன்ற உறுப்பினர், மே 2026 முதல் சட்டப்பேரவைத் துணைத் தலைவர்"}},
   annamalai:{num:1040,slug:"k-annamalai",kind:"politician",name:{en:"K. Annamalai",ta:"கே. அண்ணாமலை"},detail:{en:"Founder and chief of We The Leaders",ta:"'வி தி லீடர்ஸ்' நிறுவனர், தலைவர்"}},
   sitv:{num:1029,slug:"sit-veeramani-case",kind:"agency",name:{en:"Special Investigation Team (Veeramani case)",ta:"சிறப்புப் புலனாய்வுக் குழு (வீரமணி வழக்கு)"},detail:{en:"Four-member, all-woman team of the Tamil Nadu Police, formed on 24 Sept 2026",ta:"24 செப் 2026 அன்று அமைக்கப்பட்ட, தமிழ்நாடு காவல்துறையின் நான்கு பெண் அதிகாரிகள் கொண்ட குழு"}},
-  pocsoche:{num:1030,slug:"special-pocso-court-chennai",kind:"court",name:{en:"Special Court for POCSO cases, Chennai",ta:"போக்சோ வழக்குகளுக்கான சிறப்பு நீதிமன்றம், சென்னை"},detail:{en:"Trial court for cases under the POCSO Act",ta:"போக்சோ சட்ட வழக்குகளை விசாரிக்கும் நீதிமன்றம்"}},,
+  pocsoche:{num:1030,slug:"special-pocso-court-chennai",kind:"court",name:{en:"Special Court for POCSO cases, Chennai",ta:"போக்சோ வழக்குகளுக்கான சிறப்பு நீதிமன்றம், சென்னை"},detail:{en:"Trial court for cases under the POCSO Act",ta:"போக்சோ சட்ட வழக்குகளை விசாரிக்கும் நீதிமன்றம்"}},
   saideepak:{num:1041,slug:"j-sai-deepak",kind:"lawyer",name:{en:"J. Sai Deepak",ta:"ஜே. சாய் தீபக்"},detail:{en:"Senior Advocate, Supreme Court",ta:"மூத்த வழக்கறிஞர், உச்ச நீதிமன்றம்"}}
 };
 
