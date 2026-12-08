@@ -107,9 +107,9 @@ const UI = {
   personMentioned:{en:"Mentioned in development",ta:"முன்னேற்றத்தில் குறிப்பிடப்பட்டவர்"},
   personReaction:{en:"Reaction recorded",ta:"எதிர்வினை பதிவு செய்யப்பட்டது"},
   personStatement:{en:"Statement recorded",ta:"கூற்று பதிவு செய்யப்பட்டது"},
-  personCourtAction:{en:"Court action recorded",ta:"நீதிமன்ற நடவடிக்கை பதிவு செய்யப்பட்டது"},
-  personDocumentAction:{en:"Official action or document recorded",ta:"அதிகாரப்பூர்வ நடவடிக்கை அல்லது ஆவணம் பதிவு செய்யப்பட்டது"},
-  personDirect:{en:"Direct involvement recorded",ta:"நேரடித் தொடர்பு பதிவு செய்யப்பட்டது"},
+  personCourtAction:{en:"Named in court development",ta:"நீதிமன்ற முன்னேற்றத்தில் பெயர் குறிப்பிடப்பட்டது"},
+  personDocumentAction:{en:"Named in official document or update",ta:"அதிகாரப்பூர்வ ஆவணம் அல்லது புதுப்பிப்பில் பெயர் குறிப்பிடப்பட்டது"},
+  personDirect:{en:"Primary person in this update",ta:"இந்தப் புதுப்பிப்பின் முதன்மை நபர்"},
   personCourtArgument:{en:"Court argument recorded",ta:"நீதிமன்ற வாதம் பதிவு செய்யப்பட்டது"},
   notStated:{en:"Not stated",ta:"குறிப்பிடப்படவில்லை"},
   sourcesLabel:{en:"Sources",ta:"மூலங்கள்"},
@@ -629,7 +629,7 @@ function personStoryGroups(id){
 }
 function personStoryCard(g){
   const s=g.s, latest=g.latest, excerpt=T(latest.u.text || latest.u.quote || latest.u.result || {en:"A dated development involving this person."});
-  const clipped=excerpt.length>220?excerpt.slice(0,217).replace(/\\s+\\S*$/,"")+"…":excerpt;
+  const clipped=excerpt.length>220?excerpt.slice(0,217).replace(/\s+\S*$/,"")+"…":excerpt;
   return `<button type="button" class="person-story-card" data-person-story="${esc(s.id)}" aria-haspopup="dialog">
     <span class="person-story-card-meta">${statusTag(s)}<span>${esc(placeOf(s))}</span><span>Last activity ${fmt(latest.u.date)}</span></span>
     <span class="person-story-card-title">${esc(T(s.title))}</span>
