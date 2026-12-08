@@ -97,6 +97,20 @@ const UI = {
   siteTitle:{en:"1value — Every story. Followed through.",ta:"1value — ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
   personMetaTail:{en:"Everything they said or argued in our stories, in date order, with sources.",ta:"எங்கள் செய்திகளில் அவர் சொன்னவை அல்லது வாதிட்டவை அனைத்தும், தேதி வரிசையில், மூலங்களுடன்."},
   personTitleTail:{en:"statements and record",ta:"கூற்றுகளும் பதிவுகளும்"},
+  personStories:{en:"Stories involving this person",ta:"இந்த நபர் தொடர்புடைய செய்திகள்"},
+  personStoriesSub:{en:"Open a story to see its complete timeline. Entries involving this person are highlighted.",ta:"ஒரு செய்தியைத் திறந்து அதன் முழுக் காலவரிசையையும் பார்க்கவும். இந்த நபர் தொடர்புடைய பதிவுகள் தனியாகக் காட்டப்படும்."},
+  personNoStories:{en:"No tracked stories are linked to this person yet.",ta:"இந்த நபருடன் தொடர்புடைய செய்திகள் இன்னும் பதிவாகவில்லை."},
+  personStoryEntries:{en:"recorded entries",ta:"பதிவுகள்"},
+  personOpenTimeline:{en:"View timeline",ta:"காலவரிசையைப் பார்க்க"},
+  personDrawerClose:{en:"Close timeline",ta:"காலவரிசையை மூடவும்"},
+  personFullStory:{en:"Open full story",ta:"முழுச் செய்தியைத் திற"},
+  personMentioned:{en:"Mentioned in development",ta:"முன்னேற்றத்தில் குறிப்பிடப்பட்டவர்"},
+  personReaction:{en:"Reaction recorded",ta:"எதிர்வினை பதிவு செய்யப்பட்டது"},
+  personStatement:{en:"Statement recorded",ta:"கூற்று பதிவு செய்யப்பட்டது"},
+  personCourtAction:{en:"Named in court development",ta:"நீதிமன்ற முன்னேற்றத்தில் பெயர் குறிப்பிடப்பட்டது"},
+  personDocumentAction:{en:"Named in official document or update",ta:"அதிகாரப்பூர்வ ஆவணம் அல்லது புதுப்பிப்பில் பெயர் குறிப்பிடப்பட்டது"},
+  personDirect:{en:"Primary person in this update",ta:"இந்தப் புதுப்பிப்பின் முதன்மை நபர்"},
+  personCourtArgument:{en:"Court argument recorded",ta:"நீதிமன்ற வாதம் பதிவு செய்யப்பட்டது"},
   notStated:{en:"Not stated",ta:"குறிப்பிடப்படவில்லை"},
   sourcesLabel:{en:"Sources",ta:"மூலங்கள்"},
   notFound:{en:"We could not find that page. It may have moved.",ta:"அந்தப் பக்கம் கிடைக்கவில்லை. அது இடம் மாறியிருக்கலாம்."}
@@ -268,7 +282,7 @@ function entryHtml(u, s, opts){
   const who = u.person ? `<span class="by">${personLink(u.person)}${u.role ? ", " + esc(T(u.role)) : ""}</span>` : "";
   const inStory = opts.showStory ? `<span class="by">${U("inStory")}: <a href="${storyLink(s)}">${esc(T(s.title))}</a></span>` : "";
   const anchor = opts.uid ? `<a class="ulink" href="${opts.showStory ? storyLink(s) : ""}#${opts.uid}" title="${U("linkUpdateTitle")}">${U("linkUpdate")}</a>` : "";
-  return `<li class="entry${opts.latest ? " latest" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
+  return `<li class="entry${opts.latest ? " latest" : ""}${opts.related ? " person-related" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
     <div class="date">${fmtDM(u.date)}</div>
     <div class="spine"><span class="dot"></span></div>
     <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${body}${sourceLinks(u)}</div>
@@ -585,16 +599,78 @@ function personEntries(id){
   return entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0) - (a.u.n||0));
 }
 
+function personStoryGroups(id){
+  const groups = new Map();
+  STORIES.forEach(s => {
+    const ids = updateIds(s);
+    s.updates.forEach(u => {
+      const sides = (u.sides || []).filter(x => x.person === id);
+      const primary = u.person === id;
+      const mentioned = (u.mentions || []).includes(id);
+      if (!primary && !mentioned && !sides.length) return;
+      if (!groups.has(s.id)) groups.set(s.id, {s, entries:[]});
+      let relation;
+      if (sides.length) relation = U("personCourtArgument");
+      else if (primary && u.type === "reaction") relation = U("personReaction");
+      else if (primary && u.quote) relation = U("personStatement");
+      else if (primary && u.type === "court") relation = U("personCourtAction");
+      else if (primary && u.type === "document") relation = U("personDocumentAction");
+      else if (primary) relation = U("personDirect");
+      else relation = U("personMentioned");
+      groups.get(s.id).entries.push({u,s,uid:ids.get(u),relation});
+    });
+  });
+  return [...groups.values()].map(g => {
+    g.entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0)-(a.u.n||0));
+    g.latest = g.entries[0];
+    g.relations = [...new Set(g.entries.map(e=>e.relation))];
+    return g;
+  }).sort((a,b)=>b.latest.u.date.localeCompare(a.latest.u.date) || T(a.s.title).localeCompare(T(b.s.title)));
+}
+function personStoryCard(g){
+  const s=g.s, latest=g.latest, excerpt=T(latest.u.text || latest.u.quote || latest.u.result || {en:"A dated development involving this person."});
+  const clipped=excerpt.length>220?excerpt.slice(0,217).replace(/\s+\S*$/,"")+"…":excerpt;
+  return `<button type="button" class="person-story-card" data-person-story="${esc(s.id)}" aria-haspopup="dialog">
+    <span class="person-story-card-meta">${statusTag(s)}<span>${esc(placeOf(s))}</span><span>Last activity ${fmt(latest.u.date)}</span></span>
+    <span class="person-story-card-title">${esc(T(s.title))}</span>
+    <span class="person-story-relations">${g.relations.map(r=>`<span>${esc(r)}</span>`).join("")}</span>
+    <span class="person-story-excerpt">${esc(clipped)}</span>
+    <span class="person-story-card-foot"><span>${g.entries.length} ${U("personStoryEntries")}</span><strong>${U("personOpenTimeline")} <span aria-hidden="true">→</span></strong></span>
+  </button>`;
+}
+function renderPersonStoryPanel(storyId,personId){
+  const s=story(storyId); if(!s) return "";
+  const ids=updateIds(s), updates=s.updates.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.n||0)-(a.n||0));
+  let timeline="",year=null;
+  updates.forEach(u=>{
+    const y=D(u.date).getFullYear();
+    if(y!==year){timeline+=`<li class="year" aria-hidden="true">${y}</li>`;year=y;}
+    const related=u.person===personId||(u.mentions||[]).includes(personId)||(u.sides||[]).some(x=>x.person===personId);
+    timeline+=entryHtml(u,s,{uid:ids.get(u),related});
+  });
+  return `<div class="person-drawer-backdrop" data-drawer-backdrop>
+    <section class="person-story-drawer" role="dialog" aria-modal="true" aria-labelledby="person-drawer-title" aria-describedby="person-drawer-summary">
+      <header class="person-drawer-head">
+        <div><p class="person-drawer-kicker">${esc(s.uid)} · ${esc(placeOf(s))}</p><h2 id="person-drawer-title">${esc(T(s.title))}</h2><p id="person-drawer-summary">${esc(T(s.summary))}</p></div>
+        <button type="button" class="person-drawer-close" data-drawer-close aria-label="${U("personDrawerClose")}">×</button>
+      </header>
+      <div class="person-drawer-content"><div class="person-drawer-status">${statusTag(s)}<span>Latest update: ${fmt(lastDate(s))}</span><span>${s.updates.length} recorded developments</span></div>
+        <h3>${U("timeline")}</h3><ol class="tl person-drawer-timeline">${timeline}</ol>
+      </div>
+      <footer class="person-drawer-foot"><a href="${storyLink(s)}" class="person-drawer-full">${U("personFullStory")} <span aria-hidden="true">→</span></a></footer>
+    </section>
+  </div>`;
+}
 function renderPerson(id){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
-  const entries = personEntries(id);
-  let tl = "", year = null;
-  entries.forEach(e => { const y = D(e.u.date).getFullYear(); if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; } tl += entryHtml(e.u, e.s, {showStory:true, uid:e.uid}); });
+  const entries = personEntries(id), groups=personStoryGroups(id);
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
     <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
     ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
-    ${personAnalytics(entries)}\n    <h2 style="margin-top:36px">${U("allEntries")}</h2>
-    <div style="max-width:780px">${tl ? `<ol class="tl">${tl}</ol>` : `<p class="muted">${U("noEntries")}</p>`}</div>`;
+    ${personAnalytics(entries)}
+    <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
+      ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
+    </section><div id="person-story-drawer-host"></div>`;
 }
 
 function renderComing(){
@@ -1033,7 +1109,26 @@ function hydrate(){
     const draw=()=>{app.innerHTML=renderPeople(period);const sel=document.getElementById("people-period");if(sel)sel.onchange=()=>{period=sel.value;draw();};};
     draw();
   }
-  if (page === "person") app.innerHTML = renderPerson(id);
+  if (page === "person") {
+    app.innerHTML = renderPerson(id);
+    const host=document.getElementById("person-story-drawer-host");
+    let opener=null;
+    const closeDrawer=()=>{
+      if(!host||!host.firstElementChild)return;
+      host.innerHTML="";document.body.classList.remove("person-drawer-open");
+      if(opener&&document.contains(opener))opener.focus();
+      opener=null;
+    };
+    app.querySelectorAll("[data-person-story]").forEach(btn=>btn.addEventListener("click",()=>{
+      opener=btn;host.innerHTML=renderPersonStoryPanel(btn.dataset.personStory,id);
+      document.body.classList.add("person-drawer-open");
+      const close=host.querySelector("[data-drawer-close]");if(close)close.focus();
+    }));
+    host.addEventListener("click",e=>{
+      if(e.target.matches("[data-drawer-close]")||e.target.matches("[data-drawer-backdrop]"))closeDrawer();
+    });
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&host&&host.firstElementChild)closeDrawer();});
+  }
   if (page === "companies") hydrateCompanies();
   if (page === "medialist") hydrateMediaList();
   if (page === "search") {
