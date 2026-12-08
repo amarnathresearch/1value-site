@@ -15,7 +15,8 @@ const BASE = "";                    // leave empty when the site lives at the do
 const GOATCOUNTER = "";                   // your GoatCounter code, e.g. "onevalue" for onevalue.goatcounter.com. Empty = no counting
 const SHOW_VIEWS_FROM = 100;        // hide a page's view count until it reaches this number
 const LANGS = ["en"];               // Languages to publish. Add "ta" to publish Tamil pages again.
-const EXTRA_SECTIONS = false;       // Companies, Media and Movies pages. Set to true to publish them again.
+const EXTRA_SECTIONS = false;       // Companies and Movies pages remain disabled.
+const MEDIA_SECTION = true;         // Publish the media directory and profiles.
 const OUT = process.env.OUT ? path.resolve(process.env.OUT) : path.join(__dirname, "site");
 const SRC = path.join(__dirname, "src");
 
@@ -30,7 +31,8 @@ const storyFiles = process.env.BATCH ? [path.resolve(process.env.BATCH)]
 const DATA_JS = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")].concat(storyFiles.map(f => `\n/* ---- ${path.basename(f)} ---- */\n` + fs.readFileSync(f, "utf8"))).join("\n");
 vm.runInContext(DATA_JS, ctx, {filename: "data.js"});
 if (fs.existsSync(path.join(SRC, "watchlist.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "watchlist.js"), "utf8"), ctx, {filename: "watchlist.js"});
-(EXTRA_SECTIONS ? ["companies.js", "media.js", "movies.js"] : []).forEach(f => { if (fs.existsSync(path.join(SRC, f))) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, {filename: f}); });
+if (MEDIA_SECTION && fs.existsSync(path.join(SRC, "media.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "media.js"), "utf8"), ctx, {filename: "media.js"});
+(EXTRA_SECTIONS ? ["companies.js", "movies.js"] : []).forEach(f => { if (fs.existsSync(path.join(SRC, f))) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, {filename: f}); });
 vm.runInContext(fs.readFileSync(path.join(SRC, "app.js"), "utf8"), ctx, {filename: "app.js"});
 const A = ctx.OneValue, STORIES = ctx.STORIES, PEOPLE = ctx.PEOPLE;
 A.setBase(BASE);
@@ -144,7 +146,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>${A.renderFooter()}</footer>
 <script src="${BASE}/assets/data.js"></script>
 ${["home", "search", "coming"].includes(kind) ? `<script src="${BASE}/assets/watchlist.js"></script>` : ""}
-${EXTRA_SECTIONS && ["search", "companies", "company", "medialist", "media"].includes(kind) ? `<script src="${BASE}/assets/companies.js"></script>\n<script src="${BASE}/assets/media.js"></script>` : ""}
+${EXTRA_SECTIONS && ["search", "companies", "company"].includes(kind) ? `<script src="${BASE}/assets/companies.js"></script>` : ""}
+${MEDIA_SECTION ? `<script src="${BASE}/assets/media.js"></script>` : ""}
 ${EXTRA_SECTIONS && ["search", "movies", "movie"].includes(kind) ? `<script src="${BASE}/assets/movies.js"></script>` : ""}
 <script src="${BASE}/assets/app.js"></script>
 ${GOATCOUNTER && kind !== "notfound" ? `<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : ""}
@@ -162,7 +165,7 @@ function write(rel, html) {
 /* Build */
 fs.rmSync(OUT, {recursive: true, force: true});
 fs.mkdirSync(path.join(OUT, "assets"), {recursive: true});
-["watchlist.js", ...(EXTRA_SECTIONS ? ["companies.js", "media.js", "movies.js"] : []), "app.js", "styles.css", "favicon.svg", "og-default.png", "apple-touch-icon.png"]
+["watchlist.js", ...(EXTRA_SECTIONS ? ["companies.js", "movies.js"] : []), ...(MEDIA_SECTION ? ["media.js"] : []), "app.js", "styles.css", "favicon.svg", "og-default.png", "apple-touch-icon.png"]
   .filter(f => fs.existsSync(path.join(SRC, f)))
   .forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(OUT, "assets", f)));
 fs.writeFileSync(path.join(OUT, "assets", "data.js"), DATA_JS);

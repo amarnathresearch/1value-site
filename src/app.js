@@ -391,6 +391,17 @@ function renderHome(state){
       return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<p>${reason}</p><small class="home-person-last">Last recorded: ${fmt(v.latest)}</small></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
     }).join("")}</ol>
   </section>` : "";
+  const mediaNetworksHtml = hasM() ? (() => {
+    const channels = MEDIA.filter(m => m.kind === "youtube").slice().sort((a,b) =>
+      (a.slug === "savukku-media-network" ? -1 : b.slug === "savukku-media-network" ? 1 : T(a.name).localeCompare(T(b.name)))
+    ).slice(0,3);
+    return channels.length ? `<section class="home-section home-media-networks" aria-labelledby="home-media-heading">
+      <div class="home-section-head"><div><p class="home-kicker">Follow the coverage</p><h2 id="home-media-heading">Media networks</h2></div>
+        <a class="home-text-link" href="${href("/media/")}">Explore all media networks →</a></div>
+      <p class="home-section-note">Explore channels, the stories they discuss and the original sources behind their videos.</p>
+      <ul class="home-media-list">${channels.map(m => `<li><a href="${href(mediaPath(m))}"><span class="home-media-name">${esc(T(m.name))}</span><span class="home-media-meta">${esc((m.langs||[]).map(l=>T(LANGS[l]||{en:l})).join(", "))} · YouTube</span><span class="home-media-arrow" aria-hidden="true">→</span></a></li>`).join("")}</ul>
+    </section>` : "";
+  })() : "";
   const soonHtml = soonList.length ? `<section class="home-section home-watchlist"><div class="home-section-head"><div><p class="home-kicker">In preparation</p><h2>${U("soonHead")}</h2></div><a class="home-text-link" href="${href("/coming-up/")}">${U("seeList")} →</a></div>
     <p class="home-section-note">${U("soonSub")}</p><ul class="home-watch-list">${soonList.slice(0,5).map(w=>`<li><span>${esc(T(w.title))}</span><span class="muted small">${U("checking")}: ${esc(T(w.check))}</span></li>`).join("")}</ul></section>` : "";
   return `<div class="home-top-grid"><section class="home-intro">
@@ -403,6 +414,7 @@ function renderHome(state){
       <button type="submit" aria-label="${U("search")}">${U("search")}</button>
     </form>
     ${leadHtml}<div class="home-updates-grid">${latestHtml}${peopleFocusHtml}</div>
+    ${mediaNetworksHtml}
     <section class="home-section home-directory" aria-labelledby="stories-heading">
       <div class="home-section-head"><div><p class="home-kicker">The continuing record</p><h2 id="stories-heading">Stories we're following</h2></div>
         <div class="home-filters"><div class="seg" role="group" aria-label="Choose geographical coverage">${scopeButtons}</div>${districtSelect}
@@ -733,7 +745,7 @@ function renderNotFound(){
    ===================================================== */
 Object.assign(UI, {
   companies:{en:"Companies",ta:"நிறுவனங்கள்"},
-  media:{en:"Media",ta:"ஊடகங்கள்"},
+  media:{en:"Media Networks",ta:"ஊடகங்கள்"}, mediaNav:{en:"Media Networks",ta:"ஊடகங்கள்"},
   companiesSub:{en:"Companies from Tamil Nadu, India and the world: what they make, how big they are, and the court cases and probes they face. Every figure links to its source.",ta:"தமிழ்நாடு, இந்தியா, உலக நிறுவனங்கள்: அவை என்ன செய்கின்றன, எவ்வளவு பெரியவை, அவை எதிர்கொள்ளும் வழக்குகள், விசாரணைகள். ஒவ்வொரு எண்ணும் அதன் மூலத்துடன் இணைக்கப்பட்டுள்ளது."},
   mediaSub:{en:"Newspapers, TV news channels, news websites and YouTube channels: who owns them, their court cases, and every time 1value cites them.",ta:"நாளிதழ்கள், தொலைக்காட்சிச் செய்தி அலைவரிசைகள், செய்தி இணையதளங்கள், யூடியூப் அலைவரிசைகள்: அவற்றின் உரிமையாளர்கள், வழக்குகள், 1value அவற்றை மேற்கோள் காட்டிய ஒவ்வொரு முறையும்."},
   filterPh:{en:"Filter by name, city or sector",ta:"பெயர், நகரம் அல்லது துறை மூலம் வடிகட்டவும்"},
@@ -871,6 +883,37 @@ function renderMediaList(){
 function renderMedia(n){
   const m = mediaByNum(n); if (!m) return renderNotFound();
   const cites = mediaCitations(m);
+  if (m.kind === "youtube") {
+    const source = m.site ? `<a class="btnlink" href="${esc(m.site)}" target="_blank" rel="noopener">Open original YouTube channel ↗</a>` : "";
+    return `<a href="${href("/media/")}" class="back">${U("backMedia")}</a>
+      <section class="media-profile-head">
+        <div><p class="home-kicker">Media network profile</p><h1 class="page-h1">${esc(T(m.name))}</h1>
+          ${m.about ? `<p class="lead">${esc(T(m.about))}</p>` : ""}
+          <p class="small muted">${esc((m.langs||[]).map(l=>T(LANGS[l]||{en:l})).join(", "))} · YouTube · ${U("mediaId")}: ${m.num}</p>
+          ${source}
+        </div>
+      </section>
+      <div class="media-profile-grid">
+        <section class="panel media-profile-section"><h2>Trending on this channel</h2>
+          <p class="muted">Trend rankings will appear after the channel's video archive is indexed. Rankings will be based on dated publishing and available public video metrics, not editorial importance.</p>
+          <span class="pill">Trend data not yet available</span>
+        </section>
+        <section class="panel media-profile-section"><h2>Stories discussed</h2>
+          ${cites.length ? `<ul class="linklist">${cites.map(e => `<li><a href="${storyLink(e.s)}#${e.uid}">${fmt(e.u.date)}: ${esc(T(e.s.title))}</a><span class="muted">${esc(clip(T(e.u.text) || "", 170))}</span></li>`).join("")}</ul>` : `<p class="muted">No 1value story updates are linked to this channel yet. Story links will be added when video segments are reviewed and matched.</p>`}
+        </section>
+        <section class="panel media-profile-section"><h2>Video archive</h2>
+          <p class="muted">The channel is listed, but its video catalogue has not yet been imported. Once indexed, every video will link to its original YouTube page, and each discussion segment will link to the relevant timestamp.</p>
+          ${source}
+        </section>
+        <section class="panel media-profile-section"><h2>Claims and verification</h2>
+          <p class="muted">No claims have been assessed for this channel yet. Individual claims will be linked to their original video timestamps and assessed against multiple independent sources, including primary documents and official proceedings.</p>
+          <span class="pill">No assessments published</span>
+        </section>
+      </div>
+      <section class="section media-record"><h2>${U("recordH")}</h2><p class="small muted">${U("recordSub")}</p>
+        ${cites.length ? `<ul class="linklist">${cites.map(e => `<li><a href="${storyLink(e.s)}#${e.uid}">${fmt(e.u.date)}: ${esc(T(e.s.title))}</a><span class="muted">${esc(clip(T(e.u.text) || "", 170))}</span></li>`).join("")}</ul>` : `<p class="muted">${U("noRecord")}</p>`}
+      </section>`;
+  }
   return `<a href="${href("/media/")}" class="back">${U("backMedia")}</a>
     <h1 class="page-h1">${esc(T(m.name))}</h1>${m.about ? `<p class="lead">${esc(T(m.about))}</p>` : ""}
     <p class="small muted">${U("mediaId")}: ${m.num} · ${checkTag(m)}</p>
@@ -987,6 +1030,7 @@ function renderHeader(page, altHref){
     <nav aria-label="Main navigation">
       <a href="${href("/")}"${cur(storyPage)}>Stories</a>
       <a href="${href("/people/")}"${cur(page==="people" || page==="person")}>People</a>
+      <a href="${href("/media/")}"${cur(page==="medialist" || page==="media")}>${U("mediaNav")}</a>
       <a href="${href("/about/")}"${cur(page==="about")}>How we work</a>
       <a href="${href("/search/")}"${cur(page==="search")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search</a>
     </nav>
