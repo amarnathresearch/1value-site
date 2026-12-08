@@ -1,4 +1,6 @@
-/* Savukku Media Network archive pilot.
+/* Savukku Media Network archive and transcript progress.
+   Seven transcripts retrieved; source responses were partial/truncated and are not claim-reviewed. Remaining videos are pending.
+   Do not treat transcript retrieval as claim extraction or verification.
    Source: public channel upload metadata retrieved via vidIQ on 2026-12-09.
    Counts are snapshots, not historical performance measurements.
    Only political, public-affairs and current-affairs long-form uploads are included.
@@ -10,13 +12,13 @@ var MEDIA_ARCHIVE = {
     snapshotDate: "2026-12-09",
     channelId: "UC3MiyqRMvE5GZm8mqmbOQBg",
     videos: [
-      {id:"NUk5LItsUWs",title:"“ரைஸ் புல்லிங்” சாமியாரும் முதல்வரும் பேசியது என்ன ? | Savukku Media",date:"2026-12-08",duration:"50:20",views:497505,likes:6693,comments:845,vph:55278,thumbnail:"https://i.ytimg.com/vi/NUk5LItsUWs/maxresdefault.jpg",transcript:"pending"},
-      {id:"kkc749cXZ88",title:"“ஆபரேஷன் முருகா” பிஜேபியின் மாஸ்டர் பிளான் | Savukku Media",date:"2026-12-07",duration:"55:52",views:695257,likes:10164,comments:1549,vph:6257,thumbnail:"https://i.ytimg.com/vi/kkc749cXZ88/maxresdefault.jpg",transcript:"pending"},
-      {id:"l8-fSD4QOzw",title:"தகுதி நீக்கம் செய்யப்படும் 10 தவெக MLAக்கள் ? | Savukku Media",date:"2026-12-05",duration:"1:08:28",views:856581,likes:9944,comments:2103,vph:975,thumbnail:"https://i.ytimg.com/vi/l8-fSD4QOzw/maxresdefault.jpg",transcript:"pending"},
-      {id:"ouVy4aJj3p0",title:"திருச்சி கிழக்கில் வெல்ல சூப்பர் சி.எம்மின் சூப்பர் பிளான் | Savukku Media",date:"2026-12-04",duration:"1:01:01",views:673770,likes:9089,comments:2024,vph:322,thumbnail:"https://i.ytimg.com/vi/ouVy4aJj3p0/maxresdefault.jpg",transcript:"pending"},
-      {id:"7xW-xRuMG0s",title:"அணையை மீன்தொட்டியாக மாற்றிய தவெக எம்எல்ஏ | Savukku Media",date:"2026-12-03",duration:"1:01:35",views:754129,likes:9805,comments:1915,vph:836,thumbnail:"https://i.ytimg.com/vi/7xW-xRuMG0s/maxresdefault.jpg",transcript:"pending"},
-      {id:"u0KlY1_tgD8",title:"ஆபரேஷன் கரூர். திமுக வைத்த கோரிக்கை. Yes சொன்ன பிஜேபி | Savukku Media",date:"2026-12-02",duration:"1:08:21",views:835744,likes:10924,comments:2244,vph:465,thumbnail:"https://i.ytimg.com/vi/u0KlY1_tgD8/maxresdefault.jpg",transcript:"pending"},
-      {id:"8K6-kcmDk6E",title:"அருணை காப்பாற்றுகிறீர்களா ? அதிரடி காட்டிய நீதிமன்றம் | Savukku Media",date:"2026-12-01",duration:"1:09:10",views:768455,likes:9650,comments:2005,vph:72,thumbnail:"https://i.ytimg.com/vi/8K6-kcmDk6E/maxresdefault.jpg",transcript:"pending"},
+      {id:"NUk5LItsUWs",title:"“ரைஸ் புல்லிங்” சாமியாரும் முதல்வரும் பேசியது என்ன ? | Savukku Media",date:"2026-12-08",duration:"50:20",views:497505,likes:6693,comments:845,vph:55278,thumbnail:"https://i.ytimg.com/vi/NUk5LItsUWs/maxresdefault.jpg",transcript:"partial"},
+      {id:"kkc749cXZ88",title:"“ஆபரேஷன் முருகா” பிஜேபியின் மாஸ்டர் பிளான் | Savukku Media",date:"2026-12-07",duration:"55:52",views:695257,likes:10164,comments:1549,vph:6257,thumbnail:"https://i.ytimg.com/vi/kkc749cXZ88/maxresdefault.jpg",transcript:"partial"},
+      {id:"l8-fSD4QOzw",title:"தகுதி நீக்கம் செய்யப்படும் 10 தவெக MLAக்கள் ? | Savukku Media",date:"2026-12-05",duration:"1:08:28",views:856581,likes:9944,comments:2103,vph:975,thumbnail:"https://i.ytimg.com/vi/l8-fSD4QOzw/maxresdefault.jpg",transcript:"partial"},
+      {id:"ouVy4aJj3p0",title:"திருச்சி கிழக்கில் வெல்ல சூப்பர் சி.எம்மின் சூப்பர் பிளான் | Savukku Media",date:"2026-12-04",duration:"1:01:01",views:673770,likes:9089,comments:2024,vph:322,thumbnail:"https://i.ytimg.com/vi/ouVy4aJj3p0/maxresdefault.jpg",transcript:"partial"},
+      {id:"7xW-xRuMG0s",title:"அணையை மீன்தொட்டியாக மாற்றிய தவெக எம்எல்ஏ | Savukku Media",date:"2026-12-03",duration:"1:01:35",views:754129,likes:9805,comments:1915,vph:836,thumbnail:"https://i.ytimg.com/vi/7xW-xRuMG0s/maxresdefault.jpg",transcript:"partial"},
+      {id:"u0KlY1_tgD8",title:"ஆபரேஷன் கரூர். திமுக வைத்த கோரிக்கை. Yes சொன்ன பிஜேபி | Savukku Media",date:"2026-12-02",duration:"1:08:21",views:835744,likes:10924,comments:2244,vph:465,thumbnail:"https://i.ytimg.com/vi/u0KlY1_tgD8/maxresdefault.jpg",transcript:"partial"},
+      {id:"8K6-kcmDk6E",title:"அருணை காப்பாற்றுகிறீர்களா ? அதிரடி காட்டிய நீதிமன்றம் | Savukku Media",date:"2026-12-01",duration:"1:09:10",views:768455,likes:9650,comments:2005,vph:72,thumbnail:"https://i.ytimg.com/vi/8K6-kcmDk6E/maxresdefault.jpg",transcript:"partial"},
       {id:"w0mZSENC004",title:"ராகுல், சோனியா ஸ்டாலினிடம் பேசியது என்ன ? | Savukku Media",date:"2026-11-30",duration:"1:10:50",views:1022466,likes:13678,comments:2620,vph:301,thumbnail:"https://i.ytimg.com/vi/w0mZSENC004/maxresdefault.jpg",transcript:"pending"},
       {id:"xX5B9H9Qlz8",title:"பிஜேபியோடு கரம் கோர்த்த திமுக. அடுத்து என்ன ? | Savukku Media",date:"2026-11-28",duration:"1:07:41",views:906753,likes:11377,comments:1985,vph:34,thumbnail:"https://i.ytimg.com/vi/xX5B9H9Qlz8/maxresdefault.jpg",transcript:"pending"},
       {id:"CBwskfLH2k4",title:"கரம் கோர்க்கும் பிஜேபி - திமுக. மாறும் அரசியல் களம் | Savukku Media",date:"2026-11-27",duration:"1:04:52",views:978417,likes:12620,comments:2449,vph:40,thumbnail:"https://i.ytimg.com/vi/CBwskfLH2k4/maxresdefault.jpg",transcript:"pending"},
