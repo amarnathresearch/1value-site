@@ -891,6 +891,7 @@ function renderMedia(n){
     const linkedStories = [...new Set(videos.flatMap(v => (v.segments||[]).map(x => x.storyId).filter(Boolean)))]
       .map(id => STORIES.find(s => s.id === id)).filter(Boolean);
     const segmentCount = videos.reduce((n,v) => n + (v.segments||[]).length, 0);
+    const partialTranscriptCount = videos.filter(v => v.transcript === "partial").length;
     const tc = sec => Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0");
     const videoCards = videos.map(v => {
       const yt = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id);
@@ -904,7 +905,7 @@ function renderMedia(n){
         '<div class="ma-video-body"><p class="small muted">' + fmt(v.date) + ' · ' + num(v.views) + ' views</p><h3><a href="' + yt + '" target="_blank" rel="noopener">' + esc(v.title) + '</a></h3>' +
         '<p class="small muted">' + num(v.likes) + ' likes · ' + num(v.comments) + ' comments</p>' +
         (segments ? '<div class="ma-segments"><strong>Topics identified from transcript</strong><ul>' + segments + '</ul></div>' :
-          '<p class="small muted ma-transcript">' + (v.transcript === "reviewed" ? "Transcript reviewed" : "Transcript not yet indexed") + '</p>') +
+          '<p class="small muted ma-transcript">' + (v.transcript === "reviewed" ? "Transcript reviewed" : v.transcript === "partial" ? "Tamil transcript retrieved · partial extract; claim review pending" : "Transcript not yet indexed") + '</p>') +
         '</div></article>';
     }).join("");
     const trending = ranked.length ? '<ol class="ma-trending">' + ranked.map(v => '<li><a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' + esc(v.title) + '</a><span class="small muted block">' + num(Math.round(v.vph)) + ' views/hour at snapshot</span></li>').join("") + '</ol><p class="small muted">Point-in-time views-per-hour snapshot; not a measure of editorial importance.</p>' : '<p class="muted">No trend data available.</p>';
@@ -918,8 +919,8 @@ function renderMedia(n){
       '<section class="panel media-profile-section"><h2>Stories discussed</h2>' + stories + '</section>' +
       '<section class="panel media-profile-section"><h2>Video archive</h2><p class="ma-stat"><strong>' + videos.length + '</strong> political and public-affairs long-form videos <span class="muted">· metadata snapshot ' + (archive ? fmt(archive.snapshotDate) : '') + '</span></p>' +
       '<p class="small muted">Public metadata and view counts are a dated snapshot. Videos open on YouTube; transcript-derived timestamps open the relevant segment. Entertainment and non-current-affairs uploads are excluded.</p></section>' +
-      '<section class="panel media-profile-section"><h2>Claims and verification</h2><p class="ma-stat"><strong>0</strong> claims independently assessed so far</p>' +
-      '<p class="muted">Transcript segments are not fact-checks. Claims will be published only after their wording, context and evidence are checked independently. Allegations and commentary will not be presented as established facts.</p><span class="pill">Verification in progress</span></section></div>' +
+      '<section class="panel media-profile-section"><h2>Claims and verification</h2><p class="ma-stat"><strong>' + partialTranscriptCount + '</strong> additional Tamil transcripts retrieved; partial extracts only</p>' +
+      '<p class="muted">The pilot video has transcript-based topic segments. These additional transcripts have not yet passed complete claim extraction. <strong>0 claims independently verified.</strong> Transcript retrieval is not fact-checking. Claims will be published only after wording, context and evidence are checked independently. Allegations and commentary will not be presented as established facts.</p><span class="pill">Verification in progress</span></section></div>' +
       '<section class="section media-archive-section"><div class="ma-section-head"><h2>Recent video archive</h2><span class="small muted">' + videos.length + ' videos · ' + segmentCount + ' topic segments indexed</span></div>' +
       '<div class="ma-video-grid">' + (videoCards || '<p class="muted">No videos imported yet.</p>') + '</div>' +
       '<p class="small muted ma-source">Source: ' + esc(archive ? archive.source : "Public channel metadata") + '. View, like and comment counts can change after retrieval.</p></section>' +
