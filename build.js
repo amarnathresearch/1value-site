@@ -98,6 +98,13 @@ function page({lang, kind, id, body, meta}) {
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T39PW2BG');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(meta.title)}</title>
@@ -128,6 +135,10 @@ ${[meta.jsonld, meta.breadcrumb].filter(Boolean).map(j => `<script type="applica
 <link rel="stylesheet" href="${BASE}/assets/styles.css">
 </head>
 <body data-page="${kind}" data-id="${esc(id || "")}" data-lang="${lang}" data-base="${BASE}" data-gc="${GOATCOUNTER}" data-gcmin="${SHOW_VIEWS_FROM}">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T39PW2BG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header>${A.renderHeader(kind, alt)}</header>
 <main class="wrap" id="app">${body}</main>
 <footer>${A.renderFooter()}</footer>
