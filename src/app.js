@@ -323,17 +323,21 @@ function renderHome(state){
       <div class="home-feature-meta">${statusTag(lead)} <span>${placeOf(lead)}</span></div>
       <h2 id="home-feature-title"><a href="${storyLink(lead)}">${esc(T(lead.title))}</a></h2>
       <p>${esc(T(lead.summary))}</p>
-      <div class="home-feature-facts"><span>${lead.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(lead))}</span></div>
+      <div class="home-feature-facts"><span>${lead.updates.length} recorded updates</span><span>${new Set(lead.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size} active months</span><span>Last recorded: ${fmt(lastDate(lead))}</span></div>
       <a class="home-text-link" href="${storyLink(lead)}">Read the story <span aria-hidden="true">→</span></a>
     </div><div class="home-feature-mark" aria-hidden="true"><span class="feature-line"></span><span class="feature-node node-one"></span><span class="feature-node node-two"></span><span class="feature-node node-three"></span></div></div>
   </section>` : "";
   const latest = [];
-  STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district)).forEach(s => { const ids = updateIds(s); s.updates.forEach(u => latest.push({u,s,uid:ids.get(u)})); });
+  STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district)).forEach(s => {
+    const ids = updateIds(s);
+    const u = [...(s.updates||[])].sort((x,y)=>y.date.localeCompare(x.date)||(y.n||0)-(x.n||0))[0];
+    if (u) latest.push({u,s,uid:ids.get(u)});
+  });
   latest.sort((x,y) => y.u.date.localeCompare(x.u.date) || (y.u.n||0)-(x.u.n||0));
   const latestHtml = latest.length ? `<section class="home-section home-latest" aria-labelledby="latest-heading">
-    <div class="home-section-head"><div><p class="home-kicker">Across the stories</p><h2 id="latest-heading">${U("latestUpdates")}</h2></div><span class="home-section-note">Dated developments, linked to their stories</span></div>
-    <ol class="latestlist">${latest.slice(0,6).map(e => { const t=TYPES[e.u.type]||TYPES.event; const txt=T(e.u.text)||(e.u.quote?T(e.u.quote):"");
-      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmt(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length>145?txt.slice(0,143).replace(/\s+\S*$/,"")+"…":txt)}</span></a></li>`; }).join("")}</ol>
+    <div class="home-section-head"><div><p class="home-kicker">Across the stories</p><h2 id="latest-heading">${U("latestUpdates")}</h2></div><span class="home-section-note">Latest update from each story, with its activity record</span></div>
+    <ol class="latestlist">${latest.slice(0,3).map(e => { const t=TYPES[e.u.type]||TYPES.event; const txt=T(e.u.text)||(e.u.quote?T(e.u.quote):""); const active=new Set(e.s.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size;
+      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmt(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length>145?txt.slice(0,143).replace(/\s+\S*$/,"")+"…":txt)}</span><span class="latest-story-stats">${e.s.updates.length} updates · ${active} active months · Last: ${fmt(lastDate(e.s))}</span></a></li>`; }).join("")}</ol>
   </section>` : "";
   const rows = list.map(s => `<li><a class="home-story" href="${storyLink(s)}">
     <div class="home-story-main"><div class="home-story-meta">${statusTag(s)} <span>${placeOf(s)}</span></div>
@@ -369,22 +373,21 @@ function renderHome(state){
       <a class="home-text-link" href="${href("/people/")}">All people →</a></div>
     <p class="home-trending-note">Based on mentions in 1value's source-linked updates over the last 30 days.</p>
     <ol class="home-trending-list">${trendingPeople.map(([id,v],i) => {
-      const reason = `Mentioned in ${v.count} recent updates.`;
-      return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<p>${reason}</p></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
+      const reason = `Mentioned in ${v.count} recent updates across ${v.stories.size} stories.`;
+      return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<p>${reason}</p><small class="home-person-last">Last recorded: ${fmt(v.latest)}</small></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
     }).join("")}</ol>
   </section>` : "";
   const soonHtml = soonList.length ? `<section class="home-section home-watchlist"><div class="home-section-head"><div><p class="home-kicker">In preparation</p><h2>${U("soonHead")}</h2></div><a class="home-text-link" href="${href("/coming-up/")}">${U("seeList")} →</a></div>
     <p class="home-section-note">${U("soonSub")}</p><ul class="home-watch-list">${soonList.slice(0,5).map(w=>`<li><span>${esc(T(w.title))}</span><span class="muted small">${U("checking")}: ${esc(T(w.check))}</span></li>`).join("")}</ul></section>` : "";
-  return `<section class="home-intro">
+  return `<div class="home-top-grid"><section class="home-intro">
       <p class="home-eyebrow">Independent story tracking <span>·</span> Tamil Nadu &amp; India</p>
       <h1>Every story.<br><span>Followed through.</span></h1>
       <p class="home-description">${U("heroSub")}</p>
-    </section>
+    </section>${siteActivityHtml}</div>
     <form class="homesearch" role="search" action="${href("/search/")}" method="get">
       <input type="search" name="q" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off">
       <button type="submit" aria-label="${U("search")}">${U("search")}</button>
     </form>
-    ${siteActivityHtml}
     ${leadHtml}<div class="home-updates-grid">${latestHtml}${peopleFocusHtml}</div>
     <section class="home-section home-directory" aria-labelledby="stories-heading">
       <div class="home-section-head"><div><p class="home-kicker">The continuing record</p><h2 id="stories-heading">Stories we're following</h2></div>
@@ -507,14 +510,35 @@ function renderStory(id, filter, order){
     </article>`;
 }
 
-function renderPeople(){
-  const groups = {};
-  Object.keys(KINDS).forEach(k => groups[k] = []);
-  Object.entries(PEOPLE).forEach(([id,p]) => (groups[p.kind] = groups[p.kind] || []).push(id));
+function peoplePeriodStart(period){
+  const d=today();
+  if(period==="30d"){d.setDate(d.getDate()-29);return d.toISOString().slice(0,10);}
+  if(period==="1y"){d.setFullYear(d.getFullYear()-1);return d.toISOString().slice(0,10);}
+  if(period==="5y"){d.setFullYear(d.getFullYear()-5);return d.toISOString().slice(0,10);}
+  return "0000-01-01";
+}
+function renderPeople(period){
+  period=period||"all";
+  const start=peoplePeriodStart(period),stats=new Map();
+  Object.keys(PEOPLE).forEach(id=>{
+    const entries=personEntries(id).filter(e=>e.u.date>=start);
+    const stories=new Set(entries.map(e=>e.s.id));
+    const latest=entries.reduce((d,e)=>e.u.date>d?e.u.date:d,"");
+    stats.set(id,{count:entries.length,stories:stories.size,latest});
+  });
+  const ranked=Object.keys(PEOPLE).sort((a,b)=>{
+    const x=stats.get(a),y=stats.get(b);
+    return y.count-x.count||y.latest.localeCompare(x.latest)||T(PEOPLE[a].name).localeCompare(T(PEOPLE[b].name));
+  });
+  const ranks=new Map(ranked.map((id,i)=>[id,stats.get(id).count?i+1:null]));
+  const groups={};Object.keys(KINDS).forEach(k=>groups[k]=[]);
+  ranked.forEach(id=>{const p=PEOPLE[id];(groups[p.kind]=groups[p.kind]||[]).push(id);});
+  const options=[["30d","Last 30 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
   return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>
-    <div class="pgrid">${Object.entries(groups).filter(([,l]) => l.length).map(([k,list]) =>
-      `<div class="panel"><h2>${esc(T(KINDS[k] || {en:k}))}</h2><ul class="plist">
-      ${list.map(id => `<li class="pwa">${avatar(id, 34)}<div>${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span></div></li>`).join("")}</ul></div>`).join("")}</div>`;
+    <div class="people-ranking-head"><div><label for="people-period">Rank and activity period</label><select id="people-period">${options.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></div><p>Ranked by 1value timeline entries in the selected period. Ties are ordered by latest recorded activity.</p></div>
+    <div class="pgrid">${Object.entries(groups).filter(([,l])=>l.length).map(([k,list])=>`<div class="panel"><h2>${esc(T(KINDS[k]||{en:k}))}</h2><ul class="plist">
+      ${list.map(id=>{const v=stats.get(id),rank=ranks.get(id);return `<li class="pwa people-ranked-row"><span class="people-rank">${rank?String(rank).padStart(2,"0"):"—"}</span>${avatar(id,34)}<div class="people-ranked-main">${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span><small>${v.count} entries · ${v.stories} stories · Last: ${v.latest?fmt(v.latest):"No activity in this period"}</small></div></li>`;}).join("")}</ul></div>`).join("")}</div>
+    <p class="people-rank-note">These rankings measure appearances in 1value’s source-linked records only. They do not measure public importance, popularity, influence, or responsibility.</p>`;
 }
 
 function personEntries(id){
@@ -967,6 +991,11 @@ function hydrate(){
       loadViews(); };
     draw();
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); el.querySelector(".body").style.outline = "3px solid var(--marker)"; } }
+  }
+  if (page === "people") {
+    let period="all";
+    const draw=()=>{app.innerHTML=renderPeople(period);const sel=document.getElementById("people-period");if(sel)sel.onchange=()=>{period=sel.value;draw();};};
+    draw();
   }
   if (page === "person") app.innerHTML = renderPerson(id);
   if (page === "companies") hydrateCompanies();
