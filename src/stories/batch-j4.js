@@ -1,4 +1,4 @@
-/* ===== TN-2026-039: Katchatheevu island =====
+/* ===== TN-2026-040: Katchatheevu island =====
    Researched to 8 Dec 2026 (watchlist item 36).
    Care: this is a diplomatic and political dispute. Give India's, Sri Lanka's and each Tamil Nadu party's positions
    as stated, without calling any side right. Do not say India "ceded" or "gave away" the island as a fact: the Union
@@ -9,10 +9,10 @@ Object.assign(DISTRICTS, {
 });
 
 Object.assign(PEOPLE, {
-  j4_akd:{num:1442,slug:"anura-kumara-dissanayake",kind:"politician",name:{en:"Anura Kumara Dissanayake",ta:"அநுர குமார திசாநாயக்க"},detail:{en:"President of Sri Lanka",ta:"இலங்கை ஜனாதிபதி"}},
-  j4_herath:{num:1443,slug:"vijitha-herath",kind:"politician",name:{en:"Vijitha Herath",ta:"விஜித ஹேரத்"},detail:{en:"Foreign Minister of Sri Lanka",ta:"இலங்கை வெளியுறவு அமைச்சர்"}},
-  j4_jaishankar:{num:1444,slug:"s-jaishankar",kind:"politician",name:{en:"S. Jaishankar",ta:"எஸ். ஜெய்சங்கர்"},detail:{en:"BJP, Union Minister of External Affairs",ta:"பாஜக, மத்திய வெளியுறவுத் துறை அமைச்சர்"}},
-  j4_ag:{num:1445,slug:"r-venkataramani",kind:"lawyer",name:{en:"R. Venkataramani",ta:"ஆர். வெங்கடரமணி"},detail:{en:"Attorney General for India",ta:"இந்திய அரசின் தலைமை வழக்கறிஞர் (அட்டர்னி ஜெனரல்)"}}
+  j4_akd:{num:1447,slug:"anura-kumara-dissanayake",kind:"politician",name:{en:"Anura Kumara Dissanayake",ta:"அநுர குமார திசாநாயக்க"},detail:{en:"President of Sri Lanka",ta:"இலங்கை ஜனாதிபதி"}},
+  j4_herath:{num:1448,slug:"vijitha-herath",kind:"politician",name:{en:"Vijitha Herath",ta:"விஜித ஹேரத்"},detail:{en:"Foreign Minister of Sri Lanka",ta:"இலங்கை வெளியுறவு அமைச்சர்"}},
+  j4_jaishankar:{num:1449,slug:"s-jaishankar",kind:"politician",name:{en:"S. Jaishankar",ta:"எஸ். ஜெய்சங்கர்"},detail:{en:"BJP, Union Minister of External Affairs",ta:"பாஜக, மத்திய வெளியுறவுத் துறை அமைச்சர்"}},
+  j4_ag:{num:1450,slug:"r-venkataramani",kind:"lawyer",name:{en:"R. Venkataramani",ta:"ஆர். வெங்கடரமணி"},detail:{en:"Attorney General for India",ta:"இந்திய அரசின் தலைமை வழக்கறிஞர் (அட்டர்னி ஜெனரல்)"}}
 });
 
 var J4_KT = {
@@ -30,7 +30,7 @@ var J4_KT = {
 };
 
 STORIES.push({
-  id:"katchatheevu", added:"2026-12-08", uid:"TN-2026-039", slug:"katchatheevu-island-dispute",
+  id:"katchatheevu", added:"2026-12-08", uid:"TN-2026-040", slug:"katchatheevu-island-dispute",
   scope:"tn", district:"ramanathapuram", status:"court", court:"sc",
   title:{en:"Katchatheevu: the islet, the fishermen and a Supreme Court case that is still open",ta:"கச்சத்தீவு: தீவு, மீனவர்கள், இன்னும் முடியாத உச்ச நீதிமன்ற வழக்கு"},
   summary:{en:"Katchatheevu is a small, uninhabited islet of about 285 acres in the Palk Strait, between Rameswaram and northern Sri Lanka. Under a 1974 agreement India accepted it as Sri Lankan territory, and a 1976 agreement restricted each country's fishermen from fishing in the other's waters. Tamil Nadu parties have long demanded its return, saying it would protect the state's fishermen, who are regularly arrested by the Sri Lankan Navy. The Union government said in 2014 that no Indian territory was ceded because the area had been disputed and never demarcated. Sri Lanka says the island is its territory and the matter is settled. Petitions in the Supreme Court of India challenging the agreements, the first filed by the Tamil Nadu government in 2011, were last heard in October 2026 and adjourned to February 2027.",ta:"கச்சத்தீவு, ராமேஸ்வரத்துக்கும் வட இலங்கைக்கும் இடையே பாக் நீரிணையில் உள்ள சுமார் 285 ஏக்கர் பரப்புள்ள, மக்கள் வசிக்காத சிறு தீவு. 1974 ஒப்பந்தத்தின் கீழ் இதை இலங்கையின் பகுதியாக இந்தியா ஏற்றுக்கொண்டது; 1976 ஒப்பந்தம் இரு நாட்டு மீனவர்களும் மற்ற நாட்டின் கடல் பகுதியில் மீன்பிடிப்பதைக் கட்டுப்படுத்தியது. இலங்கைக் கடற்படையால் அடிக்கடி கைது செய்யப்படும் தமிழக மீனவர்களைப் பாதுகாக்க இந்தத் தீவைத் திரும்பப் பெற வேண்டும் என்று தமிழகக் கட்சிகள் நீண்ட காலமாகக் கோருகின்றன. அந்தப் பகுதி சர்ச்சைக்குரியதாக இருந்ததாலும் எல்லை வரையறுக்கப்படாததாலும் இந்தியப் பகுதி எதுவும் விட்டுக்கொடுக்கப்படவில்லை என்று மத்திய அரசு 2014இல் கூறியது. தீவு தன்னுடையது, விவகாரம் முடிந்துவிட்டது என்பது இலங்கையின் நிலைப்பாடு. இந்த ஒப்பந்தங்களை எதிர்த்து, 2011இல் தமிழக அரசு தொடங்கி தாக்கல் செய்யப்பட்ட மனுக்கள் உச்ச நீதிமன்றத்தில் கடைசியாக அக்டோபர் 2026இல் விசாரிக்கப்பட்டு, பிப்ரவரி 2027க்கு ஒத்திவைக்கப்பட்டன."},
