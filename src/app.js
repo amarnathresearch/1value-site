@@ -1040,7 +1040,7 @@ function renderHeader(page, altHref){
 function renderFooter(){
   return `<div class="wrap fgrid">
     <div class="footer-brand"><a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a><p>Every story. Followed through.</p></div>
-    <div><p class="footer-about">${U("footAbout")}</p><p class="footer-contact">${U("foot")}</p></div>
+    <div><p class="footer-about">${U("footAbout")}</p><p class="footer-contact">${U("foot")}</p><p class="footer-contact"><a href="mailto:editor@1value.in">Contact: editor@1value.in</a></p></div>
     <div class="fnav"><a href="${href("/people/")}">${U("people")}</a><a href="${href("/about/")}">Editorial standards</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="mailto:stories@1value.in">Suggest a story</a></div>
   </div>`;
 }
