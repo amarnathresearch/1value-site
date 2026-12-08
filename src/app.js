@@ -505,7 +505,8 @@ function personEntries(id){
 
 function renderPerson(id){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
-  const entries = personEntries(id);\n  let tl = "", year = null;
+  const entries = personEntries(id);
+  let tl = "", year = null;
   entries.forEach(e => { const y = D(e.u.date).getFullYear(); if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; } tl += entryHtml(e.u, e.s, {showStory:true, uid:e.uid}); });
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
     <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
