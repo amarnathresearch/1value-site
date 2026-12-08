@@ -231,6 +231,13 @@ html[lang="ta"] body{line-height:1.7}
 .coming li:last-child{border-bottom:0}
 .cnum{font-family:var(--display);font-stretch:78%;font-weight:800;font-size:20px;color:var(--rule-strong);text-align:right}
 .ctitle{font-weight:500}
+.coming-tools{margin:24px 0 28px;max-width:820px}
+.coming-search{margin:0 0 14px;max-width:100%}
+.coming-filters{margin:0 0 10px}
+.coming-count{margin:0;font-size:14px;color:var(--soft);font-weight:600}
+.coming-item[hidden],.coming-section[hidden],.coming-empty[hidden]{display:none!important}
+.coming-empty{margin:14px 0 24px}
+@media(max-width:600px){.coming-tools{margin-top:18px}.coming li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}.cnum{font-size:18px}}
 
 /* Stories still being researched, on the home page */
 .row.soon{grid-template-columns:128px minmax(0,1fr) auto;padding:16px 0;cursor:default}
