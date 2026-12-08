@@ -437,7 +437,8 @@ function renderStory(id, filter, order){
   const people = [...pids].map(p => `<li class="pwa">${avatar(p, 34)}<div>${personLink(p)}<span class="muted">${esc(T(PEOPLE[p].detail))}</span></div></li>`).join("");
   const qs = (s.questions || []).map(q => `<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note ? `<span class="qnote">${esc(T(q.note))}</span>` : ""}</li>`).join("");
 
-  const a = ageBlock(s);\n  const analytics = storyAnalytics(s);
+  const a = ageBlock(s);
+  const analytics = storyAnalytics(s);
   const facts = `<dl>
       <dt>${U("storyId")}</dt><dd>${esc(s.uid)}</dd>
       <dt class="vrow" hidden>${U("viewsLabel")}</dt><dd class="vrow" hidden><span class="views-big" data-vpath="${storyPath(s)}"></span></dd>
