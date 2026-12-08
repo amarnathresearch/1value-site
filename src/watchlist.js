@@ -2,17 +2,6 @@
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
  {
-  "n": 17,
-  "scope": "tn",
-  "title": {
-   "en": "Pollachi sexual assault case",
-   "ta": "பொள்ளாச்சி பாலியல் வன்கொடுமை வழக்கு"
-  },
-  "check": {
-   "en": "Appeals; compensation to survivors."
-  }
- },
- {
   "n": 36,
   "scope": "tn",
   "title": {

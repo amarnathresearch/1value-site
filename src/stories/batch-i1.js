@@ -125,7 +125,7 @@ STORIES.push({
 STORIES.push({
   id:"lok-sabha-delimitation-2026", added:"2026-12-07", uid:"IN-2026-009", slug:"lok-sabha-delimitation-seat-redistribution",
   scope:"national", place:{en:"India"}, status:"ongoing",
-  nextStepText:{en:"The Gujarat Legislative Assembly has announced a special sitting for 10 December 2026 to consider ratification. The Constitution (132nd Amendment) Bill needs ratification by at least 14 of the 28 State Legislatures and then Presidential assent before it becomes law."},
+  nextStepText:{en:"Five states ratified on 7 December 2026. Further special sittings were reported for Rajasthan and Meghalaya (9 December), Gujarat and Odisha (10 December), and Sikkim, Tripura and Nagaland (11 December); Tamil Nadu is reportedly likely to take it up in January. The Constitution (132nd Amendment) Bill needs ratification by at least 14 of the 28 State Legislatures and then Presidential assent before it becomes law."},
   title:{en:"Lok Sabha delimitation: Parliament passes revised bills, state ratification begins"},
   summary:{en:"The 2026 delimitation debate concerns how parliamentary and Assembly constituencies will be redrawn and how many seats each state will receive. Parliament passed a revised package in December 2026, including a proposed 50% increase in seats and a freeze on the relative share of states in Lok Sabha seats until 2051. The constitutional amendment is not yet law: at least half of the State Legislatures must ratify it before it can be sent to the President for assent."},
   notice:{en:"The 50% increase and the proposed seat arrangements are provisions of bills, not an implemented constituency map. No state-specific final seat allocation should be presented as settled until the constitutional process and delimitation exercise are completed."},
@@ -165,7 +165,13 @@ STORIES.push({
       sources:[I1.ratify]},
     {n:12,date:"2026-12-07",type:"reaction",person:"i1_gjassembly",
       text:{en:"Gujarat announced a special Legislative Assembly sitting for 10 December to consider ratification of the 132nd Amendment. The announcement is a scheduled debate and vote, not a completed ratification."},
-      sources:[I1.gujarat]}
+      sources:[I1.gujarat]},
+    {n:13,date:"2026-12-07",type:"event",
+      text:{en:"The Legislative Assemblies of Assam, Bihar, Manipur, Andhra Pradesh and Madhya Pradesh passed resolutions ratifying the Constitution (132nd Amendment) Bill, each by voice vote, according to ETV Bharat. Opposition members objected in several Houses: in Bihar the RJD sought a division and Leader of the Opposition Tejashwi Yadav opposed the resolution; in Assam and Manipur Congress members spoke against it, saying they backed women's reservation but not the seat increase; in Madhya Pradesh Congress walked out; and the YSRCP boycotted the Andhra Pradesh session. At least nine more state ratifications are still needed."},
+      sources:[{n:"ETV Bharat",u:"https://www.etvbharat.com/en/bharat/assam-assembly-delimitation-bill-women-quota-passed-by-parliament-enn26120702960"},{n:"ThePrint (PTI)",u:"https://theprint.in/india/assam-assembly-passes-resolution-to-ratify-delimitation-linked-womens-reservation-bill/3119637/"},{n:"ThePrint (PTI)",u:"https://theprint.in/india/manipur-assembly-passes-resolution-to-ratify-132nd-constitutional-amendment/3119717/"},{n:"Punjab Kesari (IANS)",u:"https://english.punjabkesari.com/india/bihar-assembly-passes-resolution-ratifying-132nd-constitutional-amendment-on-delimitation-through-voice-votes"}]},
+    {n:14,date:"2026-12-06",type:"reaction",
+      text:{en:"In Tamil Nadu, the state government and the ruling TVK had not announced an official position on ratification, DT Next reported. Assembly officials said no official communication had been received and no special session was proposed; some TVK leaders said the party opposed the bill, while DMK president M.K. Stalin said the DMK backed it after receiving written assurances. Officials quoted by NationPress said the Assembly was likely to take up ratification in its January session."},
+      sources:[{n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/delimitation-bill-nda-states-sprint-tamil-nadu-says-no-word-from-centre"},{n:"NationPress",u:"https://www.nationpress.com/national/tn-to-take-up-delimitation-bills-in-january"}]}
   ],
   questions:[
     {status:"open",q:{en:"Which State Legislatures will ratify the 132nd Amendment, and when will 14 approvals be reached?"}},
