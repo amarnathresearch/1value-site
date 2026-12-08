@@ -363,7 +363,7 @@ function renderHome(state){
       <input type="search" name="q" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off">
       <button type="submit" aria-label="${U("search")}">${U("search")}</button>
     </form>
-    ${leadHtml}${latestHtml}
+    ${leadHtml}<div class="home-updates-grid">${latestHtml}${peopleFocusHtml}</div>
     <section class="home-section home-directory" aria-labelledby="stories-heading">
       <div class="home-section-head"><div><p class="home-kicker">The continuing record</p><h2 id="stories-heading">Stories we're following</h2></div>
         <div class="home-filters"><div class="seg" role="group" aria-label="Choose geographical coverage">${scopeButtons}</div>${districtSelect}
@@ -378,7 +378,7 @@ function renderHome(state){
       <div class="home-method-grid"><div><b>01</b><h3>Follow</h3><p>Identify important public-interest stories.</p></div><div><b>02</b><h3>Record</h3><p>Connect dated developments to their original sources.</p></div><div><b>03</b><h3>Explain</h3><p>Show the current position and what remains unresolved.</p></div></div>
       <a class="home-text-link" href="${href("/about/")}">How 1value works →</a>
     </section>
-    ${peopleFocusHtml}`;
+    `;
 }
 function renderStory(id, filter, order){
   const s = story(id); if (!s) return renderNotFound();
@@ -802,6 +802,7 @@ function renderHeader(page, altHref){
     <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("tagline")}</span></a>
     <nav aria-label="Main navigation">
       <a href="${href("/")}"${cur(storyPage)}>Stories</a>
+      <a href="${href("/people/")}"${cur(page==="people" || page==="person")}>People</a>
       <a href="${href("/about/")}"${cur(page==="about")}>How we work</a>
       <a href="${href("/search/")}"${cur(page==="search")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search</a>
     </nav>
