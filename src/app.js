@@ -339,7 +339,7 @@ function renderHome(state){
     });
   }));
   const trendingPeople = [...peopleActivity.entries()]
-    .filter(([,v]) => v.count >= 2)
+    .filter(([id,v]) => v.count >= 2 && PEOPLE[id] && !["court","agency","company"].includes(PEOPLE[id].kind))
     .sort((a,b) => b[1].count - a[1].count || b[1].latest.localeCompare(a[1].latest))
     .slice(0,2);
   const peopleFocusHtml = trendingPeople.length ? `<section class="home-section home-trending" aria-labelledby="trending-people-heading">
