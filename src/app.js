@@ -343,13 +343,12 @@ function renderHome(state){
     .sort((a,b) => b[1].count - a[1].count || b[1].latest.localeCompare(a[1].latest))
     .slice(0,2);
   const peopleFocusHtml = trendingPeople.length ? `<section class="home-section home-trending" aria-labelledby="trending-people-heading">
-    <div class="home-section-head"><div><p class="home-kicker">People connected to developing stories</p><h2 id="trending-people-heading">Trending people</h2></div>
+    <div class="home-section-head"><div><h2 id="trending-people-heading">Trending people</h2></div>
       <a class="home-text-link" href="${href("/people/")}">All people →</a></div>
-    <p class="home-trending-note">Ranked by appearances in 1value's source-linked updates over the last 30 days. This is coverage within 1value, not a measure of popularity, influence or guilt.</p>
+    <p class="home-trending-note">Based on mentions in 1value's source-linked updates over the last 30 days.</p>
     <ol class="home-trending-list">${trendingPeople.map(([id,v],i) => {
-      const storyNames = [...v.stories.values()].slice(0,2);
-      const reason = `Named in ${v.count} recent developments across ${v.stories.size} tracked ${v.stories.size === 1 ? "story" : "stories"}.`;
-      return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<span class="muted small">${esc(T(PEOPLE[id].detail))}</span><p>${reason}</p><div class="home-trending-stories">${storyNames.map(s => `<a href="${storyLink(s)}">${esc(T(s.title))}</a>`).join("")}</div></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
+      const reason = `Mentioned in ${v.count} recent updates.`;
+      return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<p>${reason}</p></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
     }).join("")}</ol>
   </section>` : "";
   const soonHtml = soonList.length ? `<section class="home-section home-watchlist"><div class="home-section-head"><div><p class="home-kicker">In preparation</p><h2>${U("soonHead")}</h2></div><a class="home-text-link" href="${href("/coming-up/")}">${U("seeList")} →</a></div>
