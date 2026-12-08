@@ -922,7 +922,7 @@ function renderMedia(n){
         <h2>${U("recordH")}</h2><p class="small muted" style="margin-top:-6px">${U("recordSub")}</p>
         ${cites.length ? `<ul class="linklist">${cites.map(e => `<li><a href="${storyLink(e.s)}#${e.uid}">${fmt(e.u.date)}: ${esc(T(e.s.title))}</a><span class="muted">${esc(clip(T(e.u.text) || "", 170))}</span></li>`).join("")}</ul>` : `<p class="muted">${U("noRecord")}</p>`}
         <section class="section"><h2>${U("casesH")}</h2>${caseList(m.cases)}</section>
-        ${m.site ? `<section class="section"><h2>${U("latestH")}</h2><p><a class="btnlink" href="${esc(m.site)}" target="_blank" rel="noopener">${U("open")} ${esc(m.site.replace(/^https?:\\/\\/(www\\.)?/, "").replace(/\\/$/, ""))}</a></p><p class="small muted">${U("mLatestSub")}</p></section>` : ""}
+        ${m.site ? `<section class="section"><h2>${U("latestH")}</h2><p><a class="btnlink" href="${esc(m.site)}" target="_blank" rel="noopener">${U("open")} ${esc(m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></p><p class="small muted">${U("mLatestSub")}</p></section>` : ""}
       </div>
       <aside class="panel"><dl style="margin-top:0;border-top:0;padding-top:0">
         <dt>${U("kindL")}</dt><dd>${esc(T(MEDIA_KINDS[m.kind]))}</dd>
@@ -930,7 +930,7 @@ function renderMedia(n){
         ${m.hq ? `<dt>${U("colHq")}</dt><dd>${esc(T(m.hq))}</dd>` : ""}
         ${m.founded ? `<dt>${U("founded")}</dt><dd>${m.founded}</dd>` : ""}
         <dt>${U("ownerL")}</dt><dd>${m.owner ? esc(T(m.owner)) : `<span class="muted">${U("st_check")}</span>`}</dd>
-        ${m.site ? `<dt>${U("website")}</dt><dd><a href="${esc(m.site)}" target="_blank" rel="noopener">${esc(m.site.replace(/^https?:\\/\\/(www\\.)?/, "").replace(/\\/$/, ""))}</a></dd>` : ""}
+        ${m.site ? `<dt>${U("website")}</dt><dd><a href="${esc(m.site)}" target="_blank" rel="noopener">${esc(m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></dd>` : ""}
       </dl></aside>
     </div>`;
 }
