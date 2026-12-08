@@ -67,7 +67,10 @@ STORIES.push({
       sources:[VANDALUR_S.toiCourt,VANDALUR_S.ieTamilCourt]},
     {n:9,date:"2026-12-08",type:"event",person:"vandalur_forest",mentions:["vandalur_aazp"],
       text:{en:"By the latest report checked on the night of 8 December, the tiger has not yet been captured. The search continues with forest personnel, police, veterinary teams and specialist support. The immediate outcome of the Court's direction—whether T37 is captured alive and what happens after veterinary assessment—remains unconfirmed."},
-      sources:[VANDALUR_S.toiCourt,VANDALUR_S.ptI]}
+      sources:[VANDALUR_S.toiCourt,VANDALUR_S.ptI]},
+    {n:10,date:"2026-12-08",type:"reaction",mentions:["vandalur_forest"],
+      text:{en:"DMK spokesperson and advocate Saravanan Annadurai criticises the state government because the tiger had not been caught three days after it escaped, and notes that the High Court has directed that it be captured alive. No response from the government to this criticism was found in the reports checked."},
+      sources:[{n:"Dynamite News",u:"https://dynamitenews.com/national/dmk-leader-slams-tamil-nadu-govt-over-escaped-vandalur-tiger-seeks-transparency-in-investment-claims"}]}
   ],
   questions:[
     {status:"open",q:{en:"Has T37 been captured alive, and what did the veterinary examination find?"}},
