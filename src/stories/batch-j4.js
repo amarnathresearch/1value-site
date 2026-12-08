@@ -9,10 +9,10 @@ Object.assign(DISTRICTS, {
 });
 
 Object.assign(PEOPLE, {
-  j4_akd:{num:1431,slug:"anura-kumara-dissanayake",kind:"politician",name:{en:"Anura Kumara Dissanayake",ta:"அநுர குமார திசாநாயக்க"},detail:{en:"President of Sri Lanka",ta:"இலங்கை ஜனாதிபதி"}},
-  j4_herath:{num:1432,slug:"vijitha-herath",kind:"politician",name:{en:"Vijitha Herath",ta:"விஜித ஹேரத்"},detail:{en:"Foreign Minister of Sri Lanka",ta:"இலங்கை வெளியுறவு அமைச்சர்"}},
-  j4_jaishankar:{num:1433,slug:"s-jaishankar",kind:"politician",name:{en:"S. Jaishankar",ta:"எஸ். ஜெய்சங்கர்"},detail:{en:"BJP, Union Minister of External Affairs",ta:"பாஜக, மத்திய வெளியுறவுத் துறை அமைச்சர்"}},
-  j4_ag:{num:1434,slug:"r-venkataramani",kind:"lawyer",name:{en:"R. Venkataramani",ta:"ஆர். வெங்கடரமணி"},detail:{en:"Attorney General for India",ta:"இந்திய அரசின் தலைமை வழக்கறிஞர் (அட்டர்னி ஜெனரல்)"}}
+  j4_akd:{num:1442,slug:"anura-kumara-dissanayake",kind:"politician",name:{en:"Anura Kumara Dissanayake",ta:"அநுர குமார திசாநாயக்க"},detail:{en:"President of Sri Lanka",ta:"இலங்கை ஜனாதிபதி"}},
+  j4_herath:{num:1443,slug:"vijitha-herath",kind:"politician",name:{en:"Vijitha Herath",ta:"விஜித ஹேரத்"},detail:{en:"Foreign Minister of Sri Lanka",ta:"இலங்கை வெளியுறவு அமைச்சர்"}},
+  j4_jaishankar:{num:1444,slug:"s-jaishankar",kind:"politician",name:{en:"S. Jaishankar",ta:"எஸ். ஜெய்சங்கர்"},detail:{en:"BJP, Union Minister of External Affairs",ta:"பாஜக, மத்திய வெளியுறவுத் துறை அமைச்சர்"}},
+  j4_ag:{num:1445,slug:"r-venkataramani",kind:"lawyer",name:{en:"R. Venkataramani",ta:"ஆர். வெங்கடரமணி"},detail:{en:"Attorney General for India",ta:"இந்திய அரசின் தலைமை வழக்கறிஞர் (அட்டர்னி ஜெனரல்)"}}
 });
 
 var J4_KT = {
