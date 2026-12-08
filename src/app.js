@@ -464,7 +464,8 @@ function renderStoryPeople(s,ids){
  const legalGroups=new Map();legal.forEach(x=>{const key=String(x.status).toLowerCase();if(!legalGroups.has(key))legalGroups.set(key,[]);if(!legalGroups.get(key).some(y=>y.person===x.person))legalGroups.get(key).push(x);});
  const legalHtml=legalGroups.size?`<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>${[...legalGroups.entries()].map(([status,list])=>`<div class="legal-status-group"><h4>${esc(list[0].status)}</h4><ul class="plist">${list.map(x=>{const p=PEOPLE[x.person];return `<li class="pwa">${avatar(x.person,34)}<div>${personLink(x.person)}<span class="muted">${esc(T(p.detail))}</span><span class="legal-status">As of ${fmt(x.date)} · <a href="${esc(x.source)}" target="_blank" rel="noopener">Source</a></span></div></li>`;}).join("")}</ul></div>`).join("")}</section>`:"";
  return sections+legalHtml+`<p class="people-status-note">Role and legal status are separate. Legal-status categories appear only when a dated source is recorded. An allegation or investigation is not a finding of guilt.</p>`;
-}\nfunction renderStory(id, filter, order, period){
+}
+function renderStory(id, filter, order, period){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest"; period = period || "all";
   const ups = sorted(s), ids = updateIds(s);
