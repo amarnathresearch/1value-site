@@ -320,6 +320,38 @@ function renderHome(state){
       <div class="home-story-facts"><span>${s.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(s))}</span></div>
     </div><span class="home-story-arrow" aria-hidden="true">→</span></a></li>`).join("");
   const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w => w.scope === (state.scope === "tn" ? "tn" : "national"));
+  /* People appearing most often in recent, source-linked story updates.
+     This is an internal 1value activity ranking, not a measure of public popularity. */
+  const peopleActivity = new Map();
+  const cutoffDate = new Date(today());
+  cutoffDate.setDate(cutoffDate.getDate() - 30);
+  const cutoff = cutoffDate.toISOString().slice(0,10);
+  STORIES.forEach(s => (s.updates || []).forEach(u => {
+    if (u.date < cutoff) return;
+    const ids = new Set([u.person, ...(u.mentions || []), ...((u.sides || []).map(x => x.person))].filter(Boolean));
+    ids.forEach(id => {
+      if (!PEOPLE[id]) return;
+      const item = peopleActivity.get(id) || {count:0, stories:new Map(), latest:""};
+      item.count += 1;
+      item.stories.set(s.id, s);
+      if (u.date > item.latest) item.latest = u.date;
+      peopleActivity.set(id, item);
+    });
+  }));
+  const trendingPeople = [...peopleActivity.entries()]
+    .filter(([,v]) => v.count >= 2)
+    .sort((a,b) => b[1].count - a[1].count || b[1].latest.localeCompare(a[1].latest))
+    .slice(0,5);
+  const peopleFocusHtml = trendingPeople.length ? `<section class="home-section home-trending" aria-labelledby="trending-people-heading">
+    <div class="home-section-head"><div><p class="home-kicker">People connected to developing stories</p><h2 id="trending-people-heading">Trending people</h2></div>
+      <a class="home-text-link" href="${href("/people/")}">All people →</a></div>
+    <p class="home-trending-note">Ranked by appearances in 1value's source-linked updates over the last 30 days. This is coverage within 1value, not a measure of popularity, influence or guilt.</p>
+    <ol class="home-trending-list">${trendingPeople.map(([id,v],i) => {
+      const storyNames = [...v.stories.values()].slice(0,2);
+      const reason = `Named in ${v.count} recent developments across ${v.stories.size} tracked ${v.stories.size === 1 ? "story" : "stories"}.`;
+      return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<span class="muted small">${esc(T(PEOPLE[id].detail))}</span><p>${reason}</p><div class="home-trending-stories">${storyNames.map(s => `<a href="${storyLink(s)}">${esc(T(s.title))}</a>`).join("")}</div></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
+    }).join("")}</ol>
+  </section>` : "";
   const soonHtml = soonList.length ? `<section class="home-section home-watchlist"><div class="home-section-head"><div><p class="home-kicker">In preparation</p><h2>${U("soonHead")}</h2></div><a class="home-text-link" href="${href("/coming-up/")}">${U("seeList")} →</a></div>
     <p class="home-section-note">${U("soonSub")}</p><ul class="home-watch-list">${soonList.slice(0,5).map(w=>`<li><span>${esc(T(w.title))}</span><span class="muted small">${U("checking")}: ${esc(T(w.check))}</span></li>`).join("")}</ul></section>` : "";
   return `<section class="home-intro">
@@ -345,7 +377,8 @@ function renderHome(state){
       <p class="home-kicker">Our approach</p><h2 id="method-heading">A story doesn't end with the headline.</h2>
       <div class="home-method-grid"><div><b>01</b><h3>Follow</h3><p>Identify important public-interest stories.</p></div><div><b>02</b><h3>Record</h3><p>Connect dated developments to their original sources.</p></div><div><b>03</b><h3>Explain</h3><p>Show the current position and what remains unresolved.</p></div></div>
       <a class="home-text-link" href="${href("/about/")}">How 1value works →</a>
-    </section>`;
+    </section>
+    ${peopleFocusHtml}`;
 }
 function renderStory(id, filter, order){
   const s = story(id); if (!s) return renderNotFound();
