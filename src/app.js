@@ -283,6 +283,27 @@ function gapHtml(text, note){
 /* =====================================================
    4. PAGE RENDERERS (return HTML strings)
    ===================================================== */
+
+/* Activity charts use only dated, source-linked updates already recorded in 1value. */
+function annualActivityRows(stories){
+ const counts=new Map();
+ stories.forEach(s=>(s.updates||[]).forEach(u=>{const y=String(u.date||"").slice(0,4);if(/^\d{4}$/.test(y))counts.set(y,(counts.get(y)||0)+1);}));
+ return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([label,count])=>({label,count}));
+}
+function homepageActivity(stories){
+ const rows=annualActivityRows(stories);if(!rows.length)return "";
+ const max=Math.max(1,...rows.map(x=>x.count)),total=stories.reduce((n,s)=>n+(s.updates||[]).length,0);
+ return '<section class="home-activity" aria-labelledby="home-activity-title"><div class="home-activity-head"><div><p class="home-kicker">The record so far</p><h2 id="home-activity-title">Activity over time</h2><p>Source-linked developments recorded across all tracked stories, by year.</p></div><strong>'+total+'<span> recorded updates</span></strong></div><div class="home-year-chart" role="img" aria-label="Recorded updates by year: '+rows.map(x=>x.label+", "+x.count).join("; ")+'">'+rows.map(x=>'<div class="home-year-column"><b>'+x.count+'</b><span class="home-year-track"><i style="height:'+Math.max(4,x.count/max*100)+'%"></i></span><small>'+esc(x.label)+'</small></div>').join("")+'</div><p class="home-activity-note">Counts reflect 1value’s published timeline entries, not the total number of real-world events or news reports.</p></section>';
+}
+function storySparkBars(s){
+ const dated=(s.updates||[]).filter(u=>/^\d{4}-\d{2}-\d{2}$/.test(u.date||""));if(!dated.length)return "";
+ const end=dated.map(u=>u.date.slice(0,7)).sort().slice(-1)[0],parts=end.split("-").map(Number),start=new Date(parts[0],parts[1]-12,1),counts=new Map();
+ dated.forEach(u=>{const k=u.date.slice(0,7);counts.set(k,(counts.get(k)||0)+1);});
+ const months=Array.from({length:12},(_,i)=>{const d=new Date(start.getFullYear(),start.getMonth()+i,1),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");return {key:k,count:counts.get(k)||0};});
+ const max=Math.max(1,...months.map(x=>x.count));
+ return '<span class="story-spark" role="img" aria-label="Monthly recorded updates: '+months.map(x=>x.key+", "+x.count).join("; ")+'" title="Monthly updates in the 12-month period ending '+end+'">'+months.map(x=>'<i style="height:'+(x.count?Math.max(8,x.count/max*100):3)+'%;" class="'+(x.count?"has-activity":"")+'"></i>').join("")+'</span>';
+}
+
 function renderHome(state){
   state = state || {scope:"tn", district:"all", sort:"recent"};
   const inScope = s => state.scope === "tn" ? s.scope === "tn" : s.scope === "national";
@@ -294,6 +315,7 @@ function renderHome(state){
   const districtSelect = state.scope === "tn" ? `<label class="small muted" for="dist">${U("districtLabel")}</label>
     <select id="dist"><option value="all">${U("allDistricts")}</option>${districts.map(d =>
       `<option value="${d}" ${state.district===d?"selected":""}>${esc(T(DISTRICTS[d]))}</option>`).join("")}</select>` : "";
+  const siteActivityHtml = homepageActivity(STORIES);
   const lead = list[0];
   const leadHtml = lead ? `<section class="home-feature" aria-labelledby="home-feature-title">
     <div class="home-kicker">Recently updated story</div>
@@ -315,7 +337,7 @@ function renderHome(state){
   </section>` : "";
   const rows = list.map(s => `<li><a class="home-story" href="${storyLink(s)}">
     <div class="home-story-main"><div class="home-story-meta">${statusTag(s)} <span>${placeOf(s)}</span></div>
-      <h3>${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}</h3>
+      <div class="home-story-title-row"><h3>${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}</h3>${storySparkBars(s)}</div>
       <p>${esc(T(s.summary))}</p>
       <div class="home-story-facts"><span>${s.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(s))}</span></div>
     </div><span class="home-story-arrow" aria-hidden="true">→</span></a></li>`).join("");
@@ -362,6 +384,7 @@ function renderHome(state){
       <input type="search" name="q" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off">
       <button type="submit" aria-label="${U("search")}">${U("search")}</button>
     </form>
+    ${siteActivityHtml}
     ${leadHtml}<div class="home-updates-grid">${latestHtml}${peopleFocusHtml}</div>
     <section class="home-section home-directory" aria-labelledby="stories-heading">
       <div class="home-section-head"><div><p class="home-kicker">The continuing record</p><h2 id="stories-heading">Stories we're following</h2></div>
