@@ -10,7 +10,7 @@ const UI = {
   rules:{en:"How we work",ta:"எங்கள் விதிமுறைகள்"},
   switchTo:{en:"தமிழ்",ta:"English"},
   sample:{en:"Prototype. Stories are compiled from published news reports, and every update links to its sources.",ta:"மாதிரி வடிவம். செய்திகள் வெளியான செய்தி அறிக்கைகளிலிருந்து தொகுக்கப்பட்டவை; ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது."},
-  foot:{en:"Every update links to its sources. To report an error or ask for a correction, write to corrections@1value.in. For general editorial enquiries, write to editor@1value.in",ta:"ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது. பிழையைத் தெரிவிக்க அல்லது திருத்தம் கோர எழுதவும்: corrections@1value.in. பொதுவான ஆசிரியர் தொடர்புகளுக்கு எழுதவும்: editor@1value.in"},
+  foot:{en:"Every update links to its sources. To report an error or ask for a correction, write to corrections@1value.in",ta:"ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது. பிழையைத் தெரிவிக்க அல்லது திருத்தம் கோர எழுதவும்: corrections@1value.in"},
   hero:{en:"Every story. Followed through.",ta:"ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
   heroSub:{en:"We track important stories across Tamil Nadu and India, connecting dated developments to their original sources and showing where each story stands.",ta:"தமிழ்நாடு மற்றும் இந்தியாவின் முக்கியச் செய்திகளை தேதிவாரியான முன்னேற்றங்கள் மற்றும் அசல் மூலங்களுடன் இணைத்து, ஒவ்வொரு செய்தியின் தற்போதைய நிலையையும் விளக்குகிறோம்."},
   scopeAll:{en:"All",ta:"அனைத்தும்"},
@@ -1040,7 +1040,7 @@ function renderHeader(page, altHref){
 function renderFooter(){
   return `<div class="wrap fgrid">
     <div class="footer-brand"><a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a><p>Every story. Followed through.</p></div>
-    <div><p class="footer-about">${U("footAbout")}</p><p class="footer-contact">${U("foot")}</p></div>
+    <div><p class="footer-about">${U("footAbout")}</p><p class="footer-contact">${U("foot")}</p><p class="footer-contact"><a href="mailto:editor@1value.in">Contact: editor@1value.in</a></p></div>
     <div class="fnav"><a href="${href("/people/")}">${U("people")}</a><a href="${href("/about/")}">Editorial standards</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="mailto:stories@1value.in">Suggest a story</a></div>
   </div>`;
 }
