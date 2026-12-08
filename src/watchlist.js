@@ -2,17 +2,6 @@
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
  {
-  "n": 36,
-  "scope": "tn",
-  "title": {
-   "en": "Katchatheevu island",
-   "ta": "கச்சத்தீவு"
-  },
-  "check": {
-   "en": "Any diplomatic step."
-  }
- },
- {
   "n": 37,
   "scope": "tn",
   "title": {
