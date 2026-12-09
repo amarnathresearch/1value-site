@@ -18,7 +18,8 @@ var DISTRICTS = {
   madurai:{en:"Madurai",ta:"மதுரை"},
   thoothukudi:{en:"Thoothukudi",ta:"தூத்துக்குடி"},
   nilgiris:{en:"Nilgiris",ta:"நீலகிரி"},
-  tiruchirappalli:{en:"Tiruchirappalli",ta:"திருச்சி"}
+  tiruchirappalli:{en:"Tiruchirappalli",ta:"திருச்சி"},
+  sivagangai:{en:"Sivagangai",ta:"சிவகங்கை"}
 };
 
 var PEOPLE = {

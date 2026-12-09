@@ -1,51 +1,7 @@
 /* Stories we are following next. Not yet published: each gets a full, sourced timeline when ready.
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
- {
-  "n": 43,
-  "scope": "tn",
-  "title": {
-   "en": "Police action over social media posts and speeches",
-   "ta": "சமூக ஊடகப் பதிவுகள், பேச்சுகளுக்காகக் காவல்துறை நடவடிக்கை"
-  },
-  "check": {
-   "en": "Have the promised rules been published?"
-  }
- },
- {
-  "n": 44,
-  "scope": "tn",
-  "title": {
-   "en": "Arrests over speeches against the Chief Minister",
-   "ta": "முதலமைச்சருக்கு எதிரான பேச்சுகளுக்காகக் கைதுகள்"
-  },
-  "check": {
-   "en": "Outcomes of the cases."
-  }
- },
- {
-  "n": 45,
-  "scope": "tn",
-  "title": {
-   "en": "Rule on transporting minerals struck down",
-   "ta": "கனிமங்கள் கொண்டு செல்லும் விதி ரத்து"
-  },
-  "check": {
-   "en": "Will the state appeal?"
-  }
- },
- {
-  "n": 46,
-  "scope": "tn",
-  "title": {
-   "en": "Stone quarry protests",
-   "ta": "கல்குவாரி எதிர்ப்புப் போராட்டங்கள்"
-  },
-  "check": {
-   "en": "The quarry permission case."
-  }
- },
- {
+{
   "n": 47,
   "scope": "tn",
   "title": {
@@ -56,7 +12,7 @@ var WATCHLIST = [
    "en": "Current status."
   }
  },
- {
+{
   "n": 48,
   "scope": "tn",
   "title": {
@@ -67,7 +23,7 @@ var WATCHLIST = [
    "en": "Implementation; appeal."
   }
  },
- {
+{
   "n": 49,
   "scope": "tn",
   "title": {
@@ -78,7 +34,7 @@ var WATCHLIST = [
    "en": "Any follow-up."
   }
  },
- {
+{
   "n": 50,
   "scope": "tn",
   "title": {
@@ -89,7 +45,7 @@ var WATCHLIST = [
    "en": "Rehabilitation of families."
   }
  },
- {
+{
   "n": 51,
   "scope": "tn",
   "title": {
@@ -100,7 +56,7 @@ var WATCHLIST = [
    "en": "Job losses; effect of any trade deal."
   }
  },
- {
+{
   "n": 52,
   "scope": "tn",
   "title": {
@@ -111,7 +67,7 @@ var WATCHLIST = [
    "en": "How many became real factories and jobs?"
   }
  },
- {
+{
   "n": 53,
   "scope": "tn",
   "title": {
@@ -122,7 +78,7 @@ var WATCHLIST = [
    "en": "CBI chargesheet; trial."
   }
  },
- {
+{
   "n": 54,
   "scope": "tn",
   "title": {
@@ -133,7 +89,7 @@ var WATCHLIST = [
    "en": "Trial; a separate law against honour killings?"
   }
  },
- {
+{
   "n": 55,
   "scope": "tn",
   "title": {
@@ -144,7 +100,7 @@ var WATCHLIST = [
    "en": "What happened to their jobs and pay."
   }
  },
- {
+{
   "n": 56,
   "scope": "tn",
   "title": {
@@ -155,7 +111,7 @@ var WATCHLIST = [
    "en": "Project status; safety questions."
   }
  },
- {
+{
   "n": 57,
   "scope": "tn",
   "title": {
@@ -166,7 +122,7 @@ var WATCHLIST = [
    "en": "Any revival of the project."
   }
  },
- {
+{
   "n": 58,
   "scope": "tn",
   "title": {
@@ -177,7 +133,7 @@ var WATCHLIST = [
    "en": "Citizenship; return."
   }
  },
- {
+{
   "n": 59,
   "scope": "tn",
   "title": {
@@ -188,7 +144,7 @@ var WATCHLIST = [
    "en": "Was any action taken on the commission's report?"
   }
  },
- {
+{
   "n": 60,
   "scope": "tn",
   "title": {
@@ -199,7 +155,7 @@ var WATCHLIST = [
    "en": "Project status."
   }
  },
- {
+{
   "n": 62,
   "scope": "national",
   "title": {
@@ -210,7 +166,7 @@ var WATCHLIST = [
    "en": "Progress of the investigation."
   }
  },
- {
+{
   "n": 65,
   "scope": "national",
   "title": {
@@ -221,7 +177,7 @@ var WATCHLIST = [
    "en": "Trial progress."
   }
  },
- {
+{
   "n": 68,
   "scope": "national",
   "title": {
@@ -232,7 +188,7 @@ var WATCHLIST = [
    "en": "Any probes into donations."
   }
  },
- {
+{
   "n": 69,
   "scope": "national",
   "title": {
@@ -243,7 +199,7 @@ var WATCHLIST = [
    "en": "Deletions; complaints; court cases."
   }
  },
- {
+{
   "n": 70,
   "scope": "national",
   "title": {
@@ -254,7 +210,7 @@ var WATCHLIST = [
    "en": "Verdict."
   }
  },
- {
+{
   "n": 71,
   "scope": "national",
   "title": {
@@ -265,7 +221,7 @@ var WATCHLIST = [
    "en": "Supreme Court verdict."
   }
  },
- {
+{
   "n": 72,
   "scope": "national",
   "title": {
@@ -276,7 +232,7 @@ var WATCHLIST = [
    "en": "Appeal outcome."
   }
  },
- {
+{
   "n": 75,
   "scope": "national",
   "title": {
@@ -287,7 +243,7 @@ var WATCHLIST = [
    "en": "Trial; inquiry report."
   }
  },
- {
+{
   "n": 77,
   "scope": "national",
   "title": {
@@ -298,7 +254,7 @@ var WATCHLIST = [
    "en": "Case status in the US and India."
   }
  },
- {
+{
   "n": 78,
   "scope": "national",
   "title": {
@@ -309,7 +265,7 @@ var WATCHLIST = [
    "en": "Release; Ladakh statehood talks."
   }
  },
- {
+{
   "n": 79,
   "scope": "national",
   "title": {
@@ -320,7 +276,7 @@ var WATCHLIST = [
    "en": "Timeline; when data is released."
   }
  },
- {
+{
   "n": 80,
   "scope": "national",
   "title": {
@@ -331,7 +287,7 @@ var WATCHLIST = [
    "en": "Joint committee report."
   }
  },
- {
+{
   "n": 81,
   "scope": "national",
   "title": {
@@ -342,7 +298,7 @@ var WATCHLIST = [
    "en": "Trial."
   }
  },
- {
+{
   "n": 82,
   "scope": "national",
   "title": {
@@ -353,7 +309,7 @@ var WATCHLIST = [
    "en": "Trial; rollout of the Kavach safety system."
   }
  },
- {
+{
   "n": 83,
   "scope": "national",
   "title": {
@@ -364,7 +320,7 @@ var WATCHLIST = [
    "en": "Talks with the victim's family."
   }
  },
- {
+{
   "n": 84,
   "scope": "national",
   "title": {
@@ -375,7 +331,7 @@ var WATCHLIST = [
    "en": "Verdict."
   }
  },
- {
+{
   "n": 85,
   "scope": "national",
   "title": {
@@ -386,7 +342,7 @@ var WATCHLIST = [
    "en": "Concerns about deterrence."
   }
  },
- {
+{
   "n": 87,
   "scope": "world",
   "title": {
@@ -397,7 +353,7 @@ var WATCHLIST = [
    "en": "UN Human Rights Council action."
   }
  },
- {
+{
   "n": 89,
   "scope": "world",
   "title": {
@@ -408,7 +364,7 @@ var WATCHLIST = [
    "en": "Return of those still there."
   }
  },
- {
+{
   "n": 90,
   "scope": "world",
   "title": {
@@ -419,7 +375,7 @@ var WATCHLIST = [
    "en": "Status of the deal."
   }
  },
- {
+{
   "n": 91,
   "scope": "world",
   "title": {
@@ -430,7 +386,7 @@ var WATCHLIST = [
    "en": "Court challenges; impact on Indian workers."
   }
  },
- {
+{
   "n": 92,
   "scope": "world",
   "title": {
@@ -441,7 +397,7 @@ var WATCHLIST = [
    "en": "Specific cases and help given."
   }
  },
- {
+{
   "n": 93,
   "scope": "world",
   "title": {
@@ -452,7 +408,7 @@ var WATCHLIST = [
    "en": "Numbers affected."
   }
  },
- {
+{
   "n": 94,
   "scope": "world",
   "title": {
@@ -463,7 +419,7 @@ var WATCHLIST = [
    "en": "Trial in Canada; relations."
   }
  },
- {
+{
   "n": 95,
   "scope": "world",
   "title": {
@@ -474,7 +430,7 @@ var WATCHLIST = [
    "en": "Implementation."
   }
  },
- {
+{
   "n": 96,
   "scope": "world",
   "title": {
@@ -485,7 +441,7 @@ var WATCHLIST = [
    "en": "Aid, hostages and rebuilding."
   }
  },
- {
+{
   "n": 97,
   "scope": "world",
   "title": {
@@ -496,7 +452,7 @@ var WATCHLIST = [
    "en": "Current status."
   }
  },
- {
+{
   "n": 98,
   "scope": "world",
   "title": {
@@ -507,7 +463,7 @@ var WATCHLIST = [
    "en": "Have elections been held?"
   }
  },
- {
+{
   "n": 99,
   "scope": "world",
   "title": {
@@ -518,7 +474,7 @@ var WATCHLIST = [
    "en": "Progress of the programme."
   }
  },
- {
+{
   "n": 100,
   "scope": "world",
   "title": {
