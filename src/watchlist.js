@@ -25,50 +25,10 @@ var WATCHLIST = [
 
 
 
-{
-  "n": 83,
-  "scope": "national",
-  "title": {
-   "en": "Nimisha Priya's death sentence in Yemen",
-   "ta": "ஏமனில் நிமிஷா பிரியாவுக்கு மரண தண்டனை"
-  },
-  "check": {
-   "en": "Talks with the victim's family."
-  }
- },
-{
-  "n": 84,
-  "scope": "national",
-  "title": {
-   "en": "Shiv Sena (UBT) MPs merger case",
-   "ta": "சிவசேனா (உத்தவ்) எம்.பி.க்கள் இணைப்பு வழக்கு"
-  },
-  "check": {
-   "en": "Verdict."
-  }
- },
-{
-  "n": 85,
-  "scope": "national",
-  "title": {
-   "en": "Sterling Biotech settlement",
-   "ta": "ஸ்டெர்லிங் பயோடெக் சமரசத் தீர்வு"
-  },
-  "check": {
-   "en": "Concerns about deterrence."
-  }
- },
-{
-  "n": 87,
-  "scope": "world",
-  "title": {
-   "en": "Sri Lanka war accountability and the missing",
-   "ta": "இலங்கைப் போர்க் குற்றப் பொறுப்புக்கூறலும் காணாமல் போனோரும்"
-  },
-  "check": {
-   "en": "UN Human Rights Council action."
-  }
- },
+
+
+
+
 {
   "n": 89,
   "scope": "world",
