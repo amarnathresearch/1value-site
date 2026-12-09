@@ -29,50 +29,10 @@ var WATCHLIST = [
 
 
 
-{
-  "n": 89,
-  "scope": "world",
-  "title": {
-   "en": "Indians recruited into Russia's army",
-   "ta": "ரஷ்ய ராணுவத்தில் சேர்க்கப்பட்ட இந்தியர்கள்"
-  },
-  "check": {
-   "en": "Return of those still there."
-  }
- },
-{
-  "n": 90,
-  "scope": "world",
-  "title": {
-   "en": "India-US trade deal and tariffs",
-   "ta": "இந்திய–அமெரிக்க வர்த்தக ஒப்பந்தமும் வரிகளும்"
-  },
-  "check": {
-   "en": "Status of the deal."
-  }
- },
-{
-  "n": 91,
-  "scope": "world",
-  "title": {
-   "en": "US H-1B $100,000 fee",
-   "ta": "அமெரிக்க H-1B விசாவுக்கு $100,000 கட்டணம்"
-  },
-  "check": {
-   "en": "Court challenges; impact on Indian workers."
-  }
- },
-{
-  "n": 92,
-  "scope": "world",
-  "title": {
-   "en": "Tamil workers in Gulf countries",
-   "ta": "வளைகுடா நாடுகளில் தமிழ்த் தொழிலாளர்கள்"
-  },
-  "check": {
-   "en": "Specific cases and help given."
-  }
- },
+
+
+
+
 {
   "n": 93,
   "scope": "world",
