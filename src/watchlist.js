@@ -17,50 +17,10 @@ var WATCHLIST = [
 
 
 
-{
-  "n": 72,
-  "scope": "national",
-  "title": {
-   "en": "Bilkis Bano case convicts",
-   "ta": "பில்கிஸ் பானு வழக்குக் குற்றவாளிகள்"
-  },
-  "check": {
-   "en": "Appeal outcome."
-  }
- },
-{
-  "n": 75,
-  "scope": "national",
-  "title": {
-   "en": "Hathras stampede (July 2024)",
-   "ta": "ஹாத்ரஸ் நெரிசல் (ஜூலை 2024)"
-  },
-  "check": {
-   "en": "Trial; inquiry report."
-  }
- },
-{
-  "n": 77,
-  "scope": "national",
-  "title": {
-   "en": "Adani US indictment and SEBI probe",
-   "ta": "அதானி மீதான அமெரிக்கக் குற்றச்சாட்டும் செபி விசாரணையும்"
-  },
-  "check": {
-   "en": "Case status in the US and India."
-  }
- },
-{
-  "n": 78,
-  "scope": "national",
-  "title": {
-   "en": "Sonam Wangchuk detention, Ladakh",
-   "ta": "சோனம் வாங்சுக் தடுப்புக் காவல், லடாக்"
-  },
-  "check": {
-   "en": "Release; Ladakh statehood talks."
-  }
- },
+
+
+
+
 {
   "n": 79,
   "scope": "national",
