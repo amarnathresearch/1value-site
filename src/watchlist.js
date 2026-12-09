@@ -21,50 +21,10 @@ var WATCHLIST = [
 
 
 
-{
-  "n": 79,
-  "scope": "national",
-  "title": {
-   "en": "Census with caste counting",
-   "ta": "சாதிவாரிக் கணக்கெடுப்புடன் மக்கள்தொகைக் கணக்கெடுப்பு"
-  },
-  "check": {
-   "en": "Timeline; when data is released."
-  }
- },
-{
-  "n": 80,
-  "scope": "national",
-  "title": {
-   "en": "One Nation One Election bills",
-   "ta": "ஒரே நாடு ஒரே தேர்தல் மசோதாக்கள்"
-  },
-  "check": {
-   "en": "Joint committee report."
-  }
- },
-{
-  "n": 81,
-  "scope": "national",
-  "title": {
-   "en": "Morbi bridge collapse (2022)",
-   "ta": "மோர்பி பாலம் இடிந்த விபத்து (2022)"
-  },
-  "check": {
-   "en": "Trial."
-  }
- },
-{
-  "n": 82,
-  "scope": "national",
-  "title": {
-   "en": "Balasore train crash (2023)",
-   "ta": "பாலசோர் ரயில் விபத்து (2023)"
-  },
-  "check": {
-   "en": "Trial; rollout of the Kavach safety system."
-  }
- },
+
+
+
+
 {
   "n": 83,
   "scope": "national",
