@@ -56,11 +56,11 @@ STORIES.push({
   uid:"TN-2026-048",
   slug:"tamil-nadu-arrests-speeches-against-chief-minister-case-outcomes",
   scope:"tn",
-  district:"thoothukudi",
+  district:"statewide",
   status:"court",
   court:"chennai",
   title:{en:"Arrests over speeches against Tamil Nadu Chief Minister: what happened in court?"},
-  summary:{en:"Two high-profile DMK legislators were arrested in July 2026 in cases arising from remarks about Chief Minister C. Joseph Vijay. Former minister Anitha R. Radhakrishnan was arrested after the Madras High Court rejected his anticipatory-bail plea. Vilathikulam MLA G. V. Markandeyan was arrested later that month and granted bail by the High Court on 3 August, subject to conditions. Arrest and bail are procedural events; neither establishes guilt. The final trial outcomes and current case status require further court records."},
+  summary:{en:"Several DMK leaders faced arrest or other police action in 2026 over remarks about Chief Minister C. Joseph Vijay. Former minister Anitha R. Radhakrishnan was arrested in July after the Madras High Court rejected his anticipatory-bail plea. Vilathikulam MLA G. V. Markandeyan was arrested later that month and granted bail on 3 August. Deputy Chief Minister Udhayanidhi Stalin was arrested in a separate case on 4 August and released on station bail. These are separate proceedings; arrest and bail do not establish guilt. The final trial outcomes and current case status require further court records."},
   notice:{en:"The cases arose from separate speeches and complaints. The allegations and sections invoked differed. This tracker does not treat critical or offensive remarks as proven criminal conduct, and does not infer guilt from an arrest, a bail decision or a judge's comments during a bail hearing."},
   nextStepText:{en:"Obtain the FIRs, bail orders, charge sheets and subsequent docket entries for both cases. Confirm whether trials have begun, whether charges have been framed, and whether either case has been quashed, withdrawn or otherwise disposed of. Also verify the outcomes of the related cases against party IT-wing activists."},
   updates:[
