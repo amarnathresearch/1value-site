@@ -487,10 +487,14 @@ function personAnalytics(entries){
 
 const STORY_ROLE_LABELS={court:"Courts and judicial officers",lawyer:"Lawyers",agency:"Investigating agencies",government:"Government and officials",company:"Companies and organisations",media:"Media and journalists",affected:"Victims and affected parties",other:"Other participants"};
 function storyRole(p){if(p.storyRole&&STORY_ROLE_LABELS[p.storyRole])return p.storyRole;const map={court:"court",lawyer:"lawyer",agency:"agency",company:"company",publisher:"company",politician:"government",official:"government",factchecker:"media",writer:"media"};return map[p.kind]||"other";}
+function expandableList(items,limit,render,tag,cls,label="View more"){
+ const rest=items.slice(limit),list=rows=>`<${tag} class="${cls}">${rows.map(render).join("")}</${tag}>`;
+ return list(items.slice(0,limit))+(rest.length?`<details class="more-details"><summary><span class="more-open">${label} (${rest.length})</span><span class="more-close">Show less</span></summary>${list(rest)}</details>`:"");
+}
 function renderStoryPeople(s,ids){
  const groups=new Map();ids.forEach(id=>{const p=PEOPLE[id];if(!p)return;const k=storyRole(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(id);});
  const order=["court","lawyer","agency","government","company","media","affected","other"];
- const sections=order.filter(k=>groups.has(k)).map(k=>`<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3><ul class="plist">${groups.get(k).map(id=>{const p=PEOPLE[id];return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span></div></li>`;}).join("")}</ul></section>`).join("");
+ const sections=order.filter(k=>groups.has(k)).map(k=>{const rows=groups.get(k);return `<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3>${expandableList(rows,3,id=>{const p=PEOPLE[id];return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span></div></li>`;}, "ul","plist","View more people")}</section>`;}).join("");
  const legal=(s.personStatuses||[]).filter(x=>x.person&&ids.includes(x.person)&&x.status&&x.date&&x.source).sort((a,b)=>b.date.localeCompare(a.date));
  const legalGroups=new Map();legal.forEach(x=>{const key=String(x.status).toLowerCase();if(!legalGroups.has(key))legalGroups.set(key,[]);if(!legalGroups.get(key).some(y=>y.person===x.person))legalGroups.get(key).push(x);});
  const legalHtml=legalGroups.size?`<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>${[...legalGroups.entries()].map(([status,list])=>`<div class="legal-status-group"><h4>${esc(list[0].status)}</h4><ul class="plist">${list.map(x=>{const p=PEOPLE[x.person];return `<li class="pwa">${avatar(x.person,34)}<div>${personLink(x.person)}<span class="muted">${esc(T(p.detail))}</span><span class="legal-status">As of ${fmt(x.date)} · <a href="${esc(x.source)}" target="_blank" rel="noopener">Source</a></span></div></li>`;}).join("")}</ul></div>`).join("")}</section>`:"";
@@ -506,28 +510,33 @@ function renderStory(id, filter, order, period){
   const filters = [`<button type="button" data-f="all" aria-pressed="${filter==="all"}">${U("all")}</button>`]
     .concat(types.map(t => `<button type="button" data-f="${t}" aria-pressed="${filter===t}">${esc(T(TYPES[t]))}</button>`)).join("");
 
-  let tl = "", year = null;
+  let timelineBefore = "", timelineAfter = "", year = null;
+  const timelineRows = [];
   const open = filter === "all" && s.status !== "closed";
   const nowRow = `<li class="entry now${order === "newest" ? " top" : ""}"><div class="date">${U("today")}</div><div class="spine"><span class="dot"></span></div><div class="nowtext">${U("endGapNote")}</div></li>`;
   const endGap = () => { const g = daysBetween(D(lastDate(s)), today()); return g > 60 ? gapHtml(U("endGap", months(g))) : ""; };
-  if (open && order === "newest") tl += nowRow + endGap();
+  if (open && order === "newest") timelineBefore = nowRow + endGap();
   shown.forEach((u, i) => {
+    let row = "";
     const y = D(u.date).getFullYear();
     if (filter === "all" && i > 0) {
       const g = Math.abs(daysBetween(D(shown[i-1].date), D(u.date)));
-      if (g > 120) tl += gapHtml(U("gap", months(g)));
+      if (g > 120) row += gapHtml(U("gap", months(g)));
     }
-    if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; }
+    if (y !== year) { row += `<li class="year" aria-hidden="true">${y}</li>`; year = y; }
     const isLatest = open && u === ups[ups.length - 1];
-    tl += entryHtml(u, s, {uid: ids.get(u), latest: isLatest});
+    row += entryHtml(u, s, {uid: ids.get(u), latest: isLatest});
+    timelineRows.push(row);
   });
-  if (open && order === "oldest") tl += endGap() + nowRow;
+  if (open && order === "oldest") timelineAfter = endGap() + nowRow;
+  const timeline = timelineBefore + expandableList(timelineRows,5,x=>x,"ol","tl","View more timeline events") + timelineAfter;
   const orderBtns = `<div class="order" role="group"><button type="button" data-o="newest" aria-pressed="${order==="newest"}">${U("newestFirst")}</button><button type="button" data-o="oldest" aria-pressed="${order==="oldest"}">${U("oldestFirst")}</button></div>`;
 
   const pids = new Set();
   ups.forEach(u => { if (u.person) pids.add(u.person); (u.mentions || []).forEach(m => pids.add(m)); (u.sides || []).forEach(x => { if (x.person) pids.add(x.person); }); });
   const people = renderStoryPeople(s,[...pids]);
-  const qs = (s.questions || []).map(q => `<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note ? `<span class="qnote">${esc(T(q.note))}</span>` : ""}</li>`).join("");
+  const questionRows=s.questions||[];
+  const qs=expandableList(questionRows,3,q=>`<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note?`<span class="qnote">${esc(T(q.note))}</span>`:""}</li>`,"ul","qlist","View more questions");
 
   const a = ageBlock(s);
   const analytics = storyAnalytics(s,period);
@@ -542,15 +551,13 @@ function renderStory(id, filter, order, period){
       ${s.nextStepText ? `<dt>${U("nextStep")}</dt><dd>${esc(T(s.nextStepText))}</dd>` : ""}
     </dl>`;
 
-  const promises = (s.promises || []).length ? `<section class="section"><h2>${U("promiseTracker")}</h2><div style="overflow-x:auto"><table>
-    <thead><tr><th>${U("promise")}</th><th>${U("by")}</th><th>${U("due")}</th><th>${U("result")}</th></tr></thead><tbody>
-    ${s.promises.map(p => `<tr><td>${esc(T(p.what))}<div class="small muted">${esc(T(p.note))}</div></td>
-      <td>${personLink(p.by)}<div class="small muted">${fmt(p.announced)}</div></td><td>${p.due ? fmt(p.due) : U("notStated")}</td>
-      <td class="pr pr-${p.status}">${U(p.status)}</td></tr>`).join("")}</tbody></table></div></section>` : "";
-  const docs = (s.documents || []).length ? `<section class="section"><h2>${U("documents")}</h2><ul class="linklist">
-    ${s.documents.map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`).join("")}</ul></section>` : "";
-  const rel = (s.related || []).length ? `<section class="section"><h2>${U("related")}</h2><ul class="linklist">
-    ${s.related.map(r => { const o = story(r.id); return o ? `<li><a href="${storyLink(o)}">${esc(T(o.title))}</a><span class="muted">${esc(T(r.why))}</span></li>` : ""; }).join("")}</ul></section>` : "";
+  const promiseRows=s.promises||[];
+  const promiseHtml=rows=>`<div style="overflow-x:auto"><table><thead><tr><th>${U("promise")}</th><th>${U("by")}</th><th>${U("due")}</th><th>${U("result")}</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(T(p.what))}<div class="small muted">${esc(T(p.note))}</div></td><td>${personLink(p.by)}<div class="small muted">${fmt(p.announced)}</div></td><td>${p.due?fmt(p.due):U("notStated")}</td><td class="pr pr-${p.status}">${U(p.status)}</td></tr>`).join("")}</tbody></table></div>`;
+  const promises=promiseRows.length?`<section class="section"><h2>${U("promiseTracker")}</h2>${promiseHtml(promiseRows.slice(0,3))}${promiseRows.length>3?`<details class="more-details"><summary><span class="more-open">View more promises (${promiseRows.length-3})</span><span class="more-close">Show less</span></summary>${promiseHtml(promiseRows.slice(3))}</details>`:""}</section>`:"";
+  const documentRows=s.documents||[];
+  const docs=documentRows.length?`<section class="section"><h2>${U("documents")}</h2>${expandableList(documentRows,3,d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`,"ul","linklist","View more documents")}</section>`:"";
+  const relatedRows=(s.related||[]).map(r=>({r,o:story(r.id)})).filter(x=>x.o);
+  const rel=relatedRows.length?`<section class="section"><h2>${U("related")}</h2>${expandableList(relatedRows,3,x=>`<li><a href="${storyLink(x.o)}">${esc(T(x.o.title))}</a><span class="muted">${esc(T(x.r.why))}</span></li>`,"ul","linklist","View more related stories")}</section>`:"";
 
   return `<a href="${href("/")}" class="back">${U("backStories")}</a>
     <article class="storygrid">
@@ -563,14 +570,14 @@ function renderStory(id, filter, order, period){
       <div class="storytl">
         ${analytics}\n        <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
-        <ol class="tl">${tl}</ol>
+        ${timeline}
         ${promises}${docs}${rel}
       </div>
     </div>
       <aside class="storyside" aria-label="${U("whereStands")}">
         <div class="panel p-where"><h2>${U("whereStands")}</h2>
           ${stampHtml(a, true)}${facts}</div>
-        ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
+        ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2>${qs}</div>` : ""}
         <div class="panel p-people"><h2>${U("peopleIn")}</h2>${people}</div>
       </aside>
     </article>`;
