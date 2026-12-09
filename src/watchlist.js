@@ -5,50 +5,10 @@ var WATCHLIST = [
 
 
 
-{
-  "n": 55,
-  "scope": "tn",
-  "title": {
-   "en": "Chennai sanitation workers' protest (2025)",
-   "ta": "சென்னை தூய்மைப் பணியாளர் போராட்டம் (2025)"
-  },
-  "check": {
-   "en": "What happened to their jobs and pay."
-  }
- },
-{
-  "n": 56,
-  "scope": "tn",
-  "title": {
-   "en": "Kudankulam nuclear plant expansion",
-   "ta": "கூடங்குளம் அணுமின் நிலைய விரிவாக்கம்"
-  },
-  "check": {
-   "en": "Project status; safety questions."
-  }
- },
-{
-  "n": 57,
-  "scope": "tn",
-  "title": {
-   "en": "Neutrino observatory, Theni",
-   "ta": "தேனி நியூட்ரினோ ஆய்வகம்"
-  },
-  "check": {
-   "en": "Any revival of the project."
-  }
- },
-{
-  "n": 58,
-  "scope": "tn",
-  "title": {
-   "en": "Sri Lankan Tamil refugees in Tamil Nadu camps",
-   "ta": "தமிழக முகாம்களில் இலங்கைத் தமிழ் அகதிகள்"
-  },
-  "check": {
-   "en": "Citizenship; return."
-  }
- },
+
+
+
+
 {
   "n": 59,
   "scope": "tn",
