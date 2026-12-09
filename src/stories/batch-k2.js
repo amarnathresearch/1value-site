@@ -106,7 +106,7 @@ STORIES.push({
   uid:"TN-2026-050",
   slug:"sivagangai-stone-quarry-protest-permission-case",
   scope:"tn",
-  district:"statewide",
+  district:"sivagangai",
   status:"court",
   court:"madurai",
   title:{en:"Sivagangai stone quarry protest: criminal case quashed, permission challenge remains"},
