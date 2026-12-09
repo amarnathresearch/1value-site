@@ -9,50 +9,10 @@ var WATCHLIST = [
 
 
 
-{
-  "n": 59,
-  "scope": "tn",
-  "title": {
-   "en": "Jayalalithaa death inquiry follow-up",
-   "ta": "ஜெயலலிதா மரண விசாரணையின் தொடர்ச்சி"
-  },
-  "check": {
-   "en": "Was any action taken on the commission's report?"
-  }
- },
-{
-  "n": 60,
-  "scope": "tn",
-  "title": {
-   "en": "Chennai-Salem eight-lane expressway",
-   "ta": "சென்னை–சேலம் எட்டுவழிச் சாலை"
-  },
-  "check": {
-   "en": "Project status."
-  }
- },
-{
-  "n": 62,
-  "scope": "national",
-  "title": {
-   "en": "RG Kar hospital case, Kolkata",
-   "ta": "கொல்கத்தா ஆர்.ஜி. கர் மருத்துவமனை வழக்கு"
-  },
-  "check": {
-   "en": "Progress of the investigation."
-  }
- },
-{
-  "n": 65,
-  "scope": "national",
-  "title": {
-   "en": "Red Fort blast case (2025)",
-   "ta": "செங்கோட்டை குண்டுவெடிப்பு வழக்கு (2025)"
-  },
-  "check": {
-   "en": "Trial progress."
-  }
- },
+
+
+
+
 {
   "n": 68,
   "scope": "national",
