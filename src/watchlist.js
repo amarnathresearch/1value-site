@@ -33,50 +33,10 @@ var WATCHLIST = [
 
 
 
-{
-  "n": 93,
-  "scope": "world",
-  "title": {
-   "en": "Indian students abroad: visas and safety",
-   "ta": "வெளிநாடுகளில் இந்திய மாணவர்கள்: விசா, பாதுகாப்பு"
-  },
-  "check": {
-   "en": "Numbers affected."
-  }
- },
-{
-  "n": 94,
-  "scope": "world",
-  "title": {
-   "en": "India-Canada relations and the Nijjar case",
-   "ta": "இந்திய–கனடா உறவும் நிஜ்ஜார் வழக்கும்"
-  },
-  "check": {
-   "en": "Trial in Canada; relations."
-  }
- },
-{
-  "n": 95,
-  "scope": "world",
-  "title": {
-   "en": "ICJ Rohingya genocide judgment",
-   "ta": "ரோஹிங்கியா இனப்படுகொலை: சர்வதேச நீதிமன்றத் தீர்ப்பு"
-  },
-  "check": {
-   "en": "Implementation."
-  }
- },
-{
-  "n": 96,
-  "scope": "world",
-  "title": {
-   "en": "Gaza war and ceasefire",
-   "ta": "காசா போரும் போர்நிறுத்தமும்"
-  },
-  "check": {
-   "en": "Aid, hostages and rebuilding."
-  }
- },
+
+
+
+
 {
   "n": 97,
   "scope": "world",
