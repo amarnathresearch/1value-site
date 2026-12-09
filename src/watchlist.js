@@ -2,50 +2,6 @@
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
 {
-  "n": 47,
-  "scope": "tn",
-  "title": {
-   "en": "River sand mining ED case",
-   "ta": "ஆற்று மணல் கொள்ளை அமலாக்கத் துறை வழக்கு"
-  },
-  "check": {
-   "en": "Current status."
-  }
- },
-{
-  "n": 48,
-  "scope": "tn",
-  "title": {
-   "en": "Temple entry pledge for non-Hindus",
-   "ta": "ஆகமக் கோயில்களில் இந்து அல்லாதோர் உறுதிமொழி"
-  },
-  "check": {
-   "en": "Implementation; appeal."
-  }
- },
-{
-  "n": 49,
-  "scope": "tn",
-  "title": {
-   "en": "'Arohara' chant row at Tiruchendur",
-   "ta": "திருச்செந்தூர் 'அரோகரா' முழக்கச் சர்ச்சை"
-  },
-  "check": {
-   "en": "Any follow-up."
-  }
- },
-{
-  "n": 50,
-  "scope": "tn",
-  "title": {
-   "en": "Tiruvannamalai landslide (Dec 2024)",
-   "ta": "திருவண்ணாமலை நிலச்சரிவு (டிச 2024)"
-  },
-  "check": {
-   "en": "Rehabilitation of families."
-  }
- },
-{
   "n": 51,
   "scope": "tn",
   "title": {
@@ -485,4 +441,5 @@ var WATCHLIST = [
    "en": "Which projects were funded."
   }
  }
+
 ];
