@@ -1,50 +1,10 @@
 /* Stories we are following next. Not yet published: each gets a full, sourced timeline when ready.
    n = shortlist number. When a story is published, remove it from this list. */
 var WATCHLIST = [
-{
-  "n": 51,
-  "scope": "tn",
-  "title": {
-   "en": "US tariffs and Tiruppur garment jobs",
-   "ta": "அமெரிக்க வரிகளும் திருப்பூர் ஆடைத் தொழில் வேலைகளும்"
-  },
-  "check": {
-   "en": "Job losses; effect of any trade deal."
-  }
- },
-{
-  "n": 52,
-  "scope": "tn",
-  "title": {
-   "en": "Investment MoUs from the Global Investors Meet",
-   "ta": "உலக முதலீட்டாளர் மாநாட்டு ஒப்பந்தங்கள்"
-  },
-  "check": {
-   "en": "How many became real factories and jobs?"
-  }
- },
-{
-  "n": 53,
-  "scope": "tn",
-  "title": {
-   "en": "Custodial death of temple guard Ajith Kumar (2025)",
-   "ta": "கோயில் காவலர் அஜித்குமார் காவல் மரணம் (2025)"
-  },
-  "check": {
-   "en": "CBI chargesheet; trial."
-  }
- },
-{
-  "n": 54,
-  "scope": "tn",
-  "title": {
-   "en": "Kavin honour killing, Tirunelveli (2025)",
-   "ta": "கவின் ஆணவக் கொலை, திருநெல்வேலி (2025)"
-  },
-  "check": {
-   "en": "Trial; a separate law against honour killings?"
-  }
- },
+
+
+
+
 {
   "n": 55,
   "scope": "tn",
