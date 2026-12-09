@@ -13,50 +13,10 @@ var WATCHLIST = [
 
 
 
-{
-  "n": 68,
-  "scope": "national",
-  "title": {
-   "en": "Electoral bonds",
-   "ta": "தேர்தல் பத்திரங்கள்"
-  },
-  "check": {
-   "en": "Any probes into donations."
-  }
- },
-{
-  "n": 69,
-  "scope": "national",
-  "title": {
-   "en": "Voter list special revision (SIR)",
-   "ta": "வாக்காளர் பட்டியல் சிறப்புத் திருத்தம் (SIR)"
-  },
-  "check": {
-   "en": "Deletions; complaints; court cases."
-  }
- },
-{
-  "n": 70,
-  "scope": "national",
-  "title": {
-   "en": "Challenge to the powers of the Chief Election Commissioner",
-   "ta": "தலைமைத் தேர்தல் ஆணையரின் அதிகாரங்கள் குறித்த வழக்கு"
-  },
-  "check": {
-   "en": "Verdict."
-  }
- },
-{
-  "n": 71,
-  "scope": "national",
-  "title": {
-   "en": "Transgender Persons Amendment Act 2026",
-   "ta": "திருநர் உரிமைகள் திருத்தச் சட்டம் 2026"
-  },
-  "check": {
-   "en": "Supreme Court verdict."
-  }
- },
+
+
+
+
 {
   "n": 72,
   "scope": "national",
