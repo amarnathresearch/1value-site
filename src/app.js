@@ -533,7 +533,7 @@ function renderStory(id, filter, order, period){
     timelineRows.push(row);
   });
   if (open && order === "oldest") timelineAfter = endGap() + nowRow;
-  const timeline = timelineBefore + expandableList(timelineRows,5,x=>x,"ol","tl","View more timeline events") + timelineAfter;
+  const timeline = timelineBefore + `<ol class="tl">${timelineRows.join("")}</ol>` + timelineAfter;
   const orderBtns = `<div class="order" role="group"><button type="button" data-o="newest" aria-pressed="${order==="newest"}">${U("newestFirst")}</button><button type="button" data-o="oldest" aria-pressed="${order==="oldest"}">${U("oldestFirst")}</button></div>`;
 
   const pids = new Set();
@@ -571,6 +571,9 @@ function renderStory(id, filter, order, period){
       <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
+      <section class="panel p-people story-people-top" aria-labelledby="story-people-title">
+        <h2 id="story-people-title">${U("peopleIn")}</h2>${people}
+      </section>
       <div class="storytl">
         ${analytics}\n        <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
@@ -582,7 +585,7 @@ function renderStory(id, filter, order, period){
         <div class="panel p-where"><h2>${U("whereStands")}</h2>
           ${stampHtml(a, true)}${facts}</div>
         ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2>${qs}</div>` : ""}
-        <div class="panel p-people"><h2>${U("peopleIn")}</h2>${people}</div>
+
       </aside>
     </article>`;
 }
