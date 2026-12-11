@@ -509,11 +509,16 @@ function renderStoryPeople(s,ids){
    const candidate=String(name||"").trim();
    if(candidate.length<3)return false;
    if(/[\\u0B80-\\u0BFF]/.test(candidate))return text.includes(candidate);
-   const escaped=candidate.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\function renderStoryPeople(s,ids){
- const institutionKinds=new Set(["court","agency","company","publisher"]);
- const records=new Map();
- ids.forEach(id=>{const p=PEOPLE[id];if(p)records.set(id,{id,p,updates:[]});});");
-   return new RegExp("(^|[^A-Za-z0-9])"+escaped+"(?=$|[^A-Za-z0-9])","i").test(text);
+   const haystack=text.toLowerCase(),needle=candidate.toLowerCase();
+   let at=haystack.indexOf(needle);
+   while(at>=0){
+     const before=at?haystack[at-1]:"";
+     const after=haystack[at+needle.length]||"";
+     const word=ch=>/[a-z0-9]/i.test(ch);
+     if(!word(before)&&!word(after))return true;
+     at=haystack.indexOf(needle,at+1);
+   }
+   return false;
  };
  Object.entries(PEOPLE).forEach(([id,p])=>{
    const names=[p.name&&p.name.en,p.name&&p.name.ta,...(p.aliases||[])].filter(Boolean);
