@@ -509,11 +509,8 @@ function renderStoryPeople(s,ids){
  const all=[...records.values()].sort((a,b)=>T(a.p.name).localeCompare(T(b.p.name)));
  const people=all.filter(r=>!institutionKinds.has(r.p.kind));
  const institutions=all.filter(r=>institutionKinds.has(r.p.kind));
- const sourceRefs=r=>r.updates.flatMap(u=>u.sources.map(src=>({u,src})));
  const card=r=>{
-   const refs=sourceRefs(r);
-   const evidence=refs.length?'<div class="sp-card-evidence">'+refs.map(({u,src})=>'<a href="'+esc(src.u)+'" target="_blank" rel="noopener">Update '+esc(String(u.n))+' · '+fmt(u.date)+' · '+esc(src.n)+'</a>').join("")+'</div>':'';
-   return '<article class="sp-card">'+'<div class="sp-card-portrait">'+avatar(r.id,72)+(r.p.photo?'<small class="sp-photo-credit"><a href="'+esc(r.p.photo.link||"#")+'" target="_blank" rel="noopener">'+esc(r.p.photo.credit||"Photo source")+'</a> · '+esc(r.p.photo.license||"")+'</small>':'')+'</div>'+'<div class="sp-card-main"><h3>'+personLink(r.id)+'</h3><p>'+esc(T(r.p.detail))+'</p>'+evidence+'</div></article>';
+   return '<article class="sp-card">'+'<div class="sp-card-portrait">'+avatar(r.id,72)+(r.p.photo?'<small class="sp-photo-credit"><a href="'+esc(r.p.photo.link||"#")+'" target="_blank" rel="noopener">'+esc(r.p.photo.credit||"Photo source")+'</a> · '+esc(r.p.photo.license||"")+'</small>':'')+'</div>'+'<div class="sp-card-main"><h3>'+personLink(r.id)+'</h3><p>'+esc(T(r.p.detail))+'</p></div></article>';
  };
  const cards=(rows,cls)=>rows.length?'<div class="sp-card-grid '+cls+'">'+rows.map(card).join("")+'</div>':'';
  const peopleHtml=people.length?'<section class="sp-group"><h3>Individuals</h3>'+cards(people,"")+'</section>':"";
