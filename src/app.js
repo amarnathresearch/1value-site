@@ -508,7 +508,7 @@ function renderStoryPeople(s,ids){
  const matchesName=(text,name)=>{
    const candidate=String(name||"").trim();
    if(candidate.length<3)return false;
-   if(/[\\u0B80-\\u0BFF]/.test(candidate))return text.includes(candidate);
+   if([...candidate].some(ch=>{const code=ch.charCodeAt(0);return code>=0x0B80&&code<=0x0BFF;}))return text.includes(candidate);
    const haystack=text.toLowerCase(),needle=candidate.toLowerCase();
    let at=haystack.indexOf(needle);
    while(at>=0){
