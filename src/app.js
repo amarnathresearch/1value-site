@@ -727,6 +727,58 @@ function personStoryGroups(id){
     return g;
   }).sort((a,b)=>b.latest.u.date.localeCompare(a.latest.u.date) || T(a.s.title).localeCompare(T(b.s.title)));
 }
+function personConnections(id){
+  const institutionKinds=new Set(["court","agency","company","publisher"]);
+  const connections=new Map();
+  STORIES.forEach(s=>{
+    const ids=updateIds(s);
+    (s.updates||[]).forEach(u=>{
+      const present=personIdsInUpdate(u);
+      if(!present.includes(id))return;
+      const others=[...new Set(present)].filter(other=>other!==id&&PEOPLE[other]&&!institutionKinds.has(PEOPLE[other].kind));
+      others.forEach(other=>{
+        const item=connections.get(other)||{id:other,updates:0,stories:new Map(),latest:null};
+        item.updates++;
+        item.stories.set(s.id,s);
+        const record={u,s,uid:ids.get(u)};
+        if(!item.latest||u.date>item.latest.u.date||(u.date===item.latest.u.date&&(u.n||0)>(item.latest.u.n||0)))item.latest=record;
+        connections.set(other,item);
+      });
+    });
+  });
+  return [...connections.values()].sort((a,b)=>
+    b.updates-a.updates||b.stories.size-a.stories.size||
+    String(b.latest?.u.date||"").localeCompare(String(a.latest?.u.date||""))||
+    T(PEOPLE[a.id].name).localeCompare(T(PEOPLE[b.id].name))
+  );
+}
+function renderPersonConnections(id){
+  const connections=personConnections(id);
+  const cards=connections.map((item,index)=>{
+    const p=PEOPLE[item.id],latest=item.latest,s=latest.s;
+    const updateLabel=item.updates===1?"shared update":"shared updates";
+    const storyLabel=item.stories.size===1?"story":"stories";
+    return `<article class="person-connection-card">
+      <span class="person-connection-rank" aria-label="Rank ${index+1}">${String(index+1).padStart(2,"0")}</span>
+      <div class="person-connection-avatar">${avatar(item.id,48)}</div>
+      <div class="person-connection-main">
+        <h3>${personLink(item.id)}</h3>
+        <p>${esc(T(p.detail))}</p>
+        <div class="person-connection-stats"><strong>${item.updates}</strong> ${updateLabel}<span>·</span><strong>${item.stories.size}</strong> ${storyLabel}</div>
+        <a class="person-connection-evidence" href="${storyLink(s)}#${latest.uid}">Latest shared record: ${esc(T(s.title))} · ${fmt(latest.u.date)} <span aria-hidden="true">→</span></a>
+      </div>
+    </article>`;
+  }).join("");
+  return `<section class="person-connections-section" aria-labelledby="person-connections-title">
+    <div class="person-stories-heading"><div><h2 id="person-connections-title">Connected people</h2>
+      <p>People who appear with this profile in the same dated 1value updates. This measures documented overlap, not personal closeness or an organisational relationship.</p></div>
+      <span>${connections.length} connections</span>
+    </div>
+    <p class="person-connections-method">Ranked by shared updates, then distinct shared stories, then most recent shared update.</p>
+    ${cards?'<div class="person-connections-grid">'+cards+'</div>':'<p class="muted">No shared-update connections are recorded yet.</p>'}
+  </section>`;
+}
+
 function personStoryCard(g){
   const s=g.s, latest=g.latest, excerpt=T(latest.u.text || latest.u.quote || latest.u.result || {en:"A dated development involving this person."});
   const clipped=excerpt.length>220?excerpt.slice(0,217).replace(/\s+\S*$/,"")+"…":excerpt;
