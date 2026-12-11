@@ -210,9 +210,16 @@ const lastDate = s => sorted(s).slice(-1)[0].date;
 const activity = s => [lastDate(s), s.added || ""].sort().slice(-1)[0];
 const isNew = s => s.added && daysBetween(D(s.added), today()) <= 7;
 const initials = name => String(name).replace(/^(Adv\.|வழக்கறிஞர்)\s*/, "").split(/[\s.]+/).filter(Boolean).slice(-2).map(w => w[0]).join("").toUpperCase();
+const KIND_ICONS = {
+  court:'<path d="M12 3 3 7.5h18L12 3Z"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3 20h18"/>',
+  agency:'<path d="M12 3 5 6v5.5c0 4.2 2.9 7.6 7 9.5 4.1-1.9 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  company:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/><path d="M2 21h20"/>',
+  publisher:'<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0V5.5Z"/><path d="M12 5.5V19"/>'
+};
 function avatar(id, size){
   const p = PEOPLE[id]; size = size || 44;
   if (p.photo && p.photo.src) return `<img class="avatar" src="${esc(p.photo.src)}" alt="${esc(T(p.name))}" data-fallback="${esc(initials(T(p.name)))}" width="${size}" height="${size}" loading="lazy" decoding="async" style="width:${size}px;height:${size}px" onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.dataset.fallback))">`;
+  if (KIND_ICONS[p.kind]) return `<span class="avatar ico" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(size*.5)}" height="${Math.round(size*.5)}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${KIND_ICONS[p.kind]}</svg></span>`;
   return `<span class="avatar ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px" aria-hidden="true">${esc(initials(T(p.name)))}</span>`;
 }
 const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredit")}: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}${ph.license ? `, ${esc(ph.license)}` : ""}</div>` : "";
