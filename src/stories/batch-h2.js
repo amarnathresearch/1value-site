@@ -8,7 +8,7 @@ Object.assign(DISTRICTS, {
 Object.assign(PEOPLE, {
   h2_mayawati:{num:1150,slug:"mayawati",kind:"politician",name:{en:"Mayawati"},detail:{en:"BSP national president, former Chief Minister of Uttar Pradesh"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Mayawati.jpg","credit":"Ministry of Parliamentary Affairs, Government of India","license":"GODL-India","link":"https://commons.wikimedia.org/wiki/File:Mayawati.jpg"}},
   h2_vaiko:{num:1152,slug:"vaiko",kind:"politician",name:{en:"Vaiko"},detail:{en:"MDMK general secretary"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Vaiko.jpg","credit":"Rajsankar","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Vaiko.jpg"}},
-  h2_thirumavalavan:{num:1153,slug:"thol-thirumavalavan",kind:"politician",name:{en:"Thol. Thirumavalavan"},detail:{en:"VCK president"}}
+  h2_thirumavalavan:{num:1153,slug:"thol-thirumavalavan",kind:"politician",name:{en:"Thol. Thirumavalavan"},detail:{en:"VCK president"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Dr_Thiruma_Phd.png","credit":"Satrainbox","license":"CC0 1.0","link":"https://commons.wikimedia.org/wiki/File:Dr_Thiruma_Phd.png"}}
 });
 
 /* ---------- Story TN-2026-013: Kallakurichi hooch tragedy ---------- */
