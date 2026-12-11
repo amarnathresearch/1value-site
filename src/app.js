@@ -287,10 +287,14 @@ function entryHtml(u, s, opts){
   const who = u.person ? `<span class="by">${personLink(u.person)}${u.role ? ", " + esc(T(u.role)) : ""}</span>` : "";
   const inStory = opts.showStory ? `<span class="by">${U("inStory")}: <a href="${storyLink(s)}">${esc(T(s.title))}</a></span>` : "";
   const anchor = opts.uid ? `<a class="ulink" href="${opts.showStory ? storyLink(s) : ""}#${opts.uid}" title="${U("linkUpdateTitle")}">${U("linkUpdate")}</a>` : "";
+  const rawText = u.text ? String(T(u.text)).trim() : "";
+  const preview = rawText ? (rawText.length > 165 ? rawText.slice(0,162).trimEnd() + "…" : rawText) : "";
+  const teaser = preview ? `<p class="entry-preview">${esc(preview)}</p>` : "";
+  const more = `<details class="entry-more"><summary><span class="entry-more-open">Read more</span><span class="entry-more-close">Read less</span></summary><div class="entry-more-content">${body}${sourceLinks(u)}</div></details>`;
   return `<li class="entry${opts.latest ? " latest" : ""}${opts.related ? " person-related" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
     <div class="date">${fmtDM(u.date)}</div>
     <div class="spine"><span class="dot"></span></div>
-    <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${body}${sourceLinks(u)}</div>
+    <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${teaser}${more}</div>
   </li>`;
 }
 
