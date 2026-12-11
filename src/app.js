@@ -478,9 +478,10 @@ function typeRows(entries){
 function nextStepItems(value){
   const raw=String(T(value)||"").replace(/\s+/g," ").trim();
   if(!raw)return [];
-  let parts=raw.split(/;\s+(?=[A-Z0-9])/);
-  if(parts.length<2)parts=raw.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[raw];
-  return parts.map(x=>x.trim().replace(/^[•\-\s]+|[.;\s]+$/g,"")).filter(Boolean).slice(0,3);
+  const protectedText=raw.replace(/\b(G\.O\.|No\.|Dr\.|Mr\.|Ms\.|Mrs\.|etc\.)/gi,x=>x.replace(/\./g,"~dot~"));
+  let parts=protectedText.split(/;\s+(?=[A-Z0-9])/);
+  if(parts.length<2)parts=protectedText.split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
+  return parts.map(x=>x.replace(/~dot~/g,".").trim().replace(/^[•\-\s]+|[.;\s]+$/g,"")).filter(Boolean).slice(0,3);
 }
 function nextStepPanel(s){
   const items=nextStepItems(s.nextStepText);
