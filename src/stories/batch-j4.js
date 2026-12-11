@@ -9,9 +9,9 @@ Object.assign(DISTRICTS, {
 });
 
 Object.assign(PEOPLE, {
-  j4_akd:{num:1447,slug:"anura-kumara-dissanayake",kind:"politician",name:{en:"Anura Kumara Dissanayake",ta:"அநுர குமார திசாநாயக்க"},detail:{en:"President of Sri Lanka",ta:"இலங்கை ஜனாதிபதி"}},
-  j4_herath:{num:1448,slug:"vijitha-herath",kind:"politician",name:{en:"Vijitha Herath",ta:"விஜித ஹேரத்"},detail:{en:"Foreign Minister of Sri Lanka",ta:"இலங்கை வெளியுறவு அமைச்சர்"}},
-  j4_jaishankar:{num:1449,slug:"s-jaishankar",kind:"politician",name:{en:"S. Jaishankar",ta:"எஸ். ஜெய்சங்கர்"},detail:{en:"BJP, Union Minister of External Affairs",ta:"பாஜக, மத்திய வெளியுறவுத் துறை அமைச்சர்"}},
+  j4_akd:{num:1447,slug:"anura-kumara-dissanayake",kind:"politician",name:{en:"Anura Kumara Dissanayake",ta:"அநுர குமார திசாநாயக்க"},detail:{en:"President of Sri Lanka",ta:"இலங்கை ஜனாதிபதி"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/President_of_Sri_Lanka_Mr._Anura_Kumara_Dissanayak,_Official_portrait_(December_2024)_crop.jpg","credit":"Ministry of External Affairs, Government of India","license":"GODL-India","link":"https://commons.wikimedia.org/wiki/File:President_of_Sri_Lanka_Mr._Anura_Kumara_Dissanayak,_Official_portrait_(December_2024)_crop.jpg"}},
+  j4_herath:{num:1448,slug:"vijitha-herath",kind:"politician",name:{en:"Vijitha Herath",ta:"விஜித ஹேரத்"},detail:{en:"Foreign Minister of Sri Lanka",ta:"இலங்கை வெளியுறவு அமைச்சர்"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Vijitha_Herath.jpg","credit":"Prime Minister’s Office, Government of India","license":"GODL-India","link":"https://commons.wikimedia.org/wiki/File:Vijitha_Herath.jpg"}},
+  j4_jaishankar:{num:1449,slug:"s-jaishankar",kind:"politician",name:{en:"S. Jaishankar",ta:"எஸ். ஜெய்சங்கர்"},detail:{en:"BJP, Union Minister of External Affairs",ta:"பாஜக, மத்திய வெளியுறவுத் துறை அமைச்சர்"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Subrahmanyam_Jaishankar_Portrait.jpg","credit":"U.S. Department of State","license":"Public domain (U.S. federal government work)","link":"https://commons.wikimedia.org/wiki/File:Subrahmanyam_Jaishankar_Portrait.jpg"}},
   j4_ag:{num:1450,slug:"r-venkataramani",kind:"lawyer",name:{en:"R. Venkataramani",ta:"ஆர். வெங்கடரமணி"},detail:{en:"Attorney General for India",ta:"இந்திய அரசின் தலைமை வழக்கறிஞர் (அட்டர்னி ஜெனரல்)"}}
 });
 
