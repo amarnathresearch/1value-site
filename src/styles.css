@@ -1161,3 +1161,61 @@ body.person-drawer-open{overflow:hidden}
 /* Icons for courts, agencies, companies and publishers */
 .avatar.ico{display:inline-flex;align-items:center;justify-content:center;color:var(--violet);background:var(--violet-soft)}
 .avatar.ico svg{display:block}
+
+
+/* Homepage refresh: editorial featured story and responsive story-card grid */
+.home-feature{
+  background:#F0EDF7;
+  border-color:#E2DCEC;
+  border-top:3px solid var(--violet);
+  border-radius:4px;
+}
+.home-feature h2{max-width:25ch;font-size:clamp(28px,3.3vw,39px);line-height:1.12}
+.home-feature p{max-width:78ch;line-height:1.6}
+.home-feature-mark{opacity:.72}
+.home-story-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 22px;
+  border-top:0;
+}
+.home-story-list>li{
+  min-width:0;
+  border:1px solid var(--rule);
+  border-radius:4px;
+  margin-top:12px;
+  background:rgba(255,255,255,.72);
+}
+.home-story-list>li:hover{border-color:var(--rule-strong)}
+.home-story{
+  height:100%;
+  min-height:190px;
+  grid-template-columns:minmax(0,1fr) 18px;
+  gap:12px;
+  align-items:start;
+  padding:18px 17px;
+}
+.home-story:hover{background:#fff}
+.home-story h3{
+  font-size:clamp(18px,1.65vw,22px);
+  line-height:1.22;
+  margin:9px 0 8px;
+}
+.home-story p{
+  font-size:13px;
+  line-height:1.55;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.home-story-facts{gap:5px 12px;font-size:11px}
+.home-story-arrow{align-self:center}
+@media(max-width:700px){
+  .home-feature{background:#F0EDF7}
+  .home-feature h2{font-size:clamp(25px,7vw,34px)}
+  .home-story-list{grid-template-columns:1fr;gap:0}
+  .home-story-list>li{margin-top:10px}
+  .home-story{min-height:0;padding:17px 15px}
+  .home-story h3{font-size:21px}
+}
