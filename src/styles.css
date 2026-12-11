@@ -1219,3 +1219,24 @@ body.person-drawer-open{overflow:hidden}
   .home-story{min-height:0;padding:17px 15px}
   .home-story h3{font-size:21px}
 }
+
+
+/* Ranked person-to-person network based on shared, source-linked updates */
+.person-connections-section{margin:34px 0 42px}
+.person-connections-method{margin:-5px 0 13px;color:var(--soft);font-size:11px;line-height:1.5}
+.person-connections-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.person-connection-card{display:grid;grid-template-columns:28px 48px minmax(0,1fr);align-items:start;gap:10px;padding:14px;background:#fff;border:1px solid var(--rule);border-radius:3px;min-width:0}
+.person-connection-rank{padding-top:3px;color:var(--violet);font:600 14px/1 var(--body);font-variant-numeric:tabular-nums}
+.person-connection-avatar .avatar{width:48px!important;height:48px!important;flex:0 0 48px;object-fit:cover}
+.person-connection-main{min-width:0}
+.person-connection-main h3{margin:0;font:600 17px/1.2 var(--display)}
+.person-connection-main>p{margin:4px 0 7px;color:var(--soft);font-size:11px;line-height:1.4}
+.person-connection-stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px;color:var(--soft);font-size:10.5px}
+.person-connection-stats strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.person-connection-evidence{display:block;margin-top:8px;color:var(--violet);font-size:10.5px;line-height:1.4;text-decoration:none}
+.person-connection-evidence:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+ .person-connections-grid{grid-template-columns:1fr}
+ .person-connection-card{grid-template-columns:25px 44px minmax(0,1fr);gap:9px;padding:12px}
+ .person-connection-avatar .avatar{width:44px!important;height:44px!important;flex-basis:44px}
+}
