@@ -222,7 +222,7 @@ function avatar(id, size){
   if (KIND_ICONS[p.kind]) return `<span class="avatar ico" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(size*.5)}" height="${Math.round(size*.5)}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${KIND_ICONS[p.kind]}</svg></span>`;
   return `<span class="avatar ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px" aria-hidden="true">${esc(initials(T(p.name)))}</span>`;
 }
-const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredit")}: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}${ph.license ? `, ${esc(ph.license)}` : ""}</div>` : "";
+const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredit")}: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}</div>` : "";
 const personLink = id => PEOPLE[id] ? `<a href="${href(personPath(id))}">${esc(T(PEOPLE[id].name))}</a>` : "";
 const storyLink = s => href(storyPath(s));
 const statusTag = s => `<span class="status s-${s.status}">${esc(T(STATUS[s.status]))}</span>`;
@@ -531,7 +531,7 @@ function renderStoryPeople(s,ids){
  const people=all.filter(r=>!institutionKinds.has(r.p.kind));
  const institutions=all.filter(r=>institutionKinds.has(r.p.kind));
  const card=r=>{
-   return '<article class="sp-card">'+'<div class="sp-card-portrait">'+avatar(r.id,72)+(r.p.photo?'<small class="sp-photo-credit"><a href="'+esc(r.p.photo.link||"#")+'" target="_blank" rel="noopener">'+esc(r.p.photo.credit||"Photo source")+'</a> · '+esc(r.p.photo.license||"")+'</small>':'')+'</div>'+'<div class="sp-card-main"><h3>'+personLink(r.id)+'</h3><p>'+esc(T(r.p.detail))+'</p></div></article>';
+   return '<article class="sp-card">' + '<div class="sp-card-portrait">' + avatar(r.id,72) + (r.p.photo ? '<small class="sp-photo-credit"><a href="' + esc(r.p.photo.link || "#") + '" target="_blank" rel="noopener">' + esc(r.p.photo.credit || "Photo source") + '</a></small>' : '') + '</div>' + '<div class="sp-card-main"><h3>' + personLink(r.id) + '</h3><p>' + esc(T(r.p.detail)) + '</p></div></article>';
  };
  const cards=(rows,cls)=>rows.length?'<div class="sp-card-grid '+cls+'">'+rows.map(card).join("")+'</div>':'';
  const peopleHtml=people.length?'<section class="sp-group"><h3>Individuals</h3>'+cards(people,"")+'</section>':"";
