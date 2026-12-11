@@ -212,7 +212,7 @@ const isNew = s => s.added && daysBetween(D(s.added), today()) <= 7;
 const initials = name => String(name).replace(/^(Adv\.|வழக்கறிஞர்)\s*/, "").split(/[\s.]+/).filter(Boolean).slice(-2).map(w => w[0]).join("").toUpperCase();
 function avatar(id, size){
   const p = PEOPLE[id]; size = size || 44;
-  if (p.photo && p.photo.src) return `<img class="avatar" src="${esc(p.photo.src)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`;
+  if (p.photo && p.photo.src) return `<img class="avatar" src="${esc(p.photo.src)}" alt="${esc(T(p.name))}" data-fallback="${esc(initials(T(p.name)))}" width="${size}" height="${size}" loading="lazy" decoding="async" style="width:${size}px;height:${size}px" onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.dataset.fallback))">`;
   return `<span class="avatar ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px" aria-hidden="true">${esc(initials(T(p.name)))}</span>`;
 }
 const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredit")}: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}${ph.license ? `, ${esc(ph.license)}` : ""}</div>` : "";
