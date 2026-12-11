@@ -7,7 +7,7 @@ Object.assign(DISTRICTS, {
 });
 
 Object.assign(PEOPLE, {
-  h4_shekhawat:{num:1250,slug:"gajendra-singh-shekhawat",kind:"politician",name:{en:"Gajendra Singh Shekhawat"},detail:{en:"BJP, Union Minister for Culture and Tourism"}},
+  h4_shekhawat:{num:1250,slug:"gajendra-singh-shekhawat",kind:"politician",name:{en:"Gajendra Singh Shekhawat"},detail:{en:"BJP, Union Minister for Culture and Tourism"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Gajendra_Singh_Shekhawat_in_June_2019_(cropped).jpg","credit":"Ministry of Water Resources, River Development and Ganga Rejuvenation, Government of India","license":"GODL-India","link":"https://commons.wikimedia.org/wiki/File:Gajendra_Singh_Shekhawat_in_June_2019_(cropped).jpg"}},
   h4_amarnath:{num:1251,slug:"k-amarnath-ramakrishna",kind:"official",name:{en:"K. Amarnath Ramakrishna"},detail:{en:"ASI archaeologist who led the first two seasons of excavation at Keeladi and wrote the 982-page report"}},
   h4_asi:{num:1252,slug:"archaeological-survey-of-india",kind:"agency",name:{en:"Archaeological Survey of India (ASI)"},detail:{en:"Union government body under the Ministry of Culture"}},
   h4_thennarasu:{num:1253,slug:"thangam-thennarasu",kind:"politician",name:{en:"Thangam Thennarasu"},detail:{en:"DMK, Archaeology Minister in the DMK government until May 2026"}},
@@ -18,7 +18,7 @@ Object.assign(PEOPLE, {
   h4_ravi:{num:1258,slug:"rn-ravi",kind:"official",name:{en:"R.N. Ravi"},detail:{en:"Governor of Tamil Nadu from 2021 until March 2026"}},
   h4_wilson:{num:1259,slug:"p-wilson",kind:"lawyer",name:{en:"P. Wilson"},detail:{en:"DMK Rajya Sabha MP and Senior Advocate"}},
   h4_anand:{num:1260,slug:"n-anand",kind:"politician",name:{en:"N. Anand"},detail:{en:"TVK, Minister for Rural Development and Water Resources"}},
-  h4_dks:{num:1261,slug:"dk-shivakumar",kind:"politician",name:{en:"D.K. Shivakumar"},detail:{en:"Congress, Chief Minister of Karnataka (earlier Deputy Chief Minister)"}},
+  h4_dks:{num:1261,slug:"dk-shivakumar",kind:"politician",name:{en:"D.K. Shivakumar"},detail:{en:"Congress, Chief Minister of Karnataka (earlier Deputy Chief Minister)"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/D._K._Shivakumar.jpg","credit":"Ministry of Information & Broadcasting, Government of India","license":"GODL-India","link":"https://commons.wikimedia.org/wiki/File:D._K._Shivakumar.jpg"}},
   h4_patil:{num:1262,slug:"cr-patil",kind:"politician",name:{en:"C.R. Patil"},detail:{en:"BJP, Union Minister of Jal Shakti"}},
   h4_cwc:{num:1263,slug:"central-water-commission",kind:"agency",name:{en:"Central Water Commission (CWC)"},detail:{en:"Technical body under the Union Ministry of Jal Shakti that appraises dam projects"}},
   h4_chaudhary:{num:1264,slug:"jayant-chaudhary",kind:"politician",name:{en:"Jayant Chaudhary"},detail:{en:"RLD, Union Minister of State for Education"}}
