@@ -531,7 +531,7 @@ function renderStoryPeople(s,ids){
  const people=all.filter(r=>!institutionKinds.has(r.p.kind));
  const institutions=all.filter(r=>institutionKinds.has(r.p.kind));
  const card=r=>{
-   return '<article class="sp-card">'+'<div class="sp-card-portrait">'+avatar(r.id,72)+(r.p.photo?'<small class="sp-photo-credit"><a href="'+esc(r.p.photo.link||"#")+'" target="_blank" rel="noopener">'+esc(r.p.photo.credit||"Photo source")+'</a>+'</small>':'')+'</div>'+'<div class="sp-card-main"><h3>'+personLink(r.id)+'</h3><p>'+esc(T(r.p.detail))+'</p></div></article>';
+   return '<article class="sp-card">' + '<div class="sp-card-portrait">' + avatar(r.id,72) + (r.p.photo ? '<small class="sp-photo-credit"><a href="' + esc(r.p.photo.link || "#") + '" target="_blank" rel="noopener">' + esc(r.p.photo.credit || "Photo source") + '</a></small>' : '') + '</div>' + '<div class="sp-card-main"><h3>' + personLink(r.id) + '</h3><p>' + esc(T(r.p.detail)) + '</p></div></article>';
  };
  const cards=(rows,cls)=>rows.length?'<div class="sp-card-grid '+cls+'">'+rows.map(card).join("")+'</div>':'';
  const peopleHtml=people.length?'<section class="sp-group"><h3>Individuals</h3>'+cards(people,"")+'</section>':"";
