@@ -93,7 +93,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);bo
 
 /* ---------- Story ---------- */
 .storyhead{max-width:860px}
-.storyhead h1{font-size:clamp(34px,5.2vw,60px);font-weight:800;font-stretch:76%;letter-spacing:-.8px;margin:12px 0 16px;line-height:1.02}
+.storyhead h1{font-size:clamp(30px,4.5vw,52px);font-weight:800;font-stretch:76%;letter-spacing:-.8px;margin:12px 0 16px;line-height:1.02}
 .storyhead p{font-size:18.5px;margin:0;color:var(--soft);max-width:66ch}
 .where{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--soft);align-items:center}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;margin-top:44px;align-items:start}
@@ -1135,3 +1135,25 @@ body.person-drawer-open{overflow:hidden}
 
 .sp-card-relationship{margin-top:7px;font-size:11px;line-height:1.4;color:var(--ink);font-weight:650}
 .sp-card-evidence{margin-top:7px}
+
+/* Story sidebar: compact analytics, concise next steps */
+.storyside .analytics-wrap{margin:0;padding:16px;background:var(--surface);border:1px solid var(--rule);border-radius:14px}
+.storyside .analytics-heading{display:block;margin-bottom:10px}
+.storyside .analytics-heading h2{font-size:16px;margin:0}
+.storyside .analytics-note{margin:4px 0 10px}
+.storyside .analytics-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.storyside .analytics-summary>div{padding:8px 7px;gap:4px}
+.storyside .analytics-summary b{font-size:20px}
+.storyside .analytics-summary span{font-size:10px;line-height:1.25}
+.storyside .analytics-grid{grid-template-columns:1fr;gap:8px}
+.storyside .analytics.panel{padding:11px 12px}
+.storyside .analytics.panel h3{font-size:16px}
+.storyside .analytics-disclaimer{font-size:10px}
+.p-next-step h2{font-size:16px;margin:0 0 8px}
+.p-next-step ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.p-next-step li{font-size:13px;line-height:1.45;padding-left:2px}
+@media(max-width:900px){
+  .storyside .analytics-wrap{order:4}
+  .p-next-step{order:3}
+  .storyside .analytics-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

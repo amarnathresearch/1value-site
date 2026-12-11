@@ -475,10 +475,22 @@ function typeRows(entries){
   const counts=new Map();entries.forEach(e=>{const k=e.type||"other";counts.set(k,(counts.get(k)||0)+1);});
   return [...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,count])=>({label:T(TYPES[k]||{en:k}),count}));
 }
+function nextStepItems(value){
+  const raw=String(T(value)||"").replace(/\s+/g," ").trim();
+  if(!raw)return [];
+  const protectedText=raw.replace(/\b(G\.O\.|No\.|Dr\.|Mr\.|Ms\.|Mrs\.|etc\.)/gi,x=>x.replace(/\./g,"~dot~"));
+  let parts=protectedText.split(/;\s+(?=[A-Z0-9])/);
+  if(parts.length<2)parts=protectedText.split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
+  return parts.map(x=>x.replace(/~dot~/g,".").trim().replace(/^[•\-\s]+|[.;\s]+$/g,"")).filter(Boolean).slice(0,3);
+}
+function nextStepPanel(s){
+  const items=nextStepItems(s.nextStepText);
+  return items.length?'<section class="panel p-next-step"><h2>Next step</h2><ol>'+items.map(x=>'<li>'+esc(clip(x,180))+'</li>').join("")+'</ol></section>':"";
+}
 function storyAnalytics(s,period){
   period=period||"all";
   const entries=s.updates.map(u=>({date:u.date,type:u.type})),people=new Set();
-  s.updates.forEach(u=>{[u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean).forEach(id=>{if(PEOPLE[id])people.add(id);});});
+  s.updates.forEach(u=>personIdsInUpdate(u).forEach(id=>{if(PEOPLE[id])people.add(id);}));
   const dates=entries.map(e=>D(e.date)).sort((a,b)=>a-b),gaps=dates.slice(1).map((d,i)=>daysBetween(dates[i],d));
   const currentGap=Math.max(0,daysBetween(D(lastDate(s)),today())),longestGap=Math.max(0,...gaps),rows=activityRows(entries,period);
   const opts=[["30d","Last 30 days"],["90d","Last 90 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
@@ -571,7 +583,7 @@ function renderStory(id, filter, order, period){
       ${s.court ? `<dt>${U("court")}</dt><dd>${esc(T(COURTS[s.court]))}</dd>` : ""}
       ${s.nextHearing ? `<dt>${U("nextHearing")}</dt><dd>${fmt(s.nextHearing)}</dd>` : ""}
       ${s.nextHearingText ? `<dt>${U("nextHearing")}</dt><dd>${esc(T(s.nextHearingText))}</dd>` : ""}
-      ${s.nextStepText ? `<dt>${U("nextStep")}</dt><dd>${esc(T(s.nextStepText))}</dd>` : ""}
+      
     </dl>`;
 
   const promiseRows=s.promises||[];
@@ -594,7 +606,7 @@ function renderStory(id, filter, order, period){
         <h2 id="story-people-title">People and institutions in this story</h2>${people}
       </section>
       <div class="storytl">
-        ${analytics}\n        <h2>${U("timeline")}</h2>
+        <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
         ${timeline}
         ${promises}${docs}${rel}
@@ -603,6 +615,8 @@ function renderStory(id, filter, order, period){
       <aside class="storyside" aria-label="${U("whereStands")}">
         <div class="panel p-where"><h2>${U("whereStands")}</h2>
           ${stampHtml(a, true)}${facts}</div>
+        ${nextStepPanel(s)}
+        ${analytics}
         ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2>${qs}</div>` : ""}
 
       </aside>
