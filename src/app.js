@@ -499,6 +499,28 @@ function renderStoryPeople(s,ids){
  const institutionKinds=new Set(["court","agency","company","publisher"]);
  const records=new Map();
  ids.forEach(id=>{const p=PEOPLE[id];if(p)records.set(id,{id,p,updates:[]});});
+ // Also recognise exact, registered names in timeline text. This avoids silently
+ // omitting known people and institutions when an update lacks explicit IDs.
+ const updateTexts=(s.updates||[]).flatMap(u=>{
+   const value=u.text;
+   return value&&typeof value==="object"?Object.values(value):[value||""];
+ }).map(value=>String(value||""));
+ const matchesName=(text,name)=>{
+   const candidate=String(name||"").trim();
+   if(candidate.length<3)return false;
+   if(/[\\u0B80-\\u0BFF]/.test(candidate))return text.includes(candidate);
+   const escaped=candidate.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\function renderStoryPeople(s,ids){
+ const institutionKinds=new Set(["court","agency","company","publisher"]);
+ const records=new Map();
+ ids.forEach(id=>{const p=PEOPLE[id];if(p)records.set(id,{id,p,updates:[]});});");
+   return new RegExp("(^|[^A-Za-z0-9])"+escaped+"(?=$|[^A-Za-z0-9])","i").test(text);
+ };
+ Object.entries(PEOPLE).forEach(([id,p])=>{
+   const names=[p.name&&p.name.en,p.name&&p.name.ta,...(p.aliases||[])].filter(Boolean);
+   if(names.some(name=>updateTexts.some(text=>matchesName(text,name)))&&!records.has(id)){
+     records.set(id,{id,p,updates:[]});
+   }
+ });
  (s.updates||[]).forEach(u=>{
    const mentioned=[u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean);
    [...new Set(mentioned)].forEach(id=>{
