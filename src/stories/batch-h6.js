@@ -9,7 +9,7 @@ Object.assign(PEOPLE, {
   h6_keralahc:{num:1356,slug:"kerala-high-court",kind:"court",name:{en:"Kerala High Court"},detail:{en:"High Court of Kerala, Kochi"}},
   h6_siddique:{num:1357,slug:"t-siddique",kind:"politician",name:{en:"T. Siddique"},detail:{en:"Congress, Kerala Agriculture Minister and Kalpetta MLA"}},
   h6_jaffnamc:{num:1358,slug:"jaffna-magistrates-court",kind:"court",name:{en:"Jaffna Magistrate's Court"},detail:{en:"Court supervising the Chemmani excavation, Sri Lanka"}},
-  h6_turk:{num:1359,slug:"volker-turk",kind:"official",name:{en:"Volker Türk"},detail:{en:"UN High Commissioner for Human Rights"}},
+  h6_turk:{num:1359,slug:"volker-turk",kind:"official",name:{en:"Volker Türk"},detail:{en:"UN High Commissioner for Human Rights"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Volker_T%C3%BCrk_(2021)_(cropped).jpg","credit":"IAEA Imagebank / Dean Calma","license":"CC BY 2.0","link":"https://commons.wikimedia.org/wiki/File:Volker_T%C3%BCrk_(2021)_(cropped).jpg"}},
   h6_mea:{num:1360,slug:"ministry-of-external-affairs",kind:"agency",name:{en:"Ministry of External Affairs (MEA)"},detail:{en:"Government of India"}},
 });
 
