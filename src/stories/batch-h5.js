@@ -2,21 +2,21 @@
 
 Object.assign(PEOPLE, {
   h5_nta:{num:1300,slug:"national-testing-agency",kind:"agency",name:{en:"National Testing Agency (NTA)"},detail:{en:"Central agency that conducts NEET-UG and other national entrance exams"}},
-  h5_rahul:{num:1302,slug:"rahul-gandhi",kind:"politician",name:{en:"Rahul Gandhi"},detail:{en:"Congress, Leader of the Opposition in the Lok Sabha"}},
-  h5_kharge:{num:1303,slug:"mallikarjun-kharge",kind:"politician",name:{en:"Mallikarjun Kharge"},detail:{en:"Congress president, Leader of the Opposition in the Rajya Sabha"}},
+  h5_rahul:{num:1302,slug:"rahul-gandhi",kind:"politician",name:{en:"Rahul Gandhi"},detail:{en:"Congress, Leader of the Opposition in the Lok Sabha"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Rahul_Gandhi_(cropped_squarely).jpg","credit":"Indian National Congress","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Rahul_Gandhi_(cropped_squarely).jpg"}},
+  h5_kharge:{num:1303,slug:"mallikarjun-kharge",kind:"politician",name:{en:"Mallikarjun Kharge"},detail:{en:"Congress president, Leader of the Opposition in the Rajya Sabha"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/MallikarjunKharge.png","credit":"Ajay Kumar Koli","license":"CC BY 3.0","link":"https://commons.wikimedia.org/wiki/File:MallikarjunKharge.png"}},
   h5_neetcourt:{num:1304,slug:"special-court-rouse-avenue-neet-case",kind:"court",name:{en:"Special Fast Track Court, Rouse Avenue, Delhi"},detail:{en:"Special Judge Ajay Gupta. Trial court in the NEET-UG 2026 paper leak case"}},
   h5_aaib:{num:1305,slug:"aaib-india",kind:"agency",name:{en:"Aircraft Accident Investigation Bureau (AAIB)"},detail:{en:"Indian body that investigates air accidents"}},
   h5_mehta:{num:1306,slug:"tushar-mehta",kind:"lawyer",name:{en:"Tushar Mehta"},detail:{en:"Solicitor General of India"}},
-  h5_bhushan:{num:1307,slug:"prashant-bhushan",kind:"lawyer",name:{en:"Prashant Bhushan"},detail:{en:"Advocate, Supreme Court"}},
+  h5_bhushan:{num:1307,slug:"prashant-bhushan",kind:"lawyer",name:{en:"Prashant Bhushan"},detail:{en:"Advocate, Supreme Court"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Prashant_Bhushan.jpg","credit":"Sidheeq","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Prashant_Bhushan.jpg"}},
   h5_shah:{num:1309,slug:"amit-shah",kind:"politician",name:{en:"Amit Shah"},detail:{en:"BJP, Union Home Minister"}},
   h5_niacourt:{num:1310,slug:"special-nia-court-jammu",kind:"court",name:{en:"Special NIA Court, Jammu"},detail:{en:"Special Judge Prem Sagar. Trial court in the Pahalgam attack case"}},
   h5_khemchand:{num:1311,slug:"yumnam-khemchand-singh",kind:"politician",name:{en:"Yumnam Khemchand Singh"},detail:{en:"BJP. Chief Minister of Manipur since 4 Feb 2026"}},
-  h5_biren:{num:1312,slug:"n-biren-singh",kind:"politician",name:{en:"N. Biren Singh"},detail:{en:"BJP. Chief Minister of Manipur until Feb 2025"}},
+  h5_biren:{num:1312,slug:"n-biren-singh",kind:"politician",name:{en:"N. Biren Singh"},detail:{en:"BJP. Chief Minister of Manipur until Feb 2025"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/N_Biren_Singh.jpg","credit":"IndianPolitics-Bihar","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:N_Biren_Singh.jpg"}},
   h5_rijiju:{num:1313,slug:"kiren-rijiju",kind:"politician",name:{en:"Kiren Rijiju"},detail:{en:"BJP, Union Minister of Minority Affairs and Parliamentary Affairs"}},
-  h5_owaisi:{num:1314,slug:"asaduddin-owaisi",kind:"politician",name:{en:"Asaduddin Owaisi"},detail:{en:"AIMIM president, Hyderabad MP, one of the petitioners against the Waqf Amendment Act"}},
-  h5_sibal:{num:1315,slug:"kapil-sibal",kind:"lawyer",name:{en:"Kapil Sibal"},detail:{en:"Senior Advocate, Supreme Court"}},
-  h5_mohol:{num:1316,slug:"murlidhar-mohol",kind:"politician",name:{en:"Murlidhar Mohol"},detail:{en:"BJP, Minister of State for Civil Aviation"}},
-  h5_joshi:{num:1317,slug:"pralhad-joshi",kind:"politician",name:{en:"Pralhad Joshi"},detail:{en:"BJP, Union Minister. Given charge of the Education Ministry in July 2026"}}
+  h5_owaisi:{num:1314,slug:"asaduddin-owaisi",kind:"politician",name:{en:"Asaduddin Owaisi"},detail:{en:"AIMIM president, Hyderabad MP, one of the petitioners against the Waqf Amendment Act"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Asaduddin.jpg","credit":"Batthini Vinay Kumar Goud","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Asaduddin.jpg"}},
+  h5_sibal:{num:1315,slug:"kapil-sibal",kind:"lawyer",name:{en:"Kapil Sibal"},detail:{en:"Senior Advocate, Supreme Court"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Senior_Advocate_Kapil_Sibal.jpg","credit":"Augustus Binu","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Senior_Advocate_Kapil_Sibal.jpg"}},
+  h5_mohol:{num:1316,slug:"murlidhar-mohol",kind:"politician",name:{en:"Murlidhar Mohol"},detail:{en:"BJP, Minister of State for Civil Aviation"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Murlidhar_Mohol.png","credit":"Vijaykz1784","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Murlidhar_Mohol.png"}},
+  h5_joshi:{num:1317,slug:"pralhad-joshi",kind:"politician",name:{en:"Pralhad Joshi"},detail:{en:"BJP, Union Minister. Given charge of the Education Ministry in July 2026"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Prahlad_Joshi_(cropped).jpg","credit":"Ministry of Parliamentary Affairs, Government of India","license":"GODL-India","link":"https://commons.wikimedia.org/wiki/File:Prahlad_Joshi_(cropped).jpg"}}
 });
 
 /* ===================== IN-2026-001: NEET-UG 2026 paper leak ===================== */
