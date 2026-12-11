@@ -861,9 +861,16 @@ function renderPerson(id){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
   const entries = personEntries(id), groups=personStoryGroups(id);
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
-    <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
-    ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
-    ${personAnalytics(entries)}
+    <div class="person-profile-top">
+      <div class="person-profile-intro">
+        <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
+        ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
+      </div>
+      <aside class="person-profile-stats" aria-label="Profile statistics">
+        ${personAnalytics(entries)}
+      </aside>
+    </div>
+    ${renderPersonConnections(id)}
     <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
       ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
     </section>`;
