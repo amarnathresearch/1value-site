@@ -1157,3 +1157,7 @@ body.person-drawer-open{overflow:hidden}
   .p-next-step{order:3}
   .storyside .analytics-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Icons for courts, agencies, companies and publishers */
+.avatar.ico{display:inline-flex;align-items:center;justify-content:center;color:var(--violet);background:var(--violet-soft)}
+.avatar.ico svg{display:block}

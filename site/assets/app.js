@@ -4,15 +4,15 @@
    1. INTERFACE TEXT (English and Tamil)
    ===================================================== */
 const UI = {
-  tagline:{en:"Every Indian state and the world, followed to the end",ta:"தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முடிவு வரை பின்தொடர்கிறோம்"},
+  tagline:{en:"Every story. Followed through.",ta:"ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
   stories:{en:"Stories",ta:"செய்திகள்"},
   people:{en:"People",ta:"நபர்கள்"},
   rules:{en:"How we work",ta:"எங்கள் விதிமுறைகள்"},
   switchTo:{en:"தமிழ்",ta:"English"},
   sample:{en:"Prototype. Stories are compiled from published news reports, and every update links to its sources.",ta:"மாதிரி வடிவம். செய்திகள் வெளியான செய்தி அறிக்கைகளிலிருந்து தொகுக்கப்பட்டவை; ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது."},
-  foot:{en:"Every update links to its sources. To report an error or ask for a correction, write to corrections@1value.in",ta:"ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது. பிழையைத் தெரிவிக்க அல்லது திருத்தம் கோர எழுதவும்: corrections@1value.in"},
-  hero:{en:"The news moved on. These stories didn't.",ta:"செய்தி நகர்ந்துவிட்டது. இந்த நிகழ்வுகள் இன்னும் முடியவில்லை."},
-  heroSub:{en:"We follow stories from every Indian state and the world from the first day to the final outcome: court hearings, who said what, fact-checks and the promises that were made.",ta:"தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முதல் நாள் முதல் இறுதி முடிவு வரை பின்தொடர்கிறோம்: நீதிமன்ற விசாரணைகள், யார் என்ன சொன்னார்கள், உண்மை சரிபார்ப்புகள், அளிக்கப்பட்ட வாக்குறுதிகள்."},
+  foot:{en:"Every update links to its sources. For errors, corrections or editorial enquiries, write to editor@1value.in",ta:"ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது. பிழைகள், திருத்தங்கள் அல்லது ஆசிரியர் தொடர்புகளுக்கு editor@1value.in என்ற முகவரிக்கு எழுதவும்."},
+  hero:{en:"Every story. Followed through.",ta:"ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
+  heroSub:{en:"We track important stories across Tamil Nadu and India, connecting dated developments to their original sources and showing where each story stands.",ta:"தமிழ்நாடு மற்றும் இந்தியாவின் முக்கியச் செய்திகளை தேதிவாரியான முன்னேற்றங்கள் மற்றும் அசல் மூலங்களுடன் இணைத்து, ஒவ்வொரு செய்தியின் தற்போதைய நிலையையும் விளக்குகிறோம்."},
   scopeAll:{en:"All",ta:"அனைத்தும்"},
   scopeTN:{en:"Tamil Nadu",ta:"தமிழ்நாடு"},
   scopeIN:{en:"India",ta:"இந்தியா"},
@@ -70,12 +70,12 @@ const UI = {
   newestFirst:{en:"Newest first",ta:"புதியவை முதலில்"},
   oldestFirst:{en:"Oldest first",ta:"பழையவை முதலில்"},
   newTag:{en:"New",ta:"புதியது"},
-  latestUpdates:{en:"Latest updates",ta:"சமீபத்திய புதுப்பிப்புகள்"},
-  latestSub:{en:"The newest developments across all stories",ta:"அனைத்து செய்திகளின் புதிய முன்னேற்றங்கள்"},
+  latestUpdates:{en:"Latest developments",ta:"சமீபத்திய முன்னேற்றங்கள்"},
+  latestSub:{en:"Recent developments across the stories we follow",ta:"நாங்கள் பின்தொடரும் செய்திகளின் சமீபத்திய முன்னேற்றங்கள்"},
   search:{en:"Search",ta:"தேடல்"},
   searchTitle:{en:"Search 1value",ta:"1value-ல் தேடுங்கள்"},
   searchHint:{en:"Search stories, people, places and updates",ta:"செய்திகள், நபர்கள், புதுப்பிப்புகளை ஆங்கிலத்திலோ தமிழிலோ தேடுங்கள்"},
-  searchPlaceholder:{en:"Search: Karur, CBI, Supreme Court, Madurai…",ta:"எடுத்துக்காட்டு: கரூர், சிபிஐ, நூலகம்"},
+  searchPlaceholder:{en:"Search stories, cases, policies and places…",ta:"செய்திகள், வழக்குகள், கொள்கைகள் மற்றும் இடங்களைத் தேடுங்கள்…"},
   noResults:{en:"Nothing found. Try another word, or a name in English or Tamil.",ta:"எதுவும் கிடைக்கவில்லை. வேறு சொல்லையோ பெயரையோ முயற்சிக்கவும்."},
   results:{en:"results",ta:"முடிவுகள்"},
   inUpdates:{en:"Updates",ta:"புதுப்பிப்புகள்"},
@@ -86,17 +86,36 @@ const UI = {
   coming:{en:"Coming up",ta:"அடுத்து வருபவை"},
   comingTitle:{en:"Stories we are following next",ta:"நாங்கள் அடுத்துப் பின்தொடரும் செய்திகள்"},
   comingSub:{en:"These stories are not published yet. Each one gets a full timeline, with every update linked to its sources, once it has been checked. Want one sooner? Write to stories@1value.in",ta:"இந்தச் செய்திகள் இன்னும் வெளியிடப்படவில்லை. சரிபார்க்கப்பட்டவுடன், ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்ட முழுக் காலவரிசை வெளியாகும். ஏதேனும் ஒன்று விரைவில் வேண்டுமா? எழுதவும்: stories@1value.in"},
+  comingSearchLabel:{en:"Search planned stories",ta:"திட்டமிடப்பட்ட செய்திகளைத் தேடுங்கள்"},
+  comingSearchPlaceholder:{en:"Search a topic, place or question…",ta:"தலைப்பு, இடம் அல்லது கேள்வியைத் தேடுங்கள்…"},
+  comingFilterLabel:{en:"Filter by region",ta:"பகுதி வாரியாக வடிகட்டவும்"},
+  comingShown:{en:"{n} stories shown",ta:"{n} செய்திகள் காட்டப்படுகின்றன"},
+  comingNoMatch:{en:"No stories match this search. Try another term or choose another region.",ta:"இந்தத் தேடலுக்கு செய்திகள் இல்லை. வேறு சொல்லை முயற்சிக்கவும் அல்லது வேறு பகுதியைத் தேர்ந்தெடுக்கவும்."},
   checking:{en:"We are checking",ta:"சரிபார்ப்பது"},
   comingCount:{en:"{n} more stories we are following",ta:"நாங்கள் பின்தொடரும் மேலும் {n} செய்திகள்"},
   seeList:{en:"See the list",ta:"பட்டியலைப் பார்க்க"},
   today:{en:"Today",ta:"இன்று"},
-  footAbout:{en:"An independent record of what happened next. Every update links to the reports it comes from.",ta:"அடுத்து என்ன நடந்தது என்பதற்கான சுயாதீனப் பதிவு. ஒவ்வொரு புதுப்பிப்பும் அதன் மூலச் செய்திகளுடன் இணைக்கப்பட்டுள்ளது."},
+  footAbout:{en:"An independent record of important stories across Tamil Nadu and India. We connect dated developments to the sources behind them.",ta:"தமிழ்நாடு மற்றும் இந்தியாவின் முக்கியச் செய்திகளின் சுயாதீனப் பதிவு. தேதிவாரியான முன்னேற்றங்களை அவற்றின் மூலங்களுடன் இணைக்கிறோம்."},
   personId:{en:"Person ID",ta:"நபர் எண்"},
   updateNo:{en:"No.",ta:"எண்"},
   linkUpdateTitle:{en:"Link to this update",ta:"இந்தப் புதுப்பிப்புக்கான இணைப்பு"},
-  siteTitle:{en:"1value: India and the world, followed to the end",ta:"1value: தமிழ்நாடு, இந்தியா, உலகச் செய்திகளை முடிவு வரை பின்தொடர்கிறோம்"},
+  siteTitle:{en:"1value — Every story. Followed through.",ta:"1value — ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
   personMetaTail:{en:"Everything they said or argued in our stories, in date order, with sources.",ta:"எங்கள் செய்திகளில் அவர் சொன்னவை அல்லது வாதிட்டவை அனைத்தும், தேதி வரிசையில், மூலங்களுடன்."},
   personTitleTail:{en:"statements and record",ta:"கூற்றுகளும் பதிவுகளும்"},
+  personStories:{en:"Stories involving this person",ta:"இந்த நபர் தொடர்புடைய செய்திகள்"},
+  personStoriesSub:{en:"Open a story to see its complete timeline. Entries involving this person are highlighted.",ta:"ஒரு செய்தியைத் திறந்து அதன் முழுக் காலவரிசையையும் பார்க்கவும். இந்த நபர் தொடர்புடைய பதிவுகள் தனியாகக் காட்டப்படும்."},
+  personNoStories:{en:"No tracked stories are linked to this person yet.",ta:"இந்த நபருடன் தொடர்புடைய செய்திகள் இன்னும் பதிவாகவில்லை."},
+  personStoryEntries:{en:"recorded entries",ta:"பதிவுகள்"},
+  personOpenTimeline:{en:"View timeline",ta:"காலவரிசையைப் பார்க்க"},
+  personDrawerClose:{en:"Close timeline",ta:"காலவரிசையை மூடவும்"},
+  personFullStory:{en:"Open full story",ta:"முழுச் செய்தியைத் திற"},
+  personMentioned:{en:"Mentioned in development",ta:"முன்னேற்றத்தில் குறிப்பிடப்பட்டவர்"},
+  personReaction:{en:"Reaction recorded",ta:"எதிர்வினை பதிவு செய்யப்பட்டது"},
+  personStatement:{en:"Statement recorded",ta:"கூற்று பதிவு செய்யப்பட்டது"},
+  personCourtAction:{en:"Named in court development",ta:"நீதிமன்ற முன்னேற்றத்தில் பெயர் குறிப்பிடப்பட்டது"},
+  personDocumentAction:{en:"Named in official document or update",ta:"அதிகாரப்பூர்வ ஆவணம் அல்லது புதுப்பிப்பில் பெயர் குறிப்பிடப்பட்டது"},
+  personDirect:{en:"Primary person in this update",ta:"இந்தப் புதுப்பிப்பின் முதன்மை நபர்"},
+  personCourtArgument:{en:"Court argument recorded",ta:"நீதிமன்ற வாதம் பதிவு செய்யப்பட்டது"},
   notStated:{en:"Not stated",ta:"குறிப்பிடப்படவில்லை"},
   sourcesLabel:{en:"Sources",ta:"மூலங்கள்"},
   notFound:{en:"We could not find that page. It may have moved.",ta:"அந்தப் பக்கம் கிடைக்கவில்லை. அது இடம் மாறியிருக்கலாம்."}
@@ -148,7 +167,8 @@ const KINDS = {
   factchecker:{en:"Fact-checkers",ta:"உண்மை சரிபார்ப்பாளர்கள்"},
   writer:{en:"Writers",ta:"எழுத்தாளர்கள்"},
   agency:{en:"Investigating agencies",ta:"விசாரணை அமைப்புகள்"},
-  publisher:{en:"Publishers",ta:"பதிப்பாளர்கள்"}
+  publisher:{en:"Publishers",ta:"பதிப்பாளர்கள்"},
+  activist:{en:"Activists",ta:"செயற்பாட்டாளர்கள்"}
 };
 
 
@@ -190,9 +210,16 @@ const lastDate = s => sorted(s).slice(-1)[0].date;
 const activity = s => [lastDate(s), s.added || ""].sort().slice(-1)[0];
 const isNew = s => s.added && daysBetween(D(s.added), today()) <= 7;
 const initials = name => String(name).replace(/^(Adv\.|வழக்கறிஞர்)\s*/, "").split(/[\s.]+/).filter(Boolean).slice(-2).map(w => w[0]).join("").toUpperCase();
+const KIND_ICONS = {
+  court:'<path d="M12 3 3 7.5h18L12 3Z"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3 20h18"/>',
+  agency:'<path d="M12 3 5 6v5.5c0 4.2 2.9 7.6 7 9.5 4.1-1.9 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  company:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/><path d="M2 21h20"/>',
+  publisher:'<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0V5.5Z"/><path d="M12 5.5V19"/>'
+};
 function avatar(id, size){
   const p = PEOPLE[id]; size = size || 44;
-  if (p.photo && p.photo.src) return `<img class="avatar" src="${esc(p.photo.src)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`;
+  if (p.photo && p.photo.src) return `<img class="avatar" src="${esc(p.photo.src)}" alt="${esc(T(p.name))}" data-fallback="${esc(initials(T(p.name)))}" width="${size}" height="${size}" loading="lazy" decoding="async" style="width:${size}px;height:${size}px" onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.dataset.fallback))">`;
+  if (KIND_ICONS[p.kind]) return `<span class="avatar ico" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(size*.5)}" height="${Math.round(size*.5)}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${KIND_ICONS[p.kind]}</svg></span>`;
   return `<span class="avatar ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px" aria-hidden="true">${esc(initials(T(p.name)))}</span>`;
 }
 const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredit")}: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}${ph.license ? `, ${esc(ph.license)}` : ""}</div>` : "";
@@ -268,10 +295,14 @@ function entryHtml(u, s, opts){
   const who = u.person ? `<span class="by">${personLink(u.person)}${u.role ? ", " + esc(T(u.role)) : ""}</span>` : "";
   const inStory = opts.showStory ? `<span class="by">${U("inStory")}: <a href="${storyLink(s)}">${esc(T(s.title))}</a></span>` : "";
   const anchor = opts.uid ? `<a class="ulink" href="${opts.showStory ? storyLink(s) : ""}#${opts.uid}" title="${U("linkUpdateTitle")}">${U("linkUpdate")}</a>` : "";
-  return `<li class="entry${opts.latest ? " latest" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
+  const rawText = u.text ? String(T(u.text)).trim() : "";
+  const preview = rawText ? (rawText.length > 165 ? rawText.slice(0,162).trimEnd() + "…" : rawText) : "";
+  const teaser = preview ? `<p class="entry-preview">${esc(preview)}</p>` : "";
+  const more = `<details class="entry-more"><summary><span class="entry-more-open">Read more</span><span class="entry-more-close">Read less</span></summary><div class="entry-more-content">${body}${sourceLinks(u)}</div></details>`;
+  return `<li class="entry${opts.latest ? " latest" : ""}${opts.related ? " person-related" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
     <div class="date">${fmtDM(u.date)}</div>
     <div class="spine"><span class="dot"></span></div>
-    <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${body}${sourceLinks(u)}</div>
+    <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${teaser}${more}</div>
   </li>`;
 }
 
@@ -283,66 +314,237 @@ function gapHtml(text, note){
 /* =====================================================
    4. PAGE RENDERERS (return HTML strings)
    ===================================================== */
-function renderHome(state){
-  state = state || {scope:"all", st:"all", district:"all", sort:"recent"};
-  const inScope = x => state.scope === "all" || (state.scope === "india" ? (x.scope === "tn" || x.scope === "national") : x.scope === "world");
-  const inState = x => state.st === "all" || stateOf(x) === state.st;
-  const inDist = x => state.st !== "tamil-nadu" || state.district === "all" || x.district === state.district;
-  const districts = [...new Set(STORIES.filter(s => s.scope === "tn").map(s => s.district))];
-  let list = STORIES.filter(s => inScope(s) && inState(s) && inDist(s));
-  list.sort((a,b) => state.sort === "recent" ? activity(b).localeCompare(activity(a)) : lastDate(a).localeCompare(lastDate(b)));
 
-  const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w => inScope(w) && inState(w) && (state.st !== "tamil-nadu" || state.district === "all"));
-  const seg = [["all","scopeAll"],["india","scopeIN"],["world","scopeWorld"]].map(([v,k]) =>
-    `<button type="button" data-scope="${v}" aria-pressed="${state.scope===v}">${U(k)}</button>`).join("");
-  const count = k => STORIES.filter(s => stateOf(s) === k).length;
-  const stSel = state.scope !== "world" ? `<label class="small muted" for="stsel">State</label>
-    <select id="stsel"><option value="all">All states</option>${Object.keys(STATES).sort((a,b) => STATES[a].localeCompare(STATES[b])).map(k =>
-      `<option value="${k}" ${state.st===k?"selected":""}>${STATES[k]}${count(k) ? ` (${count(k)})` : ""}</option>`).join("")}</select>` : "";
-  const distSel = state.st === "tamil-nadu" ? `<label class="small muted" for="dist">${U("districtLabel")}</label>
-    <select id="dist"><option value="all">${U("allDistricts")}</option>${districts.map(d =>
-      `<option value="${d}" ${state.district===d?"selected":""}>${esc(T(DISTRICTS[d]))}</option>`).join("")}</select>` : "";
-  const noStateYet = state.st !== "all" && !list.length ? `<li class="row"><p>No stories from ${STATES[state.st] || "this state"} yet. We are adding stories from every state.</p></li>` : "";
-
-  const rows = list.map(s => {
-    const a = ageBlock(s);
-    const quietDays = daysBetween(D(lastDate(s)), today());
-    const quiet = s.status !== "closed" && quietDays > 90 ? `<span class="tape">${U("quietFor", months(quietDays))}</span>` : "";
-    return `<li><a class="row" href="${storyLink(s)}">
-      <div>${stampHtml(a)}</div>
-      <div><h3>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h3><p>${esc(T(s.summary))}</p>
-        <div class="facts"><span>${placeOf(s)}</span><span>${s.updates.length} ${U("updates")}</span>${viewSpan(s)}${quiet}</div></div>
-      ${statusTag(s)}
-    </a></li>`;
-  }).join("");
-
-  const latest = [];
-  STORIES.filter(s => state.scope === "all" || s.scope === state.scope).forEach(s => { const ids = updateIds(s); s.updates.forEach(u => latest.push({u, s, uid: ids.get(u)})); });
-  latest.sort((x,y) => y.u.date.localeCompare(x.u.date) || (y.u.n||0) - (x.u.n||0));
-  const latestHtml = latest.length ? `<section class="latest"><h2>${U("latestUpdates")} <span class="muted small">${U("latestSub")}</span></h2><ol class="latestlist">
-    ${latest.slice(0, 8).map(e => { const t = TYPES[e.u.type] || TYPES.event; const txt = T(e.u.text) || (e.u.quote ? T(e.u.quote) : "");
-      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmtDM(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length > 150 ? txt.slice(0, 148).replace(/\s+\S*$/, "") + "…" : txt)}</span></a></li>`; }).join("")}
-  </ol></section>` : "";
-  return `<h1 class="sr-only">1value: ${U("hero")}</h1>
-    <form class="homesearch" role="search" action="${href("/search/")}" method="get"><input type="search" name="q" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off"><button type="submit">${U("search")}</button></form>${hotHtml()}
-    <div class="controls">
-      <div class="seg" role="group">${seg}</div>${stSel}${distSel}
-      <span class="spacer"></span>
-      <label class="small muted" for="sort">${U("sortLabel")}</label>
-      <select id="sort"><option value="recent" ${state.sort==="recent"?"selected":""}>${U("sortRecent")}</option>
-        <option value="quiet" ${state.sort==="quiet"?"selected":""}>${U("sortQuiet")}</option></select>
-    </div>
-    <ul class="rows">${rows || noStateYet || (soonList.length ? "" : `<li class="row"><p>${U("noStories")}</p></li>`)}</ul>
-    ${soonList.length ? `<div class="soonhead">${U("soonHead")} <span>${soonList.length} · ${U("soonSub")}</span></div>
-    <ul class="rows">${soonList.map(w => `<li><div class="row soon">
-      <div class="soonno">${w.n}</div>
-      <div><h3>${esc(T(w.title))}</h3><p>${U("checking")}: ${esc(T(w.check))}</p></div>
-      <span class="soontag">${U("soonTag")}</span></div></li>`).join("")}</ul>` : ""}`;
+/* Activity charts use only dated, source-linked updates already recorded in 1value. */
+function annualActivityRows(stories){
+ const counts=new Map();
+ stories.forEach(s=>(s.updates||[]).forEach(u=>{const y=String(u.date||"").slice(0,4);if(/^\d{4}$/.test(y))counts.set(y,(counts.get(y)||0)+1);}));
+ return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([label,count])=>({label,count}));
+}
+function homepageActivity(stories){
+ const rows=annualActivityRows(stories);if(!rows.length)return "";
+ const max=Math.max(1,...rows.map(x=>x.count)),total=stories.reduce((n,s)=>n+(s.updates||[]).length,0);
+ return '<section class="home-activity" aria-labelledby="home-activity-title"><div class="home-activity-head"><div><p class="home-kicker">The record so far</p><h2 id="home-activity-title">Activity over time</h2><p>Source-linked developments recorded across all tracked stories, by year.</p></div><strong>'+total+'<span> recorded updates</span></strong></div><div class="home-year-chart" role="img" aria-label="Recorded updates by year: '+rows.map(x=>x.label+", "+x.count).join("; ")+'">'+rows.map(x=>'<div class="home-year-column"><b>'+x.count+'</b><span class="home-year-track"><i style="height:'+Math.max(4,x.count/max*100)+'%"></i></span><small>'+esc(x.label)+'</small></div>').join("")+'</div><p class="home-activity-note">Counts reflect 1value’s published timeline entries, not the total number of real-world events or news reports.</p></section>';
+}
+function storySparkBars(s){
+ const dated=(s.updates||[]).filter(u=>/^\d{4}-\d{2}-\d{2}$/.test(u.date||""));if(!dated.length)return "";
+ const end=dated.map(u=>u.date.slice(0,7)).sort().slice(-1)[0],parts=end.split("-").map(Number),start=new Date(parts[0],parts[1]-12,1),counts=new Map();
+ dated.forEach(u=>{const k=u.date.slice(0,7);counts.set(k,(counts.get(k)||0)+1);});
+ const months=Array.from({length:12},(_,i)=>{const d=new Date(start.getFullYear(),start.getMonth()+i,1),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");return {key:k,count:counts.get(k)||0};});
+ const max=Math.max(1,...months.map(x=>x.count));
+ return '<span class="story-spark" role="img" aria-label="Monthly recorded updates: '+months.map(x=>x.key+", "+x.count).join("; ")+'" title="Monthly updates in the 12-month period ending '+end+'">'+months.map(x=>'<i style="height:'+(x.count?Math.max(8,x.count/max*100):3)+'%;" class="'+(x.count?"has-activity":"")+'"></i>').join("")+'</span>';
 }
 
-function renderStory(id, filter, order){
+function renderHome(state){
+  state = state || {scope:"tn", district:"all", sort:"recent"};
+  const inScope = s => state.scope === "tn" ? s.scope === "tn" : s.scope === "national";
+  const districts = [...new Set(STORIES.filter(s => s.scope === "tn").map(s => s.district).filter(Boolean))].sort();
+  let list = STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district));
+  list.sort((a,b) => state.sort === "recent" ? activity(b).localeCompare(activity(a)) : lastDate(a).localeCompare(lastDate(b)));
+  const scopeButtons = [["tn","scopeTN"],["india","scopeIN"]].map(([v,k]) =>
+    `<button type="button" data-scope="${v}" aria-pressed="${state.scope===v}">${U(k)}</button>`).join("");
+  const districtSelect = state.scope === "tn" ? `<label class="small muted" for="dist">${U("districtLabel")}</label>
+    <select id="dist"><option value="all">${U("allDistricts")}</option>${districts.map(d =>
+      `<option value="${d}" ${state.district===d?"selected":""}>${esc(T(DISTRICTS[d]))}</option>`).join("")}</select>` : "";
+  const siteActivityHtml = homepageActivity(STORIES);
+  const lead = list[0];
+  const leadHtml = lead ? `<section class="home-feature" aria-labelledby="home-feature-title">
+    <div class="home-kicker">Recently updated story</div>
+    <div class="home-feature-grid"><div>
+      <div class="home-feature-meta">${statusTag(lead)} <span>${placeOf(lead)}</span></div>
+      <h2 id="home-feature-title"><a href="${storyLink(lead)}">${esc(T(lead.title))}</a></h2>
+      <p>${esc(T(lead.summary))}</p>
+      <div class="home-feature-facts"><span>${lead.updates.length} recorded updates</span><span>${new Set(lead.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size} active months</span><span>Last recorded: ${fmt(lastDate(lead))}</span></div>
+      <a class="home-text-link" href="${storyLink(lead)}">Read the story <span aria-hidden="true">→</span></a>
+    </div><div class="home-feature-mark" aria-hidden="true"><span class="feature-line"></span><span class="feature-node node-one"></span><span class="feature-node node-two"></span><span class="feature-node node-three"></span></div></div>
+  </section>` : "";
+  const latest = [];
+  STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district)).forEach(s => {
+    const ids = updateIds(s);
+    const u = [...(s.updates||[])].sort((x,y)=>y.date.localeCompare(x.date)||(y.n||0)-(x.n||0))[0];
+    if (u) latest.push({u,s,uid:ids.get(u)});
+  });
+  latest.sort((x,y) => y.u.date.localeCompare(x.u.date) || (y.u.n||0)-(x.u.n||0));
+  const latestHtml = latest.length ? `<section class="home-section home-latest" aria-labelledby="latest-heading">
+    <div class="home-section-head"><div><p class="home-kicker">Across the stories</p><h2 id="latest-heading">${U("latestUpdates")}</h2></div><span class="home-section-note">Latest update from each story, with its activity record</span></div>
+    <ol class="latestlist">${latest.slice(0,3).map(e => { const t=TYPES[e.u.type]||TYPES.event; const txt=T(e.u.text)||(e.u.quote?T(e.u.quote):""); const active=new Set(e.s.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size;
+      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmt(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length>145?txt.slice(0,143).replace(/\s+\S*$/,"")+"…":txt)}</span><span class="latest-story-stats">${e.s.updates.length} updates · ${active} active months · Last: ${fmt(lastDate(e.s))}</span></a></li>`; }).join("")}</ol>
+  </section>` : "";
+  const rows = list.map(s => `<li><a class="home-story" href="${storyLink(s)}">
+    <div class="home-story-main"><div class="home-story-meta">${statusTag(s)} <span>${placeOf(s)}</span></div>
+      <div class="home-story-title-row"><h3>${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}</h3>${storySparkBars(s)}</div>
+      <p>${esc(clip(T(s.summary), 180))}</p>
+      <div class="home-story-facts"><span>${s.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(s))}</span></div>
+    </div><span class="home-story-arrow" aria-hidden="true">→</span></a></li>`).join("");
+  const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w => w.scope === (state.scope === "tn" ? "tn" : "national"));
+  /* People appearing most often in recent, source-linked story updates.
+     This is an internal 1value activity ranking, not a measure of public popularity. */
+  const peopleActivity = new Map();
+  const cutoffDate = new Date(today());
+  cutoffDate.setDate(cutoffDate.getDate() - 30);
+  const cutoff = cutoffDate.toISOString().slice(0,10);
+  STORIES.forEach(s => (s.updates || []).forEach(u => {
+    if (u.date < cutoff) return;
+    const ids = new Set([u.person, ...(u.mentions || []), ...((u.sides || []).map(x => x.person))].filter(Boolean));
+    ids.forEach(id => {
+      if (!PEOPLE[id]) return;
+      const item = peopleActivity.get(id) || {count:0, stories:new Map(), latest:""};
+      item.count += 1;
+      item.stories.set(s.id, s);
+      if (u.date > item.latest) item.latest = u.date;
+      peopleActivity.set(id, item);
+    });
+  }));
+  const trendingPeople = [...peopleActivity.entries()]
+    .filter(([id,v]) => v.count >= 2 && PEOPLE[id] && !["court","agency","company"].includes(PEOPLE[id].kind))
+    .sort((a,b) => b[1].count - a[1].count || b[1].latest.localeCompare(a[1].latest))
+    .slice(0,2);
+  const peopleFocusHtml = trendingPeople.length ? `<section class="home-section home-trending" aria-labelledby="trending-people-heading">
+    <div class="home-section-head"><div><h2 id="trending-people-heading">Trending people</h2></div>
+      <a class="home-text-link" href="${href("/people/")}">All people →</a></div>
+    <p class="home-trending-note">Based on mentions in 1value's source-linked updates over the last 30 days.</p>
+    <ol class="home-trending-list">${trendingPeople.map(([id,v],i) => {
+      const reason = `Mentioned in ${v.count} recent updates across ${v.stories.size} stories.`;
+      return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<p>${reason}</p><small class="home-person-last">Last recorded: ${fmt(v.latest)}</small></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
+    }).join("")}</ol>
+  </section>` : "";
+  const mediaNetworksHtml = hasM() ? (() => {
+    const channels = MEDIA.filter(m => m.kind === "youtube").slice().sort((a,b) =>
+      (a.slug === "savukku-media-network" ? -1 : b.slug === "savukku-media-network" ? 1 : T(a.name).localeCompare(T(b.name)))
+    ).slice(0,3);
+    return channels.length ? `<section class="home-section home-media-networks" aria-labelledby="home-media-heading">
+      <div class="home-section-head"><div><p class="home-kicker">Follow the coverage</p><h2 id="home-media-heading">Media networks</h2></div>
+        <a class="home-text-link" href="${href("/media/")}">Explore all media networks →</a></div>
+      <p class="home-section-note">Explore channels, the stories they discuss and the original sources behind their videos.</p>
+      <ul class="home-media-list">${channels.map(m => `<li><a href="${href(mediaPath(m))}"><span class="home-media-name">${esc(T(m.name))}</span><span class="home-media-meta">${esc((m.langs||[]).map(l=>T(LANGS[l]||{en:l})).join(", "))} · YouTube</span><span class="home-media-arrow" aria-hidden="true">→</span></a></li>`).join("")}</ul>
+    </section>` : "";
+  })() : "";
+  const soonHtml = soonList.length ? `<section class="home-section home-watchlist"><div class="home-section-head"><div><p class="home-kicker">In preparation</p><h2>${U("soonHead")}</h2></div><a class="home-text-link" href="${href("/coming-up/")}">${U("seeList")} →</a></div>
+    <p class="home-section-note">${U("soonSub")}</p><ul class="home-watch-list">${soonList.slice(0,5).map(w=>`<li><span>${esc(T(w.title))}</span><span class="muted small">${U("checking")}: ${esc(T(w.check))}</span></li>`).join("")}</ul></section>` : "";
+  return `<div class="home-top-grid"><section class="home-intro">
+      <p class="home-eyebrow">Independent story tracking <span>·</span> Tamil Nadu &amp; India</p>
+      <h1>Every story.<br><span>Followed through.</span></h1>
+      <p class="home-description">${U("heroSub")}</p>
+    </section>${siteActivityHtml}</div>
+    <form class="homesearch" role="search" action="${href("/search/")}" method="get">
+      <input type="search" name="q" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off">
+      <button type="submit" aria-label="${U("search")}">${U("search")}</button>
+    </form>
+    ${leadHtml}<div class="home-updates-grid">${latestHtml}${peopleFocusHtml}</div>
+    ${mediaNetworksHtml}
+    <section class="home-section home-directory" aria-labelledby="stories-heading">
+      <div class="home-section-head"><div><p class="home-kicker">The continuing record</p><h2 id="stories-heading">Stories we're following</h2></div>
+        <div class="home-filters"><div class="seg" role="group" aria-label="Choose geographical coverage">${scopeButtons}</div>${districtSelect}
+          <label class="small muted" for="sort">${U("sortLabel")}</label><select id="sort"><option value="recent" ${state.sort==="recent"?"selected":""}>${U("sortRecent")}</option><option value="quiet" ${state.sort==="quiet"?"selected":""}>${U("sortQuiet")}</option></select>
+        </div>
+      </div>
+      <ul class="home-story-list">${rows || `<li class="home-empty">${U("noStories")}</li>`}</ul>
+    </section>
+    ${soonHtml}
+    <section class="home-method" aria-labelledby="method-heading">
+      <p class="home-kicker">Our approach</p><h2 id="method-heading">A story doesn't end with the headline.</h2>
+      <div class="home-method-grid"><div><b>01</b><h3>Follow</h3><p>Identify important public-interest stories.</p></div><div><b>02</b><h3>Record</h3><p>Connect dated developments to their original sources.</p></div><div><b>03</b><h3>Explain</h3><p>Show the current position and what remains unresolved.</p></div></div>
+      <a class="home-text-link" href="${href("/about/")}">How 1value works →</a>
+    </section>
+    `;
+}
+/* Shared evidence-based activity summaries for story and person pages. */
+function analyticsPanel(title,note,rows){
+  if(!rows.length)return `<section class="analytics panel"><h3>${title}</h3><p class="analytics-note">${note}</p><p class="muted">Not enough dated records to chart yet.</p></section>`;
+  const max=Math.max(1,...rows.map(x=>x.count));
+  return `<section class="analytics panel"><h3>${title}</h3><p class="analytics-note">${note}</p><div class="analytics-bars" role="img" aria-label="${title}: ${rows.map(x=>x.label+", "+x.count).join("; ")}">${rows.map(x=>`<div class="analytics-row"><span class="analytics-label">${esc(x.label)}</span><span class="analytics-track"><span class="analytics-fill" style="width:${Math.max(4,x.count/max*100)}%"></span></span><b class="analytics-value">${x.count}</b></div>`).join("")}</div></section>`;
+}
+function monthRows(entries){
+  const counts=new Map();
+  entries.forEach(e=>{const k=String(e.date||"").slice(0,7);if(/^\\d{4}-\\d{2}$/.test(k))counts.set(k,(counts.get(k)||0)+1);});
+  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([k,count])=>({label:new Date(k+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"}),count}));
+}
+function activityRows(entries,period){
+  const valid=entries.filter(e=>/^\\d{4}-\\d{2}-\\d{2}$/.test(e.date||""));
+  if(!valid.length)return [];
+  const end=today(),start=new Date(end);
+  if(period==="30d")start.setDate(start.getDate()-29);
+  else if(period==="90d")start.setDate(start.getDate()-89);
+  else if(period==="1y")start.setFullYear(start.getFullYear()-1);
+  else if(period==="5y")start.setFullYear(start.getFullYear()-5);
+  else start.setFullYear(1);
+  const filtered=valid.filter(e=>D(e.date)>=start&&D(e.date)<=end),counts=new Map();
+  filtered.forEach(e=>{
+    const d=D(e.date);let key,label;
+    if(period==="30d"||period==="90d"){const day=new Date(d);day.setDate(day.getDate()-day.getDay());key=String(day.getFullYear())+"-"+String(day.getMonth()+1).padStart(2,"0")+"-"+String(day.getDate()).padStart(2,"0");label=day.toLocaleDateString(loc(),{day:"numeric",month:"short"});}
+    else if(period==="5y"||(period==="all"&&filtered.length>24)){key=String(d.getFullYear());label=key;}
+    else{key=e.date.slice(0,7);label=new Date(key+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"});}
+    counts.set(key,{label,count:(counts.get(key)?.count||0)+1});
+  });
+  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([,v])=>v);
+}
+function typeRows(entries){
+  const counts=new Map();entries.forEach(e=>{const k=e.type||"other";counts.set(k,(counts.get(k)||0)+1);});
+  return [...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,count])=>({label:T(TYPES[k]||{en:k}),count}));
+}
+function nextStepItems(value){
+  const raw=String(T(value)||"").replace(/\s+/g," ").trim();
+  if(!raw)return [];
+  const protectedText=raw.replace(/\b(G\.O\.|No\.|Dr\.|Mr\.|Ms\.|Mrs\.|etc\.)/gi,x=>x.replace(/\./g,"~dot~"));
+  let parts=protectedText.split(/;\s+(?=[A-Z0-9])/);
+  if(parts.length<2)parts=protectedText.split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
+  return parts.map(x=>x.replace(/~dot~/g,".").trim().replace(/^[•\-\s]+|[.;\s]+$/g,"")).filter(Boolean).slice(0,3);
+}
+function nextStepPanel(s){
+  const items=nextStepItems(s.nextStepText);
+  return items.length?'<section class="panel p-next-step"><h2>Next step</h2><ol>'+items.map(x=>'<li>'+esc(clip(x,180))+'</li>').join("")+'</ol></section>':"";
+}
+function storyAnalytics(s,period){
+  period=period||"all";
+  const entries=s.updates.map(u=>({date:u.date,type:u.type})),people=new Set();
+  s.updates.forEach(u=>personIdsInUpdate(u).forEach(id=>{if(PEOPLE[id])people.add(id);}));
+  const dates=entries.map(e=>D(e.date)).sort((a,b)=>a-b),gaps=dates.slice(1).map((d,i)=>daysBetween(dates[i],d));
+  const currentGap=Math.max(0,daysBetween(D(lastDate(s)),today())),longestGap=Math.max(0,...gaps),rows=activityRows(entries,period);
+  const opts=[["30d","Last 30 days"],["90d","Last 90 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
+  const select=`<label class="analytics-period">Time range <select id="story-activity-period">${opts.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></label>`;
+  return `<section class="analytics-wrap" aria-label="Story analytics"><div class="analytics-heading"><div><h2>Activity over time</h2><p class="analytics-note">Dated developments recorded by 1value. Counts describe this timeline, not all real-world activity.</p></div>${select}</div><div class="analytics-summary"><div><b>${s.updates.length}</b><span>Recorded developments</span></div><div><b>${longestGap}</b><span>Longest gap between updates (days)</span></div><div><b>${currentGap}</b><span>Days since last recorded update</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity","Timeline entries in the selected period.",rows)}${analyticsPanel("Types of development","Categories assigned to recorded updates.",typeRows(entries))}</div><p class="analytics-disclaimer">${people.size} people and organisations appear in the timeline. A mention does not imply wrongdoing, endorsement or responsibility.</p></section>`;
+}
+function personAnalytics(entries){
+  const clean=entries.filter(e=>e.u&&e.u.date), stories=new Set(clean.map(e=>e.s.id)), months=monthRows(clean.map(e=>({date:e.u.date})));
+  return `<section class="analytics-wrap person-analytics" aria-label="Person analytics"><div class="analytics-summary"><div><b>${clean.length}</b><span>Recorded entries</span></div><div><b>${stories.size}</b><span>Tracked stories</span></div><div><b>${months.length}</b><span>Active months</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity over time","Entries involving this person in 1value’s tracked updates.",months)}${analyticsPanel("Types of recorded entries","Categories assigned to those entries; not an assessment of the person.",typeRows(clean.map(e=>({type:e.u.type}))))}</div><p class="analytics-disclaimer">Counts reflect 1value’s records only. A mention or appearance does not imply wrongdoing, endorsement or responsibility.</p></section>`;
+}
+
+const STORY_ROLE_LABELS={court:"Courts and judicial officers",lawyer:"Lawyers",agency:"Investigating agencies",government:"Government and officials",company:"Companies and organisations",media:"Media and journalists",affected:"Victims and affected parties",other:"Other participants"};
+function storyRole(p){if(p.storyRole&&STORY_ROLE_LABELS[p.storyRole])return p.storyRole;const map={court:"court",lawyer:"lawyer",agency:"agency",company:"company",publisher:"company",politician:"government",official:"government",factchecker:"media",writer:"media"};return map[p.kind]||"other";}
+function expandableList(items,limit,render,tag,cls,label="View more"){
+ const rest=items.slice(limit),list=rows=>`<${tag} class="${cls}">${rows.map(render).join("")}</${tag}>`;
+ return list(items.slice(0,limit))+(rest.length?`<details class="more-details"><summary><span class="more-open">${label} (${rest.length})</span><span class="more-close">Show less</span></summary>${list(rest)}</details>`:"");
+}
+function renderStoryPeople(s,ids){
+ const institutionKinds=new Set(["court","agency","company","publisher"]);
+ const records=new Map();
+ const add=(id)=>{const p=PEOPLE[id];if(p&&!records.has(id))records.set(id,{id,p,updates:[]});};
+ ids.forEach(add);
+ (s.updates||[]).forEach(u=>{
+   personIdsInUpdate(u).forEach(id=>{
+     add(id);
+     const r=records.get(id);
+     if(r)r.updates.push({n:u.n,date:u.date,sources:u.sources||[]});
+   });
+ });
+ const all=[...records.values()].sort((a,b)=>T(a.p.name).localeCompare(T(b.p.name)));
+ const people=all.filter(r=>!institutionKinds.has(r.p.kind));
+ const institutions=all.filter(r=>institutionKinds.has(r.p.kind));
+ const card=r=>{
+   return '<article class="sp-card">'+'<div class="sp-card-portrait">'+avatar(r.id,72)+(r.p.photo?'<small class="sp-photo-credit"><a href="'+esc(r.p.photo.link||"#")+'" target="_blank" rel="noopener">'+esc(r.p.photo.credit||"Photo source")+'</a> · '+esc(r.p.photo.license||"")+'</small>':'')+'</div>'+'<div class="sp-card-main"><h3>'+personLink(r.id)+'</h3><p>'+esc(T(r.p.detail))+'</p></div></article>';
+ };
+ const cards=(rows,cls)=>rows.length?'<div class="sp-card-grid '+cls+'">'+rows.map(card).join("")+'</div>':'';
+ const peopleHtml=people.length?'<section class="sp-group"><h3>Individuals</h3>'+cards(people,"")+'</section>':"";
+ const institutionsHtml=institutions.length?'<section class="sp-group"><h3>Institutions and organisations</h3>'+cards(institutions,"sp-institutions")+'</section>':"";
+ const legal=(s.personStatuses||[]).filter(x=>x.person&&ids.includes(x.person)&&x.status&&x.date&&x.source).sort((a,b)=>b.date.localeCompare(a.date));
+ const legalGroups=new Map();legal.forEach(x=>{const key=String(x.status).toLowerCase();if(!legalGroups.has(key))legalGroups.set(key,[]);if(!legalGroups.get(key).some(y=>y.person===x.person))legalGroups.get(key).push(x);});
+ const legalHtml=legalGroups.size?'<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>'+[...legalGroups.entries()].map(([status,list])=>'<div class="legal-status-group"><h4>'+esc(list[0].status)+'</h4><ul class="plist">'+list.map(x=>{const p=PEOPLE[x.person];return '<li class="pwa">'+avatar(x.person,34)+'<div>'+personLink(x.person)+'<span class="muted">'+esc(T(p.detail))+'</span><span class="legal-status">As of '+fmt(x.date)+' · <a href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a></span></div></li>';}).join("")+'</ul></div>').join("")+'</section>':"";
+ return '<div class="story-people-visual">'+peopleHtml+institutionsHtml+'</div>'+legalHtml;
+}
+
+function renderStory(id, filter, order, period){
   const s = story(id); if (!s) return renderNotFound();
-  filter = filter || "all"; order = order || "newest";
+  filter = filter || "all"; order = order || "newest"; period = period || "all";
   const ups = sorted(s), ids = updateIds(s);
   const shownAsc = filter === "all" ? ups : ups.filter(u => u.type === filter);
   const shown = order === "newest" ? [...shownAsc].reverse() : shownAsc;
@@ -350,30 +552,36 @@ function renderStory(id, filter, order){
   const filters = [`<button type="button" data-f="all" aria-pressed="${filter==="all"}">${U("all")}</button>`]
     .concat(types.map(t => `<button type="button" data-f="${t}" aria-pressed="${filter===t}">${esc(T(TYPES[t]))}</button>`)).join("");
 
-  let tl = "", year = null;
+  let timelineBefore = "", timelineAfter = "", year = null;
+  const timelineRows = [];
   const open = filter === "all" && s.status !== "closed";
   const nowRow = `<li class="entry now${order === "newest" ? " top" : ""}"><div class="date">${U("today")}</div><div class="spine"><span class="dot"></span></div><div class="nowtext">${U("endGapNote")}</div></li>`;
   const endGap = () => { const g = daysBetween(D(lastDate(s)), today()); return g > 60 ? gapHtml(U("endGap", months(g))) : ""; };
-  if (open && order === "newest") tl += nowRow + endGap();
+  if (open && order === "newest") timelineBefore = nowRow + endGap();
   shown.forEach((u, i) => {
+    let row = "";
     const y = D(u.date).getFullYear();
     if (filter === "all" && i > 0) {
       const g = Math.abs(daysBetween(D(shown[i-1].date), D(u.date)));
-      if (g > 120) tl += gapHtml(U("gap", months(g)));
+      if (g > 120) row += gapHtml(U("gap", months(g)));
     }
-    if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; }
+    if (y !== year) { row += `<li class="year" aria-hidden="true">${y}</li>`; year = y; }
     const isLatest = open && u === ups[ups.length - 1];
-    tl += entryHtml(u, s, {uid: ids.get(u), latest: isLatest});
+    row += entryHtml(u, s, {uid: ids.get(u), latest: isLatest});
+    timelineRows.push(row);
   });
-  if (open && order === "oldest") tl += endGap() + nowRow;
+  if (open && order === "oldest") timelineAfter = endGap() + nowRow;
+  const timeline = timelineBefore + `<ol class="tl">${timelineRows.join("")}</ol>` + timelineAfter;
   const orderBtns = `<div class="order" role="group"><button type="button" data-o="newest" aria-pressed="${order==="newest"}">${U("newestFirst")}</button><button type="button" data-o="oldest" aria-pressed="${order==="oldest"}">${U("oldestFirst")}</button></div>`;
 
   const pids = new Set();
   ups.forEach(u => { if (u.person) pids.add(u.person); (u.mentions || []).forEach(m => pids.add(m)); (u.sides || []).forEach(x => { if (x.person) pids.add(x.person); }); });
-  const people = [...pids].map(p => `<li class="pwa">${avatar(p, 34)}<div>${personLink(p)}<span class="muted">${esc(T(PEOPLE[p].detail))}</span></div></li>`).join("");
-  const qs = (s.questions || []).map(q => `<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note ? `<span class="qnote">${esc(T(q.note))}</span>` : ""}</li>`).join("");
+  const people = renderStoryPeople(s,[...pids]);
+  const questionRows=s.questions||[];
+  const qs=expandableList(questionRows,3,q=>`<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note?`<span class="qnote">${esc(T(q.note))}</span>`:""}</li>`,"ul","qlist","View more questions");
 
   const a = ageBlock(s);
+  const analytics = storyAnalytics(s,period);
   const facts = `<dl>
       <dt>${U("storyId")}</dt><dd>${esc(s.uid)}</dd>
       <dt class="vrow" hidden>${U("viewsLabel")}</dt><dd class="vrow" hidden><span class="views-big" data-vpath="${storyPath(s)}"></span></dd>
@@ -382,80 +590,207 @@ function renderStory(id, filter, order){
       ${s.court ? `<dt>${U("court")}</dt><dd>${esc(T(COURTS[s.court]))}</dd>` : ""}
       ${s.nextHearing ? `<dt>${U("nextHearing")}</dt><dd>${fmt(s.nextHearing)}</dd>` : ""}
       ${s.nextHearingText ? `<dt>${U("nextHearing")}</dt><dd>${esc(T(s.nextHearingText))}</dd>` : ""}
-      ${s.nextStepText ? `<dt>${U("nextStep")}</dt><dd>${esc(T(s.nextStepText))}</dd>` : ""}
+      
     </dl>`;
 
-  const promises = (s.promises || []).length ? `<section class="section"><h2>${U("promiseTracker")}</h2><div style="overflow-x:auto"><table>
-    <thead><tr><th>${U("promise")}</th><th>${U("by")}</th><th>${U("due")}</th><th>${U("result")}</th></tr></thead><tbody>
-    ${s.promises.map(p => `<tr><td>${esc(T(p.what))}<div class="small muted">${esc(T(p.note))}</div></td>
-      <td>${personLink(p.by)}<div class="small muted">${fmt(p.announced)}</div></td><td>${p.due ? fmt(p.due) : U("notStated")}</td>
-      <td class="pr pr-${p.status}">${U(p.status)}</td></tr>`).join("")}</tbody></table></div></section>` : "";
-  const docs = (s.documents || []).length ? `<section class="section"><h2>${U("documents")}</h2><ul class="linklist">
-    ${s.documents.map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`).join("")}</ul></section>` : "";
-  const rel = (s.related || []).length ? `<section class="section"><h2>${U("related")}</h2><ul class="linklist">
-    ${s.related.map(r => { const o = story(r.id); return o ? `<li><a href="${storyLink(o)}">${esc(T(o.title))}</a><span class="muted">${esc(T(r.why))}</span></li>` : ""; }).join("")}</ul></section>` : "";
+  const promiseRows=s.promises||[];
+  const promiseHtml=rows=>`<div style="overflow-x:auto"><table><thead><tr><th>${U("promise")}</th><th>${U("by")}</th><th>${U("due")}</th><th>${U("result")}</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(T(p.what))}<div class="small muted">${esc(T(p.note))}</div></td><td>${personLink(p.by)}<div class="small muted">${fmt(p.announced)}</div></td><td>${p.due?fmt(p.due):U("notStated")}</td><td class="pr pr-${p.status}">${U(p.status)}</td></tr>`).join("")}</tbody></table></div>`;
+  const promises=promiseRows.length?`<section class="section"><h2>${U("promiseTracker")}</h2>${promiseHtml(promiseRows.slice(0,3))}${promiseRows.length>3?`<details class="more-details"><summary><span class="more-open">View more promises (${promiseRows.length-3})</span><span class="more-close">Show less</span></summary>${promiseHtml(promiseRows.slice(3))}</details>`:""}</section>`:"";
+  const documentRows=s.documents||[];
+  const docs=documentRows.length?`<section class="section"><h2>${U("documents")}</h2>${expandableList(documentRows,3,d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`,"ul","linklist","View more documents")}</section>`:"";
+  const relatedRows=(s.related||[]).map(r=>({r,o:story(r.id)})).filter(x=>x.o);
+  const rel=relatedRows.length?`<section class="section"><h2>${U("related")}</h2>${expandableList(relatedRows,3,x=>`<li><a href="${storyLink(x.o)}">${esc(T(x.o.title))}</a><span class="muted">${esc(T(x.r.why))}</span></li>`,"ul","linklist","View more related stories")}</section>`:"";
 
   return `<a href="${href("/")}" class="back">${U("backStories")}</a>
     <article class="storygrid">
     <div class="storymain">
     <div class="storyhead">
       <div class="where">${statusTag(s)}<span>${placeOf(s)}</span></div>
-      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
+      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(clip(T(s.summary), 240))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
+      <section class="panel p-people story-people-top" aria-labelledby="story-people-title">
+        <h2 id="story-people-title">People and institutions in this story</h2>${people}
+      </section>
       <div class="storytl">
         <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
-        <ol class="tl">${tl}</ol>
+        ${timeline}
         ${promises}${docs}${rel}
       </div>
     </div>
       <aside class="storyside" aria-label="${U("whereStands")}">
         <div class="panel p-where"><h2>${U("whereStands")}</h2>
           ${stampHtml(a, true)}${facts}</div>
-        ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2><ul class="qlist">${qs}</ul></div>` : ""}
-        <div class="panel p-people"><h2>${U("peopleIn")}</h2><ul class="plist">${people}</ul></div>
+        ${nextStepPanel(s)}
+        ${analytics}
+        ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2>${qs}</div>` : ""}
+
       </aside>
     </article>`;
 }
 
-function renderPeople(){
-  const groups = {};
-  Object.keys(KINDS).forEach(k => groups[k] = []);
-  Object.entries(PEOPLE).forEach(([id,p]) => (groups[p.kind] = groups[p.kind] || []).push(id));
+function peoplePeriodStart(period){
+  const d=today();
+  if(period==="30d"){d.setDate(d.getDate()-29);return d.toISOString().slice(0,10);}
+  if(period==="1y"){d.setFullYear(d.getFullYear()-1);return d.toISOString().slice(0,10);}
+  if(period==="5y"){d.setFullYear(d.getFullYear()-5);return d.toISOString().slice(0,10);}
+  return "0000-01-01";
+}
+function renderPeople(period){
+  period=period||"all";
+  const start=peoplePeriodStart(period),stats=new Map();
+  Object.keys(PEOPLE).forEach(id=>{
+    const entries=personEntries(id).filter(e=>e.u.date>=start);
+    const stories=new Set(entries.map(e=>e.s.id));
+    const latest=entries.reduce((d,e)=>e.u.date>d?e.u.date:d,"");
+    stats.set(id,{count:entries.length,stories:stories.size,latest});
+  });
+  const ranked=Object.keys(PEOPLE).sort((a,b)=>{
+    const x=stats.get(a),y=stats.get(b);
+    return y.count-x.count||y.latest.localeCompare(x.latest)||T(PEOPLE[a].name).localeCompare(T(PEOPLE[b].name));
+  });
+  const ranks=new Map(ranked.map((id,i)=>[id,stats.get(id).count?i+1:null]));
+  const groups={};Object.keys(KINDS).forEach(k=>groups[k]=[]);
+  ranked.forEach(id=>{const p=PEOPLE[id];(groups[p.kind]=groups[p.kind]||[]).push(id);});
+  const options=[["30d","Last 30 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
   return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>
-    <div class="pgrid">${Object.entries(groups).filter(([,l]) => l.length).map(([k,list]) =>
-      `<div class="panel"><h2>${esc(T(KINDS[k] || {en:k}))}</h2><ul class="plist">
-      ${list.map(id => `<li class="pwa">${avatar(id, 34)}<div>${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span></div></li>`).join("")}</ul></div>`).join("")}</div>`;
+    <div class="people-ranking-head"><div><label for="people-period">Rank and activity period</label><select id="people-period">${options.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></div><p>Ranked by 1value timeline entries in the selected period. Ties are ordered by latest recorded activity.</p></div>
+    <div class="pgrid">${Object.entries(groups).filter(([,l])=>l.length).map(([k,list])=>`<div class="panel"><h2>${esc(T(KINDS[k]||{en:k}))}</h2><ul class="plist">
+      ${list.map(id=>{const v=stats.get(id),rank=ranks.get(id);return `<li class="pwa people-ranked-row"><span class="people-rank">${rank?String(rank).padStart(2,"0"):"—"}</span>${avatar(id,34)}<div class="people-ranked-main">${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span><small>${v.count} entries · ${v.stories} stories · Last: ${v.latest?fmt(v.latest):"No activity in this period"}</small></div></li>`;}).join("")}</ul></div>`).join("")}</div>
+    <p class="people-rank-note">These rankings measure appearances in 1value’s source-linked records only. They do not measure public importance, popularity, influence, or responsibility.</p>`;
+}
+
+const PERSON_IDS_CACHE = new WeakMap();
+function personIdsInUpdate(u){
+  if(PERSON_IDS_CACHE.has(u))return PERSON_IDS_CACHE.get(u);
+  const ids=new Set([u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean));
+  const value=u.text;
+  const texts=(value&&typeof value==="object"?Object.values(value):[value||""]).map(x=>String(x||""));
+  const matchesName=(text,name)=>{
+    const candidate=String(name||"").trim();
+    if(candidate.length<3)return false;
+    if([...candidate].some(ch=>{const code=ch.charCodeAt(0);return code>=0x0B80&&code<=0x0BFF;}))return text.includes(candidate);
+    const haystack=text.toLowerCase(),needle=candidate.toLowerCase();
+    let at=haystack.indexOf(needle);
+    while(at>=0){
+      const before=at?haystack[at-1]:"",after=haystack[at+needle.length]||"";
+      const word=ch=>/[a-z0-9]/i.test(ch);
+      if(!word(before)&&!word(after))return true;
+      at=haystack.indexOf(needle,at+1);
+    }
+    return false;
+  };
+  Object.entries(PEOPLE).forEach(([id,p])=>{
+    const names=[p.name&&p.name.en,p.name&&p.name.ta,...(p.aliases||[])].filter(Boolean);
+    if(names.some(name=>texts.some(text=>matchesName(text,name))))ids.add(id);
+  });
+  const result=[...ids];PERSON_IDS_CACHE.set(u,result);return result;
 }
 
 function personEntries(id){
   const entries = [];
   STORIES.forEach(s => { const ids = updateIds(s); s.updates.forEach(u => {
-    if (u.person === id || (u.mentions || []).includes(id)) entries.push({u, s, uid: ids.get(u)});
+    const direct=u.person===id||(u.mentions||[]).includes(id);
+    const inferred=!direct&&personIdsInUpdate(u).includes(id)&&!(u.sides||[]).some(x=>x.person===id);
+    if(direct||inferred)entries.push({u, s, uid: ids.get(u)});
     (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources}, s, uid: ids.get(u)}); });
   }); });
   return entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0) - (a.u.n||0));
 }
 
+function personStoryGroups(id){
+  const groups = new Map();
+  STORIES.forEach(s => {
+    const ids = updateIds(s);
+    s.updates.forEach(u => {
+      const sides = (u.sides || []).filter(x => x.person === id);
+      const primary = u.person === id;
+      const mentioned = (u.mentions || []).includes(id) || (!primary && !sides.length && personIdsInUpdate(u).includes(id));
+      if (!primary && !mentioned && !sides.length) return;
+      if (!groups.has(s.id)) groups.set(s.id, {s, entries:[]});
+      let relation;
+      if (sides.length) relation = U("personCourtArgument");
+      else if (primary && u.type === "reaction") relation = U("personReaction");
+      else if (primary && u.quote) relation = U("personStatement");
+      else if (primary && u.type === "court") relation = U("personCourtAction");
+      else if (primary && u.type === "document") relation = U("personDocumentAction");
+      else if (primary) relation = U("personDirect");
+      else relation = U("personMentioned");
+      groups.get(s.id).entries.push({u,s,uid:ids.get(u),relation});
+    });
+  });
+  return [...groups.values()].map(g => {
+    g.entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0)-(a.u.n||0));
+    g.latest = g.entries[0];
+    g.relations = [...new Set(g.entries.map(e=>e.relation))];
+    return g;
+  }).sort((a,b)=>b.latest.u.date.localeCompare(a.latest.u.date) || T(a.s.title).localeCompare(T(b.s.title)));
+}
+function personStoryCard(g){
+  const s=g.s, latest=g.latest, excerpt=T(latest.u.text || latest.u.quote || latest.u.result || {en:"A dated development involving this person."});
+  const clipped=excerpt.length>220?excerpt.slice(0,217).replace(/\s+\S*$/,"")+"…":excerpt;
+  return `<a class="person-story-card" href="${href(storyPath(s))}">
+    <span class="person-story-card-meta">${statusTag(s)}<span>${esc(placeOf(s))}</span><span>Last activity ${fmt(latest.u.date)}</span></span>
+    <span class="person-story-card-title">${esc(T(s.title))}</span>
+    <span class="person-story-relations">${g.relations.map(r=>`<span>${esc(r)}</span>`).join("")}</span>
+    <span class="person-story-excerpt">${esc(clipped)}</span>
+    <span class="person-story-card-foot"><span>${g.entries.length} ${U("personStoryEntries")}</span><strong>${U("personFullStory")} <span aria-hidden="true">→</span></strong></span>
+  </a>`;
+}
+function renderPersonStoryPanel(storyId,personId){
+  const s=story(storyId); if(!s) return "";
+  const ids=updateIds(s), updates=s.updates.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.n||0)-(a.n||0));
+  let timeline="",year=null;
+  updates.forEach(u=>{
+    const y=D(u.date).getFullYear();
+    if(y!==year){timeline+=`<li class="year" aria-hidden="true">${y}</li>`;year=y;}
+    const related=u.person===personId||(u.mentions||[]).includes(personId)||(u.sides||[]).some(x=>x.person===personId);
+    timeline+=entryHtml(u,s,{uid:ids.get(u),related});
+  });
+  return `<div class="person-drawer-backdrop" data-drawer-backdrop>
+    <section class="person-story-drawer" role="dialog" aria-modal="true" aria-labelledby="person-drawer-title" aria-describedby="person-drawer-summary">
+      <header class="person-drawer-head">
+        <div><p class="person-drawer-kicker">${esc(s.uid)} · ${esc(placeOf(s))}</p><h2 id="person-drawer-title">${esc(T(s.title))}</h2><p id="person-drawer-summary">${esc(clip(T(s.summary), 240))}</p></div>
+        <button type="button" class="person-drawer-close" data-drawer-close aria-label="${U("personDrawerClose")}">×</button>
+      </header>
+      <div class="person-drawer-content"><div class="person-drawer-status">${statusTag(s)}<span>Latest update: ${fmt(lastDate(s))}</span><span>${s.updates.length} recorded developments</span></div>
+        <h3>${U("timeline")}</h3><ol class="tl person-drawer-timeline">${timeline}</ol>
+      </div>
+      <footer class="person-drawer-foot"><a href="${storyLink(s)}" class="person-drawer-full">${U("personFullStory")} <span aria-hidden="true">→</span></a></footer>
+    </section>
+  </div>`;
+}
 function renderPerson(id){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
-  let tl = "", year = null;
-  personEntries(id).forEach(e => { const y = D(e.u.date).getFullYear(); if (y !== year) { tl += `<li class="year" aria-hidden="true">${y}</li>`; year = y; } tl += entryHtml(e.u, e.s, {showStory:true, uid:e.uid}); });
+  const entries = personEntries(id), groups=personStoryGroups(id);
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
     <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
     ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
-    <h2 style="margin-top:36px">${U("allEntries")}</h2>
-    <div style="max-width:780px">${tl ? `<ol class="tl">${tl}</ol>` : `<p class="muted">${U("noEntries")}</p>`}</div>`;
+    ${personAnalytics(entries)}
+    <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
+      ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
+    </section>`;
 }
 
 function renderComing(){
   const groups = [["tn","scopeTN"],["national","scopeIN"],["world","scopeWorld"]];
+  const total = WATCHLIST.length;
+  const filters = [["all","all"],["tn","scopeTN"],["national","scopeIN"],["world","scopeWorld"]];
   return `<h1 class="page-h1">${U("comingTitle")}</h1><p class="lead">${U("comingSub")}</p>
-    ${groups.map(([sc,k]) => { const list = WATCHLIST.filter(w => w.scope === sc); return list.length ? `<section class="section"><h2>${U(k)} <span class="muted small">${list.length}</span></h2>
-      <ol class="coming">${list.map(w => `<li><span class="cnum">${w.n}</span><div><div class="ctitle">${esc(T(w.title))}</div><div class="small muted">${U("checking")}: ${esc(T(w.check))}</div></div></li>`).join("")}</ol></section>` : ""; }).join("")}`;
+    <section class="coming-tools" aria-label="${U("comingFilterLabel")}">
+      <form class="searchbox coming-search" role="search" onsubmit="return false">
+        <input id="coming-q" type="search" name="q" placeholder="${U("comingSearchPlaceholder")}" aria-label="${U("comingSearchLabel")}" autocomplete="off">
+      </form>
+      <div class="filters coming-filters" role="group" aria-label="${U("comingFilterLabel")}">
+        ${filters.map(([v,k]) => `<button type="button" data-coming-filter="${v}" aria-pressed="${v==="all"}">${U(k)}</button>`).join("")}
+      </div>
+      <p class="coming-count" id="coming-count" aria-live="polite">${U("comingShown").replace("{n}", total)}</p>
+    </section>
+    <p class="notice coming-empty" id="coming-empty" hidden>${U("comingNoMatch")}</p>
+    ${groups.map(([sc,k]) => { const list = WATCHLIST.filter(w => w.scope === sc); return list.length ? `<section class="section coming-section" data-coming-group="${sc}"><h2>${U(k)} <span class="muted small">${list.length}</span></h2>
+      <ol class="coming">${list.map(w => { const title=T(w.title), check=T(w.check); const search=`${title} ${check} ${w.n}`.toLocaleLowerCase(); return `<li class="coming-item" data-coming-scope="${sc}" data-coming-search="${esc(search)}"><span class="cnum">${w.n}</span><div><div class="ctitle">${esc(title)}</div><div class="small muted">${U("checking")}: ${esc(check)}</div></div></li>`; }).join("")}</ol></section>` : ""; }).join("")}`;
 }
-
 function searchIndex(){
   const items = [];
   const both = x => (x && typeof x === "object") ? [x.en, x.ta].filter(Boolean).join(" ") : (x || "");
@@ -509,7 +844,7 @@ function renderNotFound(){
    ===================================================== */
 Object.assign(UI, {
   companies:{en:"Companies",ta:"நிறுவனங்கள்"},
-  media:{en:"Media",ta:"ஊடகங்கள்"},
+  media:{en:"Media Networks",ta:"ஊடகங்கள்"}, mediaNav:{en:"Media Networks",ta:"ஊடகங்கள்"},
   companiesSub:{en:"Companies from Tamil Nadu, India and the world: what they make, how big they are, and the court cases and probes they face. Every figure links to its source.",ta:"தமிழ்நாடு, இந்தியா, உலக நிறுவனங்கள்: அவை என்ன செய்கின்றன, எவ்வளவு பெரியவை, அவை எதிர்கொள்ளும் வழக்குகள், விசாரணைகள். ஒவ்வொரு எண்ணும் அதன் மூலத்துடன் இணைக்கப்பட்டுள்ளது."},
   mediaSub:{en:"Newspapers, TV news channels, news websites and YouTube channels: who owns them, their court cases, and every time 1value cites them.",ta:"நாளிதழ்கள், தொலைக்காட்சிச் செய்தி அலைவரிசைகள், செய்தி இணையதளங்கள், யூடியூப் அலைவரிசைகள்: அவற்றின் உரிமையாளர்கள், வழக்குகள், 1value அவற்றை மேற்கோள் காட்டிய ஒவ்வொரு முறையும்."},
   filterPh:{en:"Filter by name, city or sector",ta:"பெயர், நகரம் அல்லது துறை மூலம் வடிகட்டவும்"},
@@ -647,25 +982,55 @@ function renderMediaList(){
 function renderMedia(n){
   const m = mediaByNum(n); if (!m) return renderNotFound();
   const cites = mediaCitations(m);
-  return `<a href="${href("/media/")}" class="back">${U("backMedia")}</a>
-    <h1 class="page-h1">${esc(T(m.name))}</h1>${m.about ? `<p class="lead">${esc(T(m.about))}</p>` : ""}
-    <p class="small muted">${U("mediaId")}: ${m.num} · ${checkTag(m)}</p>
-    <div class="layout">
-      <div>
-        <h2>${U("recordH")}</h2><p class="small muted" style="margin-top:-6px">${U("recordSub")}</p>
-        ${cites.length ? `<ul class="linklist">${cites.map(e => `<li><a href="${storyLink(e.s)}#${e.uid}">${fmt(e.u.date)}: ${esc(T(e.s.title))}</a><span class="muted">${esc(clip(T(e.u.text) || "", 170))}</span></li>`).join("")}</ul>` : `<p class="muted">${U("noRecord")}</p>`}
-        <section class="section"><h2>${U("casesH")}</h2>${caseList(m.cases)}</section>
-        ${m.site ? `<section class="section"><h2>${U("latestH")}</h2><p><a class="btnlink" href="${esc(m.site)}" target="_blank" rel="noopener">${U("open")} ${esc(m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></p><p class="small muted">${U("mLatestSub")}</p></section>` : ""}
-      </div>
-      <aside class="panel"><dl style="margin-top:0;border-top:0;padding-top:0">
-        <dt>${U("kindL")}</dt><dd>${esc(T(MEDIA_KINDS[m.kind]))}</dd>
-        <dt>${U("langL")}</dt><dd>${(m.langs||[]).map(l => esc(T(LANGS[l]||{en:l}))).join(", ")}</dd>
-        ${m.hq ? `<dt>${U("colHq")}</dt><dd>${esc(T(m.hq))}</dd>` : ""}
-        ${m.founded ? `<dt>${U("founded")}</dt><dd>${m.founded}</dd>` : ""}
-        <dt>${U("ownerL")}</dt><dd>${m.owner ? esc(T(m.owner)) : `<span class="muted">${U("st_check")}</span>`}</dd>
-        ${m.site ? `<dt>${U("website")}</dt><dd><a href="${esc(m.site)}" target="_blank" rel="noopener">${esc(m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></dd>` : ""}
-      </dl></aside>
-    </div>`;
+  if (m.kind === "youtube") {
+    const source = m.site ? '<a class="btnlink" href="' + esc(m.site) + '" target="_blank" rel="noopener">Open original YouTube channel ↗</a>' : "";
+    const archive = (typeof MEDIA_ARCHIVE !== "undefined" && MEDIA_ARCHIVE[m.num]) || null;
+    const videos = archive ? archive.videos.slice().sort((a,b) => b.date.localeCompare(a.date)) : [];
+    const ranked = videos.filter(v => Number.isFinite(v.vph)).slice().sort((a,b) => b.vph-a.vph).slice(0,3);
+    const linkedStories = [...new Set(videos.flatMap(v => (v.segments||[]).map(x => x.storyId).filter(Boolean)))]
+      .map(id => STORIES.find(s => s.id === id)).filter(Boolean);
+    const segmentCount = videos.reduce((n,v) => n + (v.segments||[]).length, 0);
+    const partialTranscriptCount = videos.filter(v => v.transcript === "partial").length;
+    const tc = sec => Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0");
+    const videoCards = videos.map(v => {
+      const yt = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id);
+      const segments = (v.segments||[]).map(seg => {
+        const linked = seg.storyId ? STORIES.find(s => s.id === seg.storyId) : null;
+        return '<li><a href="' + yt + '&t=' + seg.start + 's" target="_blank" rel="noopener">' + tc(seg.start) + '–' + tc(seg.end) + ' · ' + esc(seg.title) + '</a>' +
+          (linked ? '<span class="block"><a href="' + storyLink(linked) + '">' + esc(T(linked.title)) + ' ↗</a></span>' : '') +
+          '<span class="small muted block">' + esc(seg.note||"") + '</span></li>';
+      }).join("");
+      return '<article class="ma-video"><a class="ma-thumb" href="' + yt + '" target="_blank" rel="noopener"><img src="' + esc(v.thumbnail) + '" alt="" loading="lazy"><span class="ma-duration">' + esc(v.duration) + '</span></a>' +
+        '<div class="ma-video-body"><p class="small muted">' + fmt(v.date) + ' · ' + num(v.views) + ' views</p><h3><a href="' + yt + '" target="_blank" rel="noopener">' + esc(v.title) + '</a></h3>' +
+        '<p class="small muted">' + num(v.likes) + ' likes · ' + num(v.comments) + ' comments</p>' +
+        (segments ? '<div class="ma-segments"><strong>Topics identified from transcript</strong><ul>' + segments + '</ul></div>' :
+          '<p class="small muted ma-transcript">' + (v.transcript === "reviewed" ? "Transcript reviewed" : v.transcript === "partial" ? "Tamil transcript retrieved · partial extract; claim review pending" : "Transcript not yet indexed") + '</p>') +
+        '</div></article>';
+    }).join("");
+    const trending = ranked.length ? '<ol class="ma-trending">' + ranked.map(v => '<li><a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' + esc(v.title) + '</a><span class="small muted block">' + num(Math.round(v.vph)) + ' views/hour at snapshot</span></li>').join("") + '</ol><p class="small muted">Point-in-time views-per-hour snapshot; not a measure of editorial importance.</p>' : '<p class="muted">No trend data available.</p>';
+    const stories = linkedStories.length ? '<ul class="linklist">' + linkedStories.map(s => '<li><a href="' + storyLink(s) + '">' + esc(T(s.title)) + '</a><span class="muted">' + s.uid + '</span></li>').join("") + '</ul>' : '<p class="muted">No video segments have been linked to 1value stories yet.</p>';
+    return '<a href="' + href("/media/") + '" class="back">' + U("backMedia") + '</a>' +
+      '<section class="media-profile-head"><div><p class="home-kicker">Media network profile</p><h1 class="page-h1">' + esc(T(m.name)) + '</h1>' +
+      (m.about ? '<p class="lead">' + esc(T(m.about)) + '</p>' : '') +
+      '<p class="small muted">' + esc((m.langs||[]).map(l=>T(LANGS[l]||{en:l})).join(", ")) + ' · YouTube · ' + U("mediaId") + ': ' + m.num + '</p>' + source + '</div></section>' +
+      '<div class="media-profile-grid">' +
+      '<section class="panel media-profile-section"><h2>Trending on this channel</h2>' + trending + '</section>' +
+      '<section class="panel media-profile-section"><h2>Stories discussed</h2>' + stories + '</section>' +
+      '<section class="panel media-profile-section"><h2>Video archive</h2><p class="ma-stat"><strong>' + videos.length + '</strong> political and public-affairs long-form videos <span class="muted">· metadata snapshot ' + (archive ? fmt(archive.snapshotDate) : '') + '</span></p>' +
+      '<p class="small muted">Public metadata and view counts are a dated snapshot. Videos open on YouTube; transcript-derived timestamps open the relevant segment. Entertainment and non-current-affairs uploads are excluded.</p></section>' +
+      '<section class="panel media-profile-section"><h2>Claims and verification</h2><p class="ma-stat"><strong>' + partialTranscriptCount + '</strong> additional Tamil transcripts retrieved; partial extracts only</p>' +
+      '<p class="muted">The pilot video has transcript-based topic segments. These additional transcripts have not yet passed complete claim extraction. <strong>0 claims independently verified.</strong> Transcript retrieval is not fact-checking. Claims will be published only after wording, context and evidence are checked independently. Allegations and commentary will not be presented as established facts.</p><span class="pill">Verification in progress</span></section></div>' +
+      '<section class="section media-archive-section"><div class="ma-section-head"><h2>Recent video archive</h2><span class="small muted">' + videos.length + ' videos · ' + segmentCount + ' topic segments indexed</span></div>' +
+      '<div class="ma-video-grid">' + (videoCards || '<p class="muted">No videos imported yet.</p>') + '</div>' +
+      '<p class="small muted ma-source">Source: ' + esc(archive ? archive.source : "Public channel metadata") + '. View, like and comment counts can change after retrieval.</p></section>' +
+      '<section class="section media-record"><h2>' + U("recordH") + '</h2><p class="small muted">' + U("recordSub") + '</p>' +
+      (cites.length ? '<ul class="linklist">' + cites.map(e => '<li><a href="' + storyLink(e.s) + '#' + e.uid + '">' + fmt(e.u.date) + ': ' + esc(T(e.s.title)) + '</a><span class="muted">' + esc(clip(T(e.u.text)||"",170)) + '</span></li>').join("") + '</ul>' : '<p class="muted">' + U("noRecord") + '</p>') + '</section>';
+  }
+  return '<a href="' + href("/media/") + '" class="back">' + U("backMedia") + '</a><h1 class="page-h1">' + esc(T(m.name)) + '</h1>' +
+    (m.about ? '<p class="lead">' + esc(T(m.about)) + '</p>' : '') + '<p class="small muted">' + U("mediaId") + ': ' + m.num + ' · ' + checkTag(m) + '</p>' +
+    '<div class="layout"><div><h2>' + U("recordH") + '</h2><p class="small muted">' + U("recordSub") + '</p>' +
+    (cites.length ? '<ul class="linklist">' + cites.map(e => '<li><a href="' + storyLink(e.s) + '#' + e.uid + '">' + fmt(e.u.date) + ': ' + esc(T(e.s.title)) + '</a></li>').join("") + '</ul>' : '<p class="muted">' + U("noRecord") + '</p>') +
+    '<section class="section"><h2>' + U("casesH") + '</h2>' + caseList(m.cases) + '</section></div></div>';
 }
 function hydrateCompanies(){
   const st = {scope:"all"};
@@ -756,19 +1121,25 @@ function renderMovie(n){
 }
 
 function renderHeader(page, altHref){
-  const cur = k => k === page ? ' aria-current="page"' : "";
+  const storyPage = page === "story" || page === "home";
+  const cur = active => active ? ' aria-current="page"' : "";
   return `<div class="wrap top">
-    <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("hero")}</span></a>
-    <nav><a href="${href("/")}"${cur(page==="story"||page==="home"?page:"")}>${U("stories")}</a><a href="${href("/search/")}"${cur(page==="search"?"search":"")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${U("search")}</a>
+    <a href="${href("/")}" class="brand" aria-label="1value home">${logo(false)}<span class="tagline">${U("tagline")}</span></a>
+    <nav aria-label="Main navigation">
+      <a href="${href("/")}"${cur(storyPage)}>Stories</a>
+      <a href="${href("/people/")}"${cur(page==="people" || page==="person")}>People</a>
+      <a href="${href("/media/")}"${cur(page==="medialist" || page==="media")}>${U("mediaNav")}</a>
+      <a href="${href("/about/")}"${cur(page==="about")}>How we work</a>
+      <a href="${href("/search/")}"${cur(page==="search")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search</a>
     </nav>
   </div>`;
 }
 
 function renderFooter(){
   return `<div class="wrap fgrid">
-    <a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a>
-    <div><p style="margin:0 0 8px;max-width:60ch">${U("footAbout")}</p><p style="margin:0">${U("foot")}</p></div>
-    <div class="fnav"><a href="${href("/people/")}">${U("people")}</a><a href="${href("/about/")}">${U("rules")}</a><a href="${href("/coming-up/")}">${U("coming")}</a></div>
+    <div class="footer-brand"><a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a><p>Every story. Followed through.</p></div>
+    <div><p class="footer-about">${U("footAbout")}</p><p class="footer-contact">${U("foot")}</p></div>
+    <div class="fnav"><a href="${href("/people/")}">${U("people")}</a><a href="${href("/about/")}">Editorial standards</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="mailto:stories@1value.in">Suggest a story</a></div>
   </div>`;
 }
 
@@ -854,7 +1225,7 @@ function hydrate(){
   document.querySelectorAll("[data-setlang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.setlang); } catch(e) {} }));
 
   if (page === "home") {
-    const state = {scope:"all", st:"all", district:"all", sort:"recent"};
+    const state = {scope:"tn", st:"all", district:"all", sort:"recent"};
     const draw = () => {
       app.innerHTML = renderHome(state);
       app.querySelectorAll("[data-scope]").forEach(x => x.onclick = () => { state.scope = x.dataset.scope; state.st = "all"; state.district = "all"; draw(); });
@@ -866,17 +1237,53 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest";
-    const draw = () => { app.innerHTML = renderStory(id, f, o);
+    let f = "all", o = "newest", period = "all";
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
+      const ps=document.getElementById("story-activity-period");if(ps)ps.onchange=()=>{period=ps.value;draw();};
       loadViews(); };
     draw();
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); el.querySelector(".body").style.outline = "3px solid var(--marker)"; } }
   }
-  if (page === "person") app.innerHTML = renderPerson(id);
+  if (page === "people") {
+    let period="all";
+    const draw=()=>{app.innerHTML=renderPeople(period);const sel=document.getElementById("people-period");if(sel)sel.onchange=()=>{period=sel.value;draw();};};
+    draw();
+  }
+  if (page === "person") {
+    app.innerHTML = renderPerson(id);
+  }
   if (page === "companies") hydrateCompanies();
   if (page === "medialist") hydrateMediaList();
+  if (page === "coming") {
+    const input = document.getElementById("coming-q");
+    const items = [...app.querySelectorAll(".coming-item")];
+    const groups = [...app.querySelectorAll("[data-coming-group]")];
+    const buttons = [...app.querySelectorAll("[data-coming-filter]")];
+    const count = document.getElementById("coming-count");
+    const empty = document.getElementById("coming-empty");
+    let scope = "all";
+    const draw = () => {
+      const query = (input.value || "").trim().toLocaleLowerCase();
+      let shown = 0;
+      items.forEach(item => {
+        const visible = (scope === "all" || item.dataset.comingScope === scope) &&
+          (!query || item.dataset.comingSearch.includes(query));
+        item.hidden = !visible;
+        if (visible) shown++;
+      });
+      groups.forEach(group => {
+        group.hidden = !group.querySelector(".coming-item:not([hidden])");
+      });
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.comingFilter === scope)));
+      count.textContent = U("comingShown").replace("{n}", shown);
+      empty.hidden = shown !== 0;
+    };
+    buttons.forEach(button => button.addEventListener("click", () => { scope = button.dataset.comingFilter; draw(); }));
+    input.addEventListener("input", draw);
+    draw();
+  }
   if (page === "search") {
     const q0 = new URLSearchParams(location.search).get("q") || "";
     app.innerHTML = renderSearch(q0);
