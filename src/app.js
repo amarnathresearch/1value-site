@@ -167,7 +167,8 @@ const KINDS = {
   factchecker:{en:"Fact-checkers",ta:"உண்மை சரிபார்ப்பாளர்கள்"},
   writer:{en:"Writers",ta:"எழுத்தாளர்கள்"},
   agency:{en:"Investigating agencies",ta:"விசாரணை அமைப்புகள்"},
-  publisher:{en:"Publishers",ta:"பதிப்பாளர்கள்"}
+  publisher:{en:"Publishers",ta:"பதிப்பாளர்கள்"},
+  activist:{en:"Activists",ta:"செயற்பாட்டாளர்கள்"}
 };
 
 
@@ -498,12 +499,13 @@ function expandableList(items,limit,render,tag,cls,label="View more"){
 function renderStoryPeople(s,ids){
  const institutionKinds=new Set(["court","agency","company","publisher"]);
  const records=new Map();
- ids.forEach(id=>{const p=PEOPLE[id];if(p)records.set(id,{id,p,updates:[]});});
+ const add=(id)=>{const p=PEOPLE[id];if(p&&!records.has(id))records.set(id,{id,p,updates:[]});};
+ ids.forEach(add);
  (s.updates||[]).forEach(u=>{
-   const mentioned=[u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean);
-   [...new Set(mentioned)].forEach(id=>{
-     const r=records.get(id);if(!r)return;
-     r.updates.push({n:u.n,date:u.date,sources:u.sources||[]});
+   personIdsInUpdate(u).forEach(id=>{
+     add(id);
+     const r=records.get(id);
+     if(r)r.updates.push({n:u.n,date:u.date,sources:u.sources||[]});
    });
  });
  const all=[...records.values()].sort((a,b)=>T(a.p.name).localeCompare(T(b.p.name)));
@@ -520,6 +522,7 @@ function renderStoryPeople(s,ids){
  const legalHtml=legalGroups.size?'<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>'+[...legalGroups.entries()].map(([status,list])=>'<div class="legal-status-group"><h4>'+esc(list[0].status)+'</h4><ul class="plist">'+list.map(x=>{const p=PEOPLE[x.person];return '<li class="pwa">'+avatar(x.person,34)+'<div>'+personLink(x.person)+'<span class="muted">'+esc(T(p.detail))+'</span><span class="legal-status">As of '+fmt(x.date)+' · <a href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a></span></div></li>';}).join("")+'</ul></div>').join("")+'</section>':"";
  return '<div class="story-people-visual">'+peopleHtml+institutionsHtml+'</div>'+legalHtml;
 }
+
 function renderStory(id, filter, order, period){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest"; period = period || "all";
@@ -637,10 +640,39 @@ function renderPeople(period){
     <p class="people-rank-note">These rankings measure appearances in 1value’s source-linked records only. They do not measure public importance, popularity, influence, or responsibility.</p>`;
 }
 
+const PERSON_IDS_CACHE = new WeakMap();
+function personIdsInUpdate(u){
+  if(PERSON_IDS_CACHE.has(u))return PERSON_IDS_CACHE.get(u);
+  const ids=new Set([u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean));
+  const value=u.text;
+  const texts=(value&&typeof value==="object"?Object.values(value):[value||""]).map(x=>String(x||""));
+  const matchesName=(text,name)=>{
+    const candidate=String(name||"").trim();
+    if(candidate.length<3)return false;
+    if([...candidate].some(ch=>{const code=ch.charCodeAt(0);return code>=0x0B80&&code<=0x0BFF;}))return text.includes(candidate);
+    const haystack=text.toLowerCase(),needle=candidate.toLowerCase();
+    let at=haystack.indexOf(needle);
+    while(at>=0){
+      const before=at?haystack[at-1]:"",after=haystack[at+needle.length]||"";
+      const word=ch=>/[a-z0-9]/i.test(ch);
+      if(!word(before)&&!word(after))return true;
+      at=haystack.indexOf(needle,at+1);
+    }
+    return false;
+  };
+  Object.entries(PEOPLE).forEach(([id,p])=>{
+    const names=[p.name&&p.name.en,p.name&&p.name.ta,...(p.aliases||[])].filter(Boolean);
+    if(names.some(name=>texts.some(text=>matchesName(text,name))))ids.add(id);
+  });
+  const result=[...ids];PERSON_IDS_CACHE.set(u,result);return result;
+}
+
 function personEntries(id){
   const entries = [];
   STORIES.forEach(s => { const ids = updateIds(s); s.updates.forEach(u => {
-    if (u.person === id || (u.mentions || []).includes(id)) entries.push({u, s, uid: ids.get(u)});
+    const direct=u.person===id||(u.mentions||[]).includes(id);
+    const inferred=!direct&&personIdsInUpdate(u).includes(id)&&!(u.sides||[]).some(x=>x.person===id);
+    if(direct||inferred)entries.push({u, s, uid: ids.get(u)});
     (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources}, s, uid: ids.get(u)}); });
   }); });
   return entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0) - (a.u.n||0));
@@ -653,7 +685,7 @@ function personStoryGroups(id){
     s.updates.forEach(u => {
       const sides = (u.sides || []).filter(x => x.person === id);
       const primary = u.person === id;
-      const mentioned = (u.mentions || []).includes(id);
+      const mentioned = (u.mentions || []).includes(id) || (!primary && !sides.length && personIdsInUpdate(u).includes(id));
       if (!primary && !mentioned && !sides.length) return;
       if (!groups.has(s.id)) groups.set(s.id, {s, entries:[]});
       let relation;

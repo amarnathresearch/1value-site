@@ -63,7 +63,9 @@ var PEOPLE = {
   annamalai:{num:1040,slug:"k-annamalai",kind:"politician",name:{en:"K. Annamalai",ta:"கே. அண்ணாமலை"},detail:{en:"Founder and chief of We The Leaders",ta:"'வி தி லீடர்ஸ்' நிறுவனர், தலைவர்"}},
   sitv:{num:1029,slug:"sit-veeramani-case",kind:"agency",name:{en:"Special Investigation Team (Veeramani case)",ta:"சிறப்புப் புலனாய்வுக் குழு (வீரமணி வழக்கு)"},detail:{en:"Four-member, all-woman team of the Tamil Nadu Police, formed on 24 Sept 2026",ta:"24 செப் 2026 அன்று அமைக்கப்பட்ட, தமிழ்நாடு காவல்துறையின் நான்கு பெண் அதிகாரிகள் கொண்ட குழு"}},
   pocsoche:{num:1030,slug:"special-pocso-court-chennai",kind:"court",name:{en:"Special Court for POCSO cases, Chennai",ta:"போக்சோ வழக்குகளுக்கான சிறப்பு நீதிமன்றம், சென்னை"},detail:{en:"Trial court for cases under the POCSO Act",ta:"போக்சோ சட்ட வழக்குகளை விசாரிக்கும் நீதிமன்றம்"}},
-  saideepak:{num:1041,slug:"j-sai-deepak",kind:"lawyer",name:{en:"J. Sai Deepak",ta:"ஜே. சாய் தீபக்"},detail:{en:"Senior Advocate, Supreme Court",ta:"மூத்த வழக்கறிஞர், உச்ச நீதிமன்றம்"}}
+  saideepak:{num:1041,slug:"j-sai-deepak",kind:"lawyer",name:{en:"J. Sai Deepak",ta:"ஜே. சாய் தீபக்"},detail:{en:"Senior Advocate, Supreme Court",ta:"மூத்த வழக்கறிஞர், உச்ச நீதிமன்றம்"}},
+  trramesh:{num:1042,slug:"tr-ramesh",kind:"activist",name:{en:"T.R. Ramesh",ta:"டி.ஆர். ரமேஷ்"},aliases:["TR Ramesh","T R Ramesh"],detail:{en:"Temple activist · President, Temple Worshippers Society",ta:"கோயில் உரிமைகள் செயற்பாட்டாளர் · கோயில் வழிபாட்டாளர் சங்கத் தலைவர்"}},
+  hrce:{num:1043,slug:"hindu-religious-and-charitable-endowments-department-tamil-nadu",kind:"agency",name:{en:"Hindu Religious and Charitable Endowments Department, Tamil Nadu",ta:"தமிழ்நாடு இந்து சமய அறநிலையத் துறை"},aliases:["HR&CE Department","HR&CE","Hindu Religious and Charitable Endowments Department"],detail:{en:"Tamil Nadu government department responsible for the administration of Hindu religious institutions and endowments",ta:"இந்து சமய அறநிலையங்கள் மற்றும் கோயில் நிர்வாகத்துக்குப் பொறுப்பான தமிழ்நாடு அரசுத் துறை"}}
 };
 
 var S = {
