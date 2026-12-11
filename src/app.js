@@ -365,7 +365,7 @@ function renderHome(state){
   const rows = list.map(s => `<li><a class="home-story" href="${storyLink(s)}">
     <div class="home-story-main"><div class="home-story-meta">${statusTag(s)} <span>${placeOf(s)}</span></div>
       <div class="home-story-title-row"><h3>${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}</h3>${storySparkBars(s)}</div>
-      <p>${esc(T(s.summary))}</p>
+      <p>${esc(clip(T(s.summary), 180))}</p>
       <div class="home-story-facts"><span>${s.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(s))}</span></div>
     </div><span class="home-story-arrow" aria-hidden="true">→</span></a></li>`).join("");
   const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w => w.scope === (state.scope === "tn" ? "tn" : "national"));
@@ -584,7 +584,7 @@ function renderStory(id, filter, order, period){
     <div class="storymain">
     <div class="storyhead">
       <div class="where">${statusTag(s)}<span>${placeOf(s)}</span></div>
-      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
+      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(clip(T(s.summary), 240))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
       <section class="panel p-people story-people-top" aria-labelledby="story-people-title">
@@ -698,7 +698,7 @@ function renderPersonStoryPanel(storyId,personId){
   return `<div class="person-drawer-backdrop" data-drawer-backdrop>
     <section class="person-story-drawer" role="dialog" aria-modal="true" aria-labelledby="person-drawer-title" aria-describedby="person-drawer-summary">
       <header class="person-drawer-head">
-        <div><p class="person-drawer-kicker">${esc(s.uid)} · ${esc(placeOf(s))}</p><h2 id="person-drawer-title">${esc(T(s.title))}</h2><p id="person-drawer-summary">${esc(T(s.summary))}</p></div>
+        <div><p class="person-drawer-kicker">${esc(s.uid)} · ${esc(placeOf(s))}</p><h2 id="person-drawer-title">${esc(T(s.title))}</h2><p id="person-drawer-summary">${esc(clip(T(s.summary), 240))}</p></div>
         <button type="button" class="person-drawer-close" data-drawer-close aria-label="${U("personDrawerClose")}">×</button>
       </header>
       <div class="person-drawer-content"><div class="person-drawer-status">${statusTag(s)}<span>Latest update: ${fmt(lastDate(s))}</span><span>${s.updates.length} recorded developments</span></div>
