@@ -28,7 +28,15 @@ vm.createContext(ctx);
 const STORY_DIR = path.join(SRC, "stories");
 const storyFiles = process.env.BATCH ? [path.resolve(process.env.BATCH)]
   : (fs.existsSync(STORY_DIR) ? fs.readdirSync(STORY_DIR).filter(f => f.endsWith(".js")).sort().map(f => path.join(STORY_DIR, f)) : []);
-const DATA_JS = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")].concat(storyFiles.map(f => `\n/* ---- ${path.basename(f)} ---- */\n` + fs.readFileSync(f, "utf8"))).join("\n");
+const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")].concat(storyFiles.map(f => `\n/* ---- ${path.basename(f)} ---- */\n` + fs.readFileSync(f, "utf8"))).join("\n");
+// Photos kept in the repo: src/photos/<person key>.jpg|jpeg|png|webp replaces that person's photo link.
+// Keep the credit and licence in the person's photo field in the data.
+const PHOTO_DIR = path.join(SRC, "photos");
+const LOCAL_PHOTOS = fs.existsSync(PHOTO_DIR) ? fs.readdirSync(PHOTO_DIR).filter(f => /\.(jpe?g|png|webp)$/i.test(f)) : [];
+const DATA_JS = DATA_JS_BASE + (LOCAL_PHOTOS.length ? "\n/* ---- photos in src/photos ---- */\n" + LOCAL_PHOTOS.map(f => {
+  const key = f.replace(/\.[^.]+$/, "");
+  return `if (PEOPLE[${JSON.stringify(key)}]) PEOPLE[${JSON.stringify(key)}].photo = Object.assign({}, PEOPLE[${JSON.stringify(key)}].photo, {src: "/photos/${f}"});`;
+}).join("\n") + "\n" : "");
 vm.runInContext(DATA_JS, ctx, {filename: "data.js"});
 if (fs.existsSync(path.join(SRC, "watchlist.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "watchlist.js"), "utf8"), ctx, {filename: "watchlist.js"});
 if (MEDIA_SECTION && fs.existsSync(path.join(SRC, "media.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "media.js"), "utf8"), ctx, {filename: "media.js"});
