@@ -1014,3 +1014,31 @@ body.person-drawer-open{overflow:hidden}
 .more-details>.tl{margin-top:8px}
 .more-details table{margin-top:8px}
 .more-details:focus-within>summary{outline:2px solid var(--violet);outline-offset:3px}
+
+
+/* Story timeline: concise previews with individually expandable source-backed details */
+.entry-preview{margin:8px 0 0;color:var(--soft);font-size:14.5px;line-height:1.55;max-width:72ch}
+.entry-more{margin-top:8px}
+.entry-more>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;color:var(--violet);font-size:13px;font-weight:650;padding:5px 0;min-height:32px}
+.entry-more>summary::-webkit-details-marker{display:none}
+.entry-more>summary::before{content:"+";display:inline-grid;place-items:center;width:19px;height:19px;border:1px solid currentColor;border-radius:50%;font-size:15px;line-height:1}
+.entry-more[open]>summary::before{content:"−"}
+.entry-more>summary:hover{text-decoration:underline;text-underline-offset:3px}
+.entry-more-close{display:none}
+.entry-more[open] .entry-more-open{display:none}
+.entry-more[open] .entry-more-close{display:inline}
+.entry-more-content{padding-top:8px;font-size:15px;line-height:1.65}
+.entry-more-content>div:first-child{margin-top:0}
+.entry-more:focus-within>summary{outline:2px solid var(--violet);outline-offset:3px;border-radius:3px}
+
+/* Compact circular portraits in the story sidebar */
+.story-people-group .pwa{align-items:center;gap:10px}
+.story-people-group .pwa .avatar{width:38px!important;height:38px!important;flex:0 0 38px;border:1px solid var(--rule)}
+.story-people-group .pwa>div{gap:2px}
+.story-people-group .pwa>div>a{font-size:14px;font-weight:650}
+.story-people-group .pwa .muted{font-size:12px;line-height:1.4}
+.story-people-group .plist{gap:9px}
+@media(max-width:560px){
+ .entry-preview{font-size:13.5px}
+ .entry-more-content{font-size:14px}
+}
