@@ -1042,3 +1042,13 @@ body.person-drawer-open{overflow:hidden}
  .entry-preview{font-size:13.5px}
  .entry-more-content{font-size:14px}
 }
+
+
+/* Story context: keep people and roles immediately below the story introduction. */
+.story-people-top{margin-top:24px}
+.story-people-top>.story-people-group{margin-top:14px}
+.story-people-top .story-people-group h3{margin:0 0 5px;font-size:13px;font-weight:700;color:var(--soft)}
+.story-people-top .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.story-people-top .plist li{min-width:0}
+.story-people-top .people-status-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;line-height:1.55;color:var(--soft)}
+@media(max-width:560px){.story-people-top{padding:17px}.story-people-top .plist{grid-template-columns:1fr}}

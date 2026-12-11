@@ -498,7 +498,7 @@ function expandableList(items,limit,render,tag,cls,label="View more"){
 function renderStoryPeople(s,ids){
  const groups=new Map();ids.forEach(id=>{const p=PEOPLE[id];if(!p)return;const k=storyRole(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(id);});
  const order=["court","lawyer","agency","government","company","media","affected","other"];
- const sections=order.filter(k=>groups.has(k)).map(k=>{const rows=groups.get(k);return `<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3>${expandableList(rows,3,id=>{const p=PEOPLE[id];return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span></div></li>`;}, "ul","plist","View more people")}</section>`;}).join("");
+ const sections=order.filter(k=>groups.has(k)).map(k=>{const rows=groups.get(k);return `<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3><ul class="plist">${rows.map(id=>{const p=PEOPLE[id];return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span></div></li>`;}).join("")}</ul></section>`;}).join("");
  const legal=(s.personStatuses||[]).filter(x=>x.person&&ids.includes(x.person)&&x.status&&x.date&&x.source).sort((a,b)=>b.date.localeCompare(a.date));
  const legalGroups=new Map();legal.forEach(x=>{const key=String(x.status).toLowerCase();if(!legalGroups.has(key))legalGroups.set(key,[]);if(!legalGroups.get(key).some(y=>y.person===x.person))legalGroups.get(key).push(x);});
  const legalHtml=legalGroups.size?`<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>${[...legalGroups.entries()].map(([status,list])=>`<div class="legal-status-group"><h4>${esc(list[0].status)}</h4><ul class="plist">${list.map(x=>{const p=PEOPLE[x.person];return `<li class="pwa">${avatar(x.person,34)}<div>${personLink(x.person)}<span class="muted">${esc(T(p.detail))}</span><span class="legal-status">As of ${fmt(x.date)} · <a href="${esc(x.source)}" target="_blank" rel="noopener">Source</a></span></div></li>`;}).join("")}</ul></div>`).join("")}</section>`:"";
@@ -533,7 +533,7 @@ function renderStory(id, filter, order, period){
     timelineRows.push(row);
   });
   if (open && order === "oldest") timelineAfter = endGap() + nowRow;
-  const timeline = timelineBefore + expandableList(timelineRows,5,x=>x,"ol","tl","View more timeline events") + timelineAfter;
+  const timeline = timelineBefore + `<ol class="tl">${timelineRows.join("")}</ol>` + timelineAfter;
   const orderBtns = `<div class="order" role="group"><button type="button" data-o="newest" aria-pressed="${order==="newest"}">${U("newestFirst")}</button><button type="button" data-o="oldest" aria-pressed="${order==="oldest"}">${U("oldestFirst")}</button></div>`;
 
   const pids = new Set();
@@ -571,6 +571,9 @@ function renderStory(id, filter, order, period){
       <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(T(s.summary))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
+      <section class="panel p-people story-people-top" aria-labelledby="story-people-title">
+        <h2 id="story-people-title">${U("peopleIn")}</h2>${people}
+      </section>
       <div class="storytl">
         ${analytics}\n        <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
@@ -582,7 +585,7 @@ function renderStory(id, filter, order, period){
         <div class="panel p-where"><h2>${U("whereStands")}</h2>
           ${stampHtml(a, true)}${facts}</div>
         ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2>${qs}</div>` : ""}
-        <div class="panel p-people"><h2>${U("peopleIn")}</h2>${people}</div>
+
       </aside>
     </article>`;
 }
