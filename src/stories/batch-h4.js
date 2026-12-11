@@ -14,7 +14,7 @@ Object.assign(PEOPLE, {
   h4_ravikumar:{num:1254,slug:"d-ravikumar",kind:"politician",name:{en:"D. Ravikumar"},detail:{en:"VCK, Lok Sabha MP from Villupuram"}},
   h4_arunraj:{num:1255,slug:"kg-arunraj",kind:"politician",name:{en:"K.G. Arunraj"},detail:{en:"TVK, Health Minister of Tamil Nadu"}},
   h4_pradhan:{num:1256,slug:"dharmendra-pradhan",kind:"politician",name:{en:"Dharmendra Pradhan"},detail:{en:"BJP, Union Education Minister until his resignation on 25 July 2026"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Dharmendra_Pradhan.jpg","credit":"Subhransu Panda","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Dharmendra_Pradhan.jpg"}},
-  h4_murmu:{num:1257,slug:"droupadi-murmu",kind:"official",name:{en:"Droupadi Murmu"},detail:{en:"President of India"}},
+  h4_murmu:{num:1257,slug:"droupadi-murmu",kind:"official",name:{en:"Droupadi Murmu"},detail:{en:"President of India"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Draupadi_Murmu_in_August_2017.jpg","credit":"Vice President’s Secretariat, Government of India","license":"GODL-India","link":"https://commons.wikimedia.org/wiki/File:Draupadi_Murmu_in_August_2017.jpg"}},
   h4_ravi:{num:1258,slug:"rn-ravi",kind:"official",name:{en:"R.N. Ravi"},detail:{en:"Governor of Tamil Nadu from 2021 until March 2026"}},
   h4_wilson:{num:1259,slug:"p-wilson",kind:"lawyer",name:{en:"P. Wilson"},detail:{en:"DMK Rajya Sabha MP and Senior Advocate"}},
   h4_anand:{num:1260,slug:"n-anand",kind:"politician",name:{en:"N. Anand"},detail:{en:"TVK, Minister for Rural Development and Water Resources"}},
