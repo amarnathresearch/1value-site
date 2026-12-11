@@ -2,7 +2,7 @@
 
 Object.assign(PEOPLE, {
   h5_nta:{num:1300,slug:"national-testing-agency",kind:"agency",name:{en:"National Testing Agency (NTA)"},detail:{en:"Central agency that conducts NEET-UG and other national entrance exams"}},
-  h5_rahul:{num:1302,slug:"rahul-gandhi",kind:"politician",name:{en:"Rahul Gandhi"},detail:{en:"Congress, Leader of the Opposition in the Lok Sabha"}},
+  h5_rahul:{num:1302,slug:"rahul-gandhi",kind:"politician",name:{en:"Rahul Gandhi"},detail:{en:"Congress, Leader of the Opposition in the Lok Sabha"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Rahul_Gandhi_(cropped_squarely).jpg","credit":"Indian National Congress","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Rahul_Gandhi_(cropped_squarely).jpg"}},
   h5_kharge:{num:1303,slug:"mallikarjun-kharge",kind:"politician",name:{en:"Mallikarjun Kharge"},detail:{en:"Congress president, Leader of the Opposition in the Rajya Sabha"},photo:{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/MallikarjunKharge.png","credit":"Ajay Kumar Koli","license":"CC BY 3.0","link":"https://commons.wikimedia.org/wiki/File:MallikarjunKharge.png"}},
   h5_neetcourt:{num:1304,slug:"special-court-rouse-avenue-neet-case",kind:"court",name:{en:"Special Fast Track Court, Rouse Avenue, Delhi"},detail:{en:"Special Judge Ajay Gupta. Trial court in the NEET-UG 2026 paper leak case"}},
   h5_aaib:{num:1305,slug:"aaib-india",kind:"agency",name:{en:"Aircraft Accident Investigation Bureau (AAIB)"},detail:{en:"Indian body that investigates air accidents"}},
