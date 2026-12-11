@@ -496,13 +496,35 @@ function expandableList(items,limit,render,tag,cls,label="View more"){
  return list(items.slice(0,limit))+(rest.length?`<details class="more-details"><summary><span class="more-open">${label} (${rest.length})</span><span class="more-close">Show less</span></summary>${list(rest)}</details>`:"");
 }
 function renderStoryPeople(s,ids){
- const groups=new Map();ids.forEach(id=>{const p=PEOPLE[id];if(!p)return;const k=storyRole(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(id);});
- const order=["court","lawyer","agency","government","company","media","affected","other"];
- const sections=order.filter(k=>groups.has(k)).map(k=>{const rows=groups.get(k);return `<section class="story-people-group"><h3>${STORY_ROLE_LABELS[k]}</h3><ul class="plist">${rows.map(id=>{const p=PEOPLE[id];return `<li class="pwa">${avatar(id,34)}<div>${personLink(id)}<span class="muted">${esc(T(p.detail))}</span></div></li>`;}).join("")}</ul></section>`;}).join("");
+ const institutionKinds=new Set(["court","agency","company","publisher"]);
+ const records=new Map();
+ ids.forEach(id=>{const p=PEOPLE[id];if(p)records.set(id,{id,p,updates:[]});});
+ (s.updates||[]).forEach(u=>{
+   const mentioned=[u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean);
+   [...new Set(mentioned)].forEach(id=>{
+     const r=records.get(id);if(!r)return;
+     r.updates.push({n:u.n,date:u.date,sources:u.sources||[]});
+   });
+ });
+ const all=[...records.values()].sort((a,b)=>T(a.p.name).localeCompare(T(b.p.name)));
+ const people=all.filter(r=>!institutionKinds.has(r.p.kind));
+ const institutions=all.filter(r=>institutionKinds.has(r.p.kind));
+ const kindLabel={court:"Court",agency:"Investigating agency",company:"Company",publisher:"Publisher",politician:"Public/political figure",official:"Public official",lawyer:"Lawyer",writer:"Writer"};
+ const sourceRefs=r=>r.updates.flatMap(u=>u.sources.map(src=>({u,src})));
+ const card=r=>{
+   const refs=sourceRefs(r);
+   const evidence=refs.length?'<div class="sp-card-evidence"><span class="sp-evidence-label">Recorded in</span>'+refs.map(({u,src})=>'<a href="'+esc(src.u)+'" target="_blank" rel="noopener">Update '+esc(String(u.n))+' · '+fmt(u.date)+' · '+esc(src.n)+'</a>').join("")+'</div>':'<span class="sp-no-evidence">No update-level source linked</span>';
+   return '<article class="sp-card">'+avatar(r.id,52)+'<div class="sp-card-main"><div class="sp-card-kind">'+esc(kindLabel[r.p.kind]||"Participant")+'</div><h3>'+personLink(r.id)+'</h3><p>'+esc(T(r.p.detail))+'</p><div class="sp-card-count">'+r.updates.length+' dated update'+(r.updates.length===1?"":"s")+'</div>'+evidence+'</div></article>';
+ };
+ const cards=(rows,cls)=>rows.length?'<div class="sp-card-grid '+cls+'">'+rows.map(card).join("")+'</div>':'<p class="muted">No entries recorded.</p>';
+ const peopleHtml=people.length?'<section class="sp-group"><h3>Individuals</h3>'+cards(people,"")+'</section>':"";
+ const institutionsHtml=institutionHtml=institutions.length?'<section class="sp-group"><h3>Institutions and organisations</h3>'+cards(institutions,"sp-institutions")+'</section>':"";
+ const node=r=>'<article class="sp-map-node">'+avatar(r.id,38)+'<div class="sp-map-copy">'+personLink(r.id)+'<small>'+esc(kindLabel[r.p.kind]||"Participant")+'</small><small>'+r.updates.length+' update reference'+(r.updates.length===1?"":"s")+'</small>'+sourceRefs(r).map(({u,src})=>'<a href="'+esc(src.u)+'" target="_blank" rel="noopener">Update '+esc(String(u.n))+' · '+fmt(u.date)+' ↗</a>').join("")+'</div></article>';
+ const map=all.length?'<section class="sp-map-section"><div class="sp-section-heading"><h3>How the record connects</h3><p>Each link below points to a dated update and its source.</p></div><div class="sp-evidence-map"><div class="sp-map-column"><h4>People</h4>'+(people.length?people.map(node).join(""):'<p class="muted">No individual names recorded.</p>')+'</div><div class="sp-map-core"><span>1VALUE STORY</span><strong>'+esc(T(s.title))+'</strong><small>'+esc(s.uid)+'</small><div class="sp-map-core-note">Dated updates and cited records</div></div><div class="sp-map-column"><h4>Institutions</h4>'+(institutions.length?institutions.map(node).join(""):'<p class="muted">No institutions recorded.</p>')+'</div></div><p class="sp-map-caveat">These links mean only that a person or institution is named in a cited update. They do not imply a personal relationship, wrongdoing, endorsement or responsibility.</p></section>':'';
  const legal=(s.personStatuses||[]).filter(x=>x.person&&ids.includes(x.person)&&x.status&&x.date&&x.source).sort((a,b)=>b.date.localeCompare(a.date));
  const legalGroups=new Map();legal.forEach(x=>{const key=String(x.status).toLowerCase();if(!legalGroups.has(key))legalGroups.set(key,[]);if(!legalGroups.get(key).some(y=>y.person===x.person))legalGroups.get(key).push(x);});
- const legalHtml=legalGroups.size?`<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>${[...legalGroups.entries()].map(([status,list])=>`<div class="legal-status-group"><h4>${esc(list[0].status)}</h4><ul class="plist">${list.map(x=>{const p=PEOPLE[x.person];return `<li class="pwa">${avatar(x.person,34)}<div>${personLink(x.person)}<span class="muted">${esc(T(p.detail))}</span><span class="legal-status">As of ${fmt(x.date)} · <a href="${esc(x.source)}" target="_blank" rel="noopener">Source</a></span></div></li>`;}).join("")}</ul></div>`).join("")}</section>`:"";
- return sections+legalHtml+`<p class="people-status-note">Role and legal status are separate. Legal-status categories appear only when a dated source is recorded. An allegation or investigation is not a finding of guilt.</p>`;
+ const legalHtml=legalGroups.size?'<section class="story-people-group legal-status-section"><h3>Legal status (dated and sourced)</h3>'+[...legalGroups.entries()].map(([status,list])=>'<div class="legal-status-group"><h4>'+esc(list[0].status)+'</h4><ul class="plist">'+list.map(x=>{const p=PEOPLE[x.person];return '<li class="pwa">'+avatar(x.person,34)+'<div>'+personLink(x.person)+'<span class="muted">'+esc(T(p.detail))+'</span><span class="legal-status">As of '+fmt(x.date)+' · <a href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a></span></div></li>';}).join("")+'</ul></div>').join("")+'</section>':"";
+ return '<div class="story-people-visual">'+peopleHtml+institutionsHtml+map+'</div>'+legalHtml+'<p class="people-status-note">Roles describe the recorded capacity in this story. A mention is not proof of involvement or wrongdoing. Legal status appears only where a dated source is recorded; an allegation or investigation is not a finding of guilt.</p>';
 }
 function renderStory(id, filter, order, period){
   const s = story(id); if (!s) return renderNotFound();
@@ -572,7 +594,7 @@ function renderStory(id, filter, order, period){
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
     </div>
       <section class="panel p-people story-people-top" aria-labelledby="story-people-title">
-        <h2 id="story-people-title">${U("peopleIn")}</h2>${people}
+        <h2 id="story-people-title">People and institutions in this story</h2>${people}
       </section>
       <div class="storytl">
         ${analytics}\n        <h2>${U("timeline")}</h2>
