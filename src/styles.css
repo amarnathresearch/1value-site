@@ -1132,3 +1132,6 @@ body.person-drawer-open{overflow:hidden}
  .sp-map-column{border-left:2px solid var(--rule);padding-left:12px;margin-left:8px}
  .sp-map-core{box-shadow:none}
 }
+
+.sp-card-relationship{margin-top:7px;font-size:11px;line-height:1.4;color:var(--ink);font-weight:650}
+.sp-card-evidence{margin-top:7px}
