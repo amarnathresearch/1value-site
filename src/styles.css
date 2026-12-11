@@ -1240,3 +1240,15 @@ body.person-drawer-open{overflow:hidden}
  .person-connection-card{grid-template-columns:25px 44px minmax(0,1fr);gap:9px;padding:12px}
  .person-connection-avatar .avatar{width:44px!important;height:44px!important;flex-basis:44px}
 }
+
+
+.person-connection-level{margin-top:22px}
+.person-connection-level-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.person-connection-level-head h3{margin:0;font:600 19px/1.2 var(--display);color:var(--ink)}
+.person-connection-level-head p{margin:4px 0 0;color:var(--soft);font-size:11px;line-height:1.45}
+.person-connection-level-head>span{flex:0 0 auto;min-width:28px;padding:4px 7px;border:1px solid var(--rule);border-radius:3px;text-align:center;color:var(--soft);font-size:11px;font-variant-numeric:tabular-nums}
+.person-connection-path{margin-top:7px;color:var(--ink);font-size:11px;line-height:1.45}
+.person-connection-path a{color:var(--violet);font-weight:600;text-decoration:none}
+.person-connection-path a:hover{text-decoration:underline;text-underline-offset:3px}
+.person-connection-path-counts{margin-top:4px;color:var(--soft);font-size:10px;line-height:1.4}
+.person-connection-empty{margin:10px 0 0;font-size:12px}
