@@ -727,55 +727,99 @@ function personStoryGroups(id){
     return g;
   }).sort((a,b)=>b.latest.u.date.localeCompare(a.latest.u.date) || T(a.s.title).localeCompare(T(b.s.title)));
 }
-function personConnections(id){
+function personConnectionGraph(){
   const institutionKinds=new Set(["court","agency","company","publisher"]);
-  const connections=new Map();
+  const graph=new Map();
+  const eligible=id=>PEOPLE[id]&&!institutionKinds.has(PEOPLE[id].kind);
   STORIES.forEach(s=>{
     const ids=updateIds(s);
     (s.updates||[]).forEach(u=>{
-      const present=personIdsInUpdate(u);
-      if(!present.includes(id))return;
-      const others=[...new Set(present)].filter(other=>other!==id&&PEOPLE[other]&&!institutionKinds.has(PEOPLE[other].kind));
-      others.forEach(other=>{
-        const item=connections.get(other)||{id:other,updates:0,stories:new Map(),latest:null};
-        item.updates++;
-        item.stories.set(s.id,s);
+      const present=[...new Set(personIdsInUpdate(u))].filter(eligible);
+      for(let i=0;i<present.length;i++)for(let j=i+1;j<present.length;j++){
+        const a=present[i],b=present[j],key=[a,b].sort().join("|");
+        const edge=graph.get(key)||{a,b,updates:0,stories:new Map(),latest:null};
+        edge.updates++;
+        edge.stories.set(s.id,s);
         const record={u,s,uid:ids.get(u)};
-        if(!item.latest||u.date>item.latest.u.date||(u.date===item.latest.u.date&&(u.n||0)>(item.latest.u.n||0)))item.latest=record;
-        connections.set(other,item);
-      });
+        if(!edge.latest||u.date>edge.latest.u.date||(u.date===edge.latest.u.date&&(u.n||0)>(edge.latest.u.n||0)))edge.latest=record;
+        graph.set(key,edge);
+      }
     });
   });
-  return [...connections.values()].sort((a,b)=>
-    b.updates-a.updates||b.stories.size-a.stories.size||
-    String(b.latest?.u.date||"").localeCompare(String(a.latest?.u.date||""))||
-    T(PEOPLE[a.id].name).localeCompare(T(PEOPLE[b.id].name))
-  );
+  const adjacency=new Map();
+  graph.forEach(edge=>{
+    if(!adjacency.has(edge.a))adjacency.set(edge.a,[]);
+    if(!adjacency.has(edge.b))adjacency.set(edge.b,[]);
+    adjacency.get(edge.a).push({id:edge.b,edge});
+    adjacency.get(edge.b).push({id:edge.a,edge});
+  });
+  adjacency.forEach(rows=>rows.sort((a,b)=>b.edge.updates-a.edge.updates||T(PEOPLE[a.id].name).localeCompare(T(PEOPLE[b.id].name))));
+  return adjacency;
+}
+function personConnections(id){
+  const graph=personConnectionGraph(),best=new Map();
+  const visit=(current,path,edges)=>{
+    if(edges.length===3)return;
+    (graph.get(current)||[]).forEach(next=>{
+      if(path.includes(next.id))return;
+      const nextPath=[...path,next.id],nextEdges=[...edges,next.edge],depth=nextEdges.length;
+      if(next.id!==id){
+        const bottleneck=Math.min(...nextEdges.map(e=>e.updates));
+        const total=nextEdges.reduce((sum,e)=>sum+e.updates,0);
+        const latest=nextEdges.map(e=>e.latest?.u.date||"").sort().pop()||"";
+        const candidate={id:next.id,depth,path:nextPath,edges:nextEdges,bottleneck,total,latest};
+        const previous=best.get(next.id);
+        if(!previous||depth<previous.depth||(depth===previous.depth&&(bottleneck>previous.bottleneck||(bottleneck===previous.bottleneck&&(total>previous.total||(total===previous.total&&latest>previous.latest))))))best.set(next.id,candidate);
+      }
+      visit(next.id,nextPath,nextEdges);
+    });
+  };
+  visit(id,[id],[]);
+  return [...best.values()].sort((a,b)=>a.depth-b.depth||b.bottleneck-a.bottleneck||b.total-a.total||b.latest.localeCompare(a.latest)||T(PEOPLE[a.id].name).localeCompare(T(PEOPLE[b.id].name)));
 }
 function renderPersonConnections(id){
   const connections=personConnections(id);
-  const cards=connections.map((item,index)=>{
-    const p=PEOPLE[item.id],latest=item.latest,s=latest.s;
-    const updateLabel=item.updates===1?"shared update":"shared updates";
-    const storyLabel=item.stories.size===1?"story":"stories";
+  const labels={1:"Direct connections",2:"Indirect connections",3:"Third-level connections"};
+  const descriptions={
+    1:"People who appear with this person in the same dated update.",
+    2:"People connected through one other person; they do not necessarily share an update with this profile.",
+    3:"People connected through two other people; this is a more distant network link, not evidence of a direct association."
+  };
+  const cardsFor=depth=>connections.filter(item=>item.depth===depth).map((item,index)=>{
+    const p=PEOPLE[item.id],weakest=Math.min(...item.edges.map(e=>e.updates));
+    const weakestEdges=item.edges.filter(e=>e.updates===weakest);
+    const evidence=weakestEdges.map(e=>e.latest).filter(Boolean).sort((a,b)=>b.u.date.localeCompare(a.u.date))[0];
+    const via=item.path.slice(1,-1).map(pid=>personLink(pid)).join(" <span aria-hidden=\"true\">→</span> ");
+    const pathCounts=item.edges.map(e=>e.updates);
+    const pathText=pathCounts.map((count,i)=>`${count} ${count===1?"shared update":"shared updates"}`).join(" · ");
+    const linkText=depth===1?"Direct co-appearance":`Via ${via}`;
     return `<article class="person-connection-card">
       <span class="person-connection-rank" aria-label="Rank ${index+1}">${String(index+1).padStart(2,"0")}</span>
       <div class="person-connection-avatar">${avatar(item.id,48)}</div>
       <div class="person-connection-main">
         <h3>${personLink(item.id)}</h3>
         <p>${esc(T(p.detail))}</p>
-        <div class="person-connection-stats"><strong>${item.updates}</strong> ${updateLabel}<span>·</span><strong>${item.stories.size}</strong> ${storyLabel}</div>
-        <a class="person-connection-evidence" href="${storyLink(s)}#${latest.uid}">Latest shared record: ${esc(T(s.title))} · ${fmt(latest.u.date)} <span aria-hidden="true">→</span></a>
+        <div class="person-connection-stats"><strong>${item.bottleneck}</strong> minimum shared updates on path <span>·</span> ${item.depth} ${item.depth===1?"degree":"degrees"}</div>
+        <div class="person-connection-path">${linkText}</div>
+        <div class="person-connection-path-counts">${pathText}</div>
+        ${evidence?`<a class="person-connection-evidence" href="${storyLink(evidence.s)}#${evidence.uid}">Evidence: ${esc(T(evidence.s.title))} · ${fmt(evidence.u.date)} <span aria-hidden="true">→</span></a>`:""}
       </div>
     </article>`;
   }).join("");
+  const levels=[1,2,3].map(depth=>{
+    const cards=cardsFor(depth),count=connections.filter(x=>x.depth===depth).length;
+    return `<section class="person-connection-level" aria-labelledby="person-connections-level-${depth}">
+      <div class="person-connection-level-head"><div><h3 id="person-connections-level-${depth}">${labels[depth]}</h3><p>${descriptions[depth]}</p></div><span>${count}</span></div>
+      ${cards?'<div class="person-connections-grid">'+cards+'</div>':'<p class="muted person-connection-empty">No recorded connections at this level.</p>'}
+    </section>`;
+  }).join("");
   return `<section class="person-connections-section" aria-labelledby="person-connections-title">
-    <div class="person-stories-heading"><div><h2 id="person-connections-title">Connected people</h2>
-      <p>People who appear with this profile in the same dated 1value updates. This measures documented overlap, not personal closeness or an organisational relationship.</p></div>
-      <span>${connections.length} connections</span>
+    <div class="person-stories-heading"><div><h2 id="person-connections-title">People network</h2>
+      <p>Connections are derived from people appearing together in the same dated 1value updates. Indirect links show a path through other people; they do not prove personal, professional or organisational relationships.</p></div>
+      <span>${connections.length} within 3 levels</span>
     </div>
-    <p class="person-connections-method">Ranked by shared updates, then distinct shared stories, then most recent shared update.</p>
-    ${cards?'<div class="person-connections-grid">'+cards+'</div>':'<p class="muted">No shared-update connections are recorded yet.</p>'}
+    <p class="person-connections-method">Within each level, ranked by the weakest link's shared-update count, then total shared updates across the path, then recency. Each person appears only at their shortest connection level.</p>
+    ${levels}
   </section>`;
 }
 
