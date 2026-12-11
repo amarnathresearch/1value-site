@@ -503,7 +503,9 @@ function renderStoryPeople(s,ids){
    const mentioned=[u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean);
    [...new Set(mentioned)].forEach(id=>{
      const r=records.get(id);if(!r)return;
-     r.updates.push({n:u.n,date:u.date,sources:u.sources||[]});
+     const side=(u.sides||[]).find(x=>x.person===id);
+     const connection=u.person===id?"Primary person in update":side?(T(side.side)||"Named for a side"):(u.mentions||[]).includes(id)?"Mentioned in update":"Named in update";
+     r.updates.push({n:u.n,date:u.date,connection,sources:u.sources||[]});
    });
  });
  const all=[...records.values()].sort((a,b)=>T(a.p.name).localeCompare(T(b.p.name)));
@@ -513,7 +515,8 @@ function renderStoryPeople(s,ids){
  const sourceRefs=r=>r.updates.flatMap(u=>u.sources.map(src=>({u,src})));
  const card=r=>{
    const refs=sourceRefs(r);
-   const evidence=refs.length?'<div class="sp-card-evidence"><span class="sp-evidence-label">Recorded in</span>'+refs.map(({u,src})=>'<a href="'+esc(src.u)+'" target="_blank" rel="noopener">Update '+esc(String(u.n))+' · '+fmt(u.date)+' · '+esc(src.n)+'</a>').join("")+'</div>':'<span class="sp-no-evidence">No update-level source linked</span>';
+   const relationship=[...new Set(r.updates.map(u=>u.connection))].join(" · ");
+   const evidence=refs.length?'<div class="sp-card-relationship">Story connection: '+esc(relationship)+'</div><div class="sp-card-evidence"><span class="sp-evidence-label">Sources</span>'+refs.map(({u,src})=>'<a href="'+esc(src.u)+'" target="_blank" rel="noopener">Update '+esc(String(u.n))+' · '+fmt(u.date)+' · '+esc(src.n)+'</a>').join("")+'</div>':'<span class="sp-no-evidence">No update-level source linked</span>';
    return '<article class="sp-card">'+'<div class="sp-card-portrait">'+avatar(r.id,72)+(r.p.photo?'<small class="sp-photo-credit"><a href="'+esc(r.p.photo.link||"#")+'" target="_blank" rel="noopener">'+esc(r.p.photo.credit||"Photo source")+'</a> · '+esc(r.p.photo.license||"")+'</small>':'')+'</div>'+'<div class="sp-card-main"><div class="sp-card-kind">'+esc(kindLabel[r.p.kind]||"Participant")+'</div><h3>'+personLink(r.id)+'</h3><p>'+esc(T(r.p.detail))+'</p><div class="sp-card-count">'+r.updates.length+' dated update'+(r.updates.length===1?"":"s")+'</div>'+evidence+'</div></article>';
  };
  const cards=(rows,cls)=>rows.length?'<div class="sp-card-grid '+cls+'">'+rows.map(card).join("")+'</div>':'<p class="muted">No entries recorded.</p>';
