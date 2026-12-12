@@ -98,3 +98,8 @@ and stories with `STORIES.push({...})`. To check one file on its own:
 - **English only.** The site publishes English pages only (`LANGS` in `build.js`). Tamil text (`ta`) in the data is
   optional for new stories and can be left out. Old `/ta/...` addresses forward to the English page.
 - When choosing new stories, look across all states, not only Tamil Nadu, and keep a balance of regions and parties.
+
+
+## Public-reaction assessments
+
+Story updates may include an optional `publicReaction` annotation. The story and people pages show 0–10 public-reaction intensity and eight core emotion dimensions only when an update has a complete assessment, an evidence note and source links. Scores are human-coded editorial assessments, not automatically generated sentiment, population polling or a measure of an individual's emotions. See [the assessment guide](docs/PUBLIC_REACTION_ASSESSMENT.md) before adding scores.
