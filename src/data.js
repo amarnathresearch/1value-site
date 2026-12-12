@@ -128,7 +128,7 @@ var PERSON_ACTIVITIES = [
     "storyIds": []
   },
   {
-    "person": "huzefa",
+    "person": "ahmadi",
     "date": "2026-12-10",
     "category": "Court representation",
     "text": {
@@ -605,6 +605,146 @@ var PERSON_ACTIVITIES = [
       }
     ],
     "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  }
+],
+[
+  {
+    "person": "udhay",
+    "date": "2026-12-08",
+    "category": "Public statement",
+    "text": {
+      "en": "Udhayanidhi Stalin submitted a petition to the Tamil Nadu DGP seeking arrest of the TVK MLAs representing Kallakurichi and Thuraiyur. The petition also sought transfer of the investigation to the CBI and an inquiry into the Chief Secretary's handling of a woman IAS officer's complaint. These are requests in a political representation, not findings against the people named.",
+      "ta": "கள்ளக்குறிச்சி மற்றும் துறையூர் தொகுதி தவெக சட்டமன்ற உறுப்பினர்களைக் கைது செய்யக் கோரி உதயநிதி ஸ்டாலின் தமிழ்நாடு காவல் துறை தலைமை இயக்குநரிடம் மனு அளித்தார். விசாரணையை சிபிஐக்கு மாற்றவும், பெண் ஐஏஎஸ் அதிகாரியின் புகாரை தலைமைச் செயலாளர் கையாண்ட விதம் குறித்து விசாரிக்கவும் கோரினார். இவை அரசியல் பிரதிநிதித்துவத்தில் முன்வைக்கப்பட்ட கோரிக்கைகள் மட்டுமே; குற்றம் நிரூபிக்கப்பட்ட முடிவுகள் அல்ல."
+    },
+    "sources": [
+      {
+        "n": "The Hindu (republished by The Mudda)",
+        "u": "https://www.themudda.com/story/46aa0081f287"
+      }
+    ],
+    "sourceType": "petition_report",
+    "verification": "reported_requests_not_findings",
+    "storyIds": []
+  },
+  {
+    "person": "mohan",
+    "date": "2026-12-06",
+    "category": "Official court action",
+    "text": {
+      "en": "The Special Court for Prevention of Corruption Act cases dismissed publisher R. Mohan's bail petition in the public-library book procurement investigation. The judge said the probe was at a preliminary stage and seized electronic evidence required examination. The case concerns allegations; Mohan has not been convicted.",
+      "ta": "பொது நூலக நூல் கொள்முதல் விசாரணையில் பதிப்பாளர் ஆர். மோகனின் ஜாமீன் மனுவை ஊழல் தடுப்புச் சட்ட வழக்குகளுக்கான சிறப்பு நீதிமன்றம் தள்ளுபடி செய்தது. விசாரணை ஆரம்ப கட்டத்தில் இருப்பதாகவும் கைப்பற்றப்பட்ட மின்னணு ஆதாரங்களை ஆய்வு செய்ய வேண்டியுள்ளதாகவும் நீதிபதி குறிப்பிட்டார். இது குற்றச்சாட்டுகள் தொடர்பான வழக்கு; மோகன் குற்றவாளி எனத் தீர்ப்பளிக்கப்படவில்லை."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/amp/story/news/tamilnadu/tamil-nadu-publishers-bail-plea-dismissed-in-fake-books-scam"
+      },
+      {
+        "n": "The New Indian Express",
+        "u": "https://www.newindianexpress.com/amp/story/states/tamil-nadu/2026/Dec/06/library-scam-chennai-special-court-bins-publishers-bail-plea-says-fake-books-distort-facts"
+      }
+    ],
+    "sourceType": "court_order_report",
+    "verification": "reported_allegations_not_conviction",
+    "storyIds": []
+  },
+  {
+    "person": "perumal",
+    "date": "2026-11-17",
+    "category": "Public statement",
+    "text": {
+      "en": "A report published on 17 November identified Tamil writer Perumal Murugan's questioning of nearly 1,800 books at Coimbatore's Periyar Arivulagam as the trigger that brought the disputed collection to wider attention. Reports described concerns over fictitious authors, unreliable content and ISBN details. These concerns prompted scrutiny; they are not a judicial finding about every title.",
+      "ta": "நவம்பர் 17 அன்று வெளியான செய்தி, கோயம்புத்தூர் பெரியார் அறிவுலகத்தில் இருந்த சுமார் 1,800 நூல்கள் குறித்து எழுத்தாளர் பெருமாள் முருகன் கேள்வி எழுப்பியது சர்ச்சைக்குரிய நூல் தொகுப்பை பொதுமக்கள் கவனத்திற்கு கொண்டு வந்ததாகக் குறிப்பிட்டது. கற்பனை ஆசிரியர்கள், நம்பகமற்ற உள்ளடக்கம் மற்றும் ISBN விவரங்கள் குறித்த சந்தேகங்கள் தெரிவிக்கப்பட்டன. இவை ஆய்வைத் தூண்டிய கவலைகள் மட்டுமே; ஒவ்வொரு நூல் குறித்தும் நீதிமன்ற முடிவு அல்ல."
+    },
+    "sources": [
+      {
+        "n": "The Indian Express",
+        "u": "https://indianexpress.com/article/india/tamil-nadu-library-scam-publisher-fake-books-fictitious-arrested-10966339/"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported_context",
+    "storyIds": []
+  },
+  {
+    "person": "goyal",
+    "date": "2026-12-06",
+    "category": "Public statement",
+    "text": {
+      "en": "Union Commerce Minister Piyush Goyal rejected Congress leader Manickam Tagore's suggestion that Prime Minister Narendra Modi's Madurai visit was linked to the Babri Masjid demolition anniversary. Goyal said the visit was to pay respects at the Thiruparankundram temple and criticised Tagore's remarks.",
+      "ta": "பிரதமர் நரேந்திர மோடியின் மதுரை வருகை பாபர் மசூதி இடிப்பு நினைவு நாளுடன் தொடர்புடையது என்ற காங்கிரஸ் தலைவர் மாணிக்கம் தாகூரின் கருத்தை மத்திய வர்த்தக அமைச்சர் பியூஷ் கோயல் நிராகரித்தார். திருப்பரங்குன்றம் கோயிலில் மரியாதை செலுத்துவதற்காகவே பிரதமர் வந்ததாகக் கூறி, தாகூரின் கருத்துகளையும் விமர்சித்தார்."
+    },
+    "sources": [
+      {
+        "n": "The Times of India",
+        "u": "https://timesofindia.indiatimes.com/india/no-connection-union-minister-rejects-link-between-pm-modis-madurai-visit-and-babri-demolition-anniversary/amp_articleshow/136499508.cms"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "paranthamen",
+    "date": "2026-12-10",
+    "category": "Official court proceeding",
+    "text": {
+      "en": "The Madras High Court received a progress report from senior IPS officer G. Venkataraman, appointed to supervise the DVAC investigation into alleged irregularities in public-library book procurement. The matter was adjourned to 8 January 2027. Paranthamen is the petitioner whose plea led to the monitoring arrangement; the report does not establish wrongdoing by any named person.",
+      "ta": "பொது நூலக நூல் கொள்முதலில் நடந்ததாகக் கூறப்படும் முறைகேடுகள் குறித்த லஞ்ச ஒழிப்பு இயக்கக விசாரணையை மேற்பார்வையிட நியமிக்கப்பட்ட மூத்த ஐபிஎஸ் அதிகாரி ஜி. வெங்கடராமனிடமிருந்து சென்னை உயர் நீதிமன்றம் முன்னேற்ற அறிக்கையைப் பெற்றது. வழக்கு 8 ஜனவரி 2027க்கு ஒத்திவைக்கப்பட்டது. இந்தக் கண்காணிப்பு ஏற்பாட்டை உருவாக்கிய மனுவை பரந்தாமன் தாக்கல் செய்திருந்தார்; அறிக்கை யாருடைய குற்றத்தையும் நிரூபிக்கவில்லை."
+    },
+    "sources": [
+      {
+        "n": "The Hindu (archived by India News Live)",
+        "u": "https://www.allpress.in/article/73ff585cc953.html"
+      },
+      {
+        "n": "The Hawk / IANS",
+        "u": "https://www.thehawk.in/news/states-and-uts/tamil-nadu/madras-hc-expresses-satisfaction-over-progress-in-public-libraries-book-purchase-scam-probe"
+      }
+    ],
+    "sourceType": "court_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "elango",
+    "date": "2026-11-25",
+    "category": "Court representation",
+    "text": {
+      "en": "Senior Advocate N.R. Elango appeared for petitioner I. Paranthamen in the Madras High Court proceedings seeking an effective investigation into alleged irregularities in public-library book procurement. He argued that the investigation required experienced supervision; the Court then appointed senior IPS officer G. Venkataraman to monitor the probe.",
+      "ta": "பொது நூலக நூல் கொள்முதலில் நடந்ததாகக் கூறப்படும் முறைகேடுகள் குறித்து பயனுள்ள விசாரணை கோரி மனுதாரர் இ. பரந்தாமன் தாக்கல் செய்த வழக்கில் மூத்த வழக்கறிஞர் என்.ஆர். இளங்கோ சென்னை உயர் நீதிமன்றத்தில் ஆஜரானார். விசாரணைக்கு அனுபவமிக்க மேற்பார்வை தேவை என வாதிட்டார்; பின்னர் மூத்த ஐபிஎஸ் அதிகாரி ஜி. வெங்கடராமனை விசாரணையை கண்காணிக்க நீதிமன்றம் நியமித்தது."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/fake-book-scam-madras-hc-appoints-senior-ips-officer-to-examine-procurement-for-public-libraries"
+      }
+    ],
+    "sourceType": "court_representation",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "lakshminarayanan",
+    "date": "2026-12-10",
+    "category": "Official court action",
+    "text": {
+      "en": "Justice V. Lakshminarayanan considered the progress report filed by court-appointed senior IPS officer G. Venkataraman in the public-library book procurement investigation. The judge expressed satisfaction with the progress and adjourned the matter to 8 January 2027.",
+      "ta": "பொது நூலக நூல் கொள்முதல் விசாரணையில் நீதிமன்றம் நியமித்த மூத்த ஐபிஎஸ் அதிகாரி ஜி. வெங்கடராமன் தாக்கல் செய்த முன்னேற்ற அறிக்கையை நீதிபதி வி. லட்சுமிநாராயணன் பரிசீலித்தார். விசாரணையின் முன்னேற்றத்தில் திருப்தி தெரிவித்த அவர், அடுத்த விசாரணையை 8 ஜனவரி 2027க்கு ஒத்திவைத்தார்."
+    },
+    "sources": [
+      {
+        "n": "The Hindu (archived by India News Live)",
+        "u": "https://www.allpress.in/article/73ff585cc953.html"
+      },
+      {
+        "n": "The Hawk / IANS",
+        "u": "https://www.thehawk.in/news/states-and-uts/tamil-nadu/madras-hc-expresses-satisfaction-over-progress-in-public-libraries-book-purchase-scam-probe"
+      }
+    ],
+    "sourceType": "court_report",
     "verification": "reported",
     "storyIds": []
   }
