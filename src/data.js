@@ -748,6 +748,134 @@ var PERSON_ACTIVITIES = [
     "verification": "reported",
     "storyIds": []
   }
+],
+[
+  {
+    "person": "nirmal",
+    "date": "2026-12-12",
+    "category": "Public statement",
+    "text": {
+      "en": "Tamil Nadu Minister C.T.R. Nirmal Kumar said the government was tightening rules to prevent developers from reselling renewable-energy project approvals without building the projects. He said approvals would be cancelled if plants were not connected to the grid within 12 months and that around 3,000 MW of solar approvals were under review. These figures and claims are attributed to the minister.",
+      "ta": "புதுப்பிக்கத்தக்க எரிசக்தித் திட்டங்களுக்கான அனுமதிகளைப் பெற்று திட்டங்களை அமைக்காமல் மறுவிற்பனை செய்வதைத் தடுக்க விதிகள் கடுமையாக்கப்படுவதாக தமிழ்நாடு அமைச்சர் சி.டி.ஆர். நிர்மல் குமார் தெரிவித்தார். 12 மாதங்களுக்குள் மின் வலையமைப்புடன் இணைக்கப்படாவிட்டால் அனுமதிகள் ரத்து செய்யப்படும் என்றும், சுமார் 3,000 மெகாவாட் சூரிய மின் திட்ட அனுமதிகள் ஆய்வில் உள்ளன என்றும் கூறினார். இந்த எண்ணிக்கைகளும் கூற்றுகளும் அமைச்சருக்குச் சொந்தமானவை."
+    },
+    "sources": [
+      {
+        "n": "The New Indian Express",
+        "u": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/12/norms-tightened-to-curb-resale-of-power-project-approvals-nirmal-kumar"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "minister_statement",
+    "storyIds": []
+  },
+  {
+    "person": "thirumurugan",
+    "date": "2026-11-24",
+    "category": "Official court action",
+    "text": {
+      "en": "The Madras High Court declined to revive a petition filed by Theeran Thirumurugan seeking an inquiry into alleged political slogans at a temple devotional event in Thiruchendur. The Court said the matter had reached a quietus and observed that future temple programmes should remain devotional and avoid slogans praising political individuals. The observations did not attribute the slogans to the Chief Minister.",
+      "ta": "திருச்செந்தூர் கோயிலின் பக்தி நிகழ்ச்சியில் அரசியல் முழக்கங்கள் எழுப்பப்பட்டதாகக் கூறப்பட்ட விவகாரத்தில் விசாரணை கோரிய தீரன் திருமுருகனின் மனுவை மீண்டும் விசாரிக்க சென்னை உயர் நீதிமன்றம் மறுத்தது. விவகாரம் முடிவுக்கு வந்துவிட்டதாகக் கூறிய நீதிமன்றம், எதிர்கால கோயில் நிகழ்ச்சிகள் பக்தி சார்ந்ததாகவே இருக்க வேண்டும்; அரசியல் நபர்களைப் புகழும் முழக்கங்கள் தவிர்க்கப்பட வேண்டும் எனக் குறிப்பிட்டது. அந்த முழக்கங்களுக்கு முதலமைச்சரை நீதிமன்றம் பொறுப்பாக்கவில்லை."
+    },
+    "sources": [
+      {
+        "n": "LawChakra",
+        "u": "https://lawchakra.in/high-court/madras-high-court/thiruchendur-commentators/"
+      }
+    ],
+    "sourceType": "court_order_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "ramasubbu",
+    "date": "2026-11-16",
+    "category": "Official court proceeding",
+    "text": {
+      "en": "Advocate V. Ramasubbu pursued contempt proceedings before the Madurai Bench of the Madras High Court concerning alleged non-compliance with earlier directions on public-library book procurement. The Court said it could not direct investigators to arrest a particular accused, but sought a clearer picture of the probe at the next hearing. Allegations in the case remain to be tested.",
+      "ta": "பொது நூலக நூல் கொள்முதல் தொடர்பான முந்தைய உத்தரவுகள் பின்பற்றப்படவில்லை எனக் கூறி வழக்கறிஞர் வ. ராமசுப்பு சென்னை உயர் நீதிமன்ற மதுரைக் கிளையில் நீதிமன்ற அவமதிப்பு நடவடிக்கையைத் தொடர்ந்தார். குறிப்பிட்ட குற்றம் சாட்டப்பட்டவரைக் கைது செய்ய விசாரணை அதிகாரிகளுக்கு நீதிமன்றம் உத்தரவிட முடியாது எனக் கூறியதுடன், அடுத்த விசாரணையில் விசாரணை நிலை குறித்து தெளிவான தகவல் எதிர்பார்ப்பதாகவும் குறிப்பிட்டது. குற்றச்சாட்டுகள் இன்னும் பரிசோதிக்கப்பட வேண்டியவை."
+    },
+    "sources": [
+      {
+        "n": "LiveLaw — Court order PDF",
+        "u": "https://www.livelaw.in/pdf_upload/2026/11/16/ramasubbu-v-gopal-nov-16-order-711756.pdf"
+      }
+    ],
+    "sourceType": "court_petition_report",
+    "verification": "allegations_not_findings",
+    "storyIds": []
+  },
+  {
+    "person": "palanivel",
+    "date": "2026-11-16",
+    "category": "Court representation",
+    "text": {
+      "en": "Senior Advocate K.P.S. Palanivel Rajan appeared for petitioner V. Ramasubbu in the Madurai Bench contempt proceedings concerning alleged non-compliance with court directions on public-library book procurement. The Court's order recorded his appearance for the petitioner.",
+      "ta": "பொது நூலக நூல் கொள்முதல் தொடர்பான நீதிமன்ற உத்தரவுகள் பின்பற்றப்படவில்லை எனக் கூறிய வழக்கில், மனுதாரர் வ. ராமசுப்புவுக்காக மூத்த வழக்கறிஞர் கே.பி.எஸ். பழனிவேல் ராஜன் சென்னை உயர் நீதிமன்ற மதுரைக் கிளையில் ஆஜரானார். மனுதாரர் தரப்பில் அவர் ஆஜரானதை நீதிமன்ற உத்தரவு பதிவு செய்தது."
+    },
+    "sources": [
+      {
+        "n": "LiveLaw — Court order PDF",
+        "u": "https://www.livelaw.in/pdf_upload/2026/11/16/ramasubbu-v-gopal-nov-16-order-711756.pdf"
+      }
+    ],
+    "sourceType": "court_appearance",
+    "verification": "court_record",
+    "storyIds": []
+  },
+  {
+    "person": "ag",
+    "date": "2026-11-16",
+    "category": "Official court representation",
+    "text": {
+      "en": "Tamil Nadu Advocate General Vijay Narayan appeared for the State in the Madurai Bench contempt proceedings concerning public-library book procurement. The court order records his appearance along with other State law officers.",
+      "ta": "பொது நூலக நூல் கொள்முதல் தொடர்பான நீதிமன்ற அவமதிப்பு நடவடிக்கையில் தமிழ்நாடு அரசு சார்பில் தலைமை வழக்கறிஞர் விஜய் நாராயண் சென்னை உயர் நீதிமன்ற மதுரைக் கிளையில் ஆஜரானார். பிற அரசு சட்ட அலுவலர்களுடன் அவர் ஆஜரானதை நீதிமன்ற உத்தரவு பதிவு செய்தது."
+    },
+    "sources": [
+      {
+        "n": "SCC Times",
+        "u": "https://www.scconline.com/blog/post/2026/11/20/tamil-nadu-public-library-scam-madras-hc-white-paper-book-procurement/"
+      }
+    ],
+    "sourceType": "court_appearance",
+    "verification": "court_record",
+    "storyIds": []
+  },
+  {
+    "person": "singhvi",
+    "date": "2026-11-27",
+    "category": "Court representation",
+    "text": {
+      "en": "Senior Advocate Abhishek Manu Singhvi appeared for the Commissioner of the Hindu Religious and Charitable Endowments Department in the Supreme Court's Thiruparankundram contempt proceedings. He argued that the Court's earlier order allowed the temple trustees some leeway and that their decision did not amount to wilful disobedience. These were submissions by counsel, not findings accepted by the Court.",
+      "ta": "திருப்பரங்குன்றம் தொடர்பான உச்ச நீதிமன்ற அவமதிப்பு நடவடிக்கையில் இந்து சமய அறநிலையத் துறை ஆணையர் சார்பில் மூத்த வழக்கறிஞர் அபிஷேக் மனு சிங்வி ஆஜரானார். முந்தைய உத்தரவு கோயில் அறங்காவலர்களுக்கு சில வரம்புக்குள் தீர்மானிக்கும் இடமளித்ததாகவும், அவர்களின் முடிவு திட்டமிட்ட நீதிமன்ற அவமதிப்பாகாது என்றும் வாதிட்டார். இவை வழக்கறிஞரின் வாதங்கள்; நீதிமன்றம் ஏற்றுக்கொண்ட முடிவுகள் அல்ல."
+    },
+    "sources": [
+      {
+        "n": "Supreme Court of India — Order dated 27 November 2026",
+        "u": "https://api.sci.gov.in/supremecourt/2025/70554/70554_2025_11_60_76494_Order_27-Nov-2026.pdf"
+      }
+    ],
+    "sourceType": "supreme_court_submission",
+    "verification": "court_record_submissions",
+    "storyIds": []
+  },
+  {
+    "person": "saideepak",
+    "date": "2026-11-27",
+    "category": "Court representation",
+    "text": {
+      "en": "Senior Advocate J. Sai Deepak appeared for petitioner V. Ramasubbu in the Supreme Court's Thiruparankundram contempt proceedings. He argued that the Court's earlier direction to light the lamp was mandatory and could not be left to the discretion of temple trustees or State authorities. The record describes counsel's submissions; they are not findings by themselves.",
+      "ta": "திருப்பரங்குன்றம் தொடர்பான உச்ச நீதிமன்ற அவமதிப்பு நடவடிக்கையில் மனுதாரர் வ. ராமசுப்புவுக்காக மூத்த வழக்கறிஞர் ஜே. சாய் தீபக் ஆஜரானார். விளக்கேற்றுவது குறித்த முந்தைய நீதிமன்ற உத்தரவு கட்டாயமானது; அதை கோயில் அறங்காவலர்கள் அல்லது மாநில அதிகாரிகளின் விருப்பத்திற்கே விட்டுவிட முடியாது என வாதிட்டார். இது வழக்கறிஞரின் வாதங்களைப் பதிவு செய்கிறது; தனியாக நீதிமன்ற முடிவு அல்ல."
+    },
+    "sources": [
+      {
+        "n": "LiveLaw",
+        "u": "https://www.livelaw.in/top-stories/thiruparankundram-deepam-row-if-anyone-attempts-to-dilute-our-order-we-will-set-it-right-supreme-court-560271"
+      }
+    ],
+    "sourceType": "supreme_court_submission",
+    "verification": "court_record_submissions",
+    "storyIds": []
+  }
 ]
 ];
 
