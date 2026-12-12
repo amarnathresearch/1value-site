@@ -570,6 +570,44 @@ var PERSON_ACTIVITIES = [
     "verification": "attributed_political_claim",
     "storyIds": []
   }
+],
+[
+  {
+    "person": "duraimurugan",
+    "date": "2026-11-06",
+    "category": "Investigation update",
+    "text": {
+      "en": "The Directorate of Vigilance and Anti-Corruption registered a case naming former Water Resources Minister Duraimurugan, retired engineers, serving public servants and private parties over alleged irregularities in river-sand mining between 2021 and 2024. Investigators searched 34 locations and seized documents and electronic devices. These are allegations under investigation, not findings of guilt.",
+      "ta": "2021 முதல் 2024 வரை ஆற்று மணல் குவாரி நடவடிக்கைகளில் முறைகேடுகள் நடந்ததாகக் கூறப்படும் வழக்கில், முன்னாள் நீர்வளத் துறை அமைச்சர் துரைமுருகன், ஓய்வுபெற்ற பொறியாளர்கள், பணியில் உள்ள அரசு ஊழியர்கள் மற்றும் தனியார் தரப்பினரைப் பெயரிட்டு லஞ்ச ஒழிப்பு மற்றும் கண்காணிப்பு இயக்ககம் வழக்குப் பதிவு செய்தது. 34 இடங்களில் சோதனை நடத்தி ஆவணங்கள் மற்றும் மின்னணு சாதனங்கள் கைப்பற்றப்பட்டன. இவை விசாரணையில் உள்ள குற்றச்சாட்டுகள் மட்டுமே; குற்றம் நிரூபிக்கப்பட்டதாகாது."
+    },
+    "sources": [
+      {
+        "n": "The New Indian Express",
+        "u": "https://www.newindianexpress.com/states/tamil-nadu/2026/Nov/07/dvac-books-tn-ex-minister-duraimurugan-in-sand-mining-scam-searches-34-locations"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "regupathy",
+    "date": "2026-11-29",
+    "category": "Public statement",
+    "text": {
+      "en": "Former minister and Tirumayam MLA S. Regupathy defended the DMK's support for the revised delimitation Bill. He said the party supported the measure to protect Tamil Nadu's parliamentary representation and denied that the position implied a political coalition with the BJP.",
+      "ta": "முன்னாள் அமைச்சர் மற்றும் திருமயம் சட்டமன்ற உறுப்பினர் எஸ். ரகுபதி, திருத்தப்பட்ட தொகுதி மறுவரையறை மசோதாவுக்கு திமுக ஆதரவளித்ததை நியாயப்படுத்தினார். தமிழ்நாட்டின் நாடாளுமன்றப் பிரதிநிதித்துவத்தைப் பாதுகாக்கவே ஆதரவு அளிக்கப்பட்டதாகவும், இதனால் பாஜகவுடன் அரசியல் கூட்டணி உருவாகிறது என்று பொருளல்ல என்றும் கூறினார்."
+    },
+    "sources": [
+      {
+        "n": "The Times of India",
+        "u": "https://timesofindia.indiatimes.com/city/trichy/support-for-delimitation-doesnt-mean-coalition-with-bjp-regupathy/articleshow/136268306.cms"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  }
 ]
 ];
 
@@ -650,6 +688,8 @@ var PEOPLE = {
   venkataraman:{num:1051,slug:"g-venkataraman",kind:"official",name:{en:"G. Venkataraman",ta:"ஜி. வெங்கடராமன்"},detail:{en:"Senior IPS officer; Director of Tamil Nadu Fire and Rescue Services; appointed by the Madras High Court to monitor the public-library procurement investigation.",ta:"மூத்த ஐபிஎஸ் அதிகாரி; தமிழ்நாடு தீயணைப்பு மற்றும் மீட்புப் பணிகள் துறை இயக்குநர்; பொது நூலக நூல் கொள்முதல் விசாரணையைக் கண்காணிக்க சென்னை உயர் நீதிமன்றத்தால் நியமிக்கப்பட்டவர்."}},
   saikumar:{num:1052,slug:"m-sai-kumar",kind:"ias",name:{en:"M. Sai Kumar",ta:"மு. சாய் குமார்"},detail:{en:"1990-batch IAS officer; Chief Secretary to the Government of Tamil Nadu. The reported central extension runs through 28 February 2027.",ta:"1990ஆம் ஆண்டு தொகுதி ஐஏஎஸ் அதிகாரி; தமிழ்நாடு அரசின் தலைமைச் செயலாளர். மத்திய அரசின் அறிவிக்கப்பட்ட பதவி நீட்டிப்பு 28 பிப்ரவரி 2027 வரை."}},
   swaminathan:{num:1053,slug:"justice-g-r-swaminathan",kind:"official",name:{en:"Justice G.R. Swaminathan",ta:"நீதிபதி ஜி.ஆர். சுவாமிநாதன்"},detail:{en:"Judge of the Madras High Court, Madurai Bench.",ta:"சென்னை உயர் நீதிமன்ற மதுரைக் கிளை நீதிபதி."}},
+  sumathi:{num:1054,slug:"justice-m-d-sumathi",kind:"official",name:{en:"Justice M.D. Sumathi",ta:"நீதிபதி எம்.டி. சுமதி"},detail:{en:"Judge of the Madras High Court, Madurai Bench; member of the bench hearing the public-library procurement contempt proceedings.",ta:"சென்னை உயர் நீதிமன்ற மதுரைக் கிளை நீதிபதி; பொது நூலக நூல் கொள்முதல் தொடர்பான நீதிமன்ற அவமதிப்பு வழக்கை விசாரித்த அமர்வின் உறுப்பினர்."}},
+  lakshminarayanan:{num:1055,slug:"justice-v-lakshminarayanan",kind:"official",name:{en:"Justice V. Lakshminarayanan",ta:"நீதிபதி வி. லட்சுமிநாராயணன்"},detail:{en:"Judge of the Madras High Court, Chennai; heard the separate public-library procurement investigation-monitoring petition.",ta:"சென்னை உயர் நீதிமன்ற நீதிபதி; பொது நூலக நூல் கொள்முதல் விசாரணை கண்காணிப்பு தொடர்பான தனி மனுவை விசாரித்தவர்."}},
   hrce:{num:1043,slug:"hindu-religious-and-charitable-endowments-department-tamil-nadu",kind:"agency",name:{en:"Hindu Religious and Charitable Endowments Department, Tamil Nadu",ta:"தமிழ்நாடு இந்து சமய அறநிலையத் துறை"},aliases:["HR&CE Department","HR&CE","Hindu Religious and Charitable Endowments Department"],detail:{en:"Tamil Nadu government department responsible for the administration of Hindu religious institutions and endowments",ta:"இந்து சமய அறநிலையங்கள் மற்றும் கோயில் நிர்வாகத்துக்குப் பொறுப்பான தமிழ்நாடு அரசுத் துறை"}}
 };
 
@@ -718,7 +758,7 @@ updates:[
    {n:7,date:"2026-11-09",type:"event",
     text:{en:"Writers, publishers, researchers and academics, including former judge D. Hariparandhaman, issue a joint statement. They say 1,800 to 2,000 books are allegedly fake and demand an independent inquiry, the procurement records and an audit of libraries. More than 160 people signed, according to Business Standard.",ta:"முன்னாள் நீதிபதி டி. அரிபரந்தாமன் உள்ளிட்ட எழுத்தாளர்கள், பதிப்பாளர்கள், ஆய்வாளர்கள், கல்வியாளர்கள் கூட்டறிக்கை வெளியிடுகின்றனர். 1,800 முதல் 2,000 நூல்கள் போலியானவை எனக் கூறி, சுயாதீன விசாரணை, கொள்முதல் ஆவணங்கள், நூலகத் தணிக்கை ஆகியவற்றைக் கோருகின்றனர். பிசினஸ் ஸ்டாண்டர்டு செய்தியின்படி 160-க்கும் மேற்பட்டோர் கையெழுத்திட்டுள்ளனர்."},
     sources:[S.tnm,S.bs]},
-   {n:8,date:"2026-11-10",type:"court",person:"madurai",
+   {n:8,date:"2026-11-10",type:"court",person:"madurai",mentions:["sumathi","swaminathan"],
     text:{en:"Hearing on a contempt petition alleging that the court's June 2024 order on transparent book procurement was not followed. Justice G.R. Swaminathan remarks that \"heads must roll\".",ta:"வெளிப்படையான நூல் கொள்முதல் குறித்த ஜூன் 2024 உத்தரவு பின்பற்றப்படவில்லை எனக் கூறும் நீதிமன்ற அவமதிப்பு மனு மீதான விசாரணை. \"heads must roll\" (பொறுப்பானவர்கள் பதவி இழக்க வேண்டும்) என நீதிபதி ஜி.ஆர். சுவாமிநாதன் கருத்து தெரிவிக்கிறார்."},
     sides:[
      {person:"ramasubbu",side:{en:"Petitioner",ta:"மனுதாரர்"},text:{en:"Alleges that books were bought for libraries in Coimbatore, Trichy, Salem, Cuddalore and Tirunelveli without following the court's guidelines.",ta:"நீதிமன்ற வழிகாட்டுதல்களைப் பின்பற்றாமல் கோயம்புத்தூர், திருச்சி, சேலம், கடலூர், திருநெல்வேலி நூலகங்களுக்கு நூல்கள் வாங்கப்பட்டதாகக் குற்றம் சாட்டுகிறார்."}},
@@ -729,7 +769,7 @@ updates:[
    {n:9,date:"2026-11-10",type:"reaction",person:"rajmohan",role:{en:"School Education Minister, TVK",ta:"பள்ளிக் கல்வித் துறை அமைச்சர், தவெக"},
     text:{en:"Says all existing book procurement orders will be cancelled and a new procurement policy will be framed.",ta:"தற்போதுள்ள அனைத்து நூல் கொள்முதல் ஆணைகளும் ரத்து செய்யப்படும் என்றும், புதிய கொள்முதல் கொள்கை வகுக்கப்படும் என்றும் கூறுகிறார்."},
     sources:[S.tnm]},
-   {n:10,date:"2026-11-11",type:"court",person:"madurai",
+   {n:10,date:"2026-11-11",type:"court",person:"madurai",mentions:["sumathi","swaminathan"],
     text:{en:"The bench gives the DVAC four days to register the FIR and orders the Director of Public Libraries to submit the names of the officials responsible by 16 Nov.",ta:"முதல் தகவல் அறிக்கை பதிவு செய்ய லஞ்ச ஒழிப்புத் துறைக்கு நான்கு நாட்கள் அவகாசம் அளித்து, பொறுப்பான அதிகாரிகளின் பெயர்களை நவம்பர் 16-க்குள் சமர்ப்பிக்க பொது நூலக இயக்குநருக்கு அமர்வு உத்தரவிடுகிறது."},
     sources:[S.tnm]},
    {n:11,date:"2026-11-11",type:"court",person:"paranthamen",role:{en:"Joint Secretary, DMK Legal Wing",ta:"இணைச் செயலாளர், திமுக சட்டப் பிரிவு"},
@@ -744,7 +784,7 @@ updates:[
    {n:14,date:"2026-11-16",type:"event",person:"dvac",mentions:["mohan"],
     text:{en:"The DVAC arrests R. Mohan and searches seven locations. The FIR alleges he ran Agal Vilakku and Phoenix from the same address, submitted 2,339 and 99 titles respectively, and that the two publishers received about ₹1.74 crore. It alleges the books were generated from online sources, including ChatGPT, under fictitious authors. He is accused; the charges have not been proven.",ta:"லஞ்ச ஒழிப்புத் துறை ஆர். மோகனைக் கைது செய்து, ஏழு இடங்களில் சோதனை நடத்துகிறது. அவர் அகல் விளக்கு, ஃபீனிக்ஸ் ஆகிய இரு பதிப்பகங்களையும் ஒரே முகவரியிலிருந்து நடத்தியதாகவும், முறையே 2,339 மற்றும் 99 தலைப்புகளைச் சமர்ப்பித்ததாகவும், இரு பதிப்பகங்களுக்கும் சுமார் ₹1.74 கோடி வழங்கப்பட்டதாகவும் முதல் தகவல் அறிக்கை கூறுகிறது. ChatGPT உள்ளிட்ட இணைய மூலங்களிலிருந்து, கற்பனையான ஆசிரியர் பெயர்களில் நூல்கள் உருவாக்கப்பட்டதாகவும் அது குற்றம் சாட்டுகிறது. அவர் குற்றம் சாட்டப்பட்டவர் மட்டுமே; குற்றச்சாட்டுகள் நிரூபிக்கப்படவில்லை."},
     sources:[S.bs,S.fir]},
-   {n:15,date:"2026-11-16",type:"court",person:"madurai",
+   {n:15,date:"2026-11-16",type:"court",person:"madurai",mentions:["sumathi","swaminathan"],
     text:{en:"The bench asks the government for a detailed probe and a white paper on how books were bought over the last 20 years and more, and for an affidavit on whether library cess was credited and how it was spent. It observes that custodial interrogation of the bogus publishers is necessary, and says it will close the contempt petition once a binding procedure is issued as a Government Order.",ta:"கடந்த 20 ஆண்டுகளுக்கும் மேலாக நூல்கள் எவ்வாறு வாங்கப்பட்டன என்பது குறித்து விரிவான விசாரணையும் வெள்ளை அறிக்கையும், நூலக வரி வரவு வைக்கப்பட்டதா, எவ்வாறு செலவிடப்பட்டது என்பது குறித்த பிரமாணப் பத்திரமும் அரசிடம் அமர்வு கோருகிறது. போலிப் பதிப்பாளர்களைக் காவலில் வைத்து விசாரிப்பது அவசியம் என்றும், கட்டாய நடைமுறை அரசாணையாக வெளியிடப்பட்டவுடன் அவமதிப்பு மனு முடித்து வைக்கப்படும் என்றும் கூறுகிறது."},
     quote:{orig:"en",via:{en:"From the court's remarks, as reported by LiveLaw",ta:"நீதிமன்றக் கருத்து, LiveLaw வெளியிட்டபடி"},en:"The scam has shaken the conscience of the people of Tamil Nadu. Their faith in the system must be restored.",ta:"இந்த ஊழல் தமிழ்நாட்டு மக்களின் மனசாட்சியை உலுக்கியுள்ளது. அமைப்பின் மீதான அவர்களின் நம்பிக்கை மீட்டெடுக்கப்பட வேண்டும்."},
     sides:[
@@ -756,20 +796,20 @@ updates:[
    {n:16,date:"2026-11-19",type:"court",person:"mhc",
     text:{en:"A single judge in Chennai hearing the DMK Legal Wing's petition for an FIR decides to wait for the Madurai Bench's decision.",ta:"திமுக சட்டப் பிரிவின் மனுவை விசாரித்த சென்னை உயர் நீதிமன்றத் தனி நீதிபதி, மதுரைக் கிளையின் முடிவுக்காகக் காத்திருக்க முடிவு செய்கிறார்."},
     sources:[S.ll20]},
-   {n:17,date:"2026-11-20",type:"court",person:"madurai",
+   {n:17,date:"2026-11-20",type:"court",person:"madurai",mentions:["sumathi","swaminathan"],
     text:{en:"The Madurai Bench issues contempt notices to School Education Department Principal Secretary Chandra Mohan and former Director of Public Libraries Jayanthi over alleged non-compliance with its earlier procurement-transparency directions. The notices are part of contempt proceedings; they are not findings of criminal guilt.",ta:"கொள்முதல் வெளிப்படைத்தன்மை குறித்த முந்தைய உத்தரவுகளைப் பின்பற்றவில்லை என்ற குற்றச்சாட்டில், பள்ளிக் கல்வித் துறை முதன்மைச் செயலாளர் சந்திர மோகன் மற்றும் முன்னாள் பொது நூலக இயக்குநர் ஜெயந்தி ஆகியோருக்கு மதுரைக் கிளை நீதிமன்ற அவமதிப்பு நோட்டீஸ் அனுப்புகிறது. இவை அவமதிப்பு நடவடிக்கையின் ஒரு பகுதி; குற்றவியல் குற்றம் நிரூபிக்கப்பட்டதாகாது."},
     result:{en:"The contempt matter was adjourned by four weeks. The exact next listing date should be checked against the court cause list.",ta:"அவமதிப்பு வழக்கு நான்கு வாரங்களுக்கு ஒத்திவைக்கப்பட்டது. அடுத்த விசாரணைத் தேதியை நீதிமன்ற வழக்குப் பட்டியலில் சரிபார்க்க வேண்டும்."},
     sources:[S.ll20,S.etv20]},
    {n:18,date:"2026-11-24",type:"court",person:"mhc",
     text:{en:"In the separate Chennai petition filed by DMK Legal Wing joint secretary I. Paranthaman, the State told the High Court that the book-procurement policy had not been followed for three years. DVAC told the court that ₹1.74 crore had been paid to four publishers, including Agal Vilakku and Phoenix, and that ₹20.20 lakh in their bank accounts had been frozen. Investigators had seized records and directed libraries to remove books supplied by the publishers.",ta:"திமுக சட்டப் பிரிவு இணைச் செயலாளர் ஐ. பரந்தாமன் தாக்கல் செய்த தனியான சென்னை மனுவில், கடந்த மூன்று ஆண்டுகளாக நூல் கொள்முதல் கொள்கை பின்பற்றப்படவில்லை என அரசு உயர் நீதிமன்றத்தில் தெரிவித்தது. அகல் விளக்கு, ஃபீனிக்ஸ் உள்ளிட்ட நான்கு பதிப்பகங்களுக்கு ₹1.74 கோடி செலுத்தப்பட்டதாகவும், அவற்றின் வங்கிக் கணக்குகளில் ₹20.20 லட்சம் முடக்கப்பட்டதாகவும் லஞ்ச ஒழிப்புத் துறை நீதிமன்றத்தில் தெரிவித்தது. விசாரணையாளர்கள் ஆவணங்களைக் கைப்பற்றியிருந்தனர்; அந்தப் பதிப்பகங்கள் வழங்கிய நூல்களை அகற்ற நூலகங்களுக்கு அறிவுறுத்தப்பட்டிருந்தது."},
     sources:[S.nie24]},
-   {n:19,date:"2026-11-25",type:"court",person:"mhc",mentions:["venkataraman","paranthamen","dvac"],
+   {n:19,date:"2026-11-25",type:"court",person:"mhc",mentions:["venkataraman","paranthamen","dvac","lakshminarayanan"],
     text:{en:"In the same Chennai criminal-investigation monitoring petition, Justice V. Lakshminarayan asked senior IPS officer G. Venkataraman to examine the case materials and submit periodic status reports. The DVAC Director was directed to cooperate, and the first report was sought within two weeks. The court also examined three books placed before it; the judge said their contents raised concerns and that AI generation was a possibility, not a proven finding.",ta:"அதே சென்னை குற்றவியல் விசாரணை கண்காணிப்பு மனுவில், வழக்கு ஆவணங்களை ஆய்வு செய்து அவ்வப்போது நிலை அறிக்கைகள் சமர்ப்பிக்க மூத்த ஐபிஎஸ் அதிகாரி ஜி. வெங்கடராமனை நீதிபதி வி. லட்சுமிநாராயணன் கேட்டுக்கொண்டார். லஞ்ச ஒழிப்புத் துறை இயக்குநர் ஒத்துழைக்க வேண்டும் என்றும், முதல் அறிக்கை இரண்டு வாரங்களுக்குள் சமர்ப்பிக்கப்பட வேண்டும் என்றும் உத்தரவிடப்பட்டது. நீதிமன்றத்தில் வைக்கப்பட்ட மூன்று நூல்களையும் நீதிபதி ஆய்வு செய்து, அவற்றின் உள்ளடக்கம் கவலை அளிப்பதாகவும் AI மூலம் உருவாக்கப்பட்டிருக்கலாம் என்றும் குறிப்பிட்டார்; அது நிரூபிக்கப்பட்ட முடிவு அல்ல."},
     sources:[S.ll25]},
    {n:20,date:"2026-11-26",type:"court",mentions:["mohan","dvac"],
     text:{en:"Special court judge L.S. Sathyamoorthy grants the DVAC three days' police custody of publisher R. Mohan, arrested on 16 November, for questioning. He remains an accused; nothing has been proven.",ta:"16 நவம்பர் அன்று கைது செய்யப்பட்ட பதிப்பாளர் ஆர். மோகனை விசாரிக்க, லஞ்ச ஒழிப்புத் துறைக்கு மூன்று நாள் காவல் அனுமதியைச் சிறப்பு நீதிமன்ற நீதிபதி எல்.எஸ். சத்தியமூர்த்தி வழங்குகிறார். அவர் குற்றம் சாட்டப்பட்டவர் மட்டுமே; எதுவும் நிரூபிக்கப்படவில்லை."},
     sources:[{n:"Oneindia Tamil",u:"https://tamil.oneindia.com/news/chennai/court-grants-police-custody-of-agal-vilakku-publisher-mohan-in-book-procurement-scam-case-848425.html"}]},
-   {n:21,date:"2026-12-10",type:"court",person:"venkataraman",role:{en:"Court-appointed monitoring officer; Director of Tamil Nadu Fire and Rescue Services",ta:"நீதிமன்றம் நியமித்த கண்காணிப்பு அதிகாரி; தமிழ்நாடு தீயணைப்பு மற்றும் மீட்புப் பணிகள் துறை இயக்குநர்"},mentions:["paranthamen","elango","mhc","dvac"],
+   {n:21,date:"2026-12-10",type:"court",person:"venkataraman",role:{en:"Court-appointed monitoring officer; Director of Tamil Nadu Fire and Rescue Services",ta:"நீதிமன்றம் நியமித்த கண்காணிப்பு அதிகாரி; தமிழ்நாடு தீயணைப்பு மற்றும் மீட்புப் பணிகள் துறை இயக்குநர்"},mentions:["paranthamen","elango","mhc","dvac","lakshminarayanan"],
     text:{en:"Court-appointed monitoring officer G. Venkataraman submits a report on the DVAC investigation. Justice V. Lakshminarayanan says the report shows progress and directs the officer to file the next report by 8 January 2027; the petition is adjourned to that date. This is a progress assessment, not a finding that the allegations are proved.",ta:"நீதிமன்றம் நியமித்த கண்காணிப்பு அதிகாரி ஜி. வெங்கடராமன், லஞ்ச ஒழிப்புத் துறை விசாரணை குறித்த அறிக்கையைத் தாக்கல் செய்கிறார். அறிக்கையில் விசாரணை முன்னேற்றம் இருப்பதாக நீதிபதி வி. லட்சுமிநாராயணன் கூறி, அடுத்த அறிக்கையை 8 ஜனவரி 2027க்குள் தாக்கல் செய்ய உத்தரவிடுகிறார். மனு அதே தேதிக்கு ஒத்திவைக்கப்படுகிறது. இது விசாரணை முன்னேற்றம் குறித்த மதிப்பீடு மட்டுமே; குற்றச்சாட்டுகள் நிரூபிக்கப்பட்டதாகாது."},
     sources:[S.libraryDec10]}
   ],
