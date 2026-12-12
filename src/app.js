@@ -872,6 +872,37 @@ function renderPersonStoryPanel(storyId,personId){
     </section>
   </div>`;
 }
+function personIndependentActivities(id){
+  return (typeof PERSON_ACTIVITIES!=="undefined"?PERSON_ACTIVITIES:[]).filter(a=>a.person===id)
+    .slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+}
+function personActivityCard(item){
+  const date=item.u?item.u.date:item.date;
+  const category=item.u?(item.u.type==="reaction"?"Statement / response":item.u.type==="court"?"Legal activity":item.u.type==="document"?"Official document":"Story update"):(item.category||"Public activity");
+  const text=item.u?T(item.u.text||item.u.quote||item.u.result||{en:"A dated story update."}):T(item.text||{en:"Public activity"});
+  const sourceList=item.u?(item.u.sources||[]):(item.sources||[]);
+  const sources=sourceList.map(src=>src.u?'<a href="'+esc(src.u)+'" target="_blank" rel="noopener">'+esc(src.n||"Source")+'</a>':"").filter(Boolean).join(" · ");
+  const relation=item.u?(item.relation||"Story-linked"):"Independent";
+  const quote=item.u?item.u.quote:item.quote;
+  const quoteText=quote?T(quote):"";
+  const story=item.s?'<a href="'+storyLink(item.s)+'">'+esc(T(item.s.title))+'</a>':"";
+  return '<article class="person-activity-item"><div class="person-activity-meta"><time datetime="'+esc(date||"")+'">'+(date?fmt(date):"Date not supplied")+'</time><span class="person-activity-tag '+(item.u?"is-story":"is-independent")+'">'+esc(relation)+'</span><span>'+esc(category)+'</span></div><p>'+esc(text)+'</p>'+(quoteText?'<blockquote>'+esc(quoteText)+'</blockquote>':"")+'<div class="person-activity-foot">'+(story?'<span>Related story: '+story+'</span>':"")+(sources?'<span>Source: '+sources+'</span>':'<span class="muted">Source details not attached</span>')+'</div></article>';
+}
+function renderPersonActivity(id,entries){
+  const independent=personIndependentActivities(id);
+  const linked=entries.map(item=>{
+    const u=item.u;
+    const direct=u.person===id;
+    const side=(u.sides||[]).some(x=>x.person===id);
+    const relation=side?"Participant in story update":direct?"Directly attributed activity":(u.mentions||[]).includes(id)?"Mentioned in story update":"Name appears in story text";
+    return {...item,relation};
+  });
+  const all=[...linked,...independent.map(a=>({...a,relation:"Independent"}))]
+    .sort((a,b)=>String(b.u?b.u.date:b.date||"").localeCompare(String(a.u?a.u.date:a.date||"")));
+  const counts={linked:linked.length,independent:independent.length};
+  return '<section class="person-activity-section" aria-labelledby="person-activity-title"><div class="person-stories-heading"><div><h2 id="person-activity-title">Public activity</h2><p>Chronological record of documented activity, statements and mentions. Story mentions are distinguished from actions directly attributed to the person.</p></div><span>'+all.length+' records</span></div><div class="person-activity-summary"><span>'+counts.linked+' story-linked records</span><span>'+counts.independent+' independent records</span></div>'+(all.length?'<div class="person-activity-timeline">'+all.map(personActivityCard).join("")+'</div>':'<p class="muted person-activity-empty">No activity records are currently available for this profile. Records will appear here when supported by dated, attributable sources.</p>')+'</section>';
+}
+
 function renderPerson(id){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
   const entries = personEntries(id), groups=personStoryGroups(id);
@@ -886,6 +917,7 @@ function renderPerson(id){
       </aside>
     </div>
     ${p.serviceRecord ? `<section class="person-service-record"><h2>Service record</h2><dl><dt>Service</dt><dd>${esc(p.serviceRecord.service)}</dd><dt>Batch</dt><dd>${esc(String(p.serviceRecord.batch))}</dd><dt>Posting in source record</dt><dd>${esc(p.serviceRecord.posting)}</dd><dt>Posting date in source</dt><dd>${esc(p.serviceRecord.postingDate)}</dd><dt>Source</dt><dd><a href="${esc(p.serviceRecord.source)}" target="_blank" rel="noopener">${esc(p.serviceRecord.sourceLabel)}</a></dd><dt>Source reference date</dt><dd>${esc(p.serviceRecord.checked)}</dd></dl><p class="muted">Posting details are reproduced as published by the source and may have changed since that date.</p></section>` : "" }
+    ${renderPersonActivity(id,entries)}
     ${renderPersonConnections(id)}
     <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
       ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
