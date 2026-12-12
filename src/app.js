@@ -684,24 +684,44 @@ function renderPeople(period){
   period=period||"all";
   const start=peoplePeriodStart(period),stats=new Map();
   Object.keys(PEOPLE).forEach(id=>{
-    const entries=personEntries(id).filter(e=>e.u.date>=start);
-    const stories=new Set(entries.map(e=>e.s.id));
-    const latest=entries.reduce((d,e)=>e.u.date>d?e.u.date:d,"");
-    stats.set(id,{count:entries.length,stories:stories.size,latest});
+    const linked=personEntries(id).filter(e=>e.u.date>=start);
+    const independent=personIndependentActivities(id).filter(a=>String(a.date||"")>=start);
+    const records=[
+      ...linked.map(e=>({date:e.u.date,text:e.u.text||e.u.quote||e.u.result||"",story:e.s,datetime:e.u.datetime||e.u.timestamp||""})),
+      ...independent.map(a=>({date:a.date,text:a.text||"",story:null,datetime:a.datetime||a.timestamp||""}))
+    ].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const stories=new Set(linked.map(e=>e.s.id));
+    const latest=records[0]||null;
+    stats.set(id,{count:records.length,stories:stories.size,latest,records});
   });
   const ranked=Object.keys(PEOPLE).sort((a,b)=>{
     const x=stats.get(a),y=stats.get(b);
-    return y.count-x.count||y.latest.localeCompare(x.latest)||T(PEOPLE[a].name).localeCompare(T(PEOPLE[b].name));
+    return y.count-x.count||String(y.latest?.date||"").localeCompare(String(x.latest?.date||""))||T(PEOPLE[a].name).localeCompare(T(PEOPLE[b].name));
   });
   const ranks=new Map(ranked.map((id,i)=>[id,stats.get(id).count?i+1:null]));
-  const groups={};Object.keys(KINDS).forEach(k=>groups[k]=[]);
-  ranked.forEach(id=>{const p=PEOPLE[id];(groups[p.kind]=groups[p.kind]||[]).push(id);});
+  const kindCounts={all:ranked.length};
+  ranked.forEach(id=>{const k=PEOPLE[id].kind;kindCounts[k]=(kindCounts[k]||0)+1;});
   const options=[["30d","Last 30 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
-  return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>
-    <div class="people-ranking-head"><div><label for="people-period">Rank and activity period</label><select id="people-period">${options.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></div><p>Everyone in the directory is ranked by appearances in 1value’s source-linked records. MLAs and ministers are included with other people under Politicians.</p></div>
-    <div class="pgrid">${Object.entries(groups).filter(([,l])=>l.length).map(([k,list])=>`<div class="panel"><h2>${esc(T(KINDS[k]||{en:k}))}</h2><ul class="plist">
-      ${list.map(id=>{const v=stats.get(id),rank=ranks.get(id);return `<li class="pwa people-ranked-row ${v.stories>0?"story-linked":"no-story-links"}"><span class="people-rank">${rank?String(rank).padStart(2,"0"):"—"}</span>${avatar(id,34)}<div class="people-ranked-main">${personLink(id)}${v.stories>0?`<span class="people-story-indicator" title="${v.stories} linked ${v.stories===1?"story":"stories"}" aria-label="${v.stories} linked ${v.stories===1?"story":"stories"}"></span>`:""}<span class="muted">${esc(T(PEOPLE[id].detail))}</span><small>${v.count} entries · ${v.stories} stories · Last: ${v.latest?fmt(v.latest):"No activity in this period"}</small></div></li>`;}).join("")}</ul></div>`).join("")}</div>
-    <p class="people-rank-note">These rankings measure appearances in 1value’s source-linked records only. They do not measure public importance, popularity, influence, or responsibility.</p>`;
+  const kindButtons=[["all","All people"],...Object.keys(KINDS).filter(k=>kindCounts[k]).map(k=>[k,T(KINDS[k])])];
+  const rows=ranked.map(id=>{
+    const p=PEOPLE[id],v=stats.get(id),rank=ranks.get(id),latest=v.latest;
+    const kind=T(KINDS[p.kind]||{en:p.kind});
+    const recent=latest?clip(T(latest.text)||"Activity recorded.",150):"No activity recorded in this period.";
+    const recentMeta=latest?fmt(latest.date)+" "+relativeAge(latest.datetime||latest.date):"No recent update";
+    const recentStory=latest?.story?'<span class="people-recent-story">Story: '+esc(T(latest.story.title))+'</span>':"";
+    return '<li class="pwa people-ranked-row '+(v.stories>0?"story-linked":"no-story-links")+'" data-people-kind="'+esc(p.kind)+'" data-people-search="'+esc((T(p.name)+" "+T(p.detail)+" "+kind).toLocaleLowerCase())+'">'+
+      '<span class="people-rank">'+(rank?String(rank).padStart(2,"0"):"—")+'</span>'+avatar(id,38)+
+      '<div class="people-ranked-main"><div class="people-ranked-title">'+personLink(id)+'<span class="people-kind-label">'+esc(kind)+'</span></div>'+
+      '<span class="muted">'+esc(T(p.detail))+'</span>'+
+      '<div class="people-recent-meta"><strong>Recent update</strong><time datetime="'+esc(latest?.date||"")+'">'+esc(recentMeta)+'</time></div>'+
+      '<p class="people-recent-text">'+esc(recent)+'</p>'+recentStory+
+      '<small>'+v.count+' recorded activities · '+v.stories+' linked stories</small></div></li>';
+  }).join("");
+  return '<h1 class="page-h1">'+esc(U("people"))+'</h1><p class="lead">'+esc(U("peopleSub"))+'</p>'+
+    '<div class="people-ranking-head"><div><label for="people-period">Activity ranking period</label><select id="people-period">'+options.map(([v,l])=>'<option value="'+v+'" '+(period===v?"selected":"")+'>'+l+'</option>').join("")+'</select></div><p>Ranked by the number of story-linked and independently sourced activities recorded by 1value in the selected period. This is an editorial activity ranking, not a measure of public importance or influence.</p></div>'+
+    '<section class="people-directory-controls" aria-label="Filter people"><div class="people-filter-label">Filter by role</div><div class="people-kind-filters" role="group" aria-label="People categories">'+kindButtons.map(([k,label])=>'<button type="button" class="people-kind-filter" data-people-filter="'+esc(k)+'" aria-pressed="'+(k==="all"?"true":"false")+'">'+esc(label)+' <span>'+kindCounts[k]+'</span></button>').join("")+'</div><label class="people-search-label" for="people-search">Search people</label><input id="people-search" type="search" placeholder="Search names or roles"><p class="people-result-count" id="people-result-count">'+ranked.length+' people</p></section>'+
+    '<div class="panel people-unified-panel"><ol class="plist people-unified-list" id="people-ranked-list">'+rows+'</ol></div>'+
+    '<p class="people-rank-note">Ranks are based only on activities recorded in 1value. A person with no recorded activity in the selected period is shown without a rank. Categories are filters, not separate directory tabs.</p>';
 }
 
 const PERSON_IDS_CACHE = new WeakMap();
@@ -1442,6 +1462,19 @@ function hydrate(){
     const draw=()=>{
       app.innerHTML=renderPeople(period);
       const sel=document.getElementById("people-period");if(sel)sel.onchange=()=>{period=sel.value;draw();};
+      let peopleKind="all";
+      const peopleInput=document.getElementById("people-search");
+      const peopleRows=[...app.querySelectorAll(".people-ranked-row")];
+      const peopleButtons=[...app.querySelectorAll("[data-people-filter]")];
+      const peopleCount=document.getElementById("people-result-count");
+      const filterPeople=()=>{
+        const q=(peopleInput?.value||"").trim().toLocaleLowerCase();let shown=0;
+        peopleRows.forEach(row=>{const visible=(peopleKind==="all"||row.dataset.peopleKind===peopleKind)&&(!q||row.dataset.peopleSearch.includes(q));row.hidden=!visible;if(visible)shown++;});
+        if(peopleCount)peopleCount.textContent=shown+" people";
+        peopleButtons.forEach(b=>b.setAttribute("aria-pressed",b.dataset.peopleFilter===peopleKind?"true":"false"));
+      };
+      peopleButtons.forEach(b=>b.onclick=()=>{peopleKind=b.dataset.peopleFilter;filterPeople();});
+      if(peopleInput)peopleInput.oninput=filterPeople;
       const input=document.getElementById("mla-search"),rows=[...app.querySelectorAll(".mla-row")],count=document.getElementById("mla-count"),buttons=[...app.querySelectorAll("[data-mla-filter]")];
       let scope="all";
       const filter=()=>{
