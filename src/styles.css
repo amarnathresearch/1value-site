@@ -1364,3 +1364,13 @@ body.person-drawer-open{overflow:hidden}
 .people-recent-story{margin-top:4px;color:var(--soft);font-size:10.5px}
 .people-unified-list [hidden]{display:none!important}
 @media(max-width:560px){.people-directory-controls{padding:11px}.people-unified-list>li{padding:12px 10px}.people-result-count{display:block;margin:8px 0 0}.people-ranked-title{gap:5px}}
+
+
+/* Relative update age: consistent freshness colours across stories and people. */
+.relative-age{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.88em;font-weight:700;white-space:nowrap;background:#ece7fa;color:#59458b}
+.relative-age.age-live{background:#e5f3eb;color:#17633f}
+.relative-age.age-recent{background:#e7f1fb;color:#245f91}
+.relative-age.age-two-days{background:#fff2d9;color:#85520b}
+.relative-age.age-week{background:#fbece3;color:#984b22}
+.relative-age.age-old{background:#eceef1;color:#59616d}
+.relative-age.age-future{background:#f1eef8;color:#59458b}
