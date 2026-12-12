@@ -1298,3 +1298,10 @@ body.person-drawer-open{overflow:hidden}
 .mla-minister-label{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--violet-soft);color:var(--violet);font-size:10px;font-weight:700;letter-spacing:.02em}
 .mla-vacancies{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
 @media(max-width:640px){.mla-directory{padding:15px}.mla-list{grid-template-columns:1fr}.mla-directory-head{align-items:flex-start}}
+
+.person-service-record{margin:1.5rem 0;padding:1.25rem;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--panel,transparent)}
+.person-service-record h2{margin:0 0 .8rem;font-size:1.15rem}
+.person-service-record dl{display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:.45rem .9rem;margin:0}
+.person-service-record dt{font-weight:600;color:var(--muted,#666)}
+.person-service-record dd{margin:0}
+@media(max-width:560px){.person-service-record dl{grid-template-columns:1fr;gap:.2rem}.person-service-record dd{margin-bottom:.55rem}}

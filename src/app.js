@@ -159,6 +159,8 @@ const COURTS = {
   foreign:{en:"Court outside India",ta:"வெளிநாட்டு நீதிமன்றம்"}
 };
 const KINDS = {
+  ias:{en:"IAS officers",ta:"ஐ.ஏ.எஸ். அதிகாரிகள்"},
+  ips:{en:"IPS officers",ta:"ஐ.பி.எஸ். அதிகாரிகள்"},
   politician:{en:"Politicians",ta:"அரசியல்வாதிகள்"},
   lawyer:{en:"Lawyers",ta:"வழக்கறிஞர்கள்"},
   court:{en:"Courts",ta:"நீதிமன்றங்கள்"},
@@ -890,6 +892,7 @@ function renderPerson(id){
         ${personAnalytics(entries)}
       </aside>
     </div>
+    ${p.serviceRecord ? `<section class="person-service-record"><h2>Service record</h2><dl><dt>Service</dt><dd>${esc(p.serviceRecord.service)}</dd><dt>Batch</dt><dd>${esc(String(p.serviceRecord.batch))}</dd><dt>Posting in source record</dt><dd>${esc(p.serviceRecord.posting)}</dd><dt>Posting date in source</dt><dd>${esc(p.serviceRecord.postingDate)}</dd><dt>Source</dt><dd><a href="${esc(p.serviceRecord.source)}" target="_blank" rel="noopener">${esc(p.serviceRecord.sourceLabel)}</a></dd><dt>Source reference date</dt><dd>${esc(p.serviceRecord.checked)}</dd></dl><p class="muted">Posting details are reproduced as published by the source and may have changed since that date.</p></section>` : "" }
     ${renderPersonConnections(id)}
     <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
       ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
