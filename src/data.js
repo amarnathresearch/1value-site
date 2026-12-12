@@ -838,7 +838,7 @@ STORIES.push({
 
 STORIES.push(
 {
-  id:"vandalur-tiger-t37", added:"2026-12-12", uid:"TN-2026-009", slug:"vandalur-escaped-tiger-t37", scope:"tn", district:"statewide", status:"court", court:"mhc",
+  id:"vandalur-tiger-t37", added:"2026-12-12", uid:"TN-2026-095", slug:"vandalur-escaped-tiger-t37", scope:"tn", district:"statewide", status:"court", court:"mhc",
   title:{en:"Vandalur escaped tiger T37: capture operation and court directions",ta:"வண்டலூர் தப்பிய புலி T37: மீட்பு நடவடிக்கையும் நீதிமன்ற உத்தரவுகளும்"},
   summary:{en:"A tiger escaped from the Vandalur rescue facility on 5 December. The Madras High Court directed authorities to prioritise capturing it alive; the animal was tranquillised but remained untraced in the latest reports.",ta:"டிசம்பர் 5 அன்று வண்டலூர் மீட்பு மையத்திலிருந்து ஒரு புலி தப்பியது. அதை உயிருடன் பிடிக்க முன்னுரிமை அளிக்க சென்னை உயர் நீதிமன்றம் உத்தரவிட்டது. மயக்க ஊசி செலுத்தப்பட்டும் சமீபத்திய செய்திகளின்படி புலி இன்னும் பிடிபடவில்லை."},
   notice:{en:"The tiger is identified in reports as T37/GFD-22. This timeline records the escape, official actions and court directions. Reports about risk to people and the legality of the hunting authorisation are attributed to the relevant officials, petitioners or court; the court's direction to capture alive is not a finding on every factual dispute.",ta:"செய்திகளில் இந்தப் புலி T37/GFD-22 என அடையாளப்படுத்தப்படுகிறது. இந்தக் காலவரிசை தப்பிய நிகழ்வு, அதிகாரிகளின் நடவடிக்கைகள், நீதிமன்ற உத்தரவுகளைப் பதிவு செய்கிறது. பொதுமக்களுக்கான ஆபத்து மற்றும் வேட்டையாட அனுமதியின் சட்டப்பூர்வத்தன்மை குறித்த கூற்றுகள் சம்பந்தப்பட்ட அதிகாரிகள், மனுதாரர்கள் அல்லது நீதிமன்றத்துக்குச் சொந்தமானவையாகக் குறிப்பிடப்படுகின்றன."},
@@ -865,7 +865,7 @@ STORIES.push(
   promises:[], documents:[], related:[]
  },
  {
-  id:"anti-poaching-watchers-outsourcing", added:"2026-12-12", uid:"TN-2026-010", slug:"anti-poaching-watchers-outsourcing", scope:"tn", district:"nilgiris", status:"court", court:"mhc",
+  id:"anti-poaching-watchers-outsourcing", added:"2026-12-12", uid:"TN-2026-096", slug:"anti-poaching-watchers-outsourcing", scope:"tn", district:"nilgiris", status:"court", court:"mhc",
   title:{en:"Tamil Nadu forest anti-poaching watchers: outsourcing and tribal workers",ta:"தமிழ்நாடு வனத்துறை வேட்டைத்தடுப்பு காவலர்கள்: ஒப்பந்தமயமாக்கலும் பழங்குடி தொழிலாளர்களும்"},
   summary:{en:"The Madras High Court questioned the Forest Department's move to outsource anti-poaching watcher work, emphasising the local knowledge of tribal workers and directing restoration of the earlier arrangement, according to court reporting.",ta:"வேட்டைத்தடுப்பு காவலர் பணிகளை ஒப்பந்த அடிப்படையில் வழங்கும் வனத்துறையின் நடவடிக்கையை சென்னை உயர் நீதிமன்றம் கேள்வி எழுப்பியது. பழங்குடி தொழிலாளர்களின் உள்ளூர் அறிவை வலியுறுத்தி முந்தைய ஏற்பாட்டை மீட்டெடுக்க உத்தரவிட்டதாக நீதிமன்றச் செய்தி தெரிவிக்கிறது."},
   notice:{en:"The High Court's observations and directions are reported by The Times of India. A separate Mudumalai Tiger Reserve tender for manpower services included anti-poaching watcher roles; the tender record alone does not establish that the specific contract was awarded or that it was the precise outsourcing arrangement considered by the Court.",ta:"உயர் நீதிமன்றத்தின் கருத்துகளும் உத்தரவுகளும் டைம்ஸ் ஆஃப் இந்தியா செய்தியில் தெரிவிக்கப்பட்டுள்ளன. முதுமலை புலிகள் காப்பகத்தின் தனியான மனிதவள ஒப்பந்த அறிவிப்பில் வேட்டைத்தடுப்பு காவலர் பணியும் இடம்பெற்றுள்ளது. அந்த டெண்டர் மட்டும் குறிப்பிட்ட ஒப்பந்தம் வழங்கப்பட்டதையோ, நீதிமன்றம் பரிசீலித்த அதே ஒப்பந்த ஏற்பாடு இதுவென்பதையோ நிரூபிக்காது."},
