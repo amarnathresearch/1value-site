@@ -28,7 +28,11 @@ vm.createContext(ctx);
 const STORY_DIR = path.join(SRC, "stories");
 const storyFiles = process.env.BATCH ? [path.resolve(process.env.BATCH)]
   : (fs.existsSync(STORY_DIR) ? fs.readdirSync(STORY_DIR).filter(f => f.endsWith(".js")).sort().map(f => path.join(STORY_DIR, f)) : []);
-const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")].concat(storyFiles.map(f => `\n/* ---- ${path.basename(f)} ---- */\n` + fs.readFileSync(f, "utf8"))).join("\n");
+const MLA_DATA_FILE = path.join(SRC, "mlas.js");
+const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")]
+  .concat(storyFiles.map(f => `\n/* ---- ${path.basename(f)} ---- */\n` + fs.readFileSync(f, "utf8")))
+  .concat(fs.existsSync(MLA_DATA_FILE) ? [`\n/* ---- Tamil Nadu MLA directory ---- */\n` + fs.readFileSync(MLA_DATA_FILE, "utf8")] : [])
+  .join("\n");
 // Photos kept in the repo: src/photos/<person key>.jpg|jpeg|png|webp replaces that person's photo link.
 // Keep the credit and licence in the person's photo field in the data.
 const PHOTO_DIR = path.join(SRC, "photos");
