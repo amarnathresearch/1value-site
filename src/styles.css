@@ -904,6 +904,20 @@ html[lang="ta"] .storyhead h1{font-size:clamp(30px,4vw,46px);line-height:1.3;let
 
 
 /* Person profiles: story cards and an accessible full-timeline side drawer */
+.person-activity-section{margin:34px 0 42px}
+.person-activity-summary{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-3px 0 15px;color:var(--soft);font-size:11px}
+.person-activity-timeline{display:grid;gap:10px}
+.person-activity-item{padding:15px 17px;background:#fff;border:1px solid var(--rule);border-left:3px solid #2783b9;border-radius:2px}
+.person-activity-item:has(.is-story){border-left-color:var(--violet)}
+.person-activity-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;color:var(--soft);font-size:10.5px}
+.person-activity-tag{padding:3px 6px;border-radius:2px;background:#edf4f8;color:#276b91;font-weight:650}
+.person-activity-tag.is-story{background:#f1eef8;color:#59458b}
+.person-activity-item>p{margin:9px 0 0;color:var(--ink);font-size:13px;line-height:1.6}
+.person-activity-item blockquote{margin:10px 0 0;padding:8px 12px;border-left:2px solid var(--rule-strong);color:var(--soft);font-size:12px;line-height:1.55}
+.person-activity-foot{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);color:var(--soft);font-size:10.5px}
+.person-activity-foot a{color:var(--violet);text-decoration:none}
+.person-activity-foot a:hover{text-decoration:underline}
+.person-activity-empty{padding:16px;background:#fff;border:1px dashed var(--rule-strong);font-size:12px}
 .person-stories-section{margin:34px 0 54px}
 .person-stories-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:15px}
 .person-stories-heading h2{margin:0;font:500 27px/1.15 var(--display);color:var(--ink)}
