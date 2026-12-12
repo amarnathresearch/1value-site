@@ -639,14 +639,14 @@ function peoplePeriodStart(period){
 }
 function renderMlaDirectory(){
   const assemblyIds=Object.keys(PEOPLE).filter(id=>PEOPLE[id].assembly&&PEOPLE[id].assembly.status==="sitting").sort((a,b)=>PEOPLE[a].assembly.constituency.localeCompare(PEOPLE[b].assembly.constituency)||T(PEOPLE[a].name).localeCompare(T(PEOPLE[b].name)));
-  const ministerCount=assemblyIds.filter(id=>PEOPLE[id].assembly.minister).length;
+  const ministerCount=assemblyIds.filter(id=>PEOPLE[id].assembly.minister&&PEOPLE[id].assembly.portfolio!=="Chief Minister").length;
   const rows=assemblyIds.map(id=>{
     const p=PEOPLE[id],a=p.assembly;
     const role=a.minister?a.portfolio+" · MLA for "+a.constituency:"MLA for "+a.constituency+" · 17th Assembly";
     const search=[T(p.name),a.constituency,a.portfolio||""].join(" ").toLocaleLowerCase();
-    return '<li class="mla-row pwa" data-mla-search="'+esc(search)+'" data-mla-minister="'+(a.minister?"yes":"no")+'">'+avatar(id,34)+'<div class="mla-row-main"><div>'+personLink(id)+(a.minister?' <span class="mla-minister-label">Minister</span>':"")+'</div><span class="muted">'+esc(role)+'</span></div></li>';
+    return '<li class="mla-row pwa" data-mla-search="'+esc(search)+'" data-mla-minister="'+(a.minister?"yes":"no")+'">'+avatar(id,34)+'<div class="mla-row-main"><div>'+personLink(id)+(a.portfolio==="Chief Minister"?' <span class="mla-minister-label">Chief Minister</span>':(a.minister?' <span class="mla-minister-label">Minister</span>':""))+'</div><span class="muted">'+esc(role)+'</span></div></li>';
   }).join("");
-  return '<section class="mla-directory" aria-labelledby="mla-directory-title"><div class="mla-directory-head"><div><h2 id="mla-directory-title">Tamil Nadu Legislative Assembly</h2><p class="muted">'+assemblyIds.length+' sitting MLAs · '+ministerCount+' ministers, including the Chief Minister · '+TN_ASSEMBLY_VACANCIES.length+' vacant seats</p></div><a class="small" href="'+esc(TN_ASSEMBLY_SOURCE)+'" target="_blank" rel="noopener">Official Assembly list ↗</a></div><div class="mla-directory-tools"><div class="searchbox"><input id="mla-search" type="search" placeholder="Search MLA, constituency or portfolio" aria-label="Search Tamil Nadu MLAs" autocomplete="off"></div><div class="filters mla-filters" role="group" aria-label="Filter MLAs"><button type="button" data-mla-filter="all" aria-pressed="true">All MLAs</button><button type="button" data-mla-filter="ministers" aria-pressed="false">Ministers</button></div></div><p class="small muted mla-result-count" id="mla-count">'+assemblyIds.length+' sitting MLAs</p><ul class="plist mla-list">'+rows+'</ul><p class="small muted mla-vacancies">Vacant constituencies: '+esc(TN_ASSEMBLY_VACANCIES.join(", "))+'. No sitting-member profile is shown for these seats.</p></section>';
+  return '<section class="mla-directory" aria-labelledby="mla-directory-title"><div class="mla-directory-head"><div><h2 id="mla-directory-title">Tamil Nadu Legislative Assembly</h2><p class="muted">'+assemblyIds.length+' sitting MLAs · '+ministerCount+' ministers, including the Chief Minister · '+TN_ASSEMBLY_VACANCIES.length+' vacant seats</p></div><a class="small" href="'+esc(TN_ASSEMBLY_SOURCE)+'" target="_blank" rel="noopener">Official Assembly list ↗</a></div><div class="mla-directory-tools"><div class="searchbox"><input id="mla-search" type="search" placeholder="Search MLA, constituency or portfolio" aria-label="Search Tamil Nadu MLAs" autocomplete="off"></div><div class="filters mla-filters" role="group" aria-label="Filter MLAs"><button type="button" data-mla-filter="all" aria-pressed="true">All MLAs</button><button type="button" data-mla-filter="ministers" aria-pressed="false">Ministers + CM</button></div></div><p class="small muted mla-result-count" id="mla-count">'+assemblyIds.length+' sitting MLAs</p><ul class="plist mla-list">'+rows+'</ul><p class="small muted mla-vacancies">Vacant constituencies: '+esc(TN_ASSEMBLY_VACANCIES.join(", "))+'. No sitting-member profile is shown for these seats.</p></section>';
 }
 
 function renderPeople(period){
@@ -1371,7 +1371,7 @@ function hydrate(){
       const filter=()=>{
         const q=(input.value||"").trim().toLocaleLowerCase();let shown=0;
         rows.forEach(row=>{const visible=(scope==="all"||row.dataset.mlaMinister==="yes")&&(!q||row.dataset.mlaSearch.includes(q));row.hidden=!visible;if(visible)shown++;});
-        count.textContent=scope==="ministers"?shown+" ministers":shown+" of "+rows.length+" sitting MLAs";
+        count.textContent=scope==="ministers"?shown+" cabinet members":shown+" of "+rows.length+" sitting MLAs";
         buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.mlaFilter===scope)));
       };
       if(input)input.addEventListener("input",filter);
