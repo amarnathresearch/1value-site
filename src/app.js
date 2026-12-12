@@ -834,7 +834,7 @@ function personEntries(id){
     const direct=u.person===id||(u.mentions||[]).includes(id);
     const inferred=!direct&&personIdsInUpdate(u).includes(id)&&!(u.sides||[]).some(x=>x.person===id);
     if(direct||inferred)entries.push({u, s, uid: ids.get(u)});
-    (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources,publicReaction:u.publicReaction,publicReaction:u.publicReaction}, s, uid: ids.get(u)}); });
+    (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources,publicReaction:u.publicReaction}, s, uid: ids.get(u)}); });
   }); });
   return entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0) - (a.u.n||0));
 }
