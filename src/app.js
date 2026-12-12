@@ -222,7 +222,7 @@ const ageHtml = value => {
   const label=relativeAge(value); if(!label)return "";
   const raw=String(value), parsed=new Date(raw.length===10?raw+"T00:00:00":raw);
   if(Number.isNaN(parsed.getTime()))return '<span class="relative-age age-old">'+esc(label)+'</span>';
-  const now=new Date(), hasTime=/T\\d{2}:\\d{2}/.test(raw), ageMs=now.getTime()-parsed.getTime();
+  const now=new Date(), hasTime=/T\d{2}:\d{2}/.test(raw), ageMs=now.getTime()-parsed.getTime();
   const ageDays=hasTime?ageMs/86400000:Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(parsed.getFullYear(),parsed.getMonth(),parsed.getDate()))/86400000);
   const tone=ageMs<0?'age-future':ageDays<=0?'age-live':ageDays<=1?'age-recent':ageDays<=2?'age-two-days':ageDays<=7?'age-week':'age-old';
   return '<span class="relative-age '+tone+'">'+esc(label)+'</span>';
@@ -495,11 +495,11 @@ function analyticsPanel(title,note,rows){
 }
 function monthRows(entries){
   const counts=new Map();
-  entries.forEach(e=>{const k=String(e.date||"").slice(0,7);if(/^\\d{4}-\\d{2}$/.test(k))counts.set(k,(counts.get(k)||0)+1);});
+  entries.forEach(e=>{const k=String(e.date||"").slice(0,7);if(/^\d{4}-\d{2}$/.test(k))counts.set(k,(counts.get(k)||0)+1);});
   return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([k,count])=>({label:new Date(k+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"}),count}));
 }
 function activityRows(entries,period){
-  const valid=entries.filter(e=>/^\\d{4}-\\d{2}-\\d{2}$/.test(e.date||""));
+  const valid=entries.filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date||""));
   if(!valid.length)return [];
   const end=today(),start=new Date(end);
   if(period==="30d")start.setDate(start.getDate()-29);
@@ -557,7 +557,7 @@ function reactionPeriodStart(period){
 }
 function publicReactionRecords(updates,period){
   const start=reactionPeriodStart(period||"all"),end=today();
-  return (updates||[]).filter(u=>validPublicReaction(u)&&/^\\d{4}-\\d{2}-\\d{2}$/.test(u.date||"")&&D(u.date)>=start&&D(u.date)<=end);
+  return (updates||[]).filter(u=>validPublicReaction(u)&&/^\d{4}-\d{2}-\d{2}$/.test(u.date||"")&&D(u.date)>=start&&D(u.date)<=end);
 }
 function reactionTrendRows(records,period){
   const groups=new Map();
@@ -834,7 +834,7 @@ function personEntries(id){
     const direct=u.person===id||(u.mentions||[]).includes(id);
     const inferred=!direct&&personIdsInUpdate(u).includes(id)&&!(u.sides||[]).some(x=>x.person===id);
     if(direct||inferred)entries.push({u, s, uid: ids.get(u)});
-    (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources,publicReaction:u.publicReaction}, s, uid: ids.get(u)}); });
+    (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources,publicReaction:u.publicReaction,publicReaction:u.publicReaction}, s, uid: ids.get(u)}); });
   }); });
   return entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0) - (a.u.n||0));
 }
