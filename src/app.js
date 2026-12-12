@@ -652,13 +652,13 @@ function renderMlaDirectory(){
 function renderPeople(period){
   period=period||"all";
   const start=peoplePeriodStart(period),stats=new Map();
-  Object.keys(PEOPLE).filter(id=>!PEOPLE[id].assembly).forEach(id=>{
+  Object.keys(PEOPLE).forEach(id=>{
     const entries=personEntries(id).filter(e=>e.u.date>=start);
     const stories=new Set(entries.map(e=>e.s.id));
     const latest=entries.reduce((d,e)=>e.u.date>d?e.u.date:d,"");
     stats.set(id,{count:entries.length,stories:stories.size,latest});
   });
-  const ranked=Object.keys(PEOPLE).filter(id=>!PEOPLE[id].assembly).sort((a,b)=>{
+  const ranked=Object.keys(PEOPLE).sort((a,b)=>{
     const x=stats.get(a),y=stats.get(b);
     return y.count-x.count||y.latest.localeCompare(x.latest)||T(PEOPLE[a].name).localeCompare(T(PEOPLE[b].name));
   });
@@ -666,8 +666,8 @@ function renderPeople(period){
   const groups={};Object.keys(KINDS).forEach(k=>groups[k]=[]);
   ranked.forEach(id=>{const p=PEOPLE[id];(groups[p.kind]=groups[p.kind]||[]).push(id);});
   const options=[["30d","Last 30 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
-  return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>${renderMlaDirectory()}
-    <div class="people-ranking-head"><div><label for="people-period">Rank and activity period</label><select id="people-period">${options.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></div><p>Other people are ranked by appearances in 1value’s source-linked records. MLAs are listed separately above.</p></div>
+  return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>
+    <div class="people-ranking-head"><div><label for="people-period">Rank and activity period</label><select id="people-period">${options.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></div><p>Everyone in the directory is ranked by appearances in 1value’s source-linked records. MLAs and ministers are included with other people under Politicians.</p></div>
     <div class="pgrid">${Object.entries(groups).filter(([,l])=>l.length).map(([k,list])=>`<div class="panel"><h2>${esc(T(KINDS[k]||{en:k}))}</h2><ul class="plist">
       ${list.map(id=>{const v=stats.get(id),rank=ranks.get(id);return `<li class="pwa people-ranked-row"><span class="people-rank">${rank?String(rank).padStart(2,"0"):"—"}</span>${avatar(id,34)}<div class="people-ranked-main">${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span><small>${v.count} entries · ${v.stories} stories · Last: ${v.latest?fmt(v.latest):"No activity in this period"}</small></div></li>`;}).join("")}</ul></div>`).join("")}</div>
     <p class="people-rank-note">These rankings measure appearances in 1value’s source-linked records only. They do not measure public importance, popularity, influence, or responsibility.</p>`;
