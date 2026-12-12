@@ -87,7 +87,7 @@ Object.entries(PEOPLE).forEach(([id, p]) => {
 /* Duplicate-identity guards. Names are compared conservatively: punctuation and spacing
    do not create a second identity. Similar names are never merged automatically. */
 const normalizedPersonName = value => String(value || "").normalize("NFKC").toLocaleLowerCase("en")
-  .replace(/[^\\p{L}\\p{N}]+/gu, "");
+  .replace(/[^a-z0-9]+/g, "");
 const peopleByName = new Map();
 Object.entries(PEOPLE).forEach(([id, person]) => {
   const name = normalizedPersonName(person.name && (person.name.en || person.name));
@@ -100,7 +100,7 @@ const mlaIds = new Set(), mlaSeats = new Set();
   if (!row.id) problems.push("MLA directory row is missing an id");
   else if (mlaIds.has(row.id)) problems.push(`MLA directory id "${row.id}" is used more than once`);
   else mlaIds.add(row.id);
-  const seat = String(row.seat || "").normalize("NFKC").toLocaleLowerCase("en").replace(/[^\\p{L}\\p{N}]+/gu, "");
+  const seat = String(row.seat || "").normalize("NFKC").toLocaleLowerCase("en").replace(/[^a-z0-9]+/g, "");
   if (!seat) problems.push(`MLA directory row ${row.id || "?"} is missing a constituency`);
   else if (mlaSeats.has(seat)) problems.push(`MLA constituency "${row.seat}" appears more than once`);
   else mlaSeats.add(seat);
