@@ -84,6 +84,37 @@ Object.entries(PEOPLE).forEach(([id, p]) => {
   else if (seenNum.has(p.num)) problems.push(`Person ${id}: number ${p.num} is used twice`);
   seenNum.add(p.num);
 });
+/* Duplicate-identity guards. Names are compared conservatively: punctuation and spacing
+   do not create a second identity. Similar names are never merged automatically. */
+const normalizedPersonName = value => String(value || "").normalize("NFKC").toLocaleLowerCase("en")
+  .replace(/[^a-z0-9]+/g, "");
+const peopleByName = new Map();
+Object.entries(PEOPLE).forEach(([id, person]) => {
+  const name = normalizedPersonName(person.name && (person.name.en || person.name));
+  if (!name) problems.push(`Person ${id}: missing a usable English display name`);
+  else if (peopleByName.has(name)) problems.push(`Possible duplicate People identity: "${person.name.en || person.name}" appears as "${peopleByName.get(name)}" and "${id}". Reconcile or explicitly distinguish verified namesakes before building.`);
+  else peopleByName.set(name, id);
+});
+const mlaIds = new Set(), mlaSeats = new Set();
+(ctx.TN_MLA_DIRECTORY || []).forEach(row => {
+  if (!row.id) problems.push("MLA directory row is missing an id");
+  else if (mlaIds.has(row.id)) problems.push(`MLA directory id "${row.id}" is used more than once`);
+  else mlaIds.add(row.id);
+  const seat = String(row.seat || "").normalize("NFKC").toLocaleLowerCase("en").replace(/[^a-z0-9]+/g, "");
+  if (!seat) problems.push(`MLA directory row ${row.id || "?"} is missing a constituency`);
+  else if (mlaSeats.has(seat)) problems.push(`MLA constituency "${row.seat}" appears more than once`);
+  else mlaSeats.add(seat);
+});
+const officerData = ctx.TN_OFFICER_DATA || {};
+["ias", "ips"].forEach(cadre => {
+  const seen = new Set();
+  (officerData[cadre] || []).forEach(row => {
+    const id = row && row[0];
+    if (!id) problems.push(`${cadre.toUpperCase()} directory row is missing an id`);
+    else if (seen.has(id)) problems.push(`${cadre.toUpperCase()} directory id "${id}" is used more than once`);
+    else seen.add(id);
+  });
+});
 /* Companies and media: unique numbers and slugs */
 (ctx.MOVIES || []).forEach(m => (m.critics || []).forEach(c => { if (!c.u || typeof c.r !== "number" || c.r < 0 || c.r > 5) problems.push(`Movie ${m.slug}: each critic needs a link and a rating from 0 to 5`); }));
 [["Company", ctx.COMPANIES || [], 2001], ["Media", ctx.MEDIA || [], 3001], ["Movie", ctx.MOVIES || [], 4001]].forEach(([label, list, from]) => {
