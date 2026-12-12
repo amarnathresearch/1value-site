@@ -878,6 +878,9 @@ html[lang="ta"] .storyhead h1{font-size:clamp(30px,4vw,46px);line-height:1.3;let
 .people-ranking-head select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--rule-strong);border-radius:6px;background:#fff;color:var(--ink)}
 .people-ranking-head p,.people-rank-note{margin:0;max-width:62ch;color:var(--soft);font-size:12px;line-height:1.5}
 .people-ranked-row{display:grid;grid-template-columns:30px 34px minmax(0,1fr);gap:9px;align-items:start}
+.people-ranked-row.story-linked{border-left:3px solid var(--violet);padding-left:8px;background:rgba(91,63,168,.045)}
+.people-ranked-row.no-story-links{border-left:3px solid transparent;padding-left:8px}
+.people-story-indicator{display:inline-block;width:7px;height:7px;margin:0 0 2px 7px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 3px rgba(91,63,168,.12)}
 .people-rank{font-family:var(--display);font-weight:700;font-size:18px;color:var(--violet);font-variant-numeric:tabular-nums}
 .people-ranked-main{min-width:0;display:flex;flex-direction:column}
 .people-ranked-main .muted{font-size:12px}
