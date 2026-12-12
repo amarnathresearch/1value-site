@@ -1,6 +1,413 @@
 // Independently sourced public activities. Add records only with a dated, attributable source.
 // Schema: {person,date,category,text:{en,ta},quote:{orig,en,ta},sources:[{n,u}],sourceType,verification,storyIds:[]}.
-var PERSON_ACTIVITIES = [];
+var PERSON_ACTIVITIES = [
+  {
+    "person": "eps",
+    "date": "2026-12-08",
+    "category": "Public statement",
+    "text": {
+      "en": "AIADMK general secretary Edappadi K. Palaniswami criticised the Tamil Nadu government for not convening a special Assembly session to ratify the Constitution Amendment Bill linked to delimitation. He said delaying the session would betray the people of Tamil Nadu.",
+      "ta": "தொகுதி மறுவரையறை தொடர்பான அரசியலமைப்புத் திருத்த மசோதாவை அங்கீகரிக்கச் சிறப்புச் சட்டப்பேரவைக் கூட்டத்தைக் கூட்டாத தமிழ்நாடு அரசை அதிமுக பொதுச் செயலாளர் எடப்பாடி கே. பழனிசாமி விமர்சித்தார். கூட்டத்தைத் தாமதப்படுத்துவது தமிழ்நாட்டு மக்களுக்கு செய்யும் துரோகம் எனக் கூறினார்."
+    },
+    "sources": [
+      {
+        "n": "The New Indian Express",
+        "u": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/10/edappadi-k-palaniswami-slams-tvk-govt-for-failure-to-endorse-bill-tantamount-to-betraying-public"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "stalin",
+    "date": "2026-12-09",
+    "category": "Public statement",
+    "text": {
+      "en": "DMK president M.K. Stalin announced statewide public meetings for 12 and 13 December to explain the party’s support for the latest delimitation Bill. In a letter to party cadres, he argued that the legislation protected Tamil Nadu’s parliamentary representation.",
+      "ta": "தொகுதி மறுவரையறை தொடர்பான புதிய மசோதாவுக்கு திமுக ஆதரவளித்ததை விளக்க டிசம்பர் 12, 13 தேதிகளில் மாநிலம் முழுவதும் பொதுக்கூட்டங்கள் நடத்தப்படும் என திமுக தலைவர் மு.க. ஸ்டாலின் அறிவித்தார். இந்தச் சட்டம் தமிழ்நாட்டின் நாடாளுமன்றப் பிரதிநிதித்துவத்தைப் பாதுகாக்கும் எனத் தொண்டர்களுக்கு எழுதிய கடிதத்தில் வாதிட்டார்."
+    },
+    "sources": [
+      {
+        "n": "India Today",
+        "u": "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-dmk-mk-stalin-public-meetings-delimitation-clarification-december-12-13-3057457-2026-12-09"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "vijay",
+    "date": "2026-12-07",
+    "category": "Official action",
+    "text": {
+      "en": "Chief Minister C. Joseph Vijay handed over appointment orders for 1,061 posts across five departments and a promotion order to one sportsperson. The appointments covered school education, revenue, highways, dairy development and sports-quota posts.",
+      "ta": "முதலமைச்சர் சி. ஜோசப் விஜய் ஐந்து துறைகளில் 1,061 பணியிடங்களுக்கான நியமன ஆணைகளையும் ஒரு விளையாட்டு வீராங்கனைக்கான பதவி உயர்வு ஆணையையும் வழங்கினார். பள்ளிக் கல்வி, வருவாய், நெடுஞ்சாலை, பால்வளம் மற்றும் விளையாட்டு ஒதுக்கீட்டுப் பணியிடங்கள் இதில் அடங்கும்."
+    },
+    "sources": [
+      {
+        "n": "TNTrack (reproduces DIPR Press Release No. 1188)",
+        "u": "https://tntrack.org/activities/a1481/"
+      }
+    ],
+    "sourceType": "government_release_mirror",
+    "verification": "official_release_reproduced",
+    "storyIds": []
+  },
+  {
+    "person": "rajmohan",
+    "date": "2026-12-09",
+    "category": "Official action",
+    "text": {
+      "en": "School Education Minister A. Rajmohan released a draft syllabus on artificial intelligence, robotics and online educational tools for Classes 6 to 10 under the TN-SPARK programme. He also inaugurated competency-based assessment training for education officers and invited public feedback on the draft.",
+      "ta": "பள்ளிக் கல்வித் துறை அமைச்சர் ஏ. ராஜ்மோகன் TN-SPARK திட்டத்தின் கீழ் 6 முதல் 10ஆம் வகுப்புகளுக்கான செயற்கை நுண்ணறிவு, இயந்திரவியல் மற்றும் இணையக் கல்விக் கருவிகள் தொடர்பான வரைவுப் பாடத்திட்டத்தை வெளியிட்டார். கல்வி அலுவலர்களுக்கான திறன் சார்ந்த மதிப்பீட்டுப் பயிற்சியையும் தொடங்கி வைத்து, வரைவின் மீது பொதுமக்கள் கருத்துகளை வரவேற்றார்."
+    },
+    "sources": [
+      {
+        "n": "TNTrack (reproduces DIPR Press Release No. 1204)",
+        "u": "https://tntrack.org/ta/activities/a1496/"
+      }
+    ],
+    "sourceType": "government_release_mirror",
+    "verification": "official_release_reproduced",
+    "storyIds": []
+  },
+  {
+    "person": "aadhav",
+    "date": "2026-12-11",
+    "category": "Official meeting",
+    "text": {
+      "en": "Public Works and Sports Development Minister Aadhav Arjuna chaired a review meeting with district sports officers at Nehru Stadium, Chennai. The meeting discussed identifying young athletes early and improving coaching, nutrition and sports-hostel facilities under the Dream Olympics initiative.",
+      "ta": "பொதுப்பணிகள் மற்றும் விளையாட்டு மேம்பாட்டுத் துறை அமைச்சர் ஆதவ் அர்ஜுனா சென்னை நேரு விளையாட்டரங்கில் மாவட்ட விளையாட்டு அலுவலர்களுடன் ஆய்வுக் கூட்டம் நடத்தினார். ட்ரீம் ஒலிம்பிக்ஸ் முயற்சியின் கீழ் இளம் விளையாட்டு வீரர்களை முன்கூட்டியே கண்டறிதல், பயிற்சி, ஊட்டச்சத்து மற்றும் விளையாட்டு விடுதி வசதிகளை மேம்படுத்துதல் குறித்து கூட்டத்தில் ஆலோசிக்கப்பட்டது."
+    },
+    "sources": [
+      {
+        "n": "TNTrack (reproduces DIPR Press Release No. 1221)",
+        "u": "https://tntrack.org/activities/a1513/"
+      }
+    ],
+    "sourceType": "government_release_mirror",
+    "verification": "official_release_reproduced",
+    "storyIds": []
+  },
+  {
+    "person": "tamilisai",
+    "date": "2026-11-30",
+    "category": "Public statement",
+    "text": {
+      "en": "BJP leader Tamilisai Soundararajan criticised parties opposing the Delimitation Bill, arguing that opposition to the measure was opposition to women’s political empowerment. Her remarks were made during a media interaction in Chennai.",
+      "ta": "தொகுதி மறுவரையறை மசோதாவை எதிர்க்கும் கட்சிகள் பெண்களின் அரசியல் அதிகாரமளிப்பையும் எதிர்க்கின்றன என பாஜக தலைவர் தமிழிசை சௌந்தரராஜன் விமர்சித்தார். சென்னையில் செய்தியாளர்களிடம் அவர் இந்தக் கருத்தைத் தெரிவித்தார்."
+    },
+    "sources": [
+      {
+        "n": "The New Indian Express",
+        "u": "https://www.newindianexpress.com/preview/story/9hCmQal6YlD5USogChveHIiZTJgUGGbqgNouhwU14BDhpSlugI8hvVvzQ8r2OFMi"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "saikumar",
+    "date": "2026-12-10",
+    "category": "Official court filing",
+    "text": {
+      "en": "Tamil Nadu Chief Secretary M. Sai Kumar moved the Supreme Court seeking exemption from personal appearance in the Thiruparankundram contempt proceedings. His application cited preparations for President Droupadi Murmu’s scheduled Tamil Nadu visit from 16 to 18 December. The application is a procedural request, not a ruling on the underlying dispute.",
+      "ta": "திருப்பரங்குன்றம் தொடர்பான நீதிமன்ற அவமதிப்பு நடவடிக்கையில் நேரில் ஆஜராக விலக்கு கோரி தமிழ்நாடு தலைமைச் செயலாளர் மு. சாய் குமார் உச்ச நீதிமன்றத்தில் மனு தாக்கல் செய்தார். டிசம்பர் 16 முதல் 18 வரை குடியரசுத் தலைவர் திரௌபதி முர்முவின் தமிழ்நாடு வருகைக்கான ஏற்பாடுகளை காரணமாகக் குறிப்பிட்டார். இது நடைமுறை சார்ந்த கோரிக்கை மட்டுமே; அடிப்படை சர்ச்சை குறித்த தீர்ப்பு அல்ல."
+    },
+    "sources": [
+      {
+        "n": "LiveLaw",
+        "u": "https://www.livelaw.in/top-stories/thiruparankundram-contempt-case-tn-chief-secretary-seeks-exemption-from-personal-appearance-in-supreme-court-cites-presidents-visit-561906"
+      }
+    ],
+    "sourceType": "court_filing_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "huzefa",
+    "date": "2026-12-10",
+    "category": "Court representation",
+    "text": {
+      "en": "Senior Advocate Huzefa Ahmadi appeared for the Sikandar Badusha Dargah managing committee in the Supreme Court proceedings concerning its annual Urs and Sandhanakoodu festival at Thiruparankundram. The Court allowed the festival to proceed, subject to the directions in its order.",
+      "ta": "திருப்பரங்குன்றத்தில் சிக்கந்தர் பாதுஷா தர்காவின் வருடாந்திர உர்ஸ் மற்றும் சந்தனக்கூடு விழா தொடர்பான உச்ச நீதிமன்ற விசாரணையில், தர்கா நிர்வாகக் குழு சார்பில் மூத்த வழக்கறிஞர் ஹுசேஃபா அஹமதி ஆஜரானார். நீதிமன்ற உத்தரவின் நிபந்தனைகளுக்கு உட்பட்டு விழா நடத்த அனுமதி வழங்கப்பட்டது."
+    },
+    "sources": [
+      {
+        "n": "The New Indian Express",
+        "u": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/10/sc-allows-dargahs-plea-to-conduct-urs-festival-atop-thiruparankundram-hill"
+      }
+    ],
+    "sourceType": "court_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "sc",
+    "date": "2026-12-10",
+    "category": "Official court order",
+    "text": {
+      "en": "The Supreme Court allowed the Sikandar Badusha Dargah’s annual Urs and Sandhanakoodu festival to proceed at Thiruparankundram, subject to the directions recorded by the Court. The order followed the managing committee’s application seeking permission for festival preparations.",
+      "ta": "சிக்கந்தர் பாதுஷா தர்காவின் வருடாந்திர உர்ஸ் மற்றும் சந்தனக்கூடு விழாவை நீதிமன்றம் பதிவு செய்த வழிகாட்டுதல்களுக்கு உட்பட்டு திருப்பரங்குன்றத்தில் நடத்த உச்ச நீதிமன்றம் அனுமதி அளித்தது. விழா ஏற்பாடுகளுக்கு அனுமதி கோரி தர்கா நிர்வாகக் குழு தாக்கல் செய்த மனுவைத் தொடர்ந்து இந்த உத்தரவு பிறப்பிக்கப்பட்டது."
+    },
+    "sources": [
+      {
+        "n": "The New Indian Express",
+        "u": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/10/sc-allows-dargahs-plea-to-conduct-urs-festival-atop-thiruparankundram-hill"
+      }
+    ],
+    "sourceType": "court_order_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "swaminathan",
+    "date": "2026-12-07",
+    "category": "Public statement",
+    "text": {
+      "en": "Madras High Court Justice G.R. Swaminathan wrote to the Bar saying that after 8 January 2027 he would no longer attend or preside over public gatherings and meetings, and asked advocates not to meet him in chambers. The report also said he sought to close the contempt case he had initiated against advocate Vanchinathan.",
+      "ta": "சென்னை உயர் நீதிமன்ற நீதிபதி ஜி.ஆர். சுவாமிநாதன், 8 ஜனவரி 2027க்குப் பிறகு பொதுக் கூட்டங்கள் அல்லது நிகழ்ச்சிகளில் பங்கேற்கவோ தலைமை தாங்கவோ மாட்டேன் என்றும், வழக்கறிஞர்கள் தமது அறையில் சந்திக்க வேண்டாம் என்றும் பார் அமைப்புக்கு கடிதம் எழுதினார். வழக்கறிஞர் வஞ்சிநாதன் தொடர்பாகத் தாம் தொடங்கிய அவமதிப்பு வழக்கை முடிக்கவும் அவர் விரும்பியதாகச் செய்தி தெரிவித்தது."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/amp/story/news/tamilnadu/justice-swaminathan-steps-back-from-public-events-seeks-to-close-contempt-case-against-vanchinathan"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "trramesh",
+    "date": "2026-11-18",
+    "category": "Court submission",
+    "text": {
+      "en": "Temple activist T.R. Ramesh, appearing in person before the Madras High Court, argued that the temple audit summaries already uploaded by the HR&CE Department did not contain the details required by the Court. The matter was adjourned after the Department said the remaining summaries would be uploaded within two months.",
+      "ta": "கோயில் உரிமைகள் செயற்பாட்டாளர் டி.ஆர். ரமேஷ், சென்னை உயர் நீதிமன்றத்தில் நேரில் ஆஜராகி, இந்து சமய அறநிலையத் துறை பதிவேற்றிய கோயில் தணிக்கைச் சுருக்கங்களில் நீதிமன்றம் கோரிய விவரங்கள் இல்லை என வாதிட்டார். மீதமுள்ள சுருக்கங்களை இரண்டு மாதங்களுக்குள் பதிவேற்றுவதாகத் துறை தெரிவித்ததைத் தொடர்ந்து வழக்கு ஒத்திவைக்கப்பட்டது."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/will-upload-temple-audit-summaries-within-two-months-hrce-department-to-madras-high-court"
+      }
+    ],
+    "sourceType": "court_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "hrce",
+    "date": "2026-11-18",
+    "category": "Official court submission",
+    "text": {
+      "en": "The HR&CE Department told the Madras High Court that it would complete uploading summary details of temple audit reports within two months. It said summaries for 6,931 temples had already been uploaded; the petitioner disputed whether the available summaries contained the required detail.",
+      "ta": "கோயில் தணிக்கை அறிக்கைகளின் சுருக்க விவரங்களை இரண்டு மாதங்களுக்குள் பதிவேற்றுவதாக இந்து சமய அறநிலையத் துறை சென்னை உயர் நீதிமன்றத்தில் தெரிவித்தது. 6,931 கோயில்களின் சுருக்கங்கள் ஏற்கெனவே பதிவேற்றப்பட்டதாகவும் கூறியது; அவற்றில் தேவையான விவரங்கள் உள்ளனவா என மனுதாரர் எதிர்த்தார்."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/will-upload-temple-audit-summaries-within-two-months-hrce-department-to-madras-high-court"
+      }
+    ],
+    "sourceType": "court_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "arun",
+    "date": "2026-12-11",
+    "category": "Investigation update",
+    "text": {
+      "en": "The Special Investigation Team registered a fresh FIR naming this officer among seven police personnel over alleged failure to act on complaints in the Veeramani POCSO case. The FIR records allegations under the cited laws; being named in an FIR is not a finding of guilt, and the allegations remain to be tested through investigation and legal proceedings.",
+      "ta": "வீரமணி போக்சோ வழக்கில் புகார்கள் மீது நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் ஏழு காவல்துறை அதிகாரிகளில் இந்த அதிகாரியையும் குறிப்பிட்டு சிறப்புப் புலனாய்வுக் குழு புதிய முதல் தகவல் அறிக்கையைப் பதிவு செய்தது. முதல் தகவல் அறிக்கையில் சட்டப்பிரிவுகளின் கீழ் குற்றச்சாட்டுகள் பதிவு செய்யப்பட்டுள்ளன; அதில் பெயர் குறிப்பிடப்படுவது குற்றம் நிரூபிக்கப்பட்டதாகாது. விசாரணை மற்றும் சட்ட நடைமுறைகளில் குற்றச்சாட்டுகள் பரிசோதிக்கப்பட வேண்டும்."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-ex-chennai-police-chief-arun-6-cops-booked-over-inaction"
+      },
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/sit-registers-fresh-fir-against-seven-police-officers-in-veeramani-pocso-case"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "radhika",
+    "date": "2026-12-11",
+    "category": "Investigation update",
+    "text": {
+      "en": "The Special Investigation Team registered a fresh FIR naming this officer among seven police personnel over alleged failure to act on complaints in the Veeramani POCSO case. The FIR records allegations under the cited laws; being named in an FIR is not a finding of guilt, and the allegations remain to be tested through investigation and legal proceedings.",
+      "ta": "வீரமணி போக்சோ வழக்கில் புகார்கள் மீது நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் ஏழு காவல்துறை அதிகாரிகளில் இந்த அதிகாரியையும் குறிப்பிட்டு சிறப்புப் புலனாய்வுக் குழு புதிய முதல் தகவல் அறிக்கையைப் பதிவு செய்தது. முதல் தகவல் அறிக்கையில் சட்டப்பிரிவுகளின் கீழ் குற்றச்சாட்டுகள் பதிவு செய்யப்பட்டுள்ளன; அதில் பெயர் குறிப்பிடப்படுவது குற்றம் நிரூபிக்கப்பட்டதாகாது. விசாரணை மற்றும் சட்ட நடைமுறைகளில் குற்றச்சாட்டுகள் பரிசோதிக்கப்பட வேண்டும்."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-ex-chennai-police-chief-arun-6-cops-booked-over-inaction"
+      },
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/sit-registers-fresh-fir-against-seven-police-officers-in-veeramani-pocso-case"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "vanitha",
+    "date": "2026-12-11",
+    "category": "Investigation update",
+    "text": {
+      "en": "The Special Investigation Team registered a fresh FIR naming this officer among seven police personnel over alleged failure to act on complaints in the Veeramani POCSO case. The FIR records allegations under the cited laws; being named in an FIR is not a finding of guilt, and the allegations remain to be tested through investigation and legal proceedings.",
+      "ta": "வீரமணி போக்சோ வழக்கில் புகார்கள் மீது நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் ஏழு காவல்துறை அதிகாரிகளில் இந்த அதிகாரியையும் குறிப்பிட்டு சிறப்புப் புலனாய்வுக் குழு புதிய முதல் தகவல் அறிக்கையைப் பதிவு செய்தது. முதல் தகவல் அறிக்கையில் சட்டப்பிரிவுகளின் கீழ் குற்றச்சாட்டுகள் பதிவு செய்யப்பட்டுள்ளன; அதில் பெயர் குறிப்பிடப்படுவது குற்றம் நிரூபிக்கப்பட்டதாகாது. விசாரணை மற்றும் சட்ட நடைமுறைகளில் குற்றச்சாட்டுகள் பரிசோதிக்கப்பட வேண்டும்."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-ex-chennai-police-chief-arun-6-cops-booked-over-inaction"
+      },
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/sit-registers-fresh-fir-against-seven-police-officers-in-veeramani-pocso-case"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "geethanjali",
+    "date": "2026-12-11",
+    "category": "Investigation update",
+    "text": {
+      "en": "The Special Investigation Team registered a fresh FIR naming this officer among seven police personnel over alleged failure to act on complaints in the Veeramani POCSO case. The FIR records allegations under the cited laws; being named in an FIR is not a finding of guilt, and the allegations remain to be tested through investigation and legal proceedings.",
+      "ta": "வீரமணி போக்சோ வழக்கில் புகார்கள் மீது நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் ஏழு காவல்துறை அதிகாரிகளில் இந்த அதிகாரியையும் குறிப்பிட்டு சிறப்புப் புலனாய்வுக் குழு புதிய முதல் தகவல் அறிக்கையைப் பதிவு செய்தது. முதல் தகவல் அறிக்கையில் சட்டப்பிரிவுகளின் கீழ் குற்றச்சாட்டுகள் பதிவு செய்யப்பட்டுள்ளன; அதில் பெயர் குறிப்பிடப்படுவது குற்றம் நிரூபிக்கப்பட்டதாகாது. விசாரணை மற்றும் சட்ட நடைமுறைகளில் குற்றச்சாட்டுகள் பரிசோதிக்கப்பட வேண்டும்."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-ex-chennai-police-chief-arun-6-cops-booked-over-inaction"
+      },
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/sit-registers-fresh-fir-against-seven-police-officers-in-veeramani-pocso-case"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "yasmin",
+    "date": "2026-12-11",
+    "category": "Investigation update",
+    "text": {
+      "en": "The Special Investigation Team registered a fresh FIR naming this officer among seven police personnel over alleged failure to act on complaints in the Veeramani POCSO case. The FIR records allegations under the cited laws; being named in an FIR is not a finding of guilt, and the allegations remain to be tested through investigation and legal proceedings.",
+      "ta": "வீரமணி போக்சோ வழக்கில் புகார்கள் மீது நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் ஏழு காவல்துறை அதிகாரிகளில் இந்த அதிகாரியையும் குறிப்பிட்டு சிறப்புப் புலனாய்வுக் குழு புதிய முதல் தகவல் அறிக்கையைப் பதிவு செய்தது. முதல் தகவல் அறிக்கையில் சட்டப்பிரிவுகளின் கீழ் குற்றச்சாட்டுகள் பதிவு செய்யப்பட்டுள்ளன; அதில் பெயர் குறிப்பிடப்படுவது குற்றம் நிரூபிக்கப்பட்டதாகாது. விசாரணை மற்றும் சட்ட நடைமுறைகளில் குற்றச்சாட்டுகள் பரிசோதிக்கப்பட வேண்டும்."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-ex-chennai-police-chief-arun-6-cops-booked-over-inaction"
+      },
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/sit-registers-fresh-fir-against-seven-police-officers-in-veeramani-pocso-case"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "rajalakshmi",
+    "date": "2026-12-11",
+    "category": "Investigation update",
+    "text": {
+      "en": "The Special Investigation Team registered a fresh FIR naming this officer among seven police personnel over alleged failure to act on complaints in the Veeramani POCSO case. The FIR records allegations under the cited laws; being named in an FIR is not a finding of guilt, and the allegations remain to be tested through investigation and legal proceedings.",
+      "ta": "வீரமணி போக்சோ வழக்கில் புகார்கள் மீது நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் ஏழு காவல்துறை அதிகாரிகளில் இந்த அதிகாரியையும் குறிப்பிட்டு சிறப்புப் புலனாய்வுக் குழு புதிய முதல் தகவல் அறிக்கையைப் பதிவு செய்தது. முதல் தகவல் அறிக்கையில் சட்டப்பிரிவுகளின் கீழ் குற்றச்சாட்டுகள் பதிவு செய்யப்பட்டுள்ளன; அதில் பெயர் குறிப்பிடப்படுவது குற்றம் நிரூபிக்கப்பட்டதாகாது. விசாரணை மற்றும் சட்ட நடைமுறைகளில் குற்றச்சாட்டுகள் பரிசோதிக்கப்பட வேண்டும்."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-ex-chennai-police-chief-arun-6-cops-booked-over-inaction"
+      },
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/sit-registers-fresh-fir-against-seven-police-officers-in-veeramani-pocso-case"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "maheshkumar",
+    "date": "2026-12-11",
+    "category": "Investigation update",
+    "text": {
+      "en": "The Special Investigation Team registered a fresh FIR naming this officer among seven police personnel over alleged failure to act on complaints in the Veeramani POCSO case. The FIR records allegations under the cited laws; being named in an FIR is not a finding of guilt, and the allegations remain to be tested through investigation and legal proceedings.",
+      "ta": "வீரமணி போக்சோ வழக்கில் புகார்கள் மீது நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் ஏழு காவல்துறை அதிகாரிகளில் இந்த அதிகாரியையும் குறிப்பிட்டு சிறப்புப் புலனாய்வுக் குழு புதிய முதல் தகவல் அறிக்கையைப் பதிவு செய்தது. முதல் தகவல் அறிக்கையில் சட்டப்பிரிவுகளின் கீழ் குற்றச்சாட்டுகள் பதிவு செய்யப்பட்டுள்ளன; அதில் பெயர் குறிப்பிடப்படுவது குற்றம் நிரூபிக்கப்பட்டதாகாது. விசாரணை மற்றும் சட்ட நடைமுறைகளில் குற்றச்சாட்டுகள் பரிசோதிக்கப்பட வேண்டும்."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-ex-chennai-police-chief-arun-6-cops-booked-over-inaction"
+      },
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/sit-registers-fresh-fir-against-seven-police-officers-in-veeramani-pocso-case"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "veeramani",
+    "date": "2026-12-11",
+    "category": "Investigation update",
+    "text": {
+      "en": "A fresh FIR in the Veeramani POCSO investigation also names R. Veeramani in connection with alleged failures by police officers to act on complaints. This is an allegation recorded in an FIR, not a finding of guilt; his legal status must continue to be described as accused unless a court determines otherwise.",
+      "ta": "வீரமணி போக்சோ விசாரணையில், புகார்கள் மீது காவல்துறை அதிகாரிகள் நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் விவகாரம் தொடர்பாக ஆர். வீரமணியின் பெயரும் புதிய முதல் தகவல் அறிக்கையில் இடம்பெற்றுள்ளது. இது முதல் தகவல் அறிக்கையில் பதிவு செய்யப்பட்ட குற்றச்சாட்டு மட்டுமே; குற்றம் நிரூபிக்கப்பட்டதாகாது. நீதிமன்றம் வேறுவிதமாகத் தீர்மானிக்கும் வரை அவர் குற்றம் சாட்டப்பட்டவர் என்றே குறிப்பிடப்பட வேண்டும்."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/veeramani-pocso-case-ex-chennai-police-chief-arun-6-cops-booked-over-inaction"
+      }
+    ],
+    "sourceType": "fir_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "sitv",
+    "date": "2026-12-11",
+    "category": "Official investigation action",
+    "text": {
+      "en": "The Special Investigation Team probing the Veeramani POCSO cases registered a fresh FIR against seven police officers over alleged failures to act on complaints. The report identifies the officers and says the case was registered under specified provisions of the Bharatiya Nyaya Sanhita and the POCSO Act.",
+      "ta": "வீரமணி போக்சோ வழக்குகளை விசாரிக்கும் சிறப்புப் புலனாய்வுக் குழு, புகார்கள் மீது நடவடிக்கை எடுக்கத் தவறியதாகக் கூறப்படும் ஏழு காவல்துறை அதிகாரிகளுக்கு எதிராகப் புதிய முதல் தகவல் அறிக்கையைப் பதிவு செய்தது. பாரதிய நியாய சன்ஹிதா மற்றும் போக்சோ சட்டத்தின் குறிப்பிட்ட பிரிவுகளின் கீழ் வழக்கு பதிவு செய்யப்பட்டதாகச் செய்தி தெரிவிக்கிறது."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/sit-registers-fresh-fir-against-seven-police-officers-in-veeramani-pocso-case"
+      }
+    ],
+    "sourceType": "police_release_report",
+    "verification": "reported",
+    "storyIds": []
+  }
+];
 
 /* =====================================================
    2. DATA
@@ -76,6 +483,9 @@ var PEOPLE = {
   yasmin:{num:1048,slug:"m-a-yasmin",kind:"official",name:{en:"M. A. Yasmin",ta:"எம்.ஏ. யாஸ்மின்"},detail:{en:"Former Assistant Commissioner, Anti-Vice Squad; named in the fresh FIR concerning the handling of complaints in the Veeramani case. Allegations are not findings of guilt.",ta:"முன்னாள் உதவி காவல் ஆணையர், விபச்சாரத் தடுப்புப் பிரிவு; வீரமணி வழக்கில் புகார்கள் கையாளப்பட்ட விதம் தொடர்பான புதிய முதல் தகவல் அறிக்கையில் பெயரிடப்பட்டவர். குற்றச்சாட்டுகள் குற்றம் நிரூபிக்கப்பட்டதாகாது."}},
   rajalakshmi:{num:1049,slug:"k-rajalakshmi",kind:"official",name:{en:"K. Rajalakshmi",ta:"கே. ராஜலட்சுமி"},detail:{en:"Former Assistant Commissioner, Anti-Vice Squad; named in the fresh FIR concerning the handling of complaints in the Veeramani case. Allegations are not findings of guilt.",ta:"முன்னாள் உதவி காவல் ஆணையர், விபச்சாரத் தடுப்புப் பிரிவு; வீரமணி வழக்கில் புகார்கள் கையாளப்பட்ட விதம் தொடர்பான புதிய முதல் தகவல் அறிக்கையில் பெயரிடப்பட்டவர். குற்றச்சாட்டுகள் குற்றம் நிரூபிக்கப்பட்டதாகாது."}},
   maheshkumar:{num:1050,slug:"mahesh-kumar",kind:"official",name:{en:"Mahesh Kumar",ta:"மகேஷ் குமார்"},detail:{en:"Police Inspector; named in the fresh FIR concerning the handling of complaints in the Veeramani case. Allegations are not findings of guilt.",ta:"காவல் ஆய்வாளர்; வீரமணி வழக்கில் புகார்கள் கையாளப்பட்ட விதம் தொடர்பான புதிய முதல் தகவல் அறிக்கையில் பெயரிடப்பட்டவர். குற்றச்சாட்டுகள் குற்றம் நிரூபிக்கப்பட்டதாகாது."}},
+  venkataraman:{num:1051,slug:"g-venkataraman",kind:"official",name:{en:"G. Venkataraman",ta:"ஜி. வெங்கடராமன்"},detail:{en:"Senior IPS officer; Director of Tamil Nadu Fire and Rescue Services; appointed by the Madras High Court to monitor the public-library procurement investigation.",ta:"மூத்த ஐபிஎஸ் அதிகாரி; தமிழ்நாடு தீயணைப்பு மற்றும் மீட்புப் பணிகள் துறை இயக்குநர்; பொது நூலக நூல் கொள்முதல் விசாரணையைக் கண்காணிக்க சென்னை உயர் நீதிமன்றத்தால் நியமிக்கப்பட்டவர்."}},
+  saikumar:{num:1052,slug:"m-sai-kumar",kind:"ias",name:{en:"M. Sai Kumar",ta:"மு. சாய் குமார்"},detail:{en:"1990-batch IAS officer; Chief Secretary to the Government of Tamil Nadu. The reported central extension runs through 28 February 2027.",ta:"1990ஆம் ஆண்டு தொகுதி ஐஏஎஸ் அதிகாரி; தமிழ்நாடு அரசின் தலைமைச் செயலாளர். மத்திய அரசின் அறிவிக்கப்பட்ட பதவி நீட்டிப்பு 28 பிப்ரவரி 2027 வரை."}},
+  swaminathan:{num:1053,slug:"justice-g-r-swaminathan",kind:"official",name:{en:"Justice G.R. Swaminathan",ta:"நீதிபதி ஜி.ஆர். சுவாமிநாதன்"},detail:{en:"Judge of the Madras High Court, Madurai Bench.",ta:"சென்னை உயர் நீதிமன்ற மதுரைக் கிளை நீதிபதி."}},
   hrce:{num:1043,slug:"hindu-religious-and-charitable-endowments-department-tamil-nadu",kind:"agency",name:{en:"Hindu Religious and Charitable Endowments Department, Tamil Nadu",ta:"தமிழ்நாடு இந்து சமய அறநிலையத் துறை"},aliases:["HR&CE Department","HR&CE","Hindu Religious and Charitable Endowments Department"],detail:{en:"Tamil Nadu government department responsible for the administration of Hindu religious institutions and endowments",ta:"இந்து சமய அறநிலையங்கள் மற்றும் கோயில் நிர்வாகத்துக்குப் பொறுப்பான தமிழ்நாடு அரசுத் துறை"}}
 };
 
@@ -189,13 +599,13 @@ updates:[
    {n:18,date:"2026-11-24",type:"court",person:"mhc",
     text:{en:"In the separate Chennai petition filed by DMK Legal Wing joint secretary I. Paranthaman, the State told the High Court that the book-procurement policy had not been followed for three years. DVAC told the court that ₹1.74 crore had been paid to four publishers, including Agal Vilakku and Phoenix, and that ₹20.20 lakh in their bank accounts had been frozen. Investigators had seized records and directed libraries to remove books supplied by the publishers.",ta:"திமுக சட்டப் பிரிவு இணைச் செயலாளர் ஐ. பரந்தாமன் தாக்கல் செய்த தனியான சென்னை மனுவில், கடந்த மூன்று ஆண்டுகளாக நூல் கொள்முதல் கொள்கை பின்பற்றப்படவில்லை என அரசு உயர் நீதிமன்றத்தில் தெரிவித்தது. அகல் விளக்கு, ஃபீனிக்ஸ் உள்ளிட்ட நான்கு பதிப்பகங்களுக்கு ₹1.74 கோடி செலுத்தப்பட்டதாகவும், அவற்றின் வங்கிக் கணக்குகளில் ₹20.20 லட்சம் முடக்கப்பட்டதாகவும் லஞ்ச ஒழிப்புத் துறை நீதிமன்றத்தில் தெரிவித்தது. விசாரணையாளர்கள் ஆவணங்களைக் கைப்பற்றியிருந்தனர்; அந்தப் பதிப்பகங்கள் வழங்கிய நூல்களை அகற்ற நூலகங்களுக்கு அறிவுறுத்தப்பட்டிருந்தது."},
     sources:[S.nie24]},
-   {n:19,date:"2026-11-25",type:"court",person:"mhc",
+   {n:19,date:"2026-11-25",type:"court",person:"mhc",mentions:["venkataraman","paranthamen","dvac"],
     text:{en:"In the same Chennai criminal-investigation monitoring petition, Justice V. Lakshminarayan asked senior IPS officer G. Venkataraman to examine the case materials and submit periodic status reports. The DVAC Director was directed to cooperate, and the first report was sought within two weeks. The court also examined three books placed before it; the judge said their contents raised concerns and that AI generation was a possibility, not a proven finding.",ta:"அதே சென்னை குற்றவியல் விசாரணை கண்காணிப்பு மனுவில், வழக்கு ஆவணங்களை ஆய்வு செய்து அவ்வப்போது நிலை அறிக்கைகள் சமர்ப்பிக்க மூத்த ஐபிஎஸ் அதிகாரி ஜி. வெங்கடராமனை நீதிபதி வி. லட்சுமிநாராயணன் கேட்டுக்கொண்டார். லஞ்ச ஒழிப்புத் துறை இயக்குநர் ஒத்துழைக்க வேண்டும் என்றும், முதல் அறிக்கை இரண்டு வாரங்களுக்குள் சமர்ப்பிக்கப்பட வேண்டும் என்றும் உத்தரவிடப்பட்டது. நீதிமன்றத்தில் வைக்கப்பட்ட மூன்று நூல்களையும் நீதிபதி ஆய்வு செய்து, அவற்றின் உள்ளடக்கம் கவலை அளிப்பதாகவும் AI மூலம் உருவாக்கப்பட்டிருக்கலாம் என்றும் குறிப்பிட்டார்; அது நிரூபிக்கப்பட்ட முடிவு அல்ல."},
     sources:[S.ll25]},
    {n:20,date:"2026-11-26",type:"court",mentions:["mohan","dvac"],
     text:{en:"Special court judge L.S. Sathyamoorthy grants the DVAC three days' police custody of publisher R. Mohan, arrested on 16 November, for questioning. He remains an accused; nothing has been proven.",ta:"16 நவம்பர் அன்று கைது செய்யப்பட்ட பதிப்பாளர் ஆர். மோகனை விசாரிக்க, லஞ்ச ஒழிப்புத் துறைக்கு மூன்று நாள் காவல் அனுமதியைச் சிறப்பு நீதிமன்ற நீதிபதி எல்.எஸ். சத்தியமூர்த்தி வழங்குகிறார். அவர் குற்றம் சாட்டப்பட்டவர் மட்டுமே; எதுவும் நிரூபிக்கப்படவில்லை."},
     sources:[{n:"Oneindia Tamil",u:"https://tamil.oneindia.com/news/chennai/court-grants-police-custody-of-agal-vilakku-publisher-mohan-in-book-procurement-scam-case-848425.html"}]},
-   {n:21,date:"2026-12-10",type:"court",person:"mhc",mentions:["paranthamen"],
+   {n:21,date:"2026-12-10",type:"court",person:"venkataraman",role:{en:"Court-appointed monitoring officer; Director of Tamil Nadu Fire and Rescue Services",ta:"நீதிமன்றம் நியமித்த கண்காணிப்பு அதிகாரி; தமிழ்நாடு தீயணைப்பு மற்றும் மீட்புப் பணிகள் துறை இயக்குநர்"},mentions:["paranthamen","elango","mhc","dvac"],
     text:{en:"Court-appointed monitoring officer G. Venkataraman submits a report on the DVAC investigation. Justice V. Lakshminarayanan says the report shows progress and directs the officer to file the next report by 8 January 2027; the petition is adjourned to that date. This is a progress assessment, not a finding that the allegations are proved.",ta:"நீதிமன்றம் நியமித்த கண்காணிப்பு அதிகாரி ஜி. வெங்கடராமன், லஞ்ச ஒழிப்புத் துறை விசாரணை குறித்த அறிக்கையைத் தாக்கல் செய்கிறார். அறிக்கையில் விசாரணை முன்னேற்றம் இருப்பதாக நீதிபதி வி. லட்சுமிநாராயணன் கூறி, அடுத்த அறிக்கையை 8 ஜனவரி 2027க்குள் தாக்கல் செய்ய உத்தரவிடுகிறார். மனு அதே தேதிக்கு ஒத்திவைக்கப்படுகிறது. இது விசாரணை முன்னேற்றம் குறித்த மதிப்பீடு மட்டுமே; குற்றச்சாட்டுகள் நிரூபிக்கப்பட்டதாகாது."},
     sources:[S.libraryDec10]}
   ],
