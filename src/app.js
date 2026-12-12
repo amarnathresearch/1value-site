@@ -667,6 +667,14 @@ function renderPeople(period){
   ranked.forEach(id=>{const p=PEOPLE[id];(groups[p.kind]=groups[p.kind]||[]).push(id);});
   const options=[["30d","Last 30 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
   return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>
+    <section class="panel people-public-officers" aria-labelledby="public-officers-title">
+      <h2 id="public-officers-title">Tamil Nadu public service officers</h2>
+      <p>Cadre-wide reference registers, including officers serving on central deputation. These registers are maintained by the respective government departments; posting dates are shown as published by each source.</p>
+      <ul class="plist">
+        <li><strong>IAS officers — Tamil Nadu cadre</strong><br><span class="muted">Serving officers, including central deputation. The linked serving list was verified on 7 December 2026; it is an independent index based on DoPT and state records.</span><br><a href="https://iasradar.com/lists/serving/?cadre=tamil-nadu" target="_blank" rel="noopener">Browse serving Tamil Nadu cadre IAS officers</a> · <a href="https://tnsectdemo.tn.gov.in/ias/currentpostings.php" target="_blank" rel="noopener">Tamil Nadu Government current postings</a></li>
+        <li><strong>IPS officers — Tamil Nadu cadre</strong><br><span class="muted">Ministry of Home Affairs Civil List 2026, as on 1 January 2026. Tamil Nadu cadre entries appear on pages 323–347 of the PDF; this is a cadre list, not a live December posting register.</span><br><a href="https://ips.gov.in/Empanelment/CivilList2026.pdf" target="_blank" rel="noopener">Open MHA IPS Civil List 2026</a> · <a href="https://ips.gov.in/sen_Tamil_Nadu.aspx" target="_blank" rel="noopener">MHA Tamil Nadu cadre seniority records</a></li>
+      </ul>
+    </section>
     <div class="people-ranking-head"><div><label for="people-period">Rank and activity period</label><select id="people-period">${options.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></div><p>Everyone in the directory is ranked by appearances in 1value’s source-linked records. MLAs and ministers are included with other people under Politicians.</p></div>
     <div class="pgrid">${Object.entries(groups).filter(([,l])=>l.length).map(([k,list])=>`<div class="panel"><h2>${esc(T(KINDS[k]||{en:k}))}</h2><ul class="plist">
       ${list.map(id=>{const v=stats.get(id),rank=ranks.get(id);return `<li class="pwa people-ranked-row"><span class="people-rank">${rank?String(rank).padStart(2,"0"):"—"}</span>${avatar(id,34)}<div class="people-ranked-main">${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span><small>${v.count} entries · ${v.stories} stories · Last: ${v.latest?fmt(v.latest):"No activity in this period"}</small></div></li>`;}).join("")}</ul></div>`).join("")}</div>
