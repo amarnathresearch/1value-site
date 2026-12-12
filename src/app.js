@@ -670,11 +670,6 @@ function renderPeople(period){
   ranked.forEach(id=>{const p=PEOPLE[id];(groups[p.kind]=groups[p.kind]||[]).push(id);});
   const options=[["30d","Last 30 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
   return `<h1 class="page-h1">${U("people")}</h1><p class="lead">${U("peopleSub")}</p>
-    <section class="panel people-public-officers" aria-labelledby="public-officers-title">
-      <h2 id="public-officers-title">Public offices and services</h2>
-      <p>The directory includes individual profiles for named public officeholders where an official source identifies the person and role. It is not a staff census. Cadre, service, posting and effective date are shown only when supported by the cited register; older source dates are not presented as live confirmation.</p>
-      <p class="small muted">Profiles are grouped below by service or public role. Official department directories are the starting point for expanding coverage; entries require verification before publication.</p>
-    </section>
     <div class="people-ranking-head"><div><label for="people-period">Rank and activity period</label><select id="people-period">${options.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></div><p>Everyone in the directory is ranked by appearances in 1value’s source-linked records. MLAs and ministers are included with other people under Politicians.</p></div>
     <div class="pgrid">${Object.entries(groups).filter(([,l])=>l.length).map(([k,list])=>`<div class="panel"><h2>${esc(T(KINDS[k]||{en:k}))}</h2><ul class="plist">
       ${list.map(id=>{const v=stats.get(id),rank=ranks.get(id);return `<li class="pwa people-ranked-row"><span class="people-rank">${rank?String(rank).padStart(2,"0"):"—"}</span>${avatar(id,34)}<div class="people-ranked-main">${personLink(id)}<span class="muted">${esc(T(PEOPLE[id].detail))}</span><small>${v.count} entries · ${v.stories} stories · Last: ${v.latest?fmt(v.latest):"No activity in this period"}</small></div></li>`;}).join("")}</ul></div>`).join("")}</div>
