@@ -9,6 +9,14 @@ function addTNOfficer(o, service) {
   /* A. Arun (IPS, 1998 batch) is already represented by the canonical person
      record used by the Veeramani story. Attach the service record there instead
      of creating a second directory identity. */
+  if(service==="IPS" && o[0]==="a_radhika" && PEOPLE.radhika) {
+    PEOPLE.radhika.kind="ips";
+    PEOPLE.radhika.num=1713;
+    PEOPLE.radhika.slug="tn-ips-a-radhika";
+    PEOPLE.radhika.serviceRecord={service:"IPS",batch:o[2],posting:o[3],postingDate:o[4],source:"https://ips.gov.in/Empanelment/CivilList2026.pdf",sourceLabel:"Ministry of Home Affairs — IPS Civil List 2026",checked:"Civil List as on 1 January 2026"};
+    PEOPLE.radhika.detail={en:"2004-batch IPS officer; IGP / Additional CP, Central Crime Branch, Greater Chennai (posting date: 7 August 2024). Named in the fresh FIR concerning the handling of complaints in the Veeramani case. Allegations are not findings of guilt.",ta:"2004ஆம் ஆண்டு தொகுதி ஐபிஎஸ் அதிகாரி; சென்னை பெருநகர மத்திய குற்றப்பிரிவு கூடுதல் காவல் ஆணையர் / ஐஜிபி (பதவி: 7 ஆகஸ்ட் 2024). வீரமணி வழக்கில் புகார்கள் கையாளப்பட்ட விதம் தொடர்பான புதிய முதல் தகவல் அறிக்கையில் பெயரிடப்பட்டவர். குற்றச்சாட்டுகள் குற்றம் நிரூபிக்கப்பட்டதாகாது."};
+    return;
+  }
   if(service==="IPS" && o[0]==="a_arun" && PEOPLE.arun) {
     PEOPLE.arun.kind="ips";
     PEOPLE.arun.serviceRecord={service:"IPS",batch:o[2],posting:o[3],postingDate:o[4],source:"https://ips.gov.in/Empanelment/CivilList2026.pdf",sourceLabel:"Ministry of Home Affairs — IPS Civil List 2026",checked:"Civil List as on 1 January 2026"};
