@@ -471,7 +471,7 @@ var HOT = [
   title:{en:"Thiruparankundram: Dargah asks State to seek review of Supreme Court directions",ta:"திருப்பரங்குன்றம்: உச்ச நீதிமன்ற வழிகாட்டுதல்களை மறுஆய்வு செய்ய தர்கா கோரிக்கை"},
   text:{en:"Dargah secretary M. Arif Khan urged the Tamil Nadu government to seek review of the directions on ceremonial flag-hoisting. The dargah said it would keep the flag inside the mosque and continue its sit-in.",ta:"சடங்கு கொடியேற்றம் குறித்த உச்ச நீதிமன்ற வழிகாட்டுதல்களை மறுஆய்வு செய்யுமாறு தர்கா செயலாளர் எம். ஆரிஃப் கான் தமிழ்நாடு அரசைக் கேட்டுக்கொண்டார். கொடியை மசூதிக்குள் வைத்திருந்து அமர்வுப் போராட்டத்தைத் தொடர்வதாக தர்கா தெரிவித்தது."},
   sources:[S.thiruReview]}
-];;
+];
 
 /* ---------- Story 4: Thiruparankundram lamp dispute ----------
    Care: a religious dispute involving a temple and a dargah on the same hill. Report court orders and what each side says. No side-taking. */
