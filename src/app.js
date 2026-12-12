@@ -218,7 +218,15 @@ const relativeAge = value => {
   if(days<=-365)return rtf.format(Math.round(days/365.25),"year");
   return rtf.format(days,"day");
 };
-const ageHtml = value => { const label=relativeAge(value); return label?'<span class="relative-age">'+esc(label)+'</span>':""; };
+const ageHtml = value => {
+  const label=relativeAge(value); if(!label)return "";
+  const raw=String(value), parsed=new Date(raw.length===10?raw+"T00:00:00":raw);
+  if(Number.isNaN(parsed.getTime()))return '<span class="relative-age age-old">'+esc(label)+'</span>';
+  const now=new Date(), hasTime=/T\\d{2}:\\d{2}/.test(raw), ageMs=now.getTime()-parsed.getTime();
+  const ageDays=hasTime?ageMs/86400000:Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(parsed.getFullYear(),parsed.getMonth(),parsed.getDate()))/86400000);
+  const tone=ageMs<0?'age-future':ageDays<=0?'age-live':ageDays<=1?'age-recent':ageDays<=2?'age-two-days':ageDays<=7?'age-week':'age-old';
+  return '<span class="relative-age '+tone+'">'+esc(label)+'</span>';
+};
 const daysBetween = (a, b) => Math.round((b - a) / 86400000);
 const today = () => { const t = TODAY ? new Date(TODAY) : new Date(); t.setHours(0,0,0,0); return t; };
 const months = days => Math.max(1, Math.round(days / 30.44));
@@ -707,13 +715,13 @@ function renderPeople(period){
     const p=PEOPLE[id],v=stats.get(id),rank=ranks.get(id),latest=v.latest;
     const kind=T(KINDS[p.kind]||{en:p.kind});
     const recent=latest?clip(T(latest.text)||"Activity recorded.",150):"No activity recorded in this period.";
-    const recentMeta=latest?fmt(latest.date)+" "+relativeAge(latest.datetime||latest.date):"No recent update";
+    const recentMeta=latest?fmt(latest.date):"No recent update";
     const recentStory=latest?.story?'<span class="people-recent-story">Story: '+esc(T(latest.story.title))+'</span>':"";
     return '<li class="pwa people-ranked-row '+(v.stories>0?"story-linked":"no-story-links")+'" data-people-kind="'+esc(p.kind)+'" data-people-search="'+esc((T(p.name)+" "+T(p.detail)+" "+kind).toLocaleLowerCase())+'">'+
       '<span class="people-rank">'+(rank?String(rank).padStart(2,"0"):"—")+'</span>'+avatar(id,38)+
       '<div class="people-ranked-main"><div class="people-ranked-title">'+personLink(id)+'<span class="people-kind-label">'+esc(kind)+'</span></div>'+
       '<span class="muted">'+esc(T(p.detail))+'</span>'+
-      '<div class="people-recent-meta"><strong>Recent update</strong><time datetime="'+esc(latest?.date||"")+'">'+esc(recentMeta)+'</time></div>'+
+      '<div class="people-recent-meta"><strong>Recent update</strong><time datetime="'+esc(latest?.date||"")+'">'+esc(recentMeta)+'</time>'+(latest?ageHtml(latest.datetime||latest.date):"")+'</div>'+
       '<p class="people-recent-text">'+esc(recent)+'</p>'+recentStory+
       '<small>'+v.count+' recorded activities · '+v.stories+' linked stories</small></div></li>';
   }).join("");
