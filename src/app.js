@@ -575,7 +575,7 @@ function renderStory(id, filter, order, period){
   const orderBtns = `<div class="order" role="group"><button type="button" data-o="newest" aria-pressed="${order==="newest"}">${U("newestFirst")}</button><button type="button" data-o="oldest" aria-pressed="${order==="oldest"}">${U("oldestFirst")}</button></div>`;
 
   const pids = new Set();
-  ups.forEach(u => { if (u.person) pids.add(u.person); (u.mentions || []).forEach(m => pids.add(m)); (u.sides || []).forEach(x => { if (x.person) pids.add(x.person); }); });
+  ups.forEach(u => { personIdsInUpdate(u).forEach(id => pids.add(id)); });
   const people = renderStoryPeople(s,[...pids]);
   const questionRows=s.questions||[];
   const qs=expandableList(questionRows,3,q=>`<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note?`<span class="qnote">${esc(T(q.note))}</span>`:""}</li>`,"ul","qlist","View more questions");
