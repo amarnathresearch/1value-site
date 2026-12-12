@@ -32,6 +32,7 @@ const MLA_DATA_FILE = path.join(SRC, "mlas.js");
 const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")]
   .concat(storyFiles.map(f => `\n/* ---- ${path.basename(f)} ---- */\n` + fs.readFileSync(f, "utf8")))
   .concat(fs.existsSync(MLA_DATA_FILE) ? [`\n/* ---- Tamil Nadu MLA directory ---- */\n` + fs.readFileSync(MLA_DATA_FILE, "utf8")] : [])
+  .concat(fs.existsSync(path.join(SRC, "iasips.js")) ? [`\n/* ---- Tamil Nadu IAS and IPS directory ---- */\n` + fs.readFileSync(path.join(SRC, "iasips.js"), "utf8")] : [])
   .join("\n");
 // Photos kept in the repo: src/photos/<person key>.jpg|jpeg|png|webp replaces that person's photo link.
 // Keep the credit and licence in the person's photo field in the data.
