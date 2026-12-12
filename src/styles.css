@@ -1278,3 +1278,23 @@ body.person-drawer-open{overflow:hidden}
  .person-profile-stats{padding:13px 14px}
  .person-profile-stats .analytics-grid{grid-template-columns:1fr}
 }
+
+/* Tamil Nadu MLA directory */
+.mla-directory{margin:30px 0 42px;padding:22px;background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+.mla-directory-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap}
+.mla-directory-head h2{margin:0 0 5px}
+.mla-directory-head p{margin:0;font-size:13px}
+.mla-directory-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 4px}
+.mla-directory-tools .searchbox{flex:1 1 300px;max-width:none;margin:8px 0}
+.mla-directory-tools .searchbox input{font-size:15px;padding:10px 13px;border-width:1px}
+.mla-filters{margin:8px 0!important}
+.mla-result-count{margin:4px 0 8px}
+.mla-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 22px}
+.mla-row{align-items:center;padding:10px 0!important;min-width:0}
+.mla-row[hidden]{display:none}
+.mla-row-main{min-width:0;flex:1}
+.mla-row-main>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mla-row-main .muted{font-size:12.5px;line-height:1.4}
+.mla-minister-label{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--violet-soft);color:var(--violet);font-size:10px;font-weight:700;letter-spacing:.02em}
+.mla-vacancies{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+@media(max-width:640px){.mla-directory{padding:15px}.mla-list{grid-template-columns:1fr}.mla-directory-head{align-items:flex-start}}

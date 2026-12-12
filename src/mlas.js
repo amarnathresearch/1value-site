@@ -19,5 +19,9 @@ TN_MLA_DIRECTORY.forEach(function(m){
     PEOPLE[m.id] = p;
   }
   p.kind = "politician";
+  var oldDetail = p.detail && p.detail.en ? p.detail.en : "";
+  var currentRole = m.portfolio || ("MLA for " + m.seat);
+  var appended = currentRole + " · MLA for " + m.seat + " · 17th Tamil Nadu Legislative Assembly (2026–2031)";
+  if (!oldDetail.includes("17th Tamil Nadu Legislative Assembly")) p.detail = {en:(oldDetail ? oldDetail + " · " : "") + appended, ta:(p.detail && p.detail.ta ? p.detail.ta + " · " : "") + appended};
   p.assembly = {term:17, constituency:m.seat, status:"sitting", minister:!!m.portfolio, portfolio:m.portfolio, source:TN_ASSEMBLY_SOURCE, checked:TN_ASSEMBLY_CHECKED};
 });
