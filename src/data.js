@@ -406,7 +406,171 @@ var PERSON_ACTIVITIES = [
     "sourceType": "police_release_report",
     "verification": "reported",
     "storyIds": []
+  },
+[
+  {
+    "person": "senthil",
+    "date": "2026-12-11",
+    "category": "Court proceeding",
+    "text": {
+      "en": "The Supreme Court directed the trial court to defer proceedings in the cash-for-jobs case involving former minister V. Senthil Balaji until 7 January 2027. The Supreme Court fixed that date for the final hearing of a plea seeking de-clubbing of the proceedings.",
+      "ta": "முன்னாள் அமைச்சர் வி. செந்தில் பாலாஜி தொடர்பான பணம்வாங்கி வேலை வழங்கிய வழக்கின் விசாரணையை 7 ஜனவரி 2027 வரை ஒத்திவைக்குமாறு உச்ச நீதிமன்றம் விசாரணை நீதிமன்றத்துக்கு அறிவுறுத்தியது. வழக்குகளைத் தனித்தனியாக நடத்தக் கோரும் மனுவின் இறுதி விசாரணைக்கும் அதே தேதியை நிர்ணயித்தது."
+    },
+    "sources": [
+      {
+        "n": "The New Indian Express",
+        "u": "https://www.newindianexpress.com/india/2026/Dec/11/heavens-wont-fall-if-trial-court-adjourns-matter-sc-defers-senthil-balaji-case-hearing"
+      }
+    ],
+    "sourceType": "court_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "bharathi",
+    "date": "2026-12-05",
+    "category": "Public statement",
+    "text": {
+      "en": "DMK organising secretary R.S. Bharathi said the party would not revive its alliance with the Congress, while suggesting that Left parties, the VCK and the IUML could return to the DMK-led alliance. He made the remarks to reporters in Chennai.",
+      "ta": "காங்கிரஸுடனான கூட்டணியை திமுக மீண்டும் அமைக்காது என்றும், இடதுசாரிகள், விசிக, இந்திய யூனியன் முஸ்லிம் லீக் ஆகியவை மீண்டும் திமுக கூட்டணிக்கு வரலாம் என்றும் திமுக அமைப்புச் செயலாளர் ஆர்.எஸ். பாரதி கூறினார். சென்னையில் செய்தியாளர்களிடம் அவர் இதனைத் தெரிவித்தார்."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/dmk-wont-revive-tie-up-with-snapped-slipper-congress-rs-bharathi"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "shanmugam",
+    "date": "2026-12-05",
+    "category": "Public statement",
+    "text": {
+      "en": "CPI(M) Tamil Nadu secretary P. Shanmugam criticised the DMK for supporting the delimitation legislation. He argued that the move could harm representation and urged Chief Minister C. Joseph Vijay to state his government's position clearly.",
+      "ta": "தொகுதி மறுவரையறைச் சட்டத்திற்கு ஆதரவளித்த திமுகவை சிபிஐ(எம்) தமிழ்நாடு செயலாளர் பெ. சண்முகம் விமர்சித்தார். இந்த நடவடிக்கை பிரதிநிதித்துவத்தைப் பாதிக்கலாம் எனக் கூறி, முதலமைச்சர் சி. ஜோசப் விஜய் அரசின் நிலைப்பாட்டைத் தெளிவுபடுத்த வேண்டும் என வலியுறுத்தினார்."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/dmk-weakened-itself-by-backing-delimitation-shanmugam"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "reported",
+    "storyIds": []
+  },
+  {
+    "person": "annamalai",
+    "date": "2026-12-05",
+    "category": "Public statement",
+    "text": {
+      "en": "K. Annamalai alleged that police action in two separate cases involving ruling-party and opposition MLAs had been inconsistent. He called for impartial enforcement and criticised the Chief Minister's silence on several public issues. These are his political claims, not independently established findings.",
+      "ta": "ஆளும் கட்சி மற்றும் எதிர்க்கட்சி சட்டமன்ற உறுப்பினர்கள் தொடர்பான இரு தனித்தனி வழக்குகளில் காவல்துறையின் நடவடிக்கை ஒரே மாதிரியாக இல்லை என கே. அண்ணாமலை குற்றம் சாட்டினார். பாரபட்சமற்ற சட்ட அமலாக்கத்தை வலியுறுத்தி, பல பொதுப் பிரச்சினைகளில் முதலமைச்சர் மௌனமாக இருப்பதாகவும் விமர்சித்தார். இவை அவரது அரசியல் குற்றச்சாட்டுகள்; தனியாக உறுதிப்படுத்தப்பட்ட உண்மைகள் அல்ல."
+    },
+    "sources": [
+      {
+        "n": "The Times of India",
+        "u": "https://timesofindia.indiatimes.com/city/coimbatore/kallakurichi-tvk-mla-arrest-delayed-dmk-mla-held-swiftly-action-must-be-impartial-annamalai/amp_articleshow/136482336.cms"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "attributed_political_claim",
+    "storyIds": []
+  },
+  {
+    "person": "ravisankar",
+    "date": "2026-12-08",
+    "category": "Court proceeding",
+    "text": {
+      "en": "The Madras High Court questioned why police had not registered an FIR after a petitioner alleged that Deputy Speaker and Thuraiyur MLA M. Ravisankar assaulted him and snatched a gold chain. The Court directed police to produce the relevant records. The allegations have not been adjudicated and are not findings of guilt.",
+      "ta": "துணைத் தலைவர் மற்றும் துறையூர் சட்டமன்ற உறுப்பினர் எம். ரவிசங்கர் தம்மைத் தாக்கி தங்கச் சங்கிலியைப் பறித்ததாக மனுதாரர் கூறிய புகாரில் ஏன் முதல் தகவல் அறிக்கை பதிவு செய்யப்படவில்லை என சென்னை உயர் நீதிமன்றம் கேள்வி எழுப்பியது. தொடர்புடைய பதிவுகளைச் சமர்ப்பிக்க காவல்துறைக்கு உத்தரவிட்டது. குற்றச்சாட்டுகள் இன்னும் நீதிமன்றத்தில் தீர்மானிக்கப்படவில்லை; அவை குற்றம் நிரூபிக்கப்பட்டதாகாது."
+    },
+    "sources": [
+      {
+        "n": "The News Minute",
+        "u": "https://www.thenewsminute.com/tamil-nadu/madras-hc-asks-why-no-fir-has-been-filed-against-deputy-speaker-m-ravisankar"
+      }
+    ],
+    "sourceType": "court_report",
+    "verification": "allegation_not_finding",
+    "storyIds": []
+  },
+  {
+    "person": "arlekar",
+    "date": "2026-12-03",
+    "category": "Official event",
+    "text": {
+      "en": "Tamil Nadu Governor Rajendra Arlekar presided over the International Day of Persons with Disabilities celebrations at Lok Bhavan, Chennai. He addressed the gathering and felicitated persons recognised for their contributions.",
+      "ta": "தமிழ்நாடு ஆளுநர் ராஜேந்திர அர்லேகர் சென்னை லோக் பவனில் நடைபெற்ற சர்வதேச மாற்றுத்திறனாளிகள் தின விழாவுக்குத் தலைமை தாங்கினார். நிகழ்ச்சியில் உரையாற்றி, சிறப்பாகப் பங்களித்த மாற்றுத்திறனாளிகளைப் பாராட்டினார்."
+    },
+    "sources": [
+      {
+        "n": "Lok Bhavan, Tamil Nadu",
+        "u": "https://lokbhavan.tn.gov.in/gallery/thiru-rajendra-vishwanath-arlekar-honble-governor-of-tamil-nadu-presided-over-the-international-day-of-persons-with-disabilities/"
+      }
+    ],
+    "sourceType": "official_release",
+    "verification": "official",
+    "storyIds": []
+  },
+  {
+    "person": "modi",
+    "date": "2026-12-06",
+    "category": "Official visit",
+    "text": {
+      "en": "Prime Minister Narendra Modi visited the Subramaniyaswamy Temple at Thiruparankundram, Madurai, for pooja and darshan during his Tamil Nadu visit. The Prime Minister's office had announced the visit in advance.",
+      "ta": "தமிழ்நாடு பயணத்தின் போது பிரதமர் நரேந்திர மோடி மதுரை திருப்பரங்குன்றம் சுப்பிரமணியசுவாமி கோயிலுக்குச் சென்று பூஜை மற்றும் தரிசனம் செய்தார். இந்தப் பயணத்தைப் பிரதமர் அலுவலகம் முன்கூட்டியே அறிவித்திருந்தது."
+    },
+    "sources": [
+      {
+        "n": "Prime Minister of India — Official website",
+        "u": "https://www.narendramodi.in/marbeguprime-minister-narendra-modi-to-visit-andhra-pradesh-and-tamil-nadu-from-4-6-december-twenty-twenty-six-610870"
+      }
+    ],
+    "sourceType": "official_schedule",
+    "verification": "official",
+    "storyIds": []
+  },
+  {
+    "person": "dvac",
+    "date": "2026-12-08",
+    "category": "Official investigation action",
+    "text": {
+      "en": "The Directorate of Vigilance and Anti-Corruption reported that a Sub-Inspector at Thiruppalai Police Station, Madurai district, had been trapped and arrested in a case alleging demand and acceptance of a ₹10,000 bribe to act on a complaint. This is an agency-reported arrest; the allegation remains subject to legal process.",
+      "ta": "புகாரின் மீது நடவடிக்கை எடுக்க ₹10,000 லஞ்சம் கேட்டுப் பெற்றதாகக் கூறப்படும் வழக்கில், மதுரை மாவட்டம் திருப்பாலை காவல் நிலைய உதவி ஆய்வாளர் ஒருவரைச் சிக்கவைத்து கைது செய்ததாக லஞ்ச ஒழிப்பு மற்றும் கண்காணிப்பு இயக்ககம் தெரிவித்தது. இது அமைப்பு வெளியிட்ட கைது தகவல் மட்டுமே; குற்றச்சாட்டு சட்ட நடைமுறைக்கு உட்பட்டது."
+    },
+    "sources": [
+      {
+        "n": "Directorate of Vigilance and Anti-Corruption, Tamil Nadu — December 2026 press releases",
+        "u": "https://www.dvac.tn.gov.in/Press_Release.html"
+      }
+    ],
+    "sourceType": "official_press_release",
+    "verification": "official_release_allegation",
+    "storyIds": []
+  },
+  {
+    "person": "stalin",
+    "date": "2026-12-08",
+    "category": "Public statement",
+    "text": {
+      "en": "M.K. Stalin demanded the removal of Tamil Nadu Assembly Deputy Speaker M. Ravisankar over an allegation that he assaulted a petitioner. Stalin also said the DMK would hold district-level public meetings on 12 and 13 December to explain its position on delimitation and women's reservation. The assault claim remains an allegation.",
+      "ta": "மனுதாரரைத் தாக்கியதாக எழுந்த குற்றச்சாட்டைத் தொடர்ந்து தமிழ்நாடு சட்டப்பேரவைத் துணைத் தலைவர் எம். ரவிசங்கரைப் பதவியிலிருந்து நீக்க வேண்டும் என மு.க. ஸ்டாலின் கோரினார். தொகுதி மறுவரையறை மற்றும் மகளிர் இடஒதுக்கீடு குறித்த திமுக நிலைப்பாட்டை விளக்க டிசம்பர் 12, 13 தேதிகளில் மாவட்ட அளவில் பொதுக்கூட்டங்கள் நடத்தப்படும் என்றும் தெரிவித்தார். தாக்குதல் குறித்தது இன்னும் குற்றச்சாட்டு மட்டுமே."
+    },
+    "sources": [
+      {
+        "n": "DT Next",
+        "u": "https://www.dtnext.in/news/tamilnadu/who-is-shielding-deputy-speaker-ravisankar-from-arrest-asks-mk-stalin"
+      }
+    ],
+    "sourceType": "news_report",
+    "verification": "attributed_political_claim",
+    "storyIds": []
   }
+]
 ];
 
 /* =====================================================
