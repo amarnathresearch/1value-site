@@ -89,12 +89,23 @@ var S = {
   karurDec7:{n:"TV9 Tamil",u:"https://www.tv9tamilnews.com/tamil-nadu/karur-stampede-case-cbi-likely-to-file-chargesheet-today-or-tomorrow-in-trichy-court-125700.html"},
   sathankulamJul16:{n:"The New Indian Express",u:"https://www.newindianexpress.com/amp/story/states/tamil-nadu/2026/Jul/16/sathankulam-custodial-death-case-madras-hc-permits-death-row-convict-to-argue-appeal"},
   sathankulamAug24:{n:"Daily Thanthi",u:"https://www.dailythanthi.com/amp/story/news/tamilnadu/court-grants-permission-to-raghu-ganeshsentenced-to-death-in-the-sathankulam-caseto-attend-his-fathers-funeral"},
+
+  thiruCS:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/10/thiruparankundram-contempt-case-tn-cs-m-sai-kumar-seeks-personal-appearance-exemption-in-sc"},
+  thiruSC:{n:"CDJ Law Journal",u:"https://cdj.library.keralalawacademy.in/latest-news.php"},
+  thiruReview:{n:"The Times of India",u:"https://timesofindia.indiatimes.com/city/madurai/dargah-urges-tn-govt-to-seek-review-of-sc-order/articleshow/136662800.cms"},
+  libraryDec10:{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/11/progress-made-in-probe-into-periyar-library-book-scam-says-madras-hc"},
+  tigerHC:{n:"LiveLaw",u:"https://www.livelaw.in/high-court/madras-high-court/madras-high-court-not-to-kill-t37-tiger-capture-alive-561650"},
+  tigerHunt:{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/tn-chief-wildlife-warden-permitted-hunting-of-escaped-vandalur-tiger-before-hc-intervention"},
+  tigerCapture:{n:"The Indian Express",u:"https://indianexpress.com/article/cities/chennai/vandalur-zoo-escaped-tiger-t37-tranquiliser-dart-elephant-search-11000834/"},
+  tigerCourtDec11:{n:"LiveLaw",u:"https://www.livelaw.in/amp/high-court/madras-high-court/madras-high-court-t37-tiger-escape-no-external-pressure-on-forest-department-562144"},
+  antiWatcherCourt:{n:"The Times of India",u:"https://timesofindia.indiatimes.com/city/chennai/madras-hc-pulls-up-tn-govt-for-outsourcing-anti-poaching-watchers/articleshow/136665208.cms"},
+  antiWatcherTender:{n:"Tamil Nadu e-Tenders (tender details mirrored by BidEasy)",u:"https://tenders.infralens.in/tender/biologist-computer-operator-anti-poaching-watcher-tiger-protection-wat-2026-tnfd-726442-1"},
 };
 
 var STORIES = [
  {
   id:"library-books", added:"2026-12-06", uid:"TN-2026-001", slug:"fake-ai-books-public-libraries", scope:"tn", district:"statewide", status:"court", court:"madurai",
-  nextHearingText:{en:"The Madurai Bench contempt matter was adjourned by four weeks from 20 November; the exact next listing date has not been independently confirmed. In the separate Chennai petition, Justice V. Lakshminarayanan has listed the next hearing for 10 December, by when IPS officer G. Venkataraman is to report on the library purchases, according to Dinamalar.",ta:"மதுரைக் கிளையின் அவமதிப்பு வழக்கு 20 நவம்பரிலிருந்து நான்கு வாரங்களுக்கு ஒத்திவைக்கப்பட்டது; அடுத்த விசாரணைத் தேதி தனியாக உறுதிப்படுத்தப்படவில்லை. தனியான சென்னை மனுவின் அடுத்த விசாரணையை நீதிபதி வி. லட்சுமிநாராயணன் டிசம்பர் 10-க்குப் பட்டியலிட்டுள்ளார்; அதற்குள் ஐபிஎஸ் அதிகாரி ஜி. வெங்கடராமன் நூல் கொள்முதல் குறித்து அறிக்கை அளிக்க வேண்டும் (தினமலர் செய்தியின்படி)."},
+  nextHearingText:{en:"In the separate Chennai petition, the Madras High Court reviewed G. Venkataraman’s report on 10 December, noted progress in the DVAC investigation and adjourned the matter to 8 January 2027. The next listing date in the separate Madurai Bench contempt matter should be confirmed from the court record.",ta:"மதுரைக் கிளையின் அவமதிப்பு வழக்கு 20 நவம்பரிலிருந்து நான்கு வாரங்களுக்கு ஒத்திவைக்கப்பட்டது; அடுத்த விசாரணைத் தேதி தனியாக உறுதிப்படுத்தப்படவில்லை. தனியான சென்னை மனுவின் அடுத்த விசாரணையை நீதிபதி வி. லட்சுமிநாராயணன் டிசம்பர் 10-க்குப் பட்டியலிட்டுள்ளார்; அதற்குள் ஐபிஎஸ் அதிகாரி ஜி. வெங்கடராமன் நூல் கொள்முதல் குறித்து அறிக்கை அளிக்க வேண்டும் (தினமலர் செய்தியின்படி)."},
   title:{en:"Tamil Nadu’s public-library book procurement probe",ta:"தமிழ்நாடு பொது நூலக நூல் கொள்முதல் விசாரணை"},
   summary:{en:"A DVAC probe into alleged irregular library-book purchases has raised questions over authorship, ISBNs and public spending. The matter is now before the courts.",ta:"நூலக நூல் கொள்முதல் முறைகேடுகள் குறித்து லஞ்ச ஒழிப்புத் துறை விசாரிக்கிறது. ஆசிரியர் பெயர்கள், ISBN, பொதுப் பணம் தொடர்பான கேள்விகள் நீதிமன்றத்தில் எழுந்துள்ளன."},
     notice:{en:"The allegations concern procurement, authorship, ISBNs, content and possible use of AI. They remain matters for investigation and court proceedings; the existence of an FIR, interim directions or contempt notices does not establish criminal guilt. Political claims about which administration was responsible are disputed. A book being AI-assisted is not by itself proof of fraud; the relevant questions include false attribution, fabricated content, procurement compliance and misuse of public funds."},
@@ -173,6 +184,9 @@ updates:[
    {n:20,date:"2026-11-26",type:"court",mentions:["mohan","dvac"],
     text:{en:"Special court judge L.S. Sathyamoorthy grants the DVAC three days' police custody of publisher R. Mohan, arrested on 16 November, for questioning. He remains an accused; nothing has been proven.",ta:"16 நவம்பர் அன்று கைது செய்யப்பட்ட பதிப்பாளர் ஆர். மோகனை விசாரிக்க, லஞ்ச ஒழிப்புத் துறைக்கு மூன்று நாள் காவல் அனுமதியைச் சிறப்பு நீதிமன்ற நீதிபதி எல்.எஸ். சத்தியமூர்த்தி வழங்குகிறார். அவர் குற்றம் சாட்டப்பட்டவர் மட்டுமே; எதுவும் நிரூபிக்கப்படவில்லை."},
     sources:[{n:"Oneindia Tamil",u:"https://tamil.oneindia.com/news/chennai/court-grants-police-custody-of-agal-vilakku-publisher-mohan-in-book-procurement-scam-case-848425.html"}]}
+   {n:21,date:"2026-12-10",type:"court",person:"mhc",mentions:["paranthamen"],
+    text:{en:"Court-appointed monitoring officer G. Venkataraman submits a report on the DVAC investigation. Justice V. Lakshminarayanan says the report shows progress and directs the officer to file the next report by 8 January 2027; the petition is adjourned to that date. This is a progress assessment, not a finding that the allegations are proved.",ta:"நீதிமன்றம் நியமித்த கண்காணிப்பு அதிகாரி ஜி. வெங்கடராமன், லஞ்ச ஒழிப்புத் துறை விசாரணை குறித்த அறிக்கையைத் தாக்கல் செய்கிறார். அறிக்கையில் விசாரணை முன்னேற்றம் இருப்பதாக நீதிபதி வி. லட்சுமிநாராயணன் கூறி, அடுத்த அறிக்கையை 8 ஜனவரி 2027க்குள் தாக்கல் செய்ய உத்தரவிடுகிறார். மனு அதே தேதிக்கு ஒத்திவைக்கப்படுகிறது. இது விசாரணை முன்னேற்றம் குறித்த மதிப்பீடு மட்டுமே; குற்றச்சாட்டுகள் நிரூபிக்கப்பட்டதாகாது."},
+    sources:[S.libraryDec10]}
   ],
   questions:[
    {status:"open",q:{en:"What do the purchase orders, delivery records, payment records and later library-stamp dates show—and how do they differ across the libraries?",ta:"கொள்முதல் ஆணைகள், விநியோகப் பதிவுகள், பணம் செலுத்திய பதிவுகள், பின்னர் நூலக முத்திரை தேதிகள் ஆகியவை என்ன காட்டுகின்றன? வெவ்வேறு நூலகங்களில் அவை எவ்வாறு மாறுகின்றன?"}},
@@ -456,7 +470,56 @@ var HOT = [
  {date:"2026-12-06",story:"thiruparankundram-lamp",
   title:{en:"PM Modi visits Thiruparankundram amid the Karthigai Deepam lamp dispute",ta:"கார்த்திகை தீப விளக்குச் சர்ச்சைக்கு நடுவே திருப்பரங்குன்றத்தில் பிரதமர் மோடி"},
   text:{en:"Prime Minister Narendra Modi prayed at the Subramaniaswamy temple in Thiruparankundram, Madurai, and said his government would work for a permanent solution to the dispute over lighting the lamp on the hill. The May 17 Movement held black flag protests in Chennai against the visit.",ta:"மதுரை திருப்பரங்குன்றம் சுப்பிரமணிய சுவாமி கோயிலில் பிரதமர் நரேந்திர மோடி வழிபட்டார். மலையில் தீபம் ஏற்றுவது தொடர்பான சர்ச்சைக்கு நிரந்தரத் தீர்வு காணத் தனது அரசு முயலும் என்றார். பிரதமரின் வருகைக்கு எதிராக மே 17 இயக்கம் சென்னையில் கருப்புக்கொடிப் போராட்டம் நடத்தியது."},
-  sources:[{n:"India Blooms",u:"https://www.indiablooms.com/news/modi-makes-big-promise-on-tamil-nadus-deepathoon-row-says-will-find-permanent-solution/details"},{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"}]}
+  sources:[{n:"India Blooms",u:"https://www.indiablooms.com/news/modi-makes-big-promise-on-tamil-nadus-deepathoon-row-says-will-find-permanent-solution/details"},{n:"The News Minute",u:"https://www.thenewsminute.com/tamil-nadu/go-back-modi-chennai-sees-black-flag-protest-ahead-of-pms-thiruparankundram-visit"}]},
+
+ {
+  id:"vandalur-tiger-t37", added:"2026-12-12", uid:"TN-2026-009", slug:"vandalur-escaped-tiger-t37", scope:"tn", district:"statewide", status:"court", court:"mhc",
+  title:{en:"Vandalur escaped tiger T37: capture operation and court directions",ta:"வண்டலூர் தப்பிய புலி T37: மீட்பு நடவடிக்கையும் நீதிமன்ற உத்தரவுகளும்"},
+  summary:{en:"A tiger escaped from the Vandalur rescue facility on 5 December. The Madras High Court directed authorities to prioritise capturing it alive; the animal was tranquillised but remained untraced in the latest reports.",ta:"டிசம்பர் 5 அன்று வண்டலூர் மீட்பு மையத்திலிருந்து ஒரு புலி தப்பியது. அதை உயிருடன் பிடிக்க முன்னுரிமை அளிக்க சென்னை உயர் நீதிமன்றம் உத்தரவிட்டது. மயக்க ஊசி செலுத்தப்பட்டும் சமீபத்திய செய்திகளின்படி புலி இன்னும் பிடிபடவில்லை."},
+  notice:{en:"The tiger is identified in reports as T37/GFD-22. This timeline records the escape, official actions and court directions. Reports about risk to people and the legality of the hunting authorisation are attributed to the relevant officials, petitioners or court; the court's direction to capture alive is not a finding on every factual dispute.",ta:"செய்திகளில் இந்தப் புலி T37/GFD-22 என அடையாளப்படுத்தப்படுகிறது. இந்தக் காலவரிசை தப்பிய நிகழ்வு, அதிகாரிகளின் நடவடிக்கைகள், நீதிமன்ற உத்தரவுகளைப் பதிவு செய்கிறது. பொதுமக்களுக்கான ஆபத்து மற்றும் வேட்டையாட அனுமதியின் சட்டப்பூர்வத்தன்மை குறித்த கூற்றுகள் சம்பந்தப்பட்ட அதிகாரிகள், மனுதாரர்கள் அல்லது நீதிமன்றத்துக்குச் சொந்தமானவையாகக் குறிப்பிடப்படுகின்றன."},
+  nextStepText:{en:"The Madras High Court is expected to take up the matter again the following week. Check whether the tiger has been located and captured, and whether the State files a further status report.",ta:"அடுத்த வாரம் சென்னை உயர் நீதிமன்றம் இந்த விவகாரத்தை மீண்டும் விசாரிக்கும் என எதிர்பார்க்கப்படுகிறது. புலி கண்டுபிடிக்கப்பட்டு பிடிக்கப்பட்டதா, மாநில அரசு அடுத்த நிலை அறிக்கையைத் தாக்கல் செய்ததா என்பதைச் சரிபார்க்க வேண்டும்."},
+  updates:[
+   {n:1,date:"2026-12-05",type:"event",
+    text:{en:"A 12-year-old male tiger identified as T37/GFD-22 escapes from the Rescue and Rehabilitation Centre at Arignar Anna Zoological Park, Vandalur. Forest Department teams begin a search.",ta:"T37/GFD-22 என அடையாளப்படுத்தப்பட்ட 12 வயது ஆண் புலி, வண்டலூர் அறிஞர் அண்ணா உயிரியல் பூங்காவின் மீட்பு மற்றும் மறுவாழ்வு மையத்திலிருந்து தப்புகிறது. வனத்துறை குழுக்கள் தேடுதல் நடவடிக்கையைத் தொடங்குகின்றன."},
+    sources:[S.tigerHC,S.tigerCapture]},
+   {n:2,date:"2026-12-08",type:"court",person:"mhc",
+    text:{en:"The Madras High Court directs the Forest Department to make every effort to capture the tiger alive and not to kill it. The bench questions whether the statutory conditions for authorising a hunt had been assessed.",ta:"புலியை கொல்லாமல் உயிருடன் பிடிக்க அனைத்து முயற்சிகளையும் மேற்கொள்ளுமாறு சென்னை உயர் நீதிமன்றம் வனத்துறைக்கு உத்தரவிடுகிறது. வேட்டையாட அனுமதிப்பதற்கான சட்ட நிபந்தனைகள் மதிப்பிடப்பட்டனவா என அமர்வு கேள்வி எழுப்புகிறது."},
+    sources:[S.tigerHC,S.tigerHunt]},
+   {n:3,date:"2026-12-09",type:"document",
+    text:{en:"The News Minute reports that the Chief Wildlife Warden had authorised hunting under Section 11(1)(a) of the Wildlife (Protection) Act before the High Court's intervention. The court questioned whether the authorities had recorded that capture, tranquillisation or translocation was not feasible before authorising lethal action.",ta:"உயர் நீதிமன்றத் தலையீட்டுக்கு முன், வன உயிரினக் காப்பாளரின் தலைமை அதிகாரி வனவிலங்கு (பாதுகாப்பு) சட்டத்தின் பிரிவு 11(1)(a) கீழ் வேட்டையாட அனுமதி அளித்திருந்ததாக தி நியூஸ் மினிட் தெரிவிக்கிறது. உயிருக்கு ஆபத்தான நடவடிக்கைக்கு முன் பிடித்தல், மயக்கமருந்து செலுத்துதல் அல்லது இடமாற்றம் சாத்தியமில்லை என அதிகாரிகள் பதிவு செய்தார்களா என நீதிமன்றம் கேள்வி எழுப்பியது."},
+    sources:[S.tigerHunt]},
+   {n:4,date:"2026-12-11",type:"event",
+    text:{en:"Forest teams hit the tiger with a tranquilliser dart, but it runs into dense vegetation and is not captured. The High Court reiterates that it must be captured alive, cautions against external pressure on the Forest Department and lists the matter for the following week.",ta:"வனத்துறை குழுக்கள் புலிக்கு மயக்க ஊசி செலுத்துகின்றன; ஆனால் அது அடர்ந்த புதருக்குள் ஓடி விடுவதால் பிடிக்கப்படவில்லை. புலியை உயிருடன் பிடிக்க வேண்டும் என உயர் நீதிமன்றம் மீண்டும் வலியுறுத்தி, வனத்துறைக்கு வெளிப்புற அழுத்தம் கொடுக்கக் கூடாது என எச்சரித்து, வழக்கை அடுத்த வாரத்திற்கு பட்டியலிடுகிறது."},
+    sources:[S.tigerCapture,S.tigerCourtDec11]}
+  ],
+  questions:[
+   {status:"open",q:{en:"Has T37 been located and safely captured?"},note:{en:"The latest reports checked for this entry say it remained untraced after being tranquillised on 11 December."}},
+   {status:"open",q:{en:"What further status report will the Forest Department submit to the High Court?"}},
+   {status:"open",q:{en:"Will the court examine the basis on which hunting was authorised under the Wildlife (Protection) Act?"}}
+  ],
+  promises:[], documents:[], related:[]
+ },
+ {
+  id:"anti-poaching-watchers-outsourcing", added:"2026-12-12", uid:"TN-2026-010", slug:"anti-poaching-watchers-outsourcing", scope:"tn", district:"nilgiris", status:"court", court:"mhc",
+  title:{en:"Tamil Nadu forest anti-poaching watchers: outsourcing and tribal workers",ta:"தமிழ்நாடு வனத்துறை வேட்டைத்தடுப்பு காவலர்கள்: ஒப்பந்தமயமாக்கலும் பழங்குடி தொழிலாளர்களும்"},
+  summary:{en:"The Madras High Court questioned the Forest Department's move to outsource anti-poaching watcher work, emphasising the local knowledge of tribal workers and directing restoration of the earlier arrangement, according to court reporting.",ta:"வேட்டைத்தடுப்பு காவலர் பணிகளை ஒப்பந்த அடிப்படையில் வழங்கும் வனத்துறையின் நடவடிக்கையை சென்னை உயர் நீதிமன்றம் கேள்வி எழுப்பியது. பழங்குடி தொழிலாளர்களின் உள்ளூர் அறிவை வலியுறுத்தி முந்தைய ஏற்பாட்டை மீட்டெடுக்க உத்தரவிட்டதாக நீதிமன்றச் செய்தி தெரிவிக்கிறது."},
+  notice:{en:"The High Court's observations and directions are reported by The Times of India. A separate Mudumalai Tiger Reserve tender for manpower services included anti-poaching watcher roles; the tender record alone does not establish that the specific contract was awarded or that it was the precise outsourcing arrangement considered by the Court.",ta:"உயர் நீதிமன்றத்தின் கருத்துகளும் உத்தரவுகளும் டைம்ஸ் ஆஃப் இந்தியா செய்தியில் தெரிவிக்கப்பட்டுள்ளன. முதுமலை புலிகள் காப்பகத்தின் தனியான மனிதவள ஒப்பந்த அறிவிப்பில் வேட்டைத்தடுப்பு காவலர் பணியும் இடம்பெற்றுள்ளது. அந்த டெண்டர் மட்டும் குறிப்பிட்ட ஒப்பந்தம் வழங்கப்பட்டதையோ, நீதிமன்றம் பரிசீலித்த அதே ஒப்பந்த ஏற்பாடு இதுவென்பதையோ நிரூபிக்காது."},
+  nextStepText:{en:"Check the written High Court order and whether the Forest Department implements the direction. Separately verify the outcome of the Mudumalai manpower tender; the available tender listing showed bids opened on 8 December but no award.",ta:"உயர் நீதிமன்றத்தின் எழுத்துப்பூர்வ உத்தரவையும் வனத்துறை அதைச் செயல்படுத்துகிறதா என்பதையும் சரிபார்க்க வேண்டும். முதுமலை மனிதவள டெண்டரின் முடிவையும் தனியாகச் சரிபார்க்க வேண்டும்; கிடைத்த டெண்டர் பதிவில் டிசம்பர் 8 அன்று ஏலங்கள் திறக்கப்பட்டதாக இருந்தது, ஒப்பந்தம் வழங்கப்பட்டதாக இல்லை."},
+  updates:[
+   {n:1,date:"2026-12-08",type:"document",
+    text:{en:"A Mudumalai Tiger Reserve, Masinagudi Division manpower tender listing includes anti-poaching watchers among several roles. The tender record says bids opened on 8 December; it does not show that the contract had been awarded.",ta:"முதுமலை புலிகள் காப்பகத்தின் மசினகுடி பிரிவு மனிதவள டெண்டர் பட்டியலில் பல பணிகளுடன் வேட்டைத்தடுப்பு காவலர் பணியும் இடம்பெற்றுள்ளது. டிசம்பர் 8 அன்று ஏலங்கள் திறக்கப்பட்டதாக டெண்டர் பதிவு கூறுகிறது; ஒப்பந்தம் வழங்கப்பட்டதாக அது காட்டவில்லை."},
+    sources:[S.antiWatcherTender]},
+   {n:2,date:"2026-12-12",type:"court",person:"mhc",
+    text:{en:"The Madras High Court criticises outsourcing anti-poaching watcher work and stresses the value of tribal workers' local forest knowledge and community links. The Times of India reports that the bench directed the Forest Department to restore the earlier arrangement and not outsource the work.",ta:"வேட்டைத்தடுப்பு காவலர் பணிகளை ஒப்பந்தமயமாக்குவதை சென்னை உயர் நீதிமன்றம் விமர்சித்து, பழங்குடி தொழிலாளர்களின் வனப்பகுதி குறித்த உள்ளூர் அறிவும் சமூகத் தொடர்புகளும் முக்கியம் என வலியுறுத்துகிறது. முந்தைய ஏற்பாட்டை மீட்டெடுத்து பணிகளை ஒப்பந்த அடிப்படையில் வழங்க வேண்டாம் என அமர்வு வனத்துறைக்கு உத்தரவிட்டதாக டைம்ஸ் ஆஃப் இந்தியா தெரிவிக்கிறது."},
+    sources:[S.antiWatcherCourt]}
+  ],
+  questions:[
+   {status:"open",q:{en:"What does the written High Court order say about outsourcing and reinstating the earlier arrangement?"}},
+   {status:"open",q:{en:"What was the outcome of the Mudumalai manpower tender, and was any contract awarded?"}},
+   {status:"open",q:{en:"What employment or regularisation arrangements will apply to the tribal anti-poaching watchers?"}}
+  ],
+  promises:[], documents:[], related:[]
+ }
 ];
 
 /* ---------- Story 4: Thiruparankundram lamp dispute ----------
@@ -538,6 +601,15 @@ STORIES.push({
    {n:15,date:"2026-12-08",type:"court",person:"sc",mentions:["ahmadi"],
     text:{en:"Senior Advocate Huzefa Ahmadi, for the Sikandar Badusha Dargah committee, mentions an application before Justices Aravind Kumar and Vipul M. Pancholi seeking directions that the Urs starting on 10 December be held without obstruction. He says the CRPF referred the dargah to the Archaeological Survey of India for permission to hoist its flag, and that the court's 20 November order said the dargah's religious functions should not be obstructed. The bench agrees to hear the application on 9 December, Dynamite News reports.",ta:"சிக்கந்தர் பாதுஷா தர்கா நிர்வாகக் குழுவுக்காக மூத்த வழக்கறிஞர் ஹுசேஃபா அஹமதி, நீதிபதிகள் அரவிந்த் குமார், விபுல் எம். பஞ்சோலி அமர்வில் ஒரு மனுவைக் குறிப்பிடுகிறார். டிசம்பர் 10 அன்று தொடங்கும் உரூஸ் விழா தடையின்றி நடக்க உத்தரவிட வேண்டும் என அது கோருகிறது. கொடியேற்ற அனுமதிக்கு இந்தியத் தொல்லியல் துறையை அணுகுமாறு மத்திய ரிசர்வ் காவல் படை கூறியதாகவும், தர்காவின் மதச் சடங்குகளுக்குத் தடை கூடாது என நவம்பர் 20 உத்தரவு கூறியதாகவும் அவர் வாதிடுகிறார். மனுவை டிசம்பர் 9 அன்று விசாரிக்க அமர்வு ஒப்புக்கொண்டதாக டைனமைட் நியூஸ் தெரிவிக்கிறது."},
     sources:[{n:"Dynamite News",u:"https://www.dynamitenews.com/national/supreme-court-thiruparankundram-dargah-urs-december-9"}]}
+   {n:16,date:"2026-12-10",type:"document",person:"sc",
+    text:{en:"Tamil Nadu Chief Secretary M. Sai Kumar asks the Supreme Court to exempt him from personal appearance at the 15 December contempt hearing, citing preparations for President Droupadi Murmu's 16–18 December visit. He alternatively seeks permission to appear by video conference and asks to place official communications and call-detail records in a sealed cover.",ta:"டிசம்பர் 15 அவமதிப்பு விசாரணையில் நேரில் ஆஜராவதிலிருந்து விலக்கு அளிக்குமாறு தமிழ்நாடு தலைமைச் செயலாளர் மு. சாய் குமார் உச்ச நீதிமன்றத்தைக் கோருகிறார். டிசம்பர் 16–18 குடியரசுத் தலைவர் திரௌபதி முர்முவின் பயணத்திற்கான ஏற்பாடுகளைக் காரணமாகக் குறிப்பிடுகிறார். மாற்றாக காணொலி வழியாக ஆஜராகவும், அரசு தொடர்பாடல்கள் மற்றும் அழைப்பு விவரப் பதிவுகளை மூடிய உறையில் சமர்ப்பிக்கவும் அனுமதி கோருகிறார்."},
+    sources:[S.thiruCS]},
+   {n:17,date:"2026-12-11",type:"court",person:"sc",
+    text:{en:"The Supreme Court agrees to consider the Chief Secretary's exemption application. Court reporting says the Chief Secretary and DGP Mahesh Kumar Aggarwal told the bench that they needed to remain in Tamil Nadu for the President's visit; Justice Aravind Kumar said the court would consider the request. This was an indication, not a final written exemption order.",ta:"தலைமைச் செயலாளரின் விலக்கு மனுவைப் பரிசீலிப்பதாக உச்ச நீதிமன்றம் தெரிவிக்கிறது. குடியரசுத் தலைவரின் பயணத்திற்காகத் தாங்கள் தமிழ்நாட்டில் இருக்க வேண்டியுள்ளதாக தலைமைச் செயலாளரும் டிஜிபி மகேஷ் குமார் அகர்வாலும் அமர்விடம் தெரிவித்ததாகச் செய்தி கூறுகிறது. கோரிக்கையைப் பரிசீலிப்பதாக நீதிபதி அரவிந்த் குமார் கூறினார். இது நீதிமன்றத்தின் வாய்மொழிக் குறிப்பு மட்டுமே; இறுதி எழுத்துப்பூர்வ விலக்கு உத்தரவு அல்ல.",ta:""},
+    sources:[S.thiruSC]},
+   {n:18,date:"2026-12-12",type:"reaction",
+    text:{en:"Dargah secretary M. Arif Khan urges the Tamil Nadu government to seek a review of the Supreme Court's directions on the ceremonial flag-hoisting. The dargah keeps the flag inside the mosque and says its sit-in will continue; protests were also reported outside mosques in parts of the State. These are the dargah's position and reported protests, not a change to the Court's order.",ta:"சடங்கு கொடியேற்றம் குறித்த உச்ச நீதிமன்ற வழிகாட்டுதல்களை மறுஆய்வு செய்யுமாறு தர்கா செயலாளர் எம். ஆரிஃப் கான் தமிழ்நாடு அரசைக் கேட்டுக்கொள்கிறார். தர்கா கொடியை மசூதிக்குள் வைத்துள்ளது; அமர்வுப் போராட்டம் தொடரும் எனத் தெரிவித்துள்ளது. மாநிலத்தின் சில பகுதிகளில் மசூதிகளுக்கு வெளியிலும் போராட்டங்கள் நடந்ததாகச் செய்திகள் தெரிவிக்கின்றன. இவை தர்காவின் நிலைப்பாடும் செய்திகளில் தெரிவிக்கப்பட்ட போராட்டங்களும் மட்டுமே; நீதிமன்ற உத்தரவில் மாற்றம் அல்ல."},
+    sources:[S.thiruReview]}
   ],
   questions:[
    {status:"open",q:{en:"What will the Supreme Court finally decide on whether the pillar is a Deepathoon and who owns that part of the hill?",ta:"அந்தத் தூண் தீபத்தூணா, மலையின் அந்தப் பகுதி யாருக்குச் சொந்தம் என்பதில் உச்ச நீதிமன்றம் இறுதியாக என்ன முடிவு செய்யும்?"}},
