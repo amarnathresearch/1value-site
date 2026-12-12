@@ -1,3 +1,7 @@
+// Independently sourced public activities. Add records only with a dated, attributable source.
+// Schema: {person,date,category,text:{en,ta},quote:{orig,en,ta},sources:[{n,u}],sourceType,verification,storyIds:[]}.
+var PERSON_ACTIVITIES = [];
+
 /* =====================================================
    2. DATA
    scope: "tn" (Tamil Nadu, needs district), "national" (India) or "world".
