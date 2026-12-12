@@ -1339,3 +1339,28 @@ body.person-drawer-open{overflow:hidden}
 .person-service-record dt{font-weight:600;color:var(--muted,#666)}
 .person-service-record dd{margin:0}
 @media(max-width:560px){.person-service-record dl{grid-template-columns:1fr;gap:.2rem}.person-service-record dd{margin-bottom:.55rem}}
+
+
+/* Unified People directory: role filters plus a single activity-ranked stream. */
+.people-directory-controls{margin:14px 0 12px;padding:13px 15px;border:1px solid var(--rule);background:#fff}
+.people-filter-label,.people-search-label{display:block;margin-bottom:7px;color:var(--soft);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.people-kind-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.people-kind-filter{border:1px solid var(--rule);border-radius:999px;padding:6px 10px;background:#fff;color:var(--ink);font:600 12px var(--body);cursor:pointer}
+.people-kind-filter[aria-pressed="true"]{border-color:var(--violet);background:rgba(91,63,168,.09);color:var(--violet)}
+.people-kind-filter span{margin-left:4px;color:var(--soft);font-variant-numeric:tabular-nums}
+.people-search-label{margin:0 0 5px}
+#people-search{width:min(100%,420px);padding:9px 11px;border:1px solid var(--rule-strong);border-radius:6px;background:#fff;color:var(--ink);font:inherit}
+.people-result-count{display:inline-block;margin:0 0 0 12px;color:var(--soft);font-size:11px}
+.people-unified-panel{padding:0}
+.people-unified-list{list-style:none;margin:0;padding:0}
+.people-unified-list>li{padding:14px 15px;border-bottom:1px solid var(--rule)}
+.people-unified-list>li:last-child{border-bottom:0}
+.people-ranked-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.people-kind-label{display:inline-block;padding:2px 7px;border-radius:999px;background:var(--paper);color:var(--soft);font-size:10px;font-weight:700}
+.people-recent-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:9px;color:var(--soft);font-size:11px}
+.people-recent-meta strong{color:var(--ink);font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.people-recent-meta time{font-variant-numeric:tabular-nums}
+.people-recent-text{margin:4px 0 0;color:var(--ink);font-size:12px;line-height:1.5}
+.people-recent-story{margin-top:4px;color:var(--soft);font-size:10.5px}
+.people-unified-list [hidden]{display:none!important}
+@media(max-width:560px){.people-directory-controls{padding:11px}.people-unified-list>li{padding:12px 10px}.people-result-count{display:block;margin:8px 0 0}.people-ranked-title{gap:5px}}
