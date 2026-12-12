@@ -5,6 +5,8 @@ name: Build and publish 1value
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     - cron: "17 0 * * *"   # every day at 05:47 India time
   workflow_dispatch:
@@ -32,6 +34,7 @@ jobs:
         with:
           path: site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
