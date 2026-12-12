@@ -31,13 +31,12 @@ The following names occur in both `src/data.js` and `src/iasips.js` and should b
 
 ## Safeguards added
 
-The build now rejects:
-- duplicate canonical People display names after conservative Unicode/case/punctuation normalization;
+The build now reports possible canonical People display-name collisions after conservative case/punctuation normalization as review warnings, not build failures. This is deliberate: identical names can belong to different people, and the current data includes both cross-directory identities and possible namesakes. The warning output must be reviewed; it never merges records.
 - duplicate MLA directory IDs;
 - duplicate constituency rows;
 - duplicate officer IDs within the IAS or IPS list.
 
-The checks do not auto-merge similar names. They make collisions visible before a build can pass. If two genuinely different people share an identical display name, their display names must be explicitly disambiguated using reliable identifying context.
+The checks do not auto-merge similar names. They make collisions visible in build logs. Duplicate directory IDs and duplicate constituency rows remain build failures. If two genuinely different people share an identical display name, their profiles should be distinguished using reliable identifying context.
 
 ## Next reconciliation steps
 

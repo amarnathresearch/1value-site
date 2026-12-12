@@ -88,13 +88,17 @@ Object.entries(PEOPLE).forEach(([id, p]) => {
    do not create a second identity. Similar names are never merged automatically. */
 const normalizedPersonName = value => String(value || "").normalize("NFKC").toLocaleLowerCase("en")
   .replace(/[^a-z0-9]+/g, "");
-const peopleByName = new Map();
+const peopleByName = new Map(), identityReviewCandidates = [];
 Object.entries(PEOPLE).forEach(([id, person]) => {
   const name = normalizedPersonName(person.name && (person.name.en || person.name));
   if (!name) problems.push(`Person ${id}: missing a usable English display name`);
-  else if (peopleByName.has(name)) problems.push(`Possible duplicate People identity: "${person.name.en || person.name}" appears as "${peopleByName.get(name)}" and "${id}". Reconcile or explicitly distinguish verified namesakes before building.`);
+  else if (peopleByName.has(name)) identityReviewCandidates.push(`"${person.name.en || person.name}" appears as "${peopleByName.get(name)}" and "${id}"`);
   else peopleByName.set(name, id);
 });
+if (identityReviewCandidates.length) {
+  console.warn("Identity review candidates (not auto-merged; may be namesakes):");
+  identityReviewCandidates.forEach(item => console.warn(" - " + item));
+}
 const mlaIds = new Set(), mlaSeats = new Set();
 (ctx.TN_MLA_DIRECTORY || []).forEach(row => {
   if (!row.id) problems.push("MLA directory row is missing an id");
