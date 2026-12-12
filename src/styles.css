@@ -1451,3 +1451,12 @@ body.person-drawer-open{overflow:hidden}
 .storyside .reaction-summary span{font-size:9px}
 .storyside .reaction-columns{grid-template-columns:1fr;gap:10px}
 @media(max-width:700px){.reaction-columns{grid-template-columns:1fr;gap:12px}.reaction-summary{gap:5px}.reaction-summary>div{padding:8px 6px}.reaction-summary b{font-size:17px}.reaction-emotion,.reaction-trend-row{grid-template-columns:76px minmax(0,1fr) 26px}}
+
+.reaction-evidence{margin-top:12px;border-top:1px solid var(--rule);padding-top:9px}
+.reaction-evidence summary{cursor:pointer;color:var(--violet);font-size:11px;font-weight:700}
+.reaction-evidence ol{display:grid;gap:10px;margin:10px 0 0;padding-left:19px}
+.reaction-evidence li{padding:0 0 9px;border-bottom:1px solid var(--rule);font-size:10px;line-height:1.45}
+.reaction-evidence li p{margin:4px 0;color:var(--ink)}
+.reaction-evidence li small{color:var(--soft)}
+.reaction-evidence-sources{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:5px}
+.reaction-evidence-sources a{color:var(--violet);text-decoration:underline;text-underline-offset:2px}
