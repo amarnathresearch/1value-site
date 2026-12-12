@@ -263,6 +263,10 @@ for (const lang of LANGS) {
   (ctx.MEDIA || []).forEach(m => write(`${pre}/media/${m.num}/`, redirect(BASE + pre + A.mediaPath(m))));
 }
 
+/* Preserve the former A. Radhika profile URL after consolidating the identity. */
+write("/person/1713/tn-ips-a-radhika/", redirect(BASE + "/person/1045/a-radhika/"));
+write("/person/1713/", redirect(BASE + "/person/1045/a-radhika/"));
+
 /* Old Tamil addresses (/ta/...) forward to the English page when Tamil is switched off */
 if (!LANGS.includes("ta")) {
   A.setLang("en");
