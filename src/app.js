@@ -1475,17 +1475,6 @@ function hydrate(){
       };
       peopleButtons.forEach(b=>b.onclick=()=>{peopleKind=b.dataset.peopleFilter;filterPeople();});
       if(peopleInput)peopleInput.oninput=filterPeople;
-      const input=document.getElementById("mla-search"),rows=[...app.querySelectorAll(".mla-row")],count=document.getElementById("mla-count"),buttons=[...app.querySelectorAll("[data-mla-filter]")];
-      let scope="all";
-      const filter=()=>{
-        const q=(input.value||"").trim().toLocaleLowerCase();let shown=0;
-        rows.forEach(row=>{const visible=(scope==="all"||row.dataset.mlaMinister==="yes")&&(!q||row.dataset.mlaSearch.includes(q));row.hidden=!visible;if(visible)shown++;});
-        count.textContent=scope==="ministers"?shown+" cabinet members":shown+" of "+rows.length+" sitting MLAs";
-        buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.mlaFilter===scope)));
-      };
-      if(input)input.addEventListener("input",filter);
-      buttons.forEach(button=>button.addEventListener("click",()=>{scope=button.dataset.mlaFilter;filter();}));
-      filter();
     };
     draw();
   }
