@@ -926,6 +926,7 @@ html[lang="ta"] .storyhead h1{font-size:clamp(30px,4vw,46px);line-height:1.3;let
 .person-activity-item{padding:15px 17px;background:#fff;border:1px solid var(--rule);border-left:3px solid #2783b9;border-radius:2px}
 .person-activity-item:has(.is-story){border-left-color:var(--violet)}
 .person-activity-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;color:var(--soft);font-size:10.5px}
+.relative-age{display:inline-block;margin-left:4px;color:var(--violet);font-size:.92em;font-weight:700;white-space:nowrap}.entry .date .relative-age{display:block;margin:2px 0 0;font-size:10px;line-height:1.25}.person-activity-meta .relative-age{margin-left:0}
 .person-activity-tag{padding:3px 6px;border-radius:2px;background:#edf4f8;color:#276b91;font-weight:650}
 .person-activity-tag.is-story{background:#f1eef8;color:#59458b}
 .person-activity-item>p{margin:9px 0 0;color:var(--ink);font-size:13px;line-height:1.6}
