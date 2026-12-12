@@ -264,8 +264,8 @@ for (const lang of LANGS) {
 }
 
 /* Preserve the former A. Radhika profile URL after consolidating the identity. */
-write("/person/1045/a-radhika/", redirect(BASE + "/person/1713/tn-ips-a-radhika/"));
-write("/person/1045/", redirect(BASE + "/person/1713/tn-ips-a-radhika/"));
+write("/person/1713/tn-ips-a-radhika/", redirect(BASE + "/person/1045/a-radhika/"));
+write("/person/1713/", redirect(BASE + "/person/1045/a-radhika/"));
 
 /* Old Tamil addresses (/ta/...) forward to the English page when Tamil is switched off */
 if (!LANGS.includes("ta")) {
