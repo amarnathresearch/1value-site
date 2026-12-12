@@ -589,7 +589,12 @@ function publicReactionAnalytics(updates,period,scope){
   const trend=reactionTrendRows(records,period),trendMax=Math.max(1,...trend.map(x=>x.value));
   const trendHtml=trend.length?'<div class="reaction-trend">'+trend.map(x=>'<div class="reaction-trend-row"><span>'+esc(x.label)+'</span><span class="reaction-track"><i style="width:'+Math.max(2,x.value/trendMax*100)+'%"></i></span><b>'+x.value.toFixed(1)+'</b></div>').join('')+'</div>':'<p class="muted">No assessed records in this period.</p>';
   const bases=[...new Set(records.map(u=>String(u.publicReaction.basis)))].map(esc).join(' · ');
-  return '<section class="reaction-analytics" aria-label="'+heading+'"><div class="reaction-head"><div><h3>'+heading+'</h3><p>'+note+'</p></div><span class="reaction-count">'+records.length+' assessed '+(records.length===1?'update':'updates')+'</span></div><div class="reaction-summary"><div><b>'+intensity.toFixed(1)+'/10</b><span>Average reaction intensity</span></div><div><b>'+records.length+'</b><span>Assessed updates</span></div><div><b>'+new Set(records.flatMap(u=>u.sources.filter(x=>x&&x.u).map(x=>x.u))).size+'</b><span>Distinct cited sources</span></div></div><div class="reaction-columns"><section><h4>Eight core emotion dimensions</h4><p class="reaction-subnote">Mean editorial assessment, 0–10.</p>'+emotions+'</section><section><h4>Intensity over time</h4><p class="reaction-subnote">Mean overall intensity per period.</p>'+trendHtml+'</section></div><p class="reaction-method">Assessment basis recorded: '+bases+'. Scores are editorial coding of cited evidence, not scientific measurements or representative polling. Each score must be reviewed against the source material.</p></section>';
+  const evidence=records.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(u=>{
+    const sources=(u.sources||[]).filter(x=>x&&x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.n||"Source")+'</a>').join(' · ');
+    return '<li><div><strong>'+fmt(u.date)+'</strong> · Intensity '+u.publicReaction.intensity.toFixed(1)+'/10</div><p>'+esc(T(u.publicReaction.evidence))+'</p><small>Basis: '+esc(u.publicReaction.basis)+'</small><div class="reaction-evidence-sources">'+sources+'</div></li>';
+  }).join('');
+  const evidenceHtml='<details class="reaction-evidence"><summary>Review assessment evidence ('+records.length+')</summary><ol>'+evidence+'</ol></details>';
+  return '<section class="reaction-analytics" aria-label="'+heading+'"><div class="reaction-head"><div><h3>'+heading+'</h3><p>'+note+'</p></div><span class="reaction-count">'+records.length+' assessed '+(records.length===1?'update':'updates')+'</span></div><div class="reaction-summary"><div><b>'+intensity.toFixed(1)+'/10</b><span>Average reaction intensity</span></div><div><b>'+records.length+'</b><span>Assessed updates</span></div><div><b>'+new Set(records.flatMap(u=>u.sources.filter(x=>x&&x.u).map(x=>x.u))).size+'</b><span>Distinct cited sources</span></div></div><div class="reaction-columns"><section><h4>Eight core emotion dimensions</h4><p class="reaction-subnote">Mean editorial assessment, 0–10.</p>'+emotions+'</section><section><h4>Intensity over time</h4><p class="reaction-subnote">Mean overall intensity per period.</p>'+trendHtml+'</section></div>'+evidenceHtml+'<p class="reaction-method">Assessment basis recorded: '+bases+'. Scores are editorial coding of cited evidence, not scientific measurements or representative polling. Each score must be reviewed against the source material.</p></section>';
 }
 function storyAnalytics(s,period){
   period=period||"all";
@@ -829,7 +834,7 @@ function personEntries(id){
     const direct=u.person===id||(u.mentions||[]).includes(id);
     const inferred=!direct&&personIdsInUpdate(u).includes(id)&&!(u.sides||[]).some(x=>x.person===id);
     if(direct||inferred)entries.push({u, s, uid: ids.get(u)});
-    (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources}, s, uid: ids.get(u)}); });
+    (u.sides || []).forEach(x => { if (x.person === id) entries.push({u:{n:u.n,date:u.date,type:"court",person:id,role:x.side,text:x.text,sources:u.sources,publicReaction:u.publicReaction}, s, uid: ids.get(u)}); });
   }); });
   return entries.sort((a,b) => b.u.date.localeCompare(a.u.date) || (b.u.n||0) - (a.u.n||0));
 }
