@@ -324,33 +324,24 @@ function quoteHtml(q){
 function entryHtml(u, s, opts){
   opts = opts || {};
   const t = TYPES[u.type] || TYPES.event;
-  let body = "";
-  if (u.text) body += `<div>${esc(T(u.text))}</div>`;
-  if (u.quote) body += quoteHtml(u.quote);
+  const rawText = u.text ? String(T(u.text)).trim() : "";
+  const textHtml = rawText
+    ? rawText.split(/\n\s*\n/).map(p => `<p class="entry-text">${esc(p).replace(/\n/g,"<br>")}</p>`).join("")
+    : "";
+  let supporting = "";
+  if (u.quote) supporting += quoteHtml(u.quote);
   (u.sides || []).forEach(x => {
-    body += `<div class="side"><span class="for">${esc(T(x.side))}</span>${x.person ? `<span class="who">${personLink(x.person)}</span>: ` : ""}${esc(T(x.text))}</div>`;
+    supporting += `<div class="side"><span class="for">${esc(T(x.side))}</span>${x.person ? `<span class="who">${personLink(x.person)}</span>: ` : ""}${esc(T(x.text))}</div>`;
   });
-  if (u.result) body += `<div class="result"><strong>${U("court")}:</strong> ${esc(T(u.result))}</div>`;
+  if (u.result) supporting += `<div class="result"><strong>${U("court")}:</strong> ${esc(T(u.result))}</div>`;
   const who = u.person ? `<span class="by">${personLink(u.person)}${u.role ? ", " + esc(T(u.role)) : ""}</span>` : "";
   const inStory = opts.showStory ? `<span class="by">${U("inStory")}: <a href="${storyLink(s)}">${esc(T(s.title))}</a></span>` : "";
   const anchor = opts.uid ? `<a class="ulink" href="${opts.showStory ? storyLink(s) : ""}#${opts.uid}" title="${U("linkUpdateTitle")}">${U("linkUpdate")}</a>` : "";
-  const rawText = u.text ? String(T(u.text)).trim() : "";
-  const hasContinuation = rawText.length > 165;
-  const preview = rawText ? (hasContinuation ? rawText.slice(0,162).trimEnd() + "…" : rawText) : "";
-  const continuationText = hasContinuation ? rawText.slice(162).trimStart() : "";
-  const teaser = preview ? `<p class="entry-preview">${esc(preview)}</p>` : "";
-  let continuation = continuationText ? `<div>${esc(continuationText)}</div>` : "";
-  if (u.quote) continuation += quoteHtml(u.quote);
-  (u.sides || []).forEach(x => {
-    continuation += `<div class="side"><span class="for">${esc(T(x.side))}</span>${x.person ? `<span class="who">${personLink(x.person)}</span>: ` : ""}${esc(T(x.text))}</div>`;
-  });
-  if (u.result) continuation += `<div class="result"><strong>${U("court")}:</strong> ${esc(T(u.result))}</div>`;
-  const more = continuation ? `<details class="entry-more"><summary><span class="entry-more-open">Read more</span><span class="entry-more-close">Read less</span></summary><div class="entry-more-content">${continuation}</div></details>` : "";
   const sources = sourceLinks(u);
   return `<li class="entry${opts.latest ? " latest" : ""}${opts.related ? " person-related" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
     <div class="date">${fmtDM(u.date)}${ageHtml(u.datetime||u.timestamp||u.date)}</div>
     <div class="spine"><span class="dot"></span></div>
-    <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${teaser}${more}${sources}</div>
+    <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div><div class="entry-copy">${textHtml}${supporting}</div>${sources}</div>
   </li>`;
 }
 

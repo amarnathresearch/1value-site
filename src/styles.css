@@ -1402,3 +1402,21 @@ body.person-drawer-open{overflow:hidden}
 .mla-constituency-history ol{padding-left:22px}
 .mla-constituency-history li{padding:5px 0}
 @media(max-width:600px){.mla-asset-bar-row{grid-template-columns:42px minmax(50px,1fr)}.mla-asset-bar-row strong{grid-column:2;text-align:left}}
+
+
+/* Readable timeline copy: preserve the complete update as a continuous article. */
+.entry-copy{max-width:74ch}
+.entry-text{margin:9px 0 0;font-size:16px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere}
+.entry-text:first-child{margin-top:7px}
+.entry-text+.entry-text{margin-top:12px}
+.entry-copy blockquote{margin:14px 0 8px;font-size:17px;line-height:1.7}
+.entry-copy .side{margin-top:12px;padding:11px 14px;font-size:15.5px;line-height:1.65}
+.entry-copy .result{margin-top:14px;padding-top:12px;font-size:15.5px;line-height:1.65}
+.body>.src{border-top:1px solid var(--rule);padding-top:11px;margin-top:16px;gap:7px 16px}
+.body>.src .muted{font-weight:700;color:var(--ink)}
+.body>.src a{display:inline-flex;align-items:center;padding:3px 0;font-weight:600;color:var(--violet)}
+@media(max-width:560px){
+ .entry-text{font-size:15.5px;line-height:1.75}
+ .entry-copy{max-width:none}
+ .body{padding:14px 14px}
+}
