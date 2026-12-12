@@ -6,6 +6,15 @@ var TN_OFFICER_DATA = {"ias":[["kumar_jayant","Kumar Jayant",1992,"Chairman and 
 var TN_OFFICER_NEXT_NUM = Object.keys(PEOPLE).reduce(function(m,id){return Math.max(m,Number(PEOPLE[id].num)||0);},1000)+1;
 function addTNOfficer(o, service) {
   var id="tn_"+service.toLowerCase()+"_"+o[0];
+  /* A. Arun (IPS, 1998 batch) is already represented by the canonical person
+     record used by the Veeramani story. Attach the service record there instead
+     of creating a second directory identity. */
+  if(service==="IPS" && o[0]==="a_arun" && PEOPLE.arun) {
+    PEOPLE.arun.kind="ips";
+    PEOPLE.arun.serviceRecord={service:"IPS",batch:o[2],posting:o[3],postingDate:o[4],source:"https://ips.gov.in/Empanelment/CivilList2026.pdf",sourceLabel:"Ministry of Home Affairs — IPS Civil List 2026",checked:"Civil List as on 1 January 2026"};
+    PEOPLE.arun.detail={en:"1998-batch IPS officer; former Chennai Police Commissioner. Named in the fresh FIR concerning the handling of complaints in the Veeramani case. Allegations are not findings of guilt.",ta:"1998ஆம் ஆண்டு தொகுதி ஐபிஎஸ் அதிகாரி; முன்னாள் சென்னை காவல் ஆணையர். வீரமணி வழக்கில் புகார்கள் கையாளப்பட்ட விதம் தொடர்பான புதிய முதல் தகவல் அறிக்கையில் பெயரிடப்பட்டவர். குற்றச்சாட்டுகள் குற்றம் நிரூபிக்கப்பட்டதாகாது."};
+    return;
+  }
   if(PEOPLE[id]) return;
   var src=service==="IAS"?"https://tnsectdemo.tn.gov.in/ias/currentpostings.php":"https://ips.gov.in/Empanelment/CivilList2026.pdf";
   var detail=service+" · "+o[2]+" batch · "+o[3]+" · source posting date: "+o[4];
