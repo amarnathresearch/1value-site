@@ -533,6 +533,64 @@ function nextStepPanel(s){
   const items=nextStepItems(s.nextStepText);
   return items.length?'<section class="panel p-next-step"><h2>Next step</h2><ol>'+items.map(x=>'<li>'+esc(clip(x,180))+'</li>').join("")+'</ol></section>':"";
 }
+/* Public-reaction assessments are editorial annotations, never inferred from headlines.
+   Schema on an update: publicReaction:{intensity:0..10, emotions:{anger,anticipation,joy,trust,fear,surprise,sadness,disgust}, basis:"...", evidence:"..."}.
+   The parent update's dated source links are the evidence trail. */
+const REACTION_EMOTIONS=[
+  ["anger","Anger"],["anticipation","Anticipation"],["joy","Joy"],["trust","Trust"],
+  ["fear","Fear"],["surprise","Surprise"],["sadness","Sadness"],["disgust","Disgust"]
+];
+function validPublicReaction(update){
+  const r=update&&update.publicReaction;
+  if(!r||!r.evidence||!r.basis||!Array.isArray(update.sources)||!update.sources.some(x=>x&&x.u))return false;
+  if(typeof r.intensity!=="number"||!Number.isFinite(r.intensity)||r.intensity<0||r.intensity>10)return false;
+  return REACTION_EMOTIONS.every(([key])=>typeof (r.emotions||{})[key]==="number"&&Number.isFinite(r.emotions[key])&&r.emotions[key]>=0&&r.emotions[key]<=10);
+}
+function reactionPeriodStart(period){
+  const d=today();
+  if(period==="30d")d.setDate(d.getDate()-29);
+  else if(period==="90d")d.setDate(d.getDate()-89);
+  else if(period==="1y")d.setFullYear(d.getFullYear()-1);
+  else if(period==="5y")d.setFullYear(d.getFullYear()-5);
+  else d.setFullYear(1);
+  return d;
+}
+function publicReactionRecords(updates,period){
+  const start=reactionPeriodStart(period||"all"),end=today();
+  return (updates||[]).filter(u=>validPublicReaction(u)&&/^\\d{4}-\\d{2}-\\d{2}$/.test(u.date||"")&&D(u.date)>=start&&D(u.date)<=end);
+}
+function reactionTrendRows(records,period){
+  const groups=new Map();
+  records.forEach(u=>{
+    const d=D(u.date);let key,label;
+    if(period==="30d"||period==="90d"){
+      const week=new Date(d);week.setDate(week.getDate()-week.getDay());
+      key=week.toISOString().slice(0,10);label=week.toLocaleDateString(loc(),{day:"numeric",month:"short"});
+    }else if(period==="5y"||period==="all"){
+      key=String(d.getFullYear());label=key;
+    }else{
+      key=u.date.slice(0,7);label=new Date(key+"-01T00:00:00").toLocaleDateString(loc(),{month:"short",year:"2-digit"});
+    }
+    const g=groups.get(key)||{label,total:0,count:0};
+    g.total+=u.publicReaction.intensity;g.count++;groups.set(key,g);
+  });
+  return [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([,g])=>({label:g.label,value:g.total/g.count,count:g.count}));
+}
+function publicReactionAnalytics(updates,period,scope){
+  const records=publicReactionRecords(updates,period);
+  const heading=scope==="person"?"Public reaction in updates involving this person":"Emotional impact and documented public reaction";
+  const note=scope==="person"
+    ?"These scores describe source-documented reactions in story updates where this person appears. They do not measure the person’s own emotions or prove that the person caused the reaction."
+    :"Scores describe reactions documented in the cited sources, not the emotions of everyone affected or a population-wide poll.";
+  if(!records.length)return '<section class="reaction-analytics" aria-label="'+heading+'"><div class="reaction-head"><div><h3>'+heading+'</h3><p>'+note+'</p></div><span class="reaction-empty-label">Not yet assessed</span></div><p class="reaction-empty">No updates in this period have a complete, source-linked public-reaction assessment. 1value does not generate emotion scores automatically from headlines or article wording.</p><p class="reaction-method">Assessment method: human-coded 0–10 ratings for eight core emotion dimensions and overall intensity, with an evidence note and source links on each assessed update.</p></section>';
+  const avg=fn=>records.reduce((sum,u)=>sum+fn(u.publicReaction),0)/records.length;
+  const intensity=avg(r=>r.intensity),emotionRows=REACTION_EMOTIONS.map(([key,label])=>({label,value:avg(r=>r.emotions[key])}));
+  const emotions='<div class="reaction-emotions">'+emotionRows.map(x=>'<div class="reaction-emotion"><span>'+x.label+'</span><span class="reaction-track"><i style="width:'+Math.max(0,Math.min(100,x.value*10))+'%"></i></span><b>'+x.value.toFixed(1)+'</b></div>').join('')+'</div>';
+  const trend=reactionTrendRows(records,period),trendMax=Math.max(1,...trend.map(x=>x.value));
+  const trendHtml=trend.length?'<div class="reaction-trend">'+trend.map(x=>'<div class="reaction-trend-row"><span>'+esc(x.label)+'</span><span class="reaction-track"><i style="width:'+Math.max(2,x.value/trendMax*100)+'%"></i></span><b>'+x.value.toFixed(1)+'</b></div>').join('')+'</div>':'<p class="muted">No assessed records in this period.</p>';
+  const bases=[...new Set(records.map(u=>String(u.publicReaction.basis)))].map(esc).join(' · ');
+  return '<section class="reaction-analytics" aria-label="'+heading+'"><div class="reaction-head"><div><h3>'+heading+'</h3><p>'+note+'</p></div><span class="reaction-count">'+records.length+' assessed '+(records.length===1?'update':'updates')+'</span></div><div class="reaction-summary"><div><b>'+intensity.toFixed(1)+'/10</b><span>Average reaction intensity</span></div><div><b>'+records.length+'</b><span>Assessed updates</span></div><div><b>'+new Set(records.flatMap(u=>u.sources.filter(x=>x&&x.u).map(x=>x.u))).size+'</b><span>Distinct cited sources</span></div></div><div class="reaction-columns"><section><h4>Eight core emotion dimensions</h4><p class="reaction-subnote">Mean editorial assessment, 0–10.</p>'+emotions+'</section><section><h4>Intensity over time</h4><p class="reaction-subnote">Mean overall intensity per period.</p>'+trendHtml+'</section></div><p class="reaction-method">Assessment basis recorded: '+bases+'. Scores are editorial coding of cited evidence, not scientific measurements or representative polling. Each score must be reviewed against the source material.</p></section>';
+}
 function storyAnalytics(s,period){
   period=period||"all";
   const entries=s.updates.map(u=>({date:u.date,type:u.type})),people=new Set();
@@ -543,9 +601,15 @@ function storyAnalytics(s,period){
   const select=`<label class="analytics-period">Time range <select id="story-activity-period">${opts.map(([v,l])=>`<option value="${v}" ${period===v?"selected":""}>${l}</option>`).join("")}</select></label>`;
   return `<section class="analytics-wrap" aria-label="Story analytics"><div class="analytics-heading"><div><h2>Activity over time</h2><p class="analytics-note">Dated developments recorded by 1value. Counts describe this timeline, not all real-world activity.</p></div>${select}</div><div class="analytics-summary"><div><b>${s.updates.length}</b><span>Recorded developments</span></div><div><b>${longestGap}</b><span>Longest gap between updates (days)</span></div><div><b>${currentGap}</b><span>Days since last recorded update</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity","Timeline entries in the selected period.",rows)}${analyticsPanel("Types of development","Categories assigned to recorded updates.",typeRows(entries))}</div><p class="analytics-disclaimer">${people.size} people and organisations appear in the timeline. A mention does not imply wrongdoing, endorsement or responsibility.</p></section>`;
 }
-function personAnalytics(entries){
-  const clean=entries.filter(e=>e.u&&e.u.date), stories=new Set(clean.map(e=>e.s.id)), months=monthRows(clean.map(e=>({date:e.u.date})));
-  return `<section class="analytics-wrap person-analytics" aria-label="Person analytics"><div class="analytics-summary"><div><b>${clean.length}</b><span>Recorded entries</span></div><div><b>${stories.size}</b><span>Tracked stories</span></div><div><b>${months.length}</b><span>Active months</span></div></div><div class="analytics-grid">${analyticsPanel("Recorded activity over time","Entries involving this person in 1value’s tracked updates.",months)}${analyticsPanel("Types of recorded entries","Categories assigned to those entries; not an assessment of the person.",typeRows(clean.map(e=>({type:e.u.type}))))}</div><p class="analytics-disclaimer">Counts reflect 1value’s records only. A mention or appearance does not imply wrongdoing, endorsement or responsibility.</p></section>`;
+function personAnalytics(entries,period){
+  period=period||"all";
+  const clean=entries.filter(e=>e.u&&e.u.date);
+  const opts=[["30d","Last 30 days"],["90d","Last 90 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
+  const select='<label class="analytics-period">Time range <select id="person-analytics-period">'+opts.map(([v,l])=>'<option value="'+v+'" '+(period===v?"selected":"")+'>'+l+'</option>').join("")+'</select></label>';
+  const start=reactionPeriodStart(period),filtered=clean.filter(e=>D(e.u.date)>=start&&D(e.u.date)<=today());
+  const stories=new Set(filtered.map(e=>e.s.id)),months=new Set(filtered.map(e=>e.u.date.slice(0,7)));
+  const rows=activityRows(filtered.map(e=>({date:e.u.date,type:e.u.type})),period);
+  return '<section class="analytics-wrap person-analytics" aria-label="Person analytics"><div class="analytics-heading"><div><h2>Activity and public record</h2><p class="analytics-note">Counts describe 1value’s documented entries, not total real-world activity.</p></div>'+select+'</div><div class="analytics-summary"><div><b>'+filtered.length+'</b><span>Recorded entries</span></div><div><b>'+stories.size+'</b><span>Tracked stories</span></div><div><b>'+months.size+'</b><span>Active months</span></div></div><div class="analytics-grid">'+analyticsPanel("Recorded activity over time","Entries involving this person in 1value’s tracked updates.",rows)+analyticsPanel("Types of recorded entries","Categories assigned to those entries; not an assessment of the person.",typeRows(filtered.map(e=>({type:e.u.type}))))+'</div><p class="analytics-disclaimer">Counts reflect 1value’s records only. A mention or appearance does not imply wrongdoing, endorsement or responsibility.</p></section>'+publicReactionAnalytics(clean.map(e=>e.u),period,"person");
 }
 
 const STORY_ROLE_LABELS={court:"Courts and judicial officers",lawyer:"Lawyers",agency:"Investigating agencies",government:"Government and officials",company:"Companies and organisations",media:"Media and journalists",affected:"Victims and affected parties",other:"Other participants"};
@@ -620,7 +684,7 @@ function renderStory(id, filter, order, period){
   const qs=expandableList(questionRows,3,q=>`<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note?`<span class="qnote">${esc(T(q.note))}</span>`:""}</li>`,"ul","qlist","View more questions");
 
   const a = ageBlock(s);
-  const analytics = storyAnalytics(s,period);
+  const analytics = storyAnalytics(s,period) + publicReactionAnalytics(s.updates,period,"story");
   const facts = `<dl>
       <dt>${U("storyId")}</dt><dd>${esc(s.uid)}</dd>
       <dt class="vrow" hidden>${U("viewsLabel")}</dt><dd class="vrow" hidden><span class="views-big" data-vpath="${storyPath(s)}"></span></dd>
@@ -995,7 +1059,7 @@ function renderMlaDisclosure(id,p){
   return '<section class="mla-disclosure-section" aria-labelledby="mla-disclosure-title"><div class="person-stories-heading"><div><h2 id="mla-disclosure-title">Election affidavit &amp; legal disclosures</h2><p>Self-sworn nomination-time declarations. They are not live valuations or findings of guilt.</p></div><span>'+esc(electionLabel)+'</span></div>'+details+trend+history+'<div class="mla-disclosure-sources"><a href="'+esc(MLA_AFFIDAVIT_SOURCES.adrReport)+'" target="_blank" rel="noopener">ADR winning-candidate analysis ↗</a><a href="'+esc(MLA_AFFIDAVIT_SOURCES.myNetaIndex)+'" target="_blank" rel="noopener">MyNeta election archives ↗</a><a href="'+esc(MLA_AFFIDAVIT_SOURCES.eciArchive)+'" target="_blank" rel="noopener">ECI affidavit portal ↗</a></div><p class="small muted">A declared case is not proof of guilt. Current court status must be checked separately against dated court records. Missing historical records are not zero declarations.</p></section>';
 }
 
-function renderPerson(id){
+function renderPerson(id,period){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
   const entries = personEntries(id), groups=personStoryGroups(id);
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
@@ -1005,7 +1069,7 @@ function renderPerson(id){
         ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
       </div>
       <aside class="person-profile-stats" aria-label="Profile statistics">
-        ${personAnalytics(entries)}
+        ${personAnalytics(entries,period)}
       </aside>
     </div>
     ${renderMlaDisclosure(id,p)}
@@ -1512,21 +1576,27 @@ function hydrate(){
     draw();
   }
   if (page === "person") {
-    app.innerHTML = renderPerson(id);
-    const filters=[...app.querySelectorAll("[data-activity-filter]")];
-    const cards=[...app.querySelectorAll(".person-activity-item")];
-    const empty=app.querySelector(".person-activity-empty");
-    filters.forEach(button=>button.addEventListener("click",()=>{
-      const selected=button.dataset.activityFilter;
-      let shown=0;
-      cards.forEach(card=>{
-        const visible=selected==="all"||card.dataset.activityKind.split(" ").includes(selected);
-        card.hidden=!visible;
-        if(visible)shown++;
-      });
-      filters.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
-      if(empty&&cards.length)empty.hidden=shown!==0;
-    }));
+    let period="all";
+    const draw=()=>{
+      app.innerHTML=renderPerson(id,period);
+      const periodSelect=document.getElementById("person-analytics-period");
+      if(periodSelect)periodSelect.onchange=()=>{period=periodSelect.value;draw();};
+      const filters=[...app.querySelectorAll("[data-activity-filter]")];
+      const cards=[...app.querySelectorAll(".person-activity-item")];
+      const empty=app.querySelector(".person-activity-empty");
+      filters.forEach(button=>button.addEventListener("click",()=>{
+        const selected=button.dataset.activityFilter;
+        let shown=0;
+        cards.forEach(card=>{
+          const visible=selected==="all"||card.dataset.activityKind.split(" ").includes(selected);
+          card.hidden=!visible;
+          if(visible)shown++;
+        });
+        filters.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+        if(empty&&cards.length)empty.hidden=shown!==0;
+      }));
+    };
+    draw();
   }
   if (page === "companies") hydrateCompanies();
   if (page === "medialist") hydrateMediaList();
