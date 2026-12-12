@@ -277,5 +277,28 @@ var MLA_AFFIDAVIT_RECORDS = {
   "mla_madurai-north": {"electionYear":2026,"constituency":"Madurai North","declaredCandidateName":"A. Kallanai","movableAssets":"₹61,25,925","immovableAssets":"₹1,51,50,000","assetsTotal":"₹2,12,75,925","declaredCriminalCases":2,"sourceLabel":"ADR / Tamil Nadu Election Watch 2026 affidavit analysis","sourceDate":"2026 nomination affidavit","sourceUrl":"https://adrindia.org/sites/default/files/Tamil_Nadu_Assembly_Elections_2026_Criminal_and_Financial_background_details_of_Winning_Candidates_English.pdf","note":"ADR lists two declared cases. Asset values are transcribed from the winners' table; individual case references are not yet transcribed."},
   "mla_madurai-south": {"electionYear":2026,"constituency":"Madurai South","declaredCandidateName":"M.M. Gopison","movableAssets":"₹1,59,56,305","immovableAssets":"₹43,75,000","assetsTotal":"₹2,03,31,305","declaredCriminalCases":null,"sourceLabel":"ADR / Tamil Nadu Election Watch 2026 affidavit analysis","sourceDate":"2026 nomination affidavit","sourceUrl":"https://adrindia.org/sites/default/files/Tamil_Nadu_Assembly_Elections_2026_Criminal_and_Financial_background_details_of_Winning_Candidates_English.pdf","note":"Asset values transcribed from ADR's winners' table. Liability and case details have not yet been individually transcribed."},
   "mla_thiruvallur": {"electionYear":2026,"constituency":"Thiruvallur","declaredCandidateName":"Dr. T. Arunkumar","sourceLabel":"ADR / Tamil Nadu Election Watch 2026 analysis","sourceDate":"2026 election nomination affidavit","sourceUrl":"https://adrindia.org/sites/default/files/Tamil_Nadu_Assembly_Elections_2026_Criminal_and_Financial_background_details_of_Winning_Candidates_English.pdf","note":"ADR states that it could not analyse this winning candidate because the affidavit uploaded to the ECI website was unclear at the time of its report. Asset, liability and case figures are therefore not transcribed here; this is not a zero declaration."},
+,
+
+  paranthamen: {
+    records: [{
+      electionYear: 2021,
+      constituency: "Egmore (SC)",
+      declaredCandidateName: "I. Paranthamen",
+      party: "DMK",
+      candidatePage: "https://myneta.info/TamilNadu2021/candidate.php?candidate_id=1025",
+      assetsTotal: "₹1,12,46,806",
+      assetsTotalValue: 11246806,
+      movableAssets: "₹33,99,456",
+      immovableAssets: "₹78,47,350",
+      liabilitiesTotal: "Nil",
+      declaredCriminalCases: 0,
+      sourceLabel: "MyNeta / ADR 2021 candidate affidavit archive",
+      sourceDate: "2021 nomination affidavit (exact filing date not shown on the archive page)",
+      archiveDate: "12 December 2026",
+      matchStatus: "Verified: candidate name, Egmore (SC) constituency and DMK affiliation match",
+      verification: "Transcribed from the candidate-level MyNeta archive; original ECI affidavit should be used if a discrepancy is found",
+      note: "MyNeta reports no criminal cases and nil liabilities. Asset totals include the candidate and spouse figures shown in the archive; the movable and immovable subtotals are the archive's combined totals."
+    }]
+  },
 
 };
