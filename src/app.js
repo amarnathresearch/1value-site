@@ -194,7 +194,7 @@ const fmtDM = d => D(String(d||"").slice(0,10)).toLocaleDateString(loc(), {day:"
 /* Exact elapsed labels require a timestamp; date-only records use calendar-day age. */
 const relativeAge = value => {
   if (!value) return "";
-  const raw=String(value), hasTime=/T\\d{2}:\\d{2}/.test(raw);
+  const raw=String(value), hasTime=/T\d{2}:\d{2}/.test(raw);
   const parsed=new Date(raw.length===10?raw+"T00:00:00":raw);
   if (Number.isNaN(parsed.getTime())) return "";
   const now=new Date(), rtf=new Intl.RelativeTimeFormat(loc(),{numeric:"always"});
