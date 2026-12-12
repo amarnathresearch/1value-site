@@ -906,6 +906,22 @@ html[lang="ta"] .storyhead h1{font-size:clamp(30px,4vw,46px);line-height:1.3;let
 /* Person profiles: story cards and an accessible full-timeline side drawer */
 .person-activity-section{margin:34px 0 42px}
 .person-activity-summary{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-3px 0 15px;color:var(--soft);font-size:11px}
+.person-activity-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.person-activity-filters button{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--rule);border-radius:3px;background:#fff;color:var(--ink);font:600 11px/1.2 var(--body);cursor:pointer;transition:background .15s,border-color .15s}
+.person-activity-filters button span{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;padding:0 4px;border-radius:9px;background:rgba(0,0,0,.06);font-size:10px}
+.person-activity-filters button[data-activity-filter="story"]{border-color:#d9d0eb;color:#59458b}
+.person-activity-filters button[data-activity-filter="independent"]{border-color:#c9dfeb;color:#276b91}
+.person-activity-filters button[data-activity-filter="statements"]{border-color:#ead9b7;color:#89621c}
+.person-activity-filters button[data-activity-filter="official"]{border-color:#cce3d5;color:#286b48}
+.person-activity-filters button[data-activity-filter="all"].is-active{background:#303442;border-color:#303442;color:#fff}
+.person-activity-filters button[data-activity-filter="story"].is-active{background:#f1eef8;border-color:#8a78b5;color:#59458b}
+.person-activity-filters button[data-activity-filter="independent"].is-active{background:#edf4f8;border-color:#6c9fba;color:#276b91}
+.person-activity-filters button[data-activity-filter="statements"].is-active{background:#fbf5e9;border-color:#c49b4d;color:#89621c}
+.person-activity-filters button[data-activity-filter="official"].is-active{background:#edf6f0;border-color:#6ca886;color:#286b48}
+.person-activity-filters button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.person-activity-item[hidden]{display:none}
+@media(max-width:560px){.person-activity-filters{gap:6px}.person-activity-filters button{padding:7px 8px;font-size:10.5px}}
+
 .person-activity-timeline{display:grid;gap:10px}
 .person-activity-item{padding:15px 17px;background:#fff;border:1px solid var(--rule);border-left:3px solid #2783b9;border-radius:2px}
 .person-activity-item:has(.is-story){border-left-color:var(--violet)}
