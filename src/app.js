@@ -886,7 +886,11 @@ function personActivityCard(item){
   const quote=item.u?item.u.quote:item.quote;
   const quoteText=quote?T(quote):"";
   const story=item.s?'<a href="'+storyLink(item.s)+'">'+esc(T(item.s.title))+'</a>':"";
-  return '<article class="person-activity-item"><div class="person-activity-meta"><time datetime="'+esc(date||"")+'">'+(date?fmt(date):"Date not supplied")+'</time><span class="person-activity-tag '+(item.u?"is-story":"is-independent")+'">'+esc(relation)+'</span><span>'+esc(category)+'</span></div><p>'+esc(text)+'</p>'+(quoteText?'<blockquote>'+esc(quoteText)+'</blockquote>':"")+'<div class="person-activity-foot">'+(story?'<span>Related story: '+story+'</span>':"")+(sources?'<span>Source: '+sources+'</span>':'<span class="muted">Source details not attached</span>')+'</div></article>';
+  const lower=String(category||"").toLowerCase();
+  const isStatement=!!quote||(item.u&&item.u.type==="reaction")||/statement|comment|interview|speech|remarks|response/.test(lower);
+  const isOfficial=(item.u&&["court","document"].includes(item.u.type))||/official|order|notification|appointment|inspection|meeting|decision|announcement|government action/.test(lower);
+  const kinds=[item.u?"story":"independent",isStatement?"statements":"",isOfficial?"official":""].filter(Boolean).join(" ");
+  return '<article class="person-activity-item" data-activity-kind="'+kinds+'"><div class="person-activity-meta"><time datetime="'+esc(date||"")+'">'+(date?fmt(date):"Date not supplied")+'</time><span class="person-activity-tag '+(item.u?"is-story":"is-independent")+'">'+esc(relation)+'</span><span>'+esc(category)+'</span></div><p>'+esc(text)+'</p>'+(quoteText?'<blockquote>'+esc(quoteText)+'</blockquote>':"")+'<div class="person-activity-foot">'+(story?'<span>Related story: '+story+'</span>':"")+(sources?'<span>Source: '+sources+'</span>':'<span class="muted">Source details not attached</span>')+'</div></article>';
 }
 function renderPersonActivity(id,entries){
   const independent=personIndependentActivities(id);
@@ -900,7 +904,7 @@ function renderPersonActivity(id,entries){
   const all=[...linked,...independent.map(a=>({...a,relation:"Independent"}))]
     .sort((a,b)=>String(b.u?b.u.date:b.date||"").localeCompare(String(a.u?a.u.date:a.date||"")));
   const counts={linked:linked.length,independent:independent.length};
-  return '<section class="person-activity-section" aria-labelledby="person-activity-title"><div class="person-stories-heading"><div><h2 id="person-activity-title">Public activity</h2><p>Chronological record of documented activity, statements and mentions. Story mentions are distinguished from actions directly attributed to the person.</p></div><span>'+all.length+' records</span></div><div class="person-activity-summary"><span>'+counts.linked+' story-linked records</span><span>'+counts.independent+' independent records</span></div>'+(all.length?'<div class="person-activity-timeline">'+all.map(personActivityCard).join("")+'</div>':'<p class="muted person-activity-empty">No activity records are currently available for this profile. Records will appear here when supported by dated, attributable sources.</p>')+'</section>';
+  return '<section class="person-activity-section" aria-labelledby="person-activity-title"><div class="person-stories-heading"><div><h2 id="person-activity-title">Public activity</h2><p>Chronological record of documented activity, statements and mentions. Story mentions are distinguished from actions directly attributed to the person.</p></div><span>'+all.length+' records</span></div><div class="person-activity-summary"><span>'+counts.linked+' story-linked records</span><span>'+counts.independent+' independent records</span></div><div class="person-activity-filters" role="group" aria-label="Filter public activities"><button type="button" data-activity-filter="all" class="is-active" aria-pressed="true">All activities <span>'+all.length+'</span></button><button type="button" data-activity-filter="story" aria-pressed="false">Story-linked <span>'+counts.linked+'</span></button><button type="button" data-activity-filter="independent" aria-pressed="false">Independent <span>'+counts.independent+'</span></button><button type="button" data-activity-filter="statements" aria-pressed="false">Statements</button><button type="button" data-activity-filter="official" aria-pressed="false">Official actions</button></div>'+(all.length?'<div class="person-activity-timeline">'+all.map(personActivityCard).join("")+'</div><p class="muted person-activity-empty" hidden>No activities match this filter.</p>':'<p class="muted person-activity-empty">No activity records are currently available for this profile. Records will appear here when supported by dated, attributable sources.</p>')+'</section>';
 }
 
 function renderPerson(id){
@@ -1418,6 +1422,20 @@ function hydrate(){
   }
   if (page === "person") {
     app.innerHTML = renderPerson(id);
+    const filters=[...app.querySelectorAll("[data-activity-filter]")];
+    const cards=[...app.querySelectorAll(".person-activity-item")];
+    const empty=app.querySelector(".person-activity-empty");
+    filters.forEach(button=>button.addEventListener("click",()=>{
+      const selected=button.dataset.activityFilter;
+      let shown=0;
+      cards.forEach(card=>{
+        const visible=selected==="all"||card.dataset.activityKind.split(" ").includes(selected);
+        card.hidden=!visible;
+        if(visible)shown++;
+      });
+      filters.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+      if(empty&&cards.length)empty.hidden=shown!==0;
+    }));
   }
   if (page === "companies") hydrateCompanies();
   if (page === "medialist") hydrateMediaList();
