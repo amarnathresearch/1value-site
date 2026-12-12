@@ -189,8 +189,36 @@ const U = (k, n) => T(UI[k]).replace("{n}", n);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const loc = () => LANG === "ta" ? "ta-IN" : "en-IN";
 const D = d => new Date(d + "T00:00:00");
-const fmt = d => D(d).toLocaleDateString(loc(), {day:"numeric", month:"short", year:"numeric"});
-const fmtDM = d => D(d).toLocaleDateString(loc(), {day:"numeric", month:"short"});
+const fmt = d => D(String(d||"").slice(0,10)).toLocaleDateString(loc(), {day:"numeric", month:"short", year:"numeric"});
+const fmtDM = d => D(String(d||"").slice(0,10)).toLocaleDateString(loc(), {day:"numeric", month:"short"});
+/* Exact elapsed labels require a timestamp; date-only records use calendar-day age. */
+const relativeAge = value => {
+  if (!value) return "";
+  const raw=String(value), hasTime=/T\\d{2}:\\d{2}/.test(raw);
+  const parsed=new Date(raw.length===10?raw+"T00:00:00":raw);
+  if (Number.isNaN(parsed.getTime())) return "";
+  const now=new Date(), rtf=new Intl.RelativeTimeFormat(loc(),{numeric:"always"});
+  if (hasTime) {
+    const seconds=Math.round((parsed.getTime()-now.getTime())/1000), abs=Math.abs(seconds);
+    if(abs<45)return seconds>0?rtf.format(1,"minute"):"Just now";
+    if(abs<3600)return rtf.format(Math.round(seconds/60),"minute");
+    if(abs<86400)return rtf.format(Math.round(seconds/3600),"hour");
+  }
+  const targetDate=new Date(raw.slice(0,10)+"T00:00:00");
+  const base=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const target=new Date(targetDate.getFullYear(),targetDate.getMonth(),targetDate.getDate());
+  const days=Math.round((target-base)/86400000);
+  if(days===0)return "Today";
+  if(days===-1)return "1 day ago";
+  if(days<0&&days>=-6)return rtf.format(days,"day");
+  if(days<=-7&&days>=-13)return "1 week ago";
+  if(days<=-14&&days>=-20)return "2 weeks ago";
+  if(days<0&&days>-30)return rtf.format(Math.round(days/7),"week");
+  if(days<=-30&&days>-365)return rtf.format(Math.round(days/30.44),"month");
+  if(days<=-365)return rtf.format(Math.round(days/365.25),"year");
+  return rtf.format(days,"day");
+};
+const ageHtml = value => { const label=relativeAge(value); return label?'<span class="relative-age">'+esc(label)+'</span>':""; };
 const daysBetween = (a, b) => Math.round((b - a) / 86400000);
 const today = () => { const t = TODAY ? new Date(TODAY) : new Date(); t.setHours(0,0,0,0); return t; };
 const months = days => Math.max(1, Math.round(days / 30.44));
@@ -303,7 +331,7 @@ function entryHtml(u, s, opts){
   const teaser = preview ? `<p class="entry-preview">${esc(preview)}</p>` : "";
   const more = `<details class="entry-more"><summary><span class="entry-more-open">Read more</span><span class="entry-more-close">Read less</span></summary><div class="entry-more-content">${body}${sourceLinks(u)}</div></details>`;
   return `<li class="entry${opts.latest ? " latest" : ""}${opts.related ? " person-related" : ""}" ${opts.uid && !opts.showStory ? `id="${opts.uid}"` : ""} data-type="${u.type}" style="--c:${t.c}">
-    <div class="date">${fmtDM(u.date)}</div>
+    <div class="date">${fmtDM(u.date)}${ageHtml(u.datetime||u.timestamp||u.date)}</div>
     <div class="spine"><span class="dot"></span></div>
     <div class="body"><div class="head"><span class="kind">${esc(T(t))}</span>${u.n ? `<span class="by">${U("updateNo")} ${u.n}</span>` : ""}${who}${inStory}${anchor}</div>${teaser}${more}</div>
   </li>`;
@@ -357,7 +385,7 @@ function renderHome(state){
       <div class="home-feature-meta">${statusTag(lead)} <span>${placeOf(lead)}</span></div>
       <h2 id="home-feature-title"><a href="${storyLink(lead)}">${esc(T(lead.title))}</a></h2>
       <p>${esc(T(lead.summary))}</p>
-      <div class="home-feature-facts"><span>${lead.updates.length} recorded updates</span><span>${new Set(lead.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size} active months</span><span>Last recorded: ${fmt(lastDate(lead))}</span></div>
+      <div class="home-feature-facts"><span>${lead.updates.length} recorded updates</span><span>${new Set(lead.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size} active months</span><span>Last recorded: ${fmt(lastDate(lead))} ${ageHtml(lastDate(lead))}</span></div>
       <a class="home-text-link" href="${storyLink(lead)}">Read the story <span aria-hidden="true">→</span></a>
     </div><div class="home-feature-mark" aria-hidden="true"><span class="feature-line"></span><span class="feature-node node-one"></span><span class="feature-node node-two"></span><span class="feature-node node-three"></span></div></div>
   </section>` : "";
@@ -371,13 +399,13 @@ function renderHome(state){
   const latestHtml = latest.length ? `<section class="home-section home-latest" aria-labelledby="latest-heading">
     <div class="home-section-head"><div><p class="home-kicker">Across the stories</p><h2 id="latest-heading">${U("latestUpdates")}</h2></div><span class="home-section-note">Latest update from each story, with its activity record</span></div>
     <ol class="latestlist">${latest.slice(0,3).map(e => { const t=TYPES[e.u.type]||TYPES.event; const txt=T(e.u.text)||(e.u.quote?T(e.u.quote):""); const active=new Set(e.s.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size;
-      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmt(e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length>145?txt.slice(0,143).replace(/\s+\S*$/,"")+"…":txt)}</span><span class="latest-story-stats">${e.s.updates.length} updates · ${active} active months · Last: ${fmt(lastDate(e.s))}</span></a></li>`; }).join("")}</ol>
+      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmt(e.u.date)} ${ageHtml(e.u.datetime||e.u.timestamp||e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length>145?txt.slice(0,143).replace(/\s+\S*$/,"")+"…":txt)}</span><span class="latest-story-stats">${e.s.updates.length} updates · ${active} active months · Last: ${fmt(lastDate(e.s))} ${relativeAge(lastDate(e.s))}</span></a></li>`; }).join("")}</ol>
   </section>` : "";
   const rows = list.map(s => `<li><a class="home-story" href="${storyLink(s)}">
     <div class="home-story-main"><div class="home-story-meta">${statusTag(s)} <span>${placeOf(s)}</span></div>
       <div class="home-story-title-row"><h3>${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}</h3>${storySparkBars(s)}</div>
       <p>${esc(clip(T(s.summary), 180))}</p>
-      <div class="home-story-facts"><span>${s.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(s))}</span></div>
+      <div class="home-story-facts"><span>${s.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(s))} ${ageHtml(lastDate(s))}</span></div>
     </div><span class="home-story-arrow" aria-hidden="true">→</span></a></li>`).join("");
   const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w => w.scope === (state.scope === "tn" ? "tn" : "national"));
   /* People appearing most often in recent, source-linked story updates.
@@ -897,7 +925,7 @@ function personActivityCard(item){
   const story=item.s?'<a href="'+storyLink(item.s)+'">'+esc(T(item.s.title))+'</a>':"";
   const flags=personActivityFlags(item);
   const kinds=[item.u?"story":"independent",flags.statement?"statements":"",flags.official?"official":""].filter(Boolean).join(" ");
-  return '<article class="person-activity-item" data-activity-kind="'+kinds+'"><div class="person-activity-meta"><time datetime="'+esc(date||"")+'">'+(date?fmt(date):"Date not supplied")+'</time><span class="person-activity-tag '+(item.u?"is-story":"is-independent")+'">'+esc(relation)+'</span><span>'+esc(category)+'</span></div><p>'+esc(text)+'</p>'+(quoteText?'<blockquote>'+esc(quoteText)+'</blockquote>':"")+'<div class="person-activity-foot">'+(story?'<span>Related story: '+story+'</span>':"")+(sources?'<span>Source: '+sources+'</span>':'<span class="muted">Source details not attached</span>')+'</div></article>';
+  return '<article class="person-activity-item" data-activity-kind="'+kinds+'"><div class="person-activity-meta"><time datetime="'+esc(date||"")+'">'+(date?fmt(date):"Date not supplied")+'</time>${ageHtml(item.datetime||item.timestamp||date)}<span class="person-activity-tag '+(item.u?"is-story":"is-independent")+'">'+esc(relation)+'</span><span>'+esc(category)+'</span></div><p>'+esc(text)+'</p>'+(quoteText?'<blockquote>'+esc(quoteText)+'</blockquote>':"")+'<div class="person-activity-foot">'+(story?'<span>Related story: '+story+'</span>':"")+(sources?'<span>Source: '+sources+'</span>':'<span class="muted">Source details not attached</span>')+'</div></article>';
 }
 function renderPersonActivity(id,entries){
   const independent=personIndependentActivities(id);
