@@ -1275,8 +1275,221 @@ function renderMlaDisclosure(id,p){
   return '<section class="mla-disclosure-section" aria-labelledby="mla-disclosure-title"><div class="person-stories-heading"><div><h2 id="mla-disclosure-title">Election affidavit &amp; legal disclosures</h2><p>Self-sworn nomination-time declarations. They are not live valuations or findings of guilt.</p></div><span>'+esc(electionLabel)+'</span></div>'+details+trend+history+'<div class="mla-disclosure-sources"><a href="'+esc(MLA_AFFIDAVIT_SOURCES.adrReport)+'" target="_blank" rel="noopener">ADR winning-candidate analysis ↗</a><a href="'+esc(MLA_AFFIDAVIT_SOURCES.myNetaIndex)+'" target="_blank" rel="noopener">MyNeta election archives ↗</a><a href="'+esc(MLA_AFFIDAVIT_SOURCES.eciArchive)+'" target="_blank" rel="noopener">ECI affidavit portal ↗</a></div><p class="small muted">A declared case is not proof of guilt. Current court status must be checked separately against dated court records. Missing historical records are not zero declarations.</p></section>';
 }
 
-function renderPerson(id,period){
+/* ---------- Person statistics (same structure as 1value Cinema person statistics) ----------
+   Counts cover 1value's records only. A mention or a connection is not evidence of wrongdoing,
+   endorsement or a personal relationship. */
+const PS_INSTITUTION_KINDS=new Set(["court","agency","company","publisher"]);
+let PS_INDEX=null;
+function psIndex(){
+  if(PS_INDEX)return PS_INDEX;
+  const byPerson=new Map();
+  STORIES.forEach(s=>{const ids=updateIds(s);(s.updates||[]).forEach(u=>{
+    [...new Set(personIdsInUpdate(u))].filter(id=>PEOPLE[id]).forEach(id=>{
+      if(!byPerson.has(id))byPerson.set(id,[]);
+      byPerson.get(id).push({u,s,uid:ids.get(u)});
+    });
+  });});
+  return PS_INDEX=byPerson;
+}
+function psScore(recs,win){
+  const w=ST_WINDOWS[win],t=today();
+  return recs.reduce((sum,{u})=>{
+    const age=daysBetween(D(u.date),t);if(age<0||(w!=null&&age>w))return sum;
+    const pubs=new Set((u.sources||[]).map(x=>stPublisher(x).key)).size;
+    return sum+ST_CONF_WEIGHT[stConfidence(u)]*(1+0.5*Math.min(Math.max(pubs-1,0),2))*(w?0.5+0.5*Math.max(0,1-age/w):1);
+  },0);
+}
+/* Network of people (and optionally institutions) who appear in the same dated update */
+const PS_GRAPH={};
+function psGraph(mode){
+  if(PS_GRAPH[mode])return PS_GRAPH[mode];
+  const ok=id=>PEOPLE[id]&&(mode==="all"||!PS_INSTITUTION_KINDS.has(PEOPLE[id].kind));
+  const edges=new Map();
+  STORIES.forEach(s=>{const ids=updateIds(s);(s.updates||[]).forEach(u=>{
+    const present=[...new Set(personIdsInUpdate(u))].filter(ok);
+    for(let i=0;i<present.length;i++)for(let j=i+1;j<present.length;j++){
+      const a=present[i],b=present[j],key=a<b?a+"|"+b:b+"|"+a;
+      const e=edges.get(key)||{a,b,n:0,stories:new Set(),latest:null};
+      e.n++;e.stories.add(s.id);
+      if(!e.latest||u.date>e.latest.u.date)e.latest={u,s,uid:ids.get(u)};
+      edges.set(key,e);
+    }
+  });});
+  const adj=new Map();
+  edges.forEach(e=>{[[e.a,e.b],[e.b,e.a]].forEach(([x,y])=>{if(!adj.has(x))adj.set(x,[]);adj.get(x).push({id:y,e});});});
+  const eligible=Object.keys(PEOPLE).filter(ok);
+  return PS_GRAPH[mode]={adj,eligible};
+}
+/* Breadth-first search over every degree. Among shortest paths, keep the one whose weakest link is strongest. */
+function psDegrees(id,mode){
+  const {adj,eligible}=psGraph(mode);
+  const best=new Map([[id,{id,depth:0,parent:null,edge:null,bottleneck:Infinity,total:0}]]);
+  let frontier=[id];
+  while(frontier.length){
+    const next=new Map();
+    frontier.forEach(cur=>{const c=best.get(cur);(adj.get(cur)||[]).forEach(({id:nb,e})=>{
+      if(best.has(nb))return;
+      const cand={id:nb,depth:c.depth+1,parent:cur,edge:e,bottleneck:Math.min(c.bottleneck,e.n),total:c.total+e.n};
+      const prev=next.get(nb);
+      if(!prev||cand.bottleneck>prev.bottleneck||(cand.bottleneck===prev.bottleneck&&cand.total>prev.total))next.set(nb,cand);
+    });});
+    next.forEach((v,k)=>best.set(k,v));
+    frontier=[...next.keys()];
+  }
+  best.delete(id);
+  const list=[...best.values()].map(x=>{const path=[x.id];let p=x;while(p.parent&&p.parent!==id){path.unshift(p.parent);p=best.get(p.parent);}return Object.assign(x,{via:path.slice(0,-1)});});
+  list.sort((a,b)=>a.depth-b.depth||b.bottleneck-a.bottleneck||b.total-a.total||T(PEOPLE[a.id].name).localeCompare(T(PEOPLE[b.id].name)));
+  return {list,eligible:eligible.filter(x=>x!==id).length,inGraph:adj.has(id)};
+}
+const psOrd=n=>n+(n%100>=11&&n%100<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+const PS_DEG_COLORS=["#5B3FA8","#2B5C9E","#0F6E7A","#8A5A12","#8C93A0"];
+const psDegColor=d=>PS_DEG_COLORS[Math.min(d,5)-1];
+function psRings(id,deg){
+  const perRing={1:12,2:18,3:24},rings=[1,2,3].map(d=>deg.list.filter(x=>x.depth===d).slice(0,perRing[d]));
+  const W=760,H=700,cx=W/2,cy=H/2,R={1:115,2:210,3:300},pos=new Map([[id,[cx,cy]]]);
+  const ang=new Map();
+  rings.forEach((ring,i)=>{const d=i+1;
+    if(d>1)ring.sort((x,y)=>(ang.has(x.parent)?ang.get(x.parent):9)-(ang.has(y.parent)?ang.get(y.parent):9));
+    ring.forEach((x,k)=>{const a=2*Math.PI*k/Math.max(ring.length,1)-Math.PI/2;ang.set(x.id,a+Math.PI/2);pos.set(x.id,[cx+R[d]*Math.cos(a),cy+R[d]*Math.sin(a)]);});});
+  let g=[1,2,3].map(d=>`<circle cx="${cx}" cy="${cy}" r="${R[d]}" fill="none" stroke="#E3E6EA" stroke-dasharray="3 5"/>`).join("");
+  rings.flat().forEach(x=>{const from=pos.get(x.parent),to=pos.get(x.id);if(from&&to)g+=`<line x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${to[0].toFixed(1)}" y2="${to[1].toFixed(1)}" stroke="${psDegColor(x.depth)}" stroke-opacity=".35" stroke-width="${Math.min(4,0.8+x.edge.n/2).toFixed(1)}"/>`;});
+  rings.flat().forEach(x=>{const [px,py]=pos.get(x.id),p=PEOPLE[x.id],lab=x.depth===1;
+    const anchor=px<cx-20?"end":px>cx+20?"start":"middle",dx=anchor==="end"?-9:anchor==="start"?9:0;
+    g+=`<a href="${href(personPath(x.id))}"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${x.depth===1?7:5}" fill="${psDegColor(x.depth)}"><title>${esc(T(p.name))} · ${psOrd(x.depth)} degree · ${stPlural(x.edge.n,"shared update")} on the last link${x.via.length?" · via "+esc(x.via.map(v=>T(PEOPLE[v].name)).join(" → ")):""}</title></circle>${lab?`<text x="${(px+dx).toFixed(1)}" y="${(py+(anchor==="middle"?(py<cy?-11:19):4)).toFixed(1)}" text-anchor="${anchor}" fill="#1B1F2A" font-size="12">${esc(clip(T(p.name),26))}</text>`:""}</a>`;});
+  g+=`<circle cx="${cx}" cy="${cy}" r="12" fill="#1B1F2A"/><text x="${cx}" y="${cy+30}" text-anchor="middle" fill="#1B1F2A" font-size="14" font-weight="700">${esc(clip(T(PEOPLE[id].name),30))}</text>`;
+  const hidden=deg.list.length-rings.flat().length;
+  return `<div class="chart-box" style="padding:6px"><svg viewBox="-60 0 ${W+120} ${H}" role="img" aria-label="Degrees of connection around ${esc(T(PEOPLE[id].name))}">${g}</svg></div>
+    <div class="legend">${[1,2,3].map(d=>`<span><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree (${deg.list.filter(x=>x.depth===d).length})</span>`).join("")}${hidden>0?`<span>${hidden} more not drawn: see the lists below</span>`:""}</div>`;
+}
+function psDegreeLists(deg){
+  const maxD=Math.max(0,...deg.list.map(x=>x.depth));
+  const desc={1:"Appear with this person in the same dated update.",2:"Connected through one other person. They have not appeared in the same update as this person.",3:"Connected through two other people."};
+  const item=x=>{const p=PEOPLE[x.id];
+    return `<li><div class="psd-main">${personLink(x.id)}<span class="nd">${esc(clip(T(p.detail),90))}</span></div><div class="psd-path">${x.depth===1?`<span>${stPlural(x.edge.n,"shared update")}</span>${x.edge.latest?` · <a href="${storyLink(x.edge.latest.s)}#${x.edge.latest.uid}">latest ${fmt(x.edge.latest.u.date)}</a>`:""}`:`<span>via ${x.via.map(personLink).join(' <span aria-hidden="true">→</span> ')}</span><span class="nd">weakest link: ${stPlural(x.bottleneck,"shared update")}</span>`}</div></li>`;};
+  return Array.from({length:maxD},(_,i)=>i+1).map(d=>{
+    const rows=deg.list.filter(x=>x.depth===d),first=rows.slice(0,8),rest=rows.slice(8);
+    return `<section class="psd-level"><header><h4><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree <span>${rows.length}</span></h4><p class="nd">${desc[d]||`Connected through ${d-1} other people.`}</p></header>
+      <ol class="psd-list">${first.map(item).join("")}</ol>${rest.length?`<details class="psd-more"><summary>Show all ${rows.length}</summary><ol class="psd-list" start="9">${rest.map(item).join("")}</ol></details>`:""}</section>`;
+  }).join("")||'<div class="empty">No recorded connections yet.</div>';
+}
+function psNetworkPanel(id,mode){
+  const deg=psDegrees(id,mode),maxD=Math.max(0,...deg.list.map(x=>x.depth));
+  const byD=Array.from({length:maxD},(_,i)=>({d:i+1,n:deg.list.filter(x=>x.depth===i+1).length}));
+  const unreached=deg.eligible-deg.list.length;
+  const avg=deg.list.length?deg.list.reduce((s,x)=>s+x.depth,0)/deg.list.length:0;
+  const within3=deg.list.filter(x=>x.depth<=3).length;
+  const strongest=deg.list.filter(x=>x.depth===1).sort((a,b)=>b.edge.n-a.edge.n)[0];
+  const modes=[["people","People only"],["all","People and institutions"]].map(([k,l])=>`<button type="button" class="chip" data-netmode="${k}" aria-pressed="${k===mode}">${l}</button>`).join("");
+  return stPanel("Degrees of connection",`<p class="nd" style="margin:0 0 12px">Two profiles are connected when they appear in the same dated 1value update. A 2nd-degree connection is linked through one other person, a 3rd-degree through two, and so on. A connection is a record of appearing in the same news, not evidence of a personal, professional or political relationship.</p>
+    <div class="chips" role="group" aria-label="Who to include">${modes}</div>
+    ${mode==="all"?'<p class="nd" style="margin:-6px 0 12px">Courts, agencies and companies link many unrelated people, so most profiles become 2nd or 3rd degree when they are included.</p>':""}
+    <div class="stat-grid small">
+      ${stTile("observed","1st degree",byD[0]?byD[0].n:0,"appear in the same update")}
+      ${stTile("observed","2nd degree",byD[1]?byD[1].n:0,"through one person")}
+      ${stTile("observed","3rd degree",byD[2]?byD[2].n:0,"through two people")}
+      ${stTile("observed","4th degree and beyond",byD.slice(3).reduce((s,x)=>s+x.n,0),maxD>3?`up to ${psOrd(maxD)} degree`:"none")}
+      ${stTile("analytical","Average distance",deg.list.length?avg.toFixed(1):"–",`to ${stPlural(deg.list.length,"connected profile")}`)}
+      ${stTile("analytical","Reach within 3 degrees",deg.eligible?`${Math.round(100*within3/deg.eligible)}%`:"–",`${within3} of ${deg.eligible} ${mode==="all"?"profiles":"people"} on record`)}
+    </div>
+    <div class="psd-graph">${psRings(id,deg)}</div>
+    <div class="act-split"><div>${stHbars(byD.map(x=>({label:`${psOrd(x.d)} degree`,value:x.n,color:psDegColor(x.d)})).concat([{label:"Not connected",value:unreached,color:"#C9CED6"}]))}</div><div>
+      ${stRow("Strongest direct link",strongest?`${personLink(strongest.id)} <span class="nd">${stPlural(strongest.edge.n,"shared update")} in ${stPlural(strongest.edge.stories.size,"story","stories")}</span>`:ST_ND)}
+      ${stRow("Furthest connection",maxD?`${psOrd(maxD)} degree`:ST_ND)}</div></div>
+    <h4 class="mono-h">Everyone by degree</h4>${psDegreeLists(deg)}`,"observed","psd-panel");
+}
+function psLegalRows(legal){
+  const rows=legal.map(x=>stRow(fmt(x.date)+' <span class="nd">'+esc(clip(T(x.s.title),50))+'</span>',esc(x.status)+(x.source?' <span class="nd"><a href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a></span>':""))).join("");
+  return (rows||'<p class="nd">No dated legal status on record.</p>')+'<p class="nd" style="margin:10px 0 0">Accused is not guilty. Statuses appear only with a date and a source.</p>';
+}
+function personStatistics(id,win,mode){
+  win=win||"all";mode=mode||"people";
+  const p=PEOPLE[id],t=today(),idx=psIndex(),recs=(idx.get(id)||[]).slice().sort((a,b)=>a.u.date.localeCompare(b.u.date));
+  const entries=personEntries(id);
+  const storiesMap=new Map();recs.forEach(r=>storiesMap.set(r.s.id,r.s));
+  const stories=[...storiesMap.values()];
+  const active=stories.filter(s=>daysBetween(D(lastDate(s)),t)<=90);
+  const primary=recs.filter(r=>r.u.person===id).length,sides=entries.filter(e=>e.u.role).length;
+  const mentioned=recs.length-primary;
+  const quotes=recs.filter(r=>r.u.person===id&&r.u.quote).length;
+  const legal=[];STORIES.forEach(s=>(s.personStatuses||[]).forEach(x=>{if(x.person===id&&x.status&&x.date)legal.push(Object.assign({s},x));}));
+  legal.sort((a,b)=>b.date.localeCompare(a.date));
+  const direct=psDegrees(id,"people").list.filter(x=>x.depth===1).length+psDegrees(id,"all").list.filter(x=>x.depth===1&&PS_INSTITUTION_KINDS.has(PEOPLE[x.id].kind)).length;
+  /* window */
+  const w=ST_WINDOWS[win],inW=r=>{const age=daysBetween(D(r.u.date),t);return age>=0&&(w==null||age<=w);};
+  const wr=recs.filter(inW),wsrc=wr.flatMap(r=>r.u.sources||[]);
+  const span=w||Math.max(1,recs.length?daysBetween(D(recs[0].u.date),t):1),perMonth=wr.length/Math.max(span/30.4,1/30.4);
+  /* rank among all profiles (analytical) */
+  const all=[...idx.entries()].map(([k,v])=>({k,n:v.length,s:psScore(v,"30d")}));
+  const rank=[...all].sort((a,b)=>b.s-a.s).findIndex(x=>x.k===id)+1,sizeRank=[...all].sort((a,b)=>b.n-a.n).findIndex(x=>x.k===id)+1;
+  /* sources */
+  const src=recs.flatMap(r=>r.u.sources||[]),uniq=[...new Map(src.map(x=>[x.u||x.n,x])).values()];
+  const pubMap=new Map();src.forEach(x=>{const pb=stPublisher(x);const e=pubMap.get(pb.key)||{p:pb,n:0};e.n++;pubMap.set(pb.key,e);});
+  const pubs=[...pubMap.values()].sort((a,b)=>b.n-a.n);
+  const conf=["high","medium","low","insufficient"].map(k=>({k,n:recs.filter(r=>stConfidence(r.u)===k).length}));
+  const countBy=(arr,fn)=>{const m={};arr.forEach(x=>{const k=fn(x);m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([label,value])=>({label:esc(label),value}));};
+  const byStatus=countBy(stories,s=>T(STATUS[s.status]));
+  const byPlace=countBy(stories,s=>placeOf(s));
+  const byYear=countBy(recs,r=>r.u.date.slice(0,4)).sort((a,b)=>a.label.localeCompare(b.label));
+  const roleRows=[{label:"Main person in the update",value:primary},{label:"Mentioned",value:mentioned},{label:"Side in a court hearing",value:sides},{label:"Statements quoted",value:quotes},{label:"Reactions",value:recs.filter(r=>r.u.person===id&&r.u.type==="reaction").length}];
+  const reactions=publicReactionRecords(recs.map(r=>r.u),"all");
+  const chips=[["7d","7 days"],["30d","30 days"],["1y","1 year"],["5y","5 years"],["all","All time"]].map(([k,v])=>`<button type="button" class="chip" data-pswin="${k}" aria-pressed="${k===win}">${v}</button>`).join("");
+  const first=recs[0],last=recs[recs.length-1];
+  const tl=recs.slice().reverse();
+  const tlItem=r=>`<li><span class="t-date">${fmt(r.u.date)}</span><a href="${storyLink(r.s)}#${r.uid}">${esc(T(r.s.title))}</a> <span class="nd">${esc(T(TYPES[r.u.type]||{en:r.u.type}))}${r.u.person===id?" · main person":""}</span></li>`;
+  return `<div class="dash" id="person-statistics-dash">
+    <div class="stat-legend"><span class="skind skind-observed">Observed</span> counted from our records <span class="skind skind-analytical">Analytical</span> from our methodology · Counts cover 1value's stories only, not a complete public record. A mention does not imply wrongdoing, endorsement or responsibility.</div>
+    <div class="stat-grid">
+      ${stTile("observed","Stories on record",stories.length,`${active.length} active in the last 90 days`)}
+      ${stTile("observed","Updates involving them",recs.length,`${primary} as main person · ${mentioned} mentioned`)}
+      ${stTile("observed","Direct connections",direct,"people and institutions in the same updates")}
+      ${stTile("observed","Legal records",legal.length,legal.length?esc(legal[0].status)+" (latest)":"None on record")}
+      ${stTile("analytical","Activity score, 30 days",psScore(recs,"30d").toFixed(1),`Rank ${rank} of ${all.length} profiles`)}
+      ${stTile("observed","Last appearance",last?fmt(last.u.date):ST_ND,last?(()=>{const n=daysBetween(D(last.u.date),t);return n===0?"today":`${stPlural(n,"day")} ago`;})():"")}
+    </div>
+    ${stPanel("Activity over time",`<div class="chips" role="group" aria-label="Time window">${chips}</div>
+      <div class="stat-grid small">
+        ${stTile("observed","Updates",wr.length,stPlural(wsrc.length,"source link"))}
+        ${stTile("observed","Frequency",win==="7d"||win==="30d"?`${(perMonth/4.35).toFixed(1)}/wk`:`${perMonth.toFixed(1)}/mo`,"updates involving them")}
+        ${stTile("observed","Stories",new Set(wr.map(r=>r.s.id)).size,"with an update in this period")}
+        ${stTile("analytical","Activity score",psScore(recs,win).toFixed(1),"")}
+      </div>
+      <div class="act-split"><div class="chart-box">${stLineChart(wr.map(r=>r.u),win)}</div>${stHbars(Object.keys(TYPES).map(k=>({label:esc(T(TYPES[k])),value:wr.filter(r=>r.u.type===k).length,color:TYPES[k].c})))}</div>`)}
+    <div class="panel-grid">
+      ${stPanel("Record span",stRow("First appearance",first?`${fmt(first.u.date)} <span class="nd"><a href="${storyLink(first.s)}#${first.uid}">${esc(clip(T(first.s.title),60))}</a></span>`:ST_ND)+stRow("Latest appearance",last?`${fmt(last.u.date)} <span class="nd"><a href="${storyLink(last.s)}#${last.uid}">${esc(clip(T(last.s.title),60))}</a></span>`:ST_ND)+stRow("Years on record",byYear.length||ST_ND)+stRow("Profile type",esc(STORY_ROLE_LABELS[storyRole(p)]||"Other"))+stRow("Compared with all profiles",`${sizeRank} of ${all.length} by updates ${stKind("analytical")}`),"observed")}
+      ${stPanel("Role in updates",stHbars(roleRows),"observed")}
+      ${stPanel("Stories by status",byStatus.length?stHbars(byStatus):'<div class="empty">No stories yet.</div>',"observed")}
+    </div>
+    <div class="panel-grid">
+      ${stPanel("Stories by place",byPlace.length?stHbars(byPlace.slice(0,10)):'<div class="empty">No stories yet.</div>',"observed")}
+      ${stPanel("Updates by year",byYear.length?stHbars(byYear):'<div class="empty">No updates yet.</div>',"observed")}
+      ${stPanel("Legal status",psLegalRows(legal),"observed")}
+    </div>
+    <div class="panel-grid">
+      ${stPanel("Evidence quality",stRow("Updates involving them",recs.length)+stRow("Backed by 2 or more publishers",recs.filter(r=>new Set((r.u.sources||[]).map(x=>stPublisher(x).key)).size>=2).length)+stRow("Source links",`${src.length} <span class="nd">${uniq.length} distinct</span>`)+stRow("Primary sources",uniq.filter(x=>ST_PRIMARY.has(stSourceType(x))).length)+stRow("Independent publishers",pubs.length),"observed")}
+      ${stPanel("Evidence confidence",stHbars(conf.map(c=>({label:{high:"High",medium:"Medium",low:"Low",insufficient:"Insufficient evidence"}[c.k],value:c.n,color:{high:"#1F7A5A",medium:"#2B5C9E",low:"#B08900",insufficient:"#B3261E"}[c.k]})))+`<p class="nd" style="margin:10px 0 0">Counts updates, not sources. Same criteria as story statistics.</p>`,"analytical")}
+      ${stPanel("Media coverage",pubs.length?stHbars(pubs.slice(0,8).map(e=>({label:e.p.m?`<a href="${href(mediaPath(e.p.m))}">${esc(e.p.label)}</a>`:esc(e.p.label),value:e.n}))):'<div class="empty">No sources recorded.</div>',"observed")}
+    </div>
+    ${psNetworkPanel(id,mode)}
+    <div class="panel-grid">
+      ${stPanel("Public reaction in their updates",stRadar(reactions)+stRow("Assessed updates",reactions.length||ST_ND)+`<p class="nd" style="margin:10px 0 0">Reactions documented in the cited sources for updates where this person appears. Not the person's own emotions, and not a poll.</p>`,"analytical")}
+      ${stPanel("Record timeline",tl.length?`<ol class="ps-tl">${tl.slice(0,10).map(tlItem).join("")}</ol>${tl.length>10?`<details class="psd-more"><summary>Show all ${tl.length}</summary><ol class="ps-tl">${tl.slice(10).map(tlItem).join("")}</ol></details>`:""}`:ST_ND,"observed")}
+    </div>
+  </div>`;
+}
+
+function personNetworkSummary(id){
+  const deg=psDegrees(id,"people"),c=d=>deg.list.filter(x=>x.depth===d).length,beyond=deg.list.filter(x=>x.depth>3).length;
+  return `<section class="person-network-summary"><div><h2>People network</h2><p class="muted">People who appear with this person in the same dated updates, and the people connected to them. Not evidence of a personal or political relationship.</p></div>
+    <div class="pns-counts">${[1,2,3].map(d=>`<div><b style="color:${psDegColor(d)}">${c(d)}</b><span>${psOrd(d)} degree</span></div>`).join("")}<div><b>${beyond}</b><span>4th degree and beyond</span></div></div>
+    <a class="pns-link" href="#statistics" data-tab="statistics">See every connection by degree <span aria-hidden="true">→</span></a></section>`;
+}
+function renderPerson(id,period,tab,win,netMode){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
+  tab = tab || "profile";
+  const tabs = `<nav class="story-tabs" aria-label="Profile sections">${[["profile","Profile and stories"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "profile" ? "profile" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
+  if (tab === "statistics") return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
+    <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p></div></div>
+    ${tabs}<section class="section story-stats" id="statistics" aria-labelledby="pstats-title"><h2 id="pstats-title">Statistics</h2>${personStatistics(id, win, netMode)}</section>`;
   const entries = personEntries(id), groups=personStoryGroups(id);
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
     <div class="person-profile-top">
@@ -1288,10 +1501,11 @@ function renderPerson(id,period){
         ${personAnalytics(entries,period)}
       </aside>
     </div>
+    ${tabs}
     ${renderMlaDisclosure(id,p)}
     ${p.serviceRecord ? `<section class="person-service-record"><h2>Service record</h2><dl><dt>Service</dt><dd>${esc(p.serviceRecord.service)}</dd><dt>Batch</dt><dd>${esc(String(p.serviceRecord.batch))}</dd><dt>Posting in source record</dt><dd>${esc(p.serviceRecord.posting)}</dd><dt>Posting date in source</dt><dd>${esc(p.serviceRecord.postingDate)}</dd><dt>Source</dt><dd><a href="${esc(p.serviceRecord.source)}" target="_blank" rel="noopener">${esc(p.serviceRecord.sourceLabel)}</a></dd><dt>Source reference date</dt><dd>${esc(p.serviceRecord.checked)}</dd></dl><p class="muted">Posting details are reproduced as published by the source and may have changed since that date.</p></section>` : "" }
     ${renderPersonActivity(id,entries)}
-    ${renderPersonConnections(id)}
+    ${personNetworkSummary(id)}
     <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
       ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
     </section>`;
@@ -1797,9 +2011,14 @@ function hydrate(){
     draw();
   }
   if (page === "person") {
-    let period="all";
+    let period="all",tab=location.hash==="#statistics"?"statistics":"profile",win="all",netMode="people";
     const draw=()=>{
-      app.innerHTML=renderPerson(id,period);
+      app.innerHTML=renderPerson(id,period,tab,win,netMode);
+      app.querySelectorAll("[data-pswin]").forEach(x=>x.onclick=()=>{win=x.dataset.pswin;draw();});
+      app.querySelectorAll("[data-netmode]").forEach(x=>x.onclick=()=>{netMode=x.dataset.netmode;draw();});
+      app.querySelectorAll("[data-tab]").forEach(x=>x.onclick=e=>{e.preventDefault();if(tab===x.dataset.tab)return;tab=x.dataset.tab;
+        history.replaceState(null,"",tab==="statistics"?"#statistics":location.pathname+location.search);draw();
+        const nav=app.querySelector(".story-tabs");if(nav&&nav.getBoundingClientRect().top<0)nav.scrollIntoView();});
       const periodSelect=document.getElementById("person-analytics-period");
       if(periodSelect)periodSelect.onchange=()=>{period=periodSelect.value;draw();};
       const filters=[...app.querySelectorAll("[data-activity-filter]")];
@@ -1818,6 +2037,7 @@ function hydrate(){
       }));
     };
     draw();
+    window.addEventListener("hashchange",()=>{const want=location.hash==="#statistics"?"statistics":"profile";if(want!==tab){tab=want;draw();}});
   }
   if (page === "companies") hydrateCompanies();
   if (page === "medialist") hydrateMediaList();
