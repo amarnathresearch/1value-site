@@ -407,7 +407,7 @@ function nhOneLine(u,max){
 }
 const nhShortDate=d=>D(d).toLocaleDateString(loc(),{day:"numeric",month:"short"});
 function renderHome(state){
-  state=state||{scope:"tn",status:"all",district:"all",sort:"recent",limit:15};
+  state=state||{scope:"tn",status:"all",district:"all",sort:"recent",limit:Infinity};
   const t=today(),wk=new Date(t);wk.setDate(wk.getDate()-6);
   const allUps=STORIES.flatMap(s=>s.updates||[]);
   const thisWeek=allUps.filter(u=>D(u.date)>=wk&&D(u.date)<=t).length;
@@ -881,7 +881,7 @@ function spEntry(u,s,uid,opts){
 }
 function renderStory(id, filter, order, period, tab, win, limit){
   const s = story(id); if (!s) return renderNotFound();
-  filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story"; limit = limit || 6;
+  filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story"; limit = limit || Infinity;
   const ups = sorted(s), ids = updateIds(s), a = ageBlock(s), st = nhStatus(s);
   const first = ups[0], last = ups[ups.length-1];
   const shortSummary = (() => { const flat=String(T(s.summary)||"").replace(/\s+/g," ").trim(); const e1=nhSentenceEnd(flat), rest=flat.slice(e1).trim(), e2=nhSentenceEnd(rest); return e1+e2<=240 ? flat.slice(0,e1)+" "+rest.slice(0,e2) : clip(flat.slice(0,e1),280); })();
@@ -923,8 +923,7 @@ function renderStory(id, filter, order, period, tab, win, limit){
   const recs = [...rec.values()].sort((x,y) => y.n - x.n || T(PEOPLE[x.id].name).localeCompare(T(PEOPLE[y.id].name)));
   const chip = r => `<a class="sp-person" href="${href(personPath(r.id))}">${avatar(r.id,38)}<span><b>${esc(T(PEOPLE[r.id].name))}</b><small>${esc(STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])] ? STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])].replace(/ and .*/,"") : "")} · ${stPlural(r.n,"update")}</small></span></a>`;
   const peopleHtml = recs.length ? `<section class="sp-sec" aria-labelledby="sp-who"><h2 id="sp-who" class="sp-h3">Who's involved</h2>
-      <div class="sp-people">${recs.slice(0,5).map(chip).join("")}</div>
-      ${recs.length > 5 ? `<details class="sp-allpeople"><summary>See all ${recs.length}</summary><div class="sp-people">${recs.slice(5).map(chip).join("")}</div></details>` : ""}
+      <div class="sp-people">${recs.map(chip).join("")}</div>
       <p class="sp-note">Being named in a story does not mean wrongdoing, endorsement or responsibility.</p></section>` : "";
 
   /* timeline */
@@ -956,14 +955,13 @@ function renderStory(id, filter, order, period, tab, win, limit){
   const qRow = q => `<li class="${q.status}"><span class="sp-q">${q.status === "open" ? "?" : "✓"}</span><span>${esc(T(q.q))}${q.note ? `<small>${esc(T(q.note))}</small>` : ""}</span></li>`;
   const allQs = s.questions || [];
   const qHtml = allQs.length ? `<section class="sp-sec" id="questions" aria-labelledby="sp-q"><h2 id="sp-q" class="sp-h3">${openQs.length ? "Still unanswered" : U("openQ")}</h2>
-      <ul class="sp-qs">${allQs.slice(0,3).map(qRow).join("")}</ul>
-      ${allQs.length > 3 ? `<details class="sp-allq"><summary>See all ${allQs.length} questions</summary><ul class="sp-qs">${allQs.slice(3).map(qRow).join("")}</ul></details>` : ""}</section>` : "";
+      <ul class="sp-qs">${allQs.map(qRow).join("")}</ul></section>` : "";
   const promiseRows = s.promises || [];
   const promiseHtml = rws => `<div style="overflow-x:auto"><table><thead><tr><th>${U("promise")}</th><th>${U("by")}</th><th>${U("due")}</th><th>${U("result")}</th></tr></thead><tbody>${rws.map(p=>`<tr><td>${esc(T(p.what))}<div class="small muted">${esc(T(p.note))}</div></td><td>${personLink(p.by)}<div class="small muted">${fmt(p.announced)}</div></td><td>${p.due?fmt(p.due):U("notStated")}</td><td class="pr pr-${p.status}">${U(p.status)}</td></tr>`).join("")}</tbody></table></div>`;
-  const promises = promiseRows.length ? `<section class="sp-sec"><h2 class="sp-h3">${U("promiseTracker")}</h2>${promiseHtml(promiseRows.slice(0,3))}${promiseRows.length>3?`<details class="more-details"><summary><span class="more-open">View more promises (${promiseRows.length-3})</span><span class="more-close">Show less</span></summary>${promiseHtml(promiseRows.slice(3))}</details>`:""}</section>` : "";
-  const docs = (s.documents||[]).length ? `<section class="sp-sec"><h2 class="sp-h3">${U("documents")}</h2>${expandableList(s.documents,3,d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`,"ul","linklist","View more documents")}</section>` : "";
+  const promises = promiseRows.length ? `<section class="sp-sec"><h2 class="sp-h3">${U("promiseTracker")}</h2>${promiseHtml(promiseRows)}</section>` : "";
+  const docs = (s.documents||[]).length ? `<section class="sp-sec"><h2 class="sp-h3">${U("documents")}</h2>${expandableList(s.documents,s.documents.length,d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`,"ul","linklist","View more documents")}</section>` : "";
   const relatedRows = (s.related||[]).map(r=>({r,o:story(r.id)})).filter(x=>x.o);
-  const rel = relatedRows.length ? `<section class="sp-sec"><h2 class="sp-h3">${U("related")}</h2>${expandableList(relatedRows,3,x=>`<li><a href="${storyLink(x.o)}">${esc(T(x.o.title))}</a><span class="muted">${esc(T(x.r.why))}</span></li>`,"ul","linklist","View more related stories")}</section>` : "";
+  const rel = relatedRows.length ? `<section class="sp-sec"><h2 class="sp-h3">${U("related")}</h2>${expandableList(relatedRows,relatedRows.length,x=>`<li><a href="${storyLink(x.o)}">${esc(T(x.o.title))}</a><span class="muted">${esc(T(x.r.why))}</span></li>`,"ul","linklist","View more related stories")}</section>` : "";
 
   return `<a href="${href("/")}" class="back">${U("backStories")}</a>
     <article class="storyfull sp">${head}${in30}${tabs}${peopleHtml}${timeline}${qHtml}${promises}${docs}${rel}</article>`;
@@ -1980,25 +1978,25 @@ function hydrate(){
   document.querySelectorAll("[data-setlang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.setlang); } catch(e) {} }));
 
   if (page === "home") {
-    const state = {scope:"tn", status:"all", district:"all", sort:"recent", limit:15};
+    const state = {scope:"tn", status:"all", district:"all", sort:"recent", limit:Infinity};
     const toList = () => { const el = document.getElementById("all-stories"); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); };
     const draw = () => {
       app.innerHTML = renderHome(state);
-      app.querySelectorAll("[data-scope]").forEach(x => x.onclick = () => { state.scope = x.dataset.scope; state.district = "all"; state.limit = 15; draw(); });
-      app.querySelectorAll("[data-status]").forEach(x => x.onclick = () => { state.status = x.dataset.status; state.limit = 15; draw(); });
-      app.querySelectorAll("[data-pick]").forEach(x => x.onclick = () => { const [k, v] = x.dataset.pick.split(":"); if (k === "scope") { state.scope = v; state.status = "all"; } else { state.status = v; state.scope = "all"; } state.district = "all"; state.limit = 15; draw(); toList(); });
+      app.querySelectorAll("[data-scope]").forEach(x => x.onclick = () => { state.scope = x.dataset.scope; state.district = "all"; state.limit = Infinity; draw(); });
+      app.querySelectorAll("[data-status]").forEach(x => x.onclick = () => { state.status = x.dataset.status; state.limit = Infinity; draw(); });
+      app.querySelectorAll("[data-pick]").forEach(x => x.onclick = () => { const [k, v] = x.dataset.pick.split(":"); if (k === "scope") { state.scope = v; state.status = "all"; } else { state.status = v; state.scope = "all"; } state.district = "all"; state.limit = Infinity; draw(); toList(); });
       const more = app.querySelector("[data-more]"); if (more) more.onclick = () => { state.limit += 15; draw(); };
-      const ds = document.getElementById("dist"); if (ds) ds.onchange = e => { state.district = e.target.value; state.limit = 15; draw(); };
+      const ds = document.getElementById("dist"); if (ds) ds.onchange = e => { state.district = e.target.value; state.limit = Infinity; draw(); };
       const so = document.getElementById("sort"); if (so) so.onchange = e => { state.sort = e.target.value; draw(); };
       loadViews();
     };
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = 6;
+    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity;
     if (/^#update-\d+$/.test(location.hash)) limit = 9999;
     const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit);
-      app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; limit = 6; draw(); });
+      app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
       app.querySelectorAll("[data-limit]").forEach(x => x.onclick = () => { limit = 9999; draw(); });
       app.querySelectorAll("[data-stwin]").forEach(x => x.onclick = () => { win = x.dataset.stwin; draw(); });
