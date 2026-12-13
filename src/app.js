@@ -384,7 +384,8 @@ const NH_ICONS={
   pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const nhIcon=(k,c,s)=>`<svg width="${s||28}" height="${s||28}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NH_ICONS[k]}</svg>`;
 const NH_STATUS={court:{c:"#8A5A12",bg:"#FBF3E6",icon:"court",step:3},ongoing:{c:"#5A6273",bg:"#EEF0F3",icon:"clock",step:2},closed:{c:"#1F7A5A",bg:"#E6F4EE",icon:"check",step:4},open:{c:"#5B3FA8",bg:"#ECE7FA",icon:"flag",step:1}};
@@ -394,12 +395,15 @@ function nhStageBar(s){
   const st=nhStatus(s),step=st.step;
   return `<div class="nh-stage" role="img" aria-label="Stage ${step} of 4: ${NH_STAGES[step-1]}">${NH_STAGES.map((l,i)=>`<span class="nh-stage-step${i<step?" on":""}${i===step-1?" now":""}"><i></i><small>${l}</small></span>`).join("")}</div>`;
 }
-function nhOneLine(u){
+function nhSentenceEnd(txt){
+  /* end of the first sentence, without stopping at initials (M. Arif Khan) or short forms (Dr., No., Rs.) */
+  const re=/[.!?](?=\s+[A-Z0-9"'‘“(]|$)/g;let m;
+  while((m=re.exec(txt))){const before=txt.slice(0,m.index);if(/(^|[\s(])([A-Z]|Dr|Mr|Mrs|Ms|No|Nos|Rs|St|Sr|Jr|Prof|Smt|Thiru|Tmt|vs|Ltd|Co|Govt|Dept|Hon|Gen|Lt|Col|Capt|Insp|Supt|Addl|Spl|Hon'ble)$/.test(before))continue;return m.index+1;}
+  return txt.length;
+}
+function nhOneLine(u,max){
   const txt=String(T(u.text)||(u.quote?T(u.quote):"")||"").replace(/\s+/g," ").trim();
-  /* first sentence, without stopping at initials (M. Arif Khan) or short forms (Dr., No., Rs.) */
-  const re=/[.!?](?=\s+[A-Z0-9"'‘“(]|$)/g;let m,end=txt.length;
-  while((m=re.exec(txt))){const before=txt.slice(0,m.index);if(/(^|[\s(])([A-Z]|Dr|Mr|Mrs|Ms|No|Nos|Rs|St|Sr|Jr|Prof|Smt|Thiru|Tmt|vs|Ltd|Co|Govt|Dept|Hon|Gen|Lt|Col|Capt|Insp|Supt|Addl|Spl|Hon'ble)$/.test(before))continue;end=m.index+1;break;}
-  return clip(txt.slice(0,end),150);
+  return clip(txt.slice(0,nhSentenceEnd(txt)),max||150);
 }
 const nhShortDate=d=>D(d).toLocaleDateString(loc(),{day:"numeric",month:"short"});
 function renderHome(state){
@@ -837,99 +841,132 @@ function storyStatistics(s,win){
   </div>`;
 }
 
-function renderStory(id, filter, order, period, tab, win){
+/* ---------- Story page (redesign, Dec 2026): easy to read, simple, short, pictorial ---------- */
+const SP_TYPE_ICON={
+  event:{c:"#5B3FA8",bg:"#ECE7FA",p:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/>'},
+  reaction:{c:"#0F6E7A",bg:"#E3F2F3",p:'<path d="M4 5h16v11H8l-4 4z"/>'},
+  court:{c:"#8A5A12",bg:"#FBF3E6",p:NH_ICONS.court},
+  factcheck:{c:"#1F7A5A",bg:"#E6F4EE",p:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>'},
+  document:{c:"#5A6273",bg:"#EEF0F3",p:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'},
+  outcome:{c:"#1B1F2A",bg:"#E6E8EC",p:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'}
+};
+const spIcon=(type,size)=>{const t=SP_TYPE_ICON[type]||SP_TYPE_ICON.event;return `<span class="sp-ico" style="background:${t.bg}"><svg width="${size||18}" height="${size||18}" viewBox="0 0 24 24" fill="none" stroke="${t.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.p}</svg></span>`;};
+/* the first sentence (headline) and the rest of an update's text */
+function spSplit(u){
+  const txt=String(T(u.text)||"").trim();
+  if(!txt)return {head:u.quote?clip(T(u.quote),160):"",rest:""};
+  const flat=txt.replace(/\s+/g," "),end=nhSentenceEnd(flat);
+  const first=flat.slice(0,end).trim();
+  if(first.length<=220)return {head:first,rest:flat.slice(end).trim()};
+  const cut=flat.slice(0,200).replace(/\s+\S*$/,"");
+  return {head:cut+"…",rest:"…"+flat.slice(cut.length).trim()};
+}
+function spEntry(u,s,uid,opts){
+  const t=TYPES[u.type]||TYPES.event,ti=SP_TYPE_ICON[u.type]||SP_TYPE_ICON.event,{head,rest}=spSplit(u);
+  let more="";
+  if(rest)more+=rest.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("");
+  if(u.quote)more+=quoteHtml(u.quote);
+  (u.sides||[]).forEach(x=>{more+=`<div class="side"><span class="for">${esc(T(x.side))}</span>${x.person?`<span class="who">${personLink(x.person)}</span>: `:""}${esc(T(x.text))}</div>`;});
+  if(u.result)more+=`<div class="result"><strong>${U("court")}:</strong> ${esc(T(u.result))}</div>`;
+  const n=(u.sources||[]).length;
+  const who=u.person&&PEOPLE[u.person]?` · ${personLink(u.person)}`:"";
+  return `<li class="sp-entry${u.type==="court"?" key":""}${opts.latest?" latest":""}" id="${uid}" data-type="${u.type}">
+    <span class="sp-date">${fmtDM(u.date)}<small>${D(u.date).getFullYear()}</small></span>
+    <span class="sp-spine">${spIcon(u.type)}</span>
+    <div class="spt-card"><div class="sp-kind"><b style="color:${ti.c}">${esc(T(t))}</b>${opts.latest?' <span class="sp-new">Latest</span>':""}<span class="sp-who">${who}</span></div>
+      <p class="sp-head">${esc(head)}</p>
+      <details${opts.open?" open":""}><summary><span class="sp-more-o">Read more</span><span class="sp-more-c">Show less</span> · ${stPlural(n,"source")}</summary>
+        <div class="sp-rest">${more}${sourceLinks(u)}<a class="sp-link" href="#${uid}">Link to this update</a></div></details>
+    </div></li>`;
+}
+function renderStory(id, filter, order, period, tab, win, limit){
   const s = story(id); if (!s) return renderNotFound();
-  filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story";
-  const ups = sorted(s), ids = updateIds(s);
-  const shownAsc = filter === "all" ? ups : ups.filter(u => u.type === filter);
-  const shown = order === "newest" ? [...shownAsc].reverse() : shownAsc;
-  const types = [...new Set(ups.map(u => u.type))];
-  const filters = [`<button type="button" data-f="all" aria-pressed="${filter==="all"}">${U("all")}</button>`]
-    .concat(types.map(t => `<button type="button" data-f="${t}" aria-pressed="${filter===t}">${esc(T(TYPES[t]))}</button>`)).join("");
-
-  let timelineBefore = "", timelineAfter = "", year = null;
-  const timelineRows = [];
-  const open = filter === "all" && s.status !== "closed";
-  const nowRow = `<li class="entry now${order === "newest" ? " top" : ""}"><div class="date">${U("today")}</div><div class="spine"><span class="dot"></span></div><div class="nowtext">${U("endGapNote")}</div></li>`;
-  const endGap = () => { const g = daysBetween(D(lastDate(s)), today()); return g > 60 ? gapHtml(U("endGap", months(g))) : ""; };
-  if (open && order === "newest") timelineBefore = nowRow + endGap();
-  shown.forEach((u, i) => {
-    let row = "";
-    const y = D(u.date).getFullYear();
-    if (filter === "all" && i > 0) {
-      const g = Math.abs(daysBetween(D(shown[i-1].date), D(u.date)));
-      if (g > 120) row += gapHtml(U("gap", months(g)));
-    }
-    if (y !== year) { row += `<li class="year" aria-hidden="true">${y}</li>`; year = y; }
-    const isLatest = open && u === ups[ups.length - 1];
-    row += entryHtml(u, s, {uid: ids.get(u), latest: isLatest});
-    timelineRows.push(row);
-  });
-  if (open && order === "oldest") timelineAfter = endGap() + nowRow;
-  const timeline = timelineBefore + `<ol class="tl">${timelineRows.join("")}</ol>` + timelineAfter;
-  const orderBtns = `<div class="order" role="group"><button type="button" data-o="newest" aria-pressed="${order==="newest"}">${U("newestFirst")}</button><button type="button" data-o="oldest" aria-pressed="${order==="oldest"}">${U("oldestFirst")}</button></div>`;
-
-  const pids = new Set();
-  ups.forEach(u => { personIdsInUpdate(u).forEach(id => pids.add(id)); });
-  const people = renderStoryPeople(s,[...pids]);
-  const questionRows=s.questions||[];
-  const qs=expandableList(questionRows,3,q=>`<li class="${q.status}"><span class="q">${esc(T(q.q))}</span>${q.note?`<span class="qnote">${esc(T(q.note))}</span>`:""}</li>`,"ul","qlist","View more questions");
-
-  const a = ageBlock(s);
-  const analytics = storyAnalytics(s,period) + publicReactionAnalytics(s.updates,period,"story");
-  const facts = `<dl>
-      <dt>${U("storyId")}</dt><dd>${esc(s.uid)}</dd>
-      <dt class="vrow" hidden>${U("viewsLabel")}</dt><dd class="vrow" hidden><span class="views-big" data-vpath="${storyPath(s)}"></span></dd>
-      <dt>${U("started")}</dt><dd>${fmt(firstDate(s))}</dd>
-      <dt>${U("lastUpdate")}</dt><dd>${fmt(lastDate(s))}</dd>
-      ${s.court ? `<dt>${U("court")}</dt><dd>${esc(T(COURTS[s.court]))}</dd>` : ""}
-      ${s.nextHearing ? `<dt>${U("nextHearing")}</dt><dd>${fmt(s.nextHearing)}</dd>` : ""}
-      ${s.nextHearingText ? `<dt>${U("nextHearing")}</dt><dd>${esc(T(s.nextHearingText))}</dd>` : ""}
-      
-    </dl>`;
-
-  const promiseRows=s.promises||[];
-  const promiseHtml=rows=>`<div style="overflow-x:auto"><table><thead><tr><th>${U("promise")}</th><th>${U("by")}</th><th>${U("due")}</th><th>${U("result")}</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(T(p.what))}<div class="small muted">${esc(T(p.note))}</div></td><td>${personLink(p.by)}<div class="small muted">${fmt(p.announced)}</div></td><td>${p.due?fmt(p.due):U("notStated")}</td><td class="pr pr-${p.status}">${U(p.status)}</td></tr>`).join("")}</tbody></table></div>`;
-  const promises=promiseRows.length?`<section class="section"><h2>${U("promiseTracker")}</h2>${promiseHtml(promiseRows.slice(0,3))}${promiseRows.length>3?`<details class="more-details"><summary><span class="more-open">View more promises (${promiseRows.length-3})</span><span class="more-close">Show less</span></summary>${promiseHtml(promiseRows.slice(3))}</details>`:""}</section>`:"";
-  const documentRows=s.documents||[];
-  const docs=documentRows.length?`<section class="section"><h2>${U("documents")}</h2>${expandableList(documentRows,3,d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`,"ul","linklist","View more documents")}</section>`:"";
-  const relatedRows=(s.related||[]).map(r=>({r,o:story(r.id)})).filter(x=>x.o);
-  const rel=relatedRows.length?`<section class="section"><h2>${U("related")}</h2>${expandableList(relatedRows,3,x=>`<li><a href="${storyLink(x.o)}">${esc(T(x.o.title))}</a><span class="muted">${esc(T(x.r.why))}</span></li>`,"ul","linklist","View more related stories")}</section>`:"";
-
-  const head = `<div class="storyhead">
-      <div class="where">${statusTag(s)}<span>${placeOf(s)}</span></div>
-      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(clip(T(s.summary), 240))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
+  filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story"; limit = limit || 6;
+  const ups = sorted(s), ids = updateIds(s), a = ageBlock(s), st = nhStatus(s);
+  const first = ups[0], last = ups[ups.length-1];
+  const shortSummary = (() => { const flat=String(T(s.summary)||"").replace(/\s+/g," ").trim(); const e1=nhSentenceEnd(flat), rest=flat.slice(e1).trim(), e2=nhSentenceEnd(rest); return e1+e2<=240 ? flat.slice(0,e1)+" "+rest.slice(0,e2) : clip(flat.slice(0,e1),280); })();
+  const head = `<div class="sp-top">
+      <div class="sp-where"><span class="sp-status" style="background:${st.bg};color:${st.c}">${nhIcon(st.icon,st.c,16)}${esc(T(STATUS[s.status]||STATUS.ongoing))}</span><span>${esc(placeOf(s))}</span></div>
+      <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1>
+      <p class="sp-lead">${esc(shortSummary)}</p>
+      ${s.notice ? `<details class="sp-notice"><summary>Important context</summary><p>${esc(T(s.notice))}</p></details>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
+      ${nhStageBar(s)}
+      <div class="sp-tiles">
+        <div><span>Began</span><b>${fmt(firstDate(s))}</b></div>
+        <div><span>${a.closed ? "Days it took" : "Days open"}</span><b>${a.n}</b></div>
+        <div><span>Updates</span><b>${ups.length}</b></div>
+        <div><span>Last update</span><b>${fmt(lastDate(s))}</b></div>
+      </div>
+      <p class="sp-facts">Story ID ${esc(s.uid)}${s.court ? ` · ${esc(T(COURTS[s.court]))}` : ""}${s.nextHearing ? ` · Next hearing ${fmt(s.nextHearing)}` : ""}${s.nextHearingText ? ` · Next hearing: ${esc(T(s.nextHearingText))}` : ""}</p>
     </div>`;
   const tabs = `<nav class="story-tabs" aria-label="Story sections">${[["story","Story and timeline"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "story" ? "timeline" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
   if (tab === "statistics") return `<a href="${href("/")}" class="back">${U("backStories")}</a>
-    <article class="storyfull">${head}${tabs}
+    <article class="storyfull sp">${head}${tabs}
       <section class="section story-stats" id="statistics" aria-labelledby="statistics-title"><h2 id="statistics-title">Statistics</h2>${storyStatistics(s, win)}</section>
     </article>`;
 
-  return `<a href="${href("/")}" class="back">${U("backStories")}</a>
-    <article class="storygrid">
-    <div class="storymain">
-    ${head}${tabs}
-      <section class="panel p-people story-people-top" aria-labelledby="story-people-title">
-        <h2 id="story-people-title">People and institutions in this story</h2>${people}
-      </section>
-      <div class="storytl" id="timeline">
-        <h2>${U("timeline")}</h2>
-        <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
-        ${timeline}
-        ${promises}${docs}${rel}
-      </div>
-    </div>
-      <aside class="storyside" aria-label="${U("whereStands")}">
-        <div class="panel p-where"><h2>${U("whereStands")}</h2>
-          ${stampHtml(a, true)}${facts}</div>
-        ${nextStepPanel(s)}
-        ${analytics}
-        ${qs ? `<div class="panel p-q"><h2>${U("openQ")}</h2>${qs}</div>` : ""}
+  /* in 30 seconds */
+  const openQs = (s.questions||[]).filter(q => q.status === "open");
+  const nextItems = nextStepItems(s.nextStepText);
+  const nextText = openQs.length ? T(openQs[0].q) : (nextItems[0] || "");
+  const q30 = (icon, c, title, text, foot, link) => `<div class="sp-30">${nhIcon(icon,c,28)}<b>${title}</b><span>${esc(clip(text,240))}</span>${foot ? `<small>${link ? `<a href="${link}">${foot}</a>` : foot}</small>` : ""}</div>`;
+  const in30 = `<section class="sp-sec" aria-labelledby="sp-30"><h2 id="sp-30">In 30 seconds</h2><div class="sp-30s">
+      ${q30("flag","#5B3FA8","How it began",nhOneLine(first,230),fmt(first.date),"#"+ids.get(first))}
+      ${ups.length > 1 ? q30("clock","#1F7A5A","Latest",nhOneLine(last,230),fmt(last.date),"#"+ids.get(last)) : ""}
+      ${nextText ? q30("arrow","#8A5A12","What's next",nextText,openQs.length ? stPlural(openQs.length,"open question") : "", openQs.length ? "#questions" : "") : ""}
+    </div></section>`;
 
-      </aside>
-    </article>`;
+  /* who's involved */
+  const rec = new Map();
+  ups.forEach(u => personIdsInUpdate(u).forEach(pid => { if (!PEOPLE[pid]) return; const r = rec.get(pid) || {id:pid, n:0}; r.n++; rec.set(pid, r); }));
+  const recs = [...rec.values()].sort((x,y) => y.n - x.n || T(PEOPLE[x.id].name).localeCompare(T(PEOPLE[y.id].name)));
+  const chip = r => `<a class="sp-person" href="${href(personPath(r.id))}">${avatar(r.id,38)}<span><b>${esc(T(PEOPLE[r.id].name))}</b><small>${esc(STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])] ? STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])].replace(/ and .*/,"") : "")} · ${stPlural(r.n,"update")}</small></span></a>`;
+  const peopleHtml = recs.length ? `<section class="sp-sec" aria-labelledby="sp-who"><h2 id="sp-who" class="sp-h3">Who's involved</h2>
+      <div class="sp-people">${recs.slice(0,5).map(chip).join("")}</div>
+      ${recs.length > 5 ? `<details class="sp-allpeople"><summary>See all ${recs.length}</summary><div class="sp-people">${recs.slice(5).map(chip).join("")}</div></details>` : ""}
+      <p class="sp-note">Being named in a story does not mean wrongdoing, endorsement or responsibility.</p></section>` : "";
+
+  /* timeline */
+  const typeCounts = {}; ups.forEach(u => { typeCounts[u.type] = (typeCounts[u.type]||0) + 1; });
+  const fbtn = (v, l) => `<button type="button" class="nh-chip" data-f="${v}" aria-pressed="${filter===v}">${l}</button>`;
+  const filters = fbtn("all", `All ${ups.length}`) + Object.keys(TYPES).filter(k => typeCounts[k]).map(k => fbtn(k, `${esc(T(TYPES[k]))} ${typeCounts[k]}`)).join("");
+  const orderBtn = `<button type="button" class="nh-chip" data-o="${order === "newest" ? "oldest" : "newest"}">${order === "newest" ? "Oldest first" : "Newest first"}</button>`;
+  const shownAsc = filter === "all" ? ups : ups.filter(u => u.type === filter);
+  const shownAll = order === "newest" ? [...shownAsc].reverse() : shownAsc;
+  const shown = shownAll.slice(0, limit);
+  const isOpen = s.status !== "closed";
+  let rows = "", year = null;
+  shown.forEach((u, i) => {
+    const y = D(u.date).getFullYear();
+    if (i > 0 && filter === "all") { const g = Math.abs(daysBetween(D(shown[i-1].date), D(u.date))); if (g > 120) rows += `<li class="sp-gap"><span></span><span class="sp-gap-line"></span><span>${U("gap", months(g))}</span></li>`; }
+    if (y !== year && i > 0) rows += `<li class="sp-year" aria-hidden="true"><span>${y}</span></li>`;
+    year = y;
+    rows += spEntry(u, s, ids.get(u), {latest: isOpen && u === last});
+  });
+  const hidden = shownAll.length - shown.length;
+  const quiet = isOpen ? daysBetween(D(lastDate(s)), today()) : 0;
+  const nowNote = isOpen && order === "newest" && filter === "all" ? `<p class="sp-now"><span></span>${quiet > 60 ? `No new update for ${months(quiet)} months. ` : ""}We are still following this story.</p>` : "";
+  const timeline = `<section class="sp-sec" id="timeline" aria-labelledby="sp-tl"><div class="sp-tl-head"><h2 id="sp-tl">${U("timeline")}</h2><div class="sp-tl-ctl" role="group" aria-label="Show">${filters}${orderBtn}</div></div>
+      ${nowNote}<ol class="sp-tl">${rows}</ol>
+      ${hidden > 0 ? `<button type="button" class="sp-showmore" data-limit="all">Show ${hidden} ${order === "newest" ? "earlier" : "later"} ${hidden === 1 ? "update" : "updates"}</button>` : ""}
+    </section>`;
+
+  /* open questions, promises, documents, related */
+  const qRow = q => `<li class="${q.status}"><span class="sp-q">${q.status === "open" ? "?" : "✓"}</span><span>${esc(T(q.q))}${q.note ? `<small>${esc(T(q.note))}</small>` : ""}</span></li>`;
+  const allQs = s.questions || [];
+  const qHtml = allQs.length ? `<section class="sp-sec" id="questions" aria-labelledby="sp-q"><h2 id="sp-q" class="sp-h3">${openQs.length ? "Still unanswered" : U("openQ")}</h2>
+      <ul class="sp-qs">${allQs.slice(0,3).map(qRow).join("")}</ul>
+      ${allQs.length > 3 ? `<details class="sp-allq"><summary>See all ${allQs.length} questions</summary><ul class="sp-qs">${allQs.slice(3).map(qRow).join("")}</ul></details>` : ""}</section>` : "";
+  const promiseRows = s.promises || [];
+  const promiseHtml = rws => `<div style="overflow-x:auto"><table><thead><tr><th>${U("promise")}</th><th>${U("by")}</th><th>${U("due")}</th><th>${U("result")}</th></tr></thead><tbody>${rws.map(p=>`<tr><td>${esc(T(p.what))}<div class="small muted">${esc(T(p.note))}</div></td><td>${personLink(p.by)}<div class="small muted">${fmt(p.announced)}</div></td><td>${p.due?fmt(p.due):U("notStated")}</td><td class="pr pr-${p.status}">${U(p.status)}</td></tr>`).join("")}</tbody></table></div>`;
+  const promises = promiseRows.length ? `<section class="sp-sec"><h2 class="sp-h3">${U("promiseTracker")}</h2>${promiseHtml(promiseRows.slice(0,3))}${promiseRows.length>3?`<details class="more-details"><summary><span class="more-open">View more promises (${promiseRows.length-3})</span><span class="more-close">Show less</span></summary>${promiseHtml(promiseRows.slice(3))}</details>`:""}</section>` : "";
+  const docs = (s.documents||[]).length ? `<section class="sp-sec"><h2 class="sp-h3">${U("documents")}</h2>${expandableList(s.documents,3,d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`,"ul","linklist","View more documents")}</section>` : "";
+  const relatedRows = (s.related||[]).map(r=>({r,o:story(r.id)})).filter(x=>x.o);
+  const rel = relatedRows.length ? `<section class="sp-sec"><h2 class="sp-h3">${U("related")}</h2>${expandableList(relatedRows,3,x=>`<li><a href="${storyLink(x.o)}">${esc(T(x.o.title))}</a><span class="muted">${esc(T(x.r.why))}</span></li>`,"ul","linklist","View more related stories")}</section>` : "";
+
+  return `<a href="${href("/")}" class="back">${U("backStories")}</a>
+    <article class="storyfull sp">${head}${in30}${tabs}${peopleHtml}${timeline}${qHtml}${promises}${docs}${rel}</article>`;
 }
 
 function peoplePeriodStart(period){
@@ -1958,19 +1995,24 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all";
-    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win);
-      app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
+    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = 6;
+    if (/^#update-\d+$/.test(location.hash)) limit = 9999;
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit);
+      app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; limit = 6; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
+      app.querySelectorAll("[data-limit]").forEach(x => x.onclick = () => { limit = 9999; draw(); });
       app.querySelectorAll("[data-stwin]").forEach(x => x.onclick = () => { win = x.dataset.stwin; draw(); });
       app.querySelectorAll("[data-tab]").forEach(x => x.onclick = e => { e.preventDefault(); if (tab === x.dataset.tab) return; tab = x.dataset.tab;
         history.replaceState(null, "", tab === "statistics" ? "#statistics" : location.pathname + location.search); draw();
         const nav = app.querySelector(".story-tabs"); if (nav && nav.getBoundingClientRect().top < 0) nav.scrollIntoView(); });
+      app.querySelectorAll('a[href^="#update-"]').forEach(x => x.addEventListener("click", () => { const want = x.getAttribute("href"); if (!document.getElementById(want.slice(1))) { limit = 9999; f = "all"; draw(); } setTimeout(() => { const el = document.getElementById(want.slice(1)); if (el) { const d = el.querySelector("details"); if (d) d.open = true; el.scrollIntoView({block:"center"}); } }, 0); }));
       const ps=document.getElementById("story-activity-period");if(ps)ps.onchange=()=>{period=ps.value;draw();};
       loadViews(); };
     draw();
-    window.addEventListener("hashchange", () => { const want = location.hash === "#statistics" ? "statistics" : "story"; if (want !== tab) { tab = want; draw(); } });
-    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); const body = el.querySelector(".body"); if (body) body.style.outline = "3px solid var(--marker)"; } }
+    const goToUpdate = () => { if (!/^#update-\d+$/.test(location.hash)) return; if (tab !== "story" || !document.getElementById(location.hash.slice(1))) { tab = "story"; f = "all"; limit = 9999; draw(); }
+      const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView({block:"center"}); const d = el.querySelector("details"); if (d) d.open = true; const body = el.querySelector(".spt-card"); if (body) body.style.outline = "3px solid var(--violet)"; } };
+    window.addEventListener("hashchange", () => { if (/^#update-\d+$/.test(location.hash)) return goToUpdate(); const want = location.hash === "#statistics" ? "statistics" : "story"; if (want !== tab) { tab = want; draw(); } });
+    goToUpdate();
   }
   if (page === "people") {
     let period="all";
