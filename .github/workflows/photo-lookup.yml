@@ -11,8 +11,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: cd tools/photo-lookup && python lookup.py
+      - run: cd tools/photo-lookup && python lookup2.py
       - run: |
           git config user.name "photo-lookup"; git config user.email "actions@github.com"
-          git add tools/photo-lookup/photos.json tools/photo-lookup/thumbs
+          git add tools/photo-lookup/cands.json tools/photo-lookup/cands
           git commit -m "Photo lookup results" && git push
