@@ -917,14 +917,18 @@ function renderStory(id, filter, order, period, tab, win, limit){
       ${nextText ? q30("arrow","#8A5A12","What's next",nextText,openQs.length ? stPlural(openQs.length,"open question") : "", openQs.length ? "#questions" : "") : ""}
     </div></section>`;
 
-  /* who's involved */
+  /* who's involved: grouped by role in this story, legal roles first (sourced only) */
   const rec = new Map();
-  ups.forEach(u => personIdsInUpdate(u).forEach(pid => { if (!PEOPLE[pid]) return; const r = rec.get(pid) || {id:pid, n:0}; r.n++; rec.set(pid, r); }));
-  const recs = [...rec.values()].sort((x,y) => y.n - x.n || T(PEOPLE[x.id].name).localeCompare(T(PEOPLE[y.id].name)));
-  const chip = r => { const lg = prLegal(s, r.id)[0], lk = lg && PR_BY[String(lg.status).toLowerCase()]; return `<a class="sp-person" href="${href(personPath(r.id))}">${avatar(r.id,38)}<span><b>${esc(T(PEOPLE[r.id].name))}${lk ? " " + prBadge(lk.k) : ""}</b><small>${esc(STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])] ? STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])].replace(/ and .*/,"") : "")} · ${stPlural(r.n,"update")}${lg ? ` · ${esc(lg.status)} as of ${fmt(lg.date)}` : ""}</small></span></a>`; };
+  ups.forEach(u => personIdsInUpdate(u).forEach(pid => { if (!PEOPLE[pid]) return; const r = rec.get(pid) || {id:pid, n:0, entries:[]}; r.n++; r.entries.push({u}); rec.set(pid, r); }));
+  const recs = [...rec.values()].map(r => Object.assign(r, {role: personStoryRoles(r.id, {s, entries: r.entries})}))
+    .sort((x,y) => y.n - x.n || T(PEOPLE[x.id].name).localeCompare(T(PEOPLE[y.id].name)));
+  const chip = r => { const lg = r.role.legal; return `<a class="sp-person" href="${href(personPath(r.id))}">${avatar(r.id,38)}<span><b>${esc(T(PEOPLE[r.id].name))}</b><small>${esc(clip(T(PEOPLE[r.id].detail)||"",60))}</small>${lg ? `<small class="sp-legal">${esc(lg.status)} as of ${fmt(lg.date)}${lg.note ? " · " + esc(lg.note) : ""}</small>` : ""}<span class="pr-badges">${r.role.keys.map(k => prBadge(k)).join("")}</span></span></a>`; };
+  const groupsByRole = PR_ROLES.map(rd => ({rd, list: recs.filter(r => r.role.keys[0] === rd.k)})).filter(g => g.list.length);
+  const anyLegal = recs.some(r => r.role.legal);
   const peopleHtml = recs.length ? `<section class="sp-sec" aria-labelledby="sp-who"><h2 id="sp-who" class="sp-h3">Who's involved</h2>
-      <div class="sp-people">${recs.map(chip).join("")}</div>
-      <p class="sp-note">Being named in a story does not mean wrongdoing, endorsement or responsibility.</p></section>` : "";
+      <div class="sp-rolebar" role="img" aria-label="${groupsByRole.map(g => g.list.length + " " + g.rd.l).join(", ")}">${groupsByRole.map(g => `<span style="flex:${g.list.length};background:${g.rd.c}"></span>`).join("")}</div>
+      ${groupsByRole.map(g => `<div class="sp-rolegroup"><h3 style="color:${g.rd.c}"><i style="background:${g.rd.c}"></i>${g.rd.l} <span>${g.list.length}</span><small>${esc(g.rd.help)}</small></h3><div class="sp-people">${g.list.map(chip).join("")}</div></div>`).join("")}
+      <p class="sp-note">${anyLegal ? "Accused or charged does not mean guilty; only a court conviction does. Legal roles are shown only when a sourced update in this story states them. " : ""}Being named in a story does not mean wrongdoing, endorsement or responsibility.</p></section>` : "";
 
   /* timeline */
   const typeCounts = {}; ups.forEach(u => { typeCounts[u.type] = (typeCounts[u.type]||0) + 1; });
