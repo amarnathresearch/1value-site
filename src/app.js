@@ -4,14 +4,14 @@
    1. INTERFACE TEXT (English and Tamil)
    ===================================================== */
 const UI = {
-  tagline:{en:"Every story. Followed through.",ta:"ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
+  tagline:{en:"Every story. From start to end.",ta:"ஒவ்வொரு செய்தியும். தொடக்கம் முதல் முடிவு வரை."},
   stories:{en:"Stories",ta:"செய்திகள்"},
   people:{en:"People",ta:"நபர்கள்"},
   rules:{en:"How we work",ta:"எங்கள் விதிமுறைகள்"},
   switchTo:{en:"தமிழ்",ta:"English"},
   sample:{en:"Prototype. Stories are compiled from published news reports, and every update links to its sources.",ta:"மாதிரி வடிவம். செய்திகள் வெளியான செய்தி அறிக்கைகளிலிருந்து தொகுக்கப்பட்டவை; ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது."},
   foot:{en:"Every update links to its sources. For errors, corrections or editorial enquiries, write to editor@1value.in",ta:"ஒவ்வொரு புதுப்பிப்பும் அதன் மூலங்களுடன் இணைக்கப்பட்டுள்ளது. பிழைகள், திருத்தங்கள் அல்லது ஆசிரியர் தொடர்புகளுக்கு editor@1value.in என்ற முகவரிக்கு எழுதவும்."},
-  hero:{en:"Every story. Followed through.",ta:"ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
+  hero:{en:"Every story. From start to end.",ta:"ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
   heroSub:{en:"We track important stories across Tamil Nadu and India, connecting dated developments to their original sources and showing where each story stands.",ta:"தமிழ்நாடு மற்றும் இந்தியாவின் முக்கியச் செய்திகளை தேதிவாரியான முன்னேற்றங்கள் மற்றும் அசல் மூலங்களுடன் இணைத்து, ஒவ்வொரு செய்தியின் தற்போதைய நிலையையும் விளக்குகிறோம்."},
   scopeAll:{en:"All",ta:"அனைத்தும்"},
   scopeTN:{en:"Tamil Nadu",ta:"தமிழ்நாடு"},
@@ -99,7 +99,7 @@ const UI = {
   personId:{en:"Person ID",ta:"நபர் எண்"},
   updateNo:{en:"No.",ta:"எண்"},
   linkUpdateTitle:{en:"Link to this update",ta:"இந்தப் புதுப்பிப்புக்கான இணைப்பு"},
-  siteTitle:{en:"1value — Every story. Followed through.",ta:"1value — ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
+  siteTitle:{en:"1value — Every story. From start to end.",ta:"1value — ஒவ்வொரு செய்தியும். இறுதிவரை பின்தொடர்கிறோம்."},
   personMetaTail:{en:"Everything they said or argued in our stories, in date order, with sources.",ta:"எங்கள் செய்திகளில் அவர் சொன்னவை அல்லது வாதிட்டவை அனைத்தும், தேதி வரிசையில், மூலங்களுடன்."},
   personTitleTail:{en:"statements and record",ta:"கூற்றுகளும் பதிவுகளும்"},
   personStories:{en:"Stories involving this person",ta:"இந்த நபர் தொடர்புடைய செய்திகள்"},
@@ -374,118 +374,101 @@ function storySparkBars(s){
  return '<span class="story-spark" role="img" aria-label="Monthly recorded updates: '+months.map(x=>x.key+", "+x.count).join("; ")+'" title="Monthly updates in the 12-month period ending '+end+'">'+months.map(x=>'<i style="height:'+(x.count?Math.max(8,x.count/max*100):3)+'%;" class="'+(x.count?"has-activity":"")+'"></i>').join("")+'</span>';
 }
 
+/* ---------- Home page (redesign, Dec 2026): easy to read, simple, short, pictorial ---------- */
+const NH_ICONS={
+  court:'<path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',
+  list:'<path d="M4 5h16M4 12h16M4 19h10"/>',
+  people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.6c2.4.2 4 1.8 4.6 4.4"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
+};
+const nhIcon=(k,c,s)=>`<svg width="${s||28}" height="${s||28}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NH_ICONS[k]}</svg>`;
+const NH_STATUS={court:{c:"#8A5A12",bg:"#FBF3E6",icon:"court",step:3},ongoing:{c:"#5A6273",bg:"#EEF0F3",icon:"clock",step:2},closed:{c:"#1F7A5A",bg:"#E6F4EE",icon:"check",step:4},open:{c:"#5B3FA8",bg:"#ECE7FA",icon:"flag",step:1}};
+const NH_STAGES=["Started","Developing","In court","Closed"];
+const nhStatus=s=>NH_STATUS[s.status]||NH_STATUS.ongoing;
+function nhStageBar(s){
+  const st=nhStatus(s),step=st.step;
+  return `<div class="nh-stage" role="img" aria-label="Stage ${step} of 4: ${NH_STAGES[step-1]}">${NH_STAGES.map((l,i)=>`<span class="nh-stage-step${i<step?" on":""}${i===step-1?" now":""}"><i></i><small>${l}</small></span>`).join("")}</div>`;
+}
+function nhOneLine(u){
+  const txt=String(T(u.text)||(u.quote?T(u.quote):"")||"").replace(/\s+/g," ").trim();
+  /* first sentence, without stopping at initials (M. Arif Khan) or short forms (Dr., No., Rs.) */
+  const re=/[.!?](?=\s+[A-Z0-9"'‘“(]|$)/g;let m,end=txt.length;
+  while((m=re.exec(txt))){const before=txt.slice(0,m.index);if(/(^|[\s(])([A-Z]|Dr|Mr|Mrs|Ms|No|Nos|Rs|St|Sr|Jr|Prof|Smt|Thiru|Tmt|vs|Ltd|Co|Govt|Dept|Hon|Gen|Lt|Col|Capt|Insp|Supt|Addl|Spl|Hon'ble)$/.test(before))continue;end=m.index+1;break;}
+  return clip(txt.slice(0,end),150);
+}
+const nhShortDate=d=>D(d).toLocaleDateString(loc(),{day:"numeric",month:"short"});
 function renderHome(state){
-  state = state || {scope:"tn", district:"all", sort:"recent"};
-  const inScope = s => state.scope === "tn" ? s.scope === "tn" : s.scope === "national";
-  const districts = [...new Set(STORIES.filter(s => s.scope === "tn").map(s => s.district).filter(Boolean))].sort();
-  let list = STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district));
-  list.sort((a,b) => state.sort === "recent" ? activity(b).localeCompare(activity(a)) : lastDate(a).localeCompare(lastDate(b)));
-  const scopeButtons = [["tn","scopeTN"],["india","scopeIN"]].map(([v,k]) =>
-    `<button type="button" data-scope="${v}" aria-pressed="${state.scope===v}">${U(k)}</button>`).join("");
-  const districtSelect = state.scope === "tn" ? `<label class="small muted" for="dist">${U("districtLabel")}</label>
-    <select id="dist"><option value="all">${U("allDistricts")}</option>${districts.map(d =>
-      `<option value="${d}" ${state.district===d?"selected":""}>${esc(T(DISTRICTS[d]))}</option>`).join("")}</select>` : "";
-  const siteActivityHtml = homepageActivity(STORIES);
-  const lead = list[0];
-  const leadHtml = lead ? `<section class="home-feature" aria-labelledby="home-feature-title">
-    <div class="home-kicker">Recently updated story</div>
-    <div class="home-feature-grid"><div>
-      <div class="home-feature-meta">${statusTag(lead)} <span>${placeOf(lead)}</span></div>
-      <h2 id="home-feature-title"><a href="${storyLink(lead)}">${esc(T(lead.title))}</a></h2>
-      <p>${esc(T(lead.summary))}</p>
-      <div class="home-feature-facts"><span>${lead.updates.length} recorded updates</span><span>${new Set(lead.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size} active months</span><span>Last recorded: ${fmt(lastDate(lead))} ${ageHtml(lastDate(lead))}</span></div>
-      <a class="home-text-link" href="${storyLink(lead)}">Read the story <span aria-hidden="true">→</span></a>
-    </div><div class="home-feature-mark" aria-hidden="true"><span class="feature-line"></span><span class="feature-node node-one"></span><span class="feature-node node-two"></span><span class="feature-node node-three"></span></div></div>
-  </section>` : "";
-  const latest = [];
-  STORIES.filter(s => inScope(s) && (state.scope !== "tn" || state.district === "all" || s.district === state.district)).forEach(s => {
-    const ids = updateIds(s);
-    const u = [...(s.updates||[])].sort((x,y)=>y.date.localeCompare(x.date)||(y.n||0)-(x.n||0))[0];
-    if (u) latest.push({u,s,uid:ids.get(u)});
-  });
-  latest.sort((x,y) => y.u.date.localeCompare(x.u.date) || (y.u.n||0)-(x.u.n||0));
-  const latestHtml = latest.length ? `<section class="home-section home-latest" aria-labelledby="latest-heading">
-    <div class="home-section-head"><div><p class="home-kicker">Across the stories</p><h2 id="latest-heading">${U("latestUpdates")}</h2></div><span class="home-section-note">Latest update from each story, with its activity record</span></div>
-    <ol class="latestlist">${latest.slice(0,3).map(e => { const t=TYPES[e.u.type]||TYPES.event; const txt=T(e.u.text)||(e.u.quote?T(e.u.quote):""); const active=new Set(e.s.updates.map(u=>String(u.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))).size;
-      return `<li style="--c:${t.c}"><a href="${storyLink(e.s)}#${e.uid}"><span class="ldate">${fmt(e.u.date)} ${ageHtml(e.u.datetime||e.u.timestamp||e.u.date)}</span><span class="lkind">${esc(T(t))}</span><span class="lstory">${esc(T(e.s.title))}</span><span class="ltext">${esc(txt.length>145?txt.slice(0,143).replace(/\s+\S*$/,"")+"…":txt)}</span><span class="latest-story-stats">${e.s.updates.length} updates · ${active} active months · Last: ${fmt(lastDate(e.s))} ${relativeAge(lastDate(e.s))}</span></a></li>`; }).join("")}</ol>
-  </section>` : "";
-  const rows = list.map(s => `<li><a class="home-story" href="${storyLink(s)}">
-    <div class="home-story-main"><div class="home-story-meta">${statusTag(s)} <span>${placeOf(s)}</span></div>
-      <div class="home-story-title-row"><h3>${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}</h3>${storySparkBars(s)}</div>
-      <p>${esc(clip(T(s.summary), 180))}</p>
-      <div class="home-story-facts"><span>${s.updates.length} ${U("updates")}</span><span>Last development: ${fmt(lastDate(s))} ${ageHtml(lastDate(s))}</span></div>
-    </div><span class="home-story-arrow" aria-hidden="true">→</span></a></li>`).join("");
-  const soonList = (typeof WATCHLIST !== "undefined" ? WATCHLIST : []).filter(w => w.scope === (state.scope === "tn" ? "tn" : "national"));
-  /* People appearing most often in recent, source-linked story updates.
-     This is an internal 1value activity ranking, not a measure of public popularity. */
-  const peopleActivity = new Map();
-  const cutoffDate = new Date(today());
-  cutoffDate.setDate(cutoffDate.getDate() - 30);
-  const cutoff = cutoffDate.toISOString().slice(0,10);
-  STORIES.forEach(s => (s.updates || []).forEach(u => {
-    if (u.date < cutoff) return;
-    const ids = new Set([u.person, ...(u.mentions || []), ...((u.sides || []).map(x => x.person))].filter(Boolean));
-    ids.forEach(id => {
-      if (!PEOPLE[id]) return;
-      const item = peopleActivity.get(id) || {count:0, stories:new Map(), latest:""};
-      item.count += 1;
-      item.stories.set(s.id, s);
-      if (u.date > item.latest) item.latest = u.date;
-      peopleActivity.set(id, item);
-    });
-  }));
-  const trendingPeople = [...peopleActivity.entries()]
-    .filter(([id,v]) => v.count >= 2 && PEOPLE[id] && !["court","agency","company"].includes(PEOPLE[id].kind))
-    .sort((a,b) => b[1].count - a[1].count || b[1].latest.localeCompare(a[1].latest))
-    .slice(0,2);
-  const peopleFocusHtml = trendingPeople.length ? `<section class="home-section home-trending" aria-labelledby="trending-people-heading">
-    <div class="home-section-head"><div><h2 id="trending-people-heading">Trending people</h2></div>
-      <a class="home-text-link" href="${href("/people/")}">All people →</a></div>
-    <p class="home-trending-note">Based on mentions in 1value's source-linked updates over the last 30 days.</p>
-    <ol class="home-trending-list">${trendingPeople.map(([id,v],i) => {
-      const reason = `Mentioned in ${v.count} recent updates across ${v.stories.size} stories.`;
-      return `<li><span class="home-trending-rank">${String(i+1).padStart(2,"0")}</span><div class="home-trending-person">${personLink(id)}<p>${reason}</p><small class="home-person-last">Last recorded: ${fmt(v.latest)}</small></div><span class="home-trending-count"><b>${v.count}</b><small>updates</small></span></li>`;
-    }).join("")}</ol>
-  </section>` : "";
-  const mediaNetworksHtml = hasM() ? (() => {
-    const channels = MEDIA.filter(m => m.kind === "youtube").slice().sort((a,b) =>
-      (a.slug === "savukku-media-network" ? -1 : b.slug === "savukku-media-network" ? 1 : T(a.name).localeCompare(T(b.name)))
-    ).slice(0,3);
-    return channels.length ? `<section class="home-section home-media-networks" aria-labelledby="home-media-heading">
-      <div class="home-section-head"><div><p class="home-kicker">Follow the coverage</p><h2 id="home-media-heading">Media networks</h2></div>
-        <a class="home-text-link" href="${href("/media/")}">Explore all media networks →</a></div>
-      <p class="home-section-note">Explore channels, the stories they discuss and the original sources behind their videos.</p>
-      <ul class="home-media-list">${channels.map(m => `<li><a href="${href(mediaPath(m))}"><span class="home-media-name">${esc(T(m.name))}</span><span class="home-media-meta">${esc((m.langs||[]).map(l=>T(LANGS[l]||{en:l})).join(", "))} · YouTube</span><span class="home-media-arrow" aria-hidden="true">→</span></a></li>`).join("")}</ul>
-    </section>` : "";
-  })() : "";
-  const soonHtml = soonList.length ? `<section class="home-section home-watchlist"><div class="home-section-head"><div><p class="home-kicker">In preparation</p><h2>${U("soonHead")}</h2></div><a class="home-text-link" href="${href("/coming-up/")}">${U("seeList")} →</a></div>
-    <p class="home-section-note">${U("soonSub")}</p><ul class="home-watch-list">${soonList.slice(0,5).map(w=>`<li><span>${esc(T(w.title))}</span><span class="muted small">${U("checking")}: ${esc(T(w.check))}</span></li>`).join("")}</ul></section>` : "";
-  return `<div class="home-top-grid"><section class="home-intro">
-      <p class="home-eyebrow">Independent story tracking <span>·</span> Tamil Nadu &amp; India</p>
-      <h1>Every story.<br><span>Followed through.</span></h1>
-      <p class="home-description">${U("heroSub")}</p>
-    </section>${siteActivityHtml}</div>
-    <form class="homesearch" role="search" action="${href("/search/")}" method="get">
-      <input type="search" name="q" placeholder="${U("searchPlaceholder")}" aria-label="${U("search")}" autocomplete="off">
-      <button type="submit" aria-label="${U("search")}">${U("search")}</button>
-    </form>
-    ${leadHtml}<div class="home-updates-grid">${latestHtml}${peopleFocusHtml}</div>
-    ${mediaNetworksHtml}
-    <section class="home-section home-directory" aria-labelledby="stories-heading">
-      <div class="home-section-head"><div><p class="home-kicker">The continuing record</p><h2 id="stories-heading">Stories we're following</h2></div>
-        <div class="home-filters"><div class="seg" role="group" aria-label="Choose geographical coverage">${scopeButtons}</div>${districtSelect}
-          <label class="small muted" for="sort">${U("sortLabel")}</label><select id="sort"><option value="recent" ${state.sort==="recent"?"selected":""}>${U("sortRecent")}</option><option value="quiet" ${state.sort==="quiet"?"selected":""}>${U("sortQuiet")}</option></select>
-        </div>
-      </div>
-      <ul class="home-story-list">${rows || `<li class="home-empty">${U("noStories")}</li>`}</ul>
-    </section>
-    ${soonHtml}
-    <section class="home-method" aria-labelledby="method-heading">
-      <p class="home-kicker">Our approach</p><h2 id="method-heading">A story doesn't end with the headline.</h2>
-      <div class="home-method-grid"><div><b>01</b><h3>Follow</h3><p>Identify important public-interest stories.</p></div><div><b>02</b><h3>Record</h3><p>Connect dated developments to their original sources.</p></div><div><b>03</b><h3>Explain</h3><p>Show the current position and what remains unresolved.</p></div></div>
-      <a class="home-text-link" href="${href("/about/")}">How 1value works →</a>
-    </section>
-    `;
+  state=state||{scope:"tn",status:"all",district:"all",sort:"recent",limit:15};
+  const t=today(),wk=new Date(t);wk.setDate(wk.getDate()-6);
+  const allUps=STORIES.flatMap(s=>s.updates||[]);
+  const thisWeek=allUps.filter(u=>D(u.date)>=wk&&D(u.date)<=t).length;
+  const by=(k,v)=>STORIES.filter(s=>s[k]===v).length;
+  const nCourt=by("status","court"),nOngoing=STORIES.length-nCourt-by("status","closed")-by("status","open"),nClosed=by("status","closed"),nOpen=by("status","open");
+  const nTN=by("scope","tn"),nIN=by("scope","national"),nWD=by("scope","world");
+  const recent=[...STORIES].sort((a,b)=>activity(b).localeCompare(activity(a)));
+  /* hero */
+  const tile=(icon,c,n,label)=>`<div class="nh-tile">${nhIcon(icon,c,30)}<b>${n}</b><span>${label}</span></div>`;
+  const hero=`<section class="nh-hero">
+    <div class="nh-hero-text">
+      <h1>Every story.<br><span>From start to end.</span></h1>
+      <p class="nh-lead">We track each story from the first report to the final word, so you never lose the thread.</p>
+      <form class="nh-search" role="search" action="${href("/search/")}" method="get">
+        <label for="nh-q" class="sr-only">${U("search")}</label>
+        <input id="nh-q" type="search" name="q" placeholder="Search a story, person or place" autocomplete="off">
+        <button type="submit">${U("search")}</button>
+      </form>
+    </div>
+    <div class="nh-tiles">${tile("list","#5B3FA8",STORIES.length,"stories we follow")}${tile("clock","#1F7A5A",thisWeek,"new updates this week")}${tile("court","#8A5A12",nCourt,"waiting for court")}${tile("people","#2B5C9E",Object.keys(PEOPLE).length,"people and institutions")}</div>
+  </section>`;
+  /* today in 60 seconds */
+  const card=s=>{const st=nhStatus(s),ids=updateIds(s),u=sorted(s).slice(-1)[0];
+    return `<article class="nh-card">
+      <div class="nh-card-top"><span class="nh-card-icon" style="background:${st.bg}">${nhIcon(st.icon,st.c,26)}</span><span class="nh-card-meta"><b style="color:${st.c}">${esc(T(STATUS[s.status]||STATUS.ongoing))}</b><span>${esc(placeOf(s))} · ${nhShortDate(lastDate(s))}</span></span></div>
+      <h3><a href="${storyLink(s)}">${esc(T(s.title))}</a></h3>
+      <p>${esc(nhOneLine(u))}</p>
+      ${nhStageBar(s)}
+      <a class="nh-more" href="${storyLink(s)}#${ids.get(u)}">${s.updates.length} updates · Read the latest <span aria-hidden="true">→</span></a>
+    </article>`;};
+  const todayHtml=`<section class="nh-sec" aria-labelledby="nh-today"><div class="nh-head"><h2 id="nh-today">Today in 60 seconds</h2><span>The 3 stories that moved most recently</span></div>
+    <div class="nh-cards">${recent.slice(0,3).map(card).join("")}</div></section>`;
+  /* browse tiles */
+  const bt=(attr,val,icon,c,label,n)=>`<button type="button" class="nh-browse" ${attr}="${val}">${nhIcon(icon,c,32)}<b>${label}</b><span>${n}</span></button>`;
+  const browse=`<section class="nh-sec" aria-labelledby="nh-browse"><div class="nh-head"><h2 id="nh-browse">Pick where to start</h2></div>
+    <div class="nh-browse-grid">${bt("data-pick","scope:tn","pin","#5B3FA8","Tamil Nadu",nTN)}${bt("data-pick","scope:national","flag","#2B5C9E","India",nIN)}${bt("data-pick","scope:world","globe","#0F6E7A","World",nWD)}${bt("data-pick","status:court","court","#8A5A12","In court",nCourt)}${bt("data-pick","status:ongoing","clock","#5A6273","Ongoing",nOngoing)}
+    <a class="nh-browse" href="${href("/people/")}">${nhIcon("people","#B3261E",32)}<b>People</b><span>${Object.keys(PEOPLE).length}</span></a></div></section>`;
+  /* pictorial bars */
+  const bar=(parts)=>`<div class="nh-bar" role="img" aria-label="${parts.map(p=>p[0]+" "+p[1]).join(", ")}">${parts.filter(p=>p[0]).map(p=>`<span style="flex:${p[0]};background:${p[2]}"></span>`).join("")}</div><div class="nh-bar-key">${parts.filter(p=>p[0]).map(p=>`<span><b style="color:${p[2]}">${p[0]}</b> ${p[1]}</span>`).join("")}</div>`;
+  const bars=`<section class="nh-bars"><div class="nh-panel"><h2>Where the stories are</h2>${bar([[nTN,"Tamil Nadu","#5B3FA8"],[nIN,"India","#2B5C9E"],[nWD,"World","#0F6E7A"]])}</div>
+    <div class="nh-panel"><h2>Where they stand</h2>${bar([[nCourt,"Waiting for court","#8A5A12"],[nOngoing,"Ongoing","#8C93A0"],[nClosed,"Closed","#1F7A5A"],[nOpen,"Just started","#5B3FA8"]])}</div></section>`;
+  /* people in the news (last 30 days) */
+  const cut=new Date(t);cut.setDate(cut.getDate()-29);
+  const pm=new Map();
+  STORIES.forEach(s=>(s.updates||[]).forEach(u=>{if(D(u.date)<cut||D(u.date)>t)return;
+    new Set([u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean)).forEach(id=>{if(!PEOPLE[id]||["court","agency","company","publisher"].includes(PEOPLE[id].kind))return;
+      const e=pm.get(id)||{n:0,st:new Set()};e.n++;e.st.add(s.id);pm.set(id,e);});}));
+  const top=[...pm.entries()].sort((a,b)=>b[1].n-a[1].n).slice(0,4);
+  const peopleHtml=top.length?`<section class="nh-sec" aria-labelledby="nh-people"><div class="nh-head"><h2 id="nh-people">In the news this month</h2><a href="${href("/people/")}">All people →</a></div>
+    <div class="nh-people">${top.map(([id,e])=>`<a class="nh-person" href="${href(personPath(id))}">${avatar(id,48)}<span><b>${esc(T(PEOPLE[id].name))}</b><small>${stPlural(e.n,"update")} · ${stPlural(e.st.size,"story","stories")}</small></span></a>`).join("")}</div></section>`:"";
+  /* all stories */
+  const districts=[...new Set(STORIES.filter(s=>s.scope==="tn").map(s=>s.district).filter(Boolean))].sort();
+  let list=STORIES.filter(s=>(state.scope==="all"||s.scope===state.scope)&&(state.status==="all"||(state.status==="ongoing"?!["court","closed","open"].includes(s.status):s.status===state.status))&&(state.scope!=="tn"||state.district==="all"||s.district===state.district));
+  list.sort((a,b)=>state.sort==="recent"?activity(b).localeCompare(activity(a)):lastDate(a).localeCompare(lastDate(b)));
+  const seg=(attr,opts,cur)=>opts.map(([v,l])=>`<button type="button" class="nh-chip" ${attr}="${v}" aria-pressed="${cur===v}">${l}</button>`).join("");
+  const row=s=>{const st=nhStatus(s);return `<li><a href="${storyLink(s)}"><i style="background:${st.c}" title="${esc(T(STATUS[s.status]||STATUS.ongoing))}"></i><span class="nh-row-t">${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}<small>${esc(placeOf(s))}</small></span><span class="nh-row-m">${stPlural(s.updates.length,"update")} · ${nhShortDate(lastDate(s))}</span><span class="nh-arrow" aria-hidden="true">→</span></a></li>`;};
+  const allHtml=`<section class="nh-sec" id="all-stories" aria-labelledby="nh-all"><div class="nh-head"><h2 id="nh-all">All stories</h2><span>${stPlural(list.length,"story","stories")}</span></div>
+    <div class="nh-filters"><div role="group" aria-label="Where">${seg("data-scope",[["tn","Tamil Nadu"],["national","India"],["world","World"],["all","All"]],state.scope)}</div>
+      <div role="group" aria-label="Status">${seg("data-status",[["all","Any status"],["court","In court"],["ongoing","Ongoing"]],state.status)}</div>
+      ${state.scope==="tn"?`<label class="sr-only" for="dist">${U("districtLabel")}</label><select id="dist"><option value="all">${U("allDistricts")}</option>${districts.map(d=>`<option value="${d}" ${state.district===d?"selected":""}>${esc(T(DISTRICTS[d]))}</option>`).join("")}</select>`:""}
+      <label class="sr-only" for="sort">${U("sortLabel")}</label><select id="sort"><option value="recent" ${state.sort==="recent"?"selected":""}>Latest first</option><option value="quiet" ${state.sort==="quiet"?"selected":""}>Quietest first</option></select></div>
+    ${list.length?`<ul class="nh-list">${list.slice(0,state.limit).map(row).join("")}</ul>`:`<p class="nh-empty">${U("noStories")}</p>`}
+    ${list.length>state.limit?`<button type="button" class="nh-showmore" data-more="1">Show ${Math.min(15,list.length-state.limit)} more stories</button>`:""}
+  </section>`;
+  return `<div class="nh">${hero}${todayHtml}${browse}${bars}${peopleHtml}${allHtml}</div>`;
 }
 /* Shared evidence-based activity summaries for story and person pages. */
 function analyticsPanel(title,note,rows){
@@ -1872,7 +1855,7 @@ function renderHeader(page, altHref){
 
 function renderFooter(){
   return `<div class="wrap fgrid">
-    <div class="footer-brand"><a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a><p>Every story. Followed through.</p></div>
+    <div class="footer-brand"><a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a><p>Every story. From start to end.</p></div>
     <div><p class="footer-about">${U("footAbout")}</p><p class="footer-contact">${U("foot")}</p></div>
     <div class="fnav"><a href="${href("/people/")}">${U("people")}</a><a href="${href("/about/")}">Editorial standards</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="mailto:stories@1value.in">Suggest a story</a></div>
   </div>`;
@@ -1960,13 +1943,16 @@ function hydrate(){
   document.querySelectorAll("[data-setlang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.setlang); } catch(e) {} }));
 
   if (page === "home") {
-    const state = {scope:"tn", st:"all", district:"all", sort:"recent"};
+    const state = {scope:"tn", status:"all", district:"all", sort:"recent", limit:15};
+    const toList = () => { const el = document.getElementById("all-stories"); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); };
     const draw = () => {
       app.innerHTML = renderHome(state);
-      app.querySelectorAll("[data-scope]").forEach(x => x.onclick = () => { state.scope = x.dataset.scope; state.st = "all"; state.district = "all"; draw(); });
-      const ss = document.getElementById("stsel"); if (ss) ss.onchange = e => { state.st = e.target.value; state.district = "all"; if (state.st !== "all" && state.scope === "world") state.scope = "all"; draw(); };
-      const ds = document.getElementById("dist"); if (ds) ds.onchange = e => { state.district = e.target.value; draw(); };
-      document.getElementById("sort").onchange = e => { state.sort = e.target.value; draw(); };
+      app.querySelectorAll("[data-scope]").forEach(x => x.onclick = () => { state.scope = x.dataset.scope; state.district = "all"; state.limit = 15; draw(); });
+      app.querySelectorAll("[data-status]").forEach(x => x.onclick = () => { state.status = x.dataset.status; state.limit = 15; draw(); });
+      app.querySelectorAll("[data-pick]").forEach(x => x.onclick = () => { const [k, v] = x.dataset.pick.split(":"); if (k === "scope") { state.scope = v; state.status = "all"; } else { state.status = v; state.scope = "all"; } state.district = "all"; state.limit = 15; draw(); toList(); });
+      const more = app.querySelector("[data-more]"); if (more) more.onclick = () => { state.limit += 15; draw(); };
+      const ds = document.getElementById("dist"); if (ds) ds.onchange = e => { state.district = e.target.value; state.limit = 15; draw(); };
+      const so = document.getElementById("sort"); if (so) so.onchange = e => { state.sort = e.target.value; draw(); };
       loadViews();
     };
     draw();
