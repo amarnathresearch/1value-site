@@ -922,7 +922,7 @@ function renderStory(id, filter, order, period, tab, win, limit){
   ups.forEach(u => personIdsInUpdate(u).forEach(pid => { if (!PEOPLE[pid]) return; const r = rec.get(pid) || {id:pid, n:0, entries:[]}; r.n++; r.entries.push({u}); rec.set(pid, r); }));
   const recs = [...rec.values()].map(r => Object.assign(r, {role: personStoryRoles(r.id, {s, entries: r.entries})}))
     .sort((x,y) => y.n - x.n || T(PEOPLE[x.id].name).localeCompare(T(PEOPLE[y.id].name)));
-  const chip = r => { const lg = r.role.legal; return `<a class="sp-person" href="${href(personPath(r.id))}">${avatar(r.id,38)}<span><b>${esc(T(PEOPLE[r.id].name))}</b><small>${esc(clip(T(PEOPLE[r.id].detail)||"",60))}</small>${lg ? `<small class="sp-legal">${esc(lg.status)} as of ${fmt(lg.date)}${lg.note ? " · " + esc(lg.note) : ""}</small>` : ""}<span class="pr-badges">${r.role.keys.map(k => prBadge(k)).join("")}</span></span></a>`; };
+  const chip = r => { const lg = r.role.legal; return `<a class="sp-person" href="${href(personPath(r.id))}">${avatar(r.id,38)}<span><b>${esc(T(PEOPLE[r.id].name))}</b><small>${esc(clip(T(PEOPLE[r.id].detail)||"",60))}</small>${lg ? `<small class="sp-legal">${esc(lg.status)} as of ${fmt(lg.date)}${lg.note ? " · " + esc(lg.note) : ""}</small>` : ""}${prCtx(r.role, s)}<span class="pr-badges">${r.role.keys.map(k => prBadge(k)).join("")}</span></span></a>`; };
   const groupsByRole = PR_ROLES.map(rd => ({rd, list: recs.filter(r => r.role.keys[0] === rd.k)})).filter(g => g.list.length);
   const anyLegal = recs.some(r => r.role.legal);
   const peopleHtml = recs.length ? `<section class="sp-sec" aria-labelledby="sp-who"><h2 id="sp-who" class="sp-h3">Who's involved</h2>
@@ -1547,18 +1547,19 @@ function prSideRole(u,side,id){
   return "court";
 }
 function personStoryRoles(id,g){
-  const keys=new Set(),legal=prLegal(g.s,id);
+  const keys=new Set(),legal=prLegal(g.s,id),ctx=[];
   if(legal.length){const k=String(legal[0].status).toLowerCase();if(PR_BY[k])keys.add(k);}
   g.entries.forEach(e=>{const u=e.u;
     const side=(u.sides||[]).find(x=>x.person===id);
-    if(side){keys.add(prSideRole(u,side,id));return;}
+    if(side){const k=prSideRole(u,side,id);keys.add(k);if(k!=="commented")ctx.push({k,side:T(side.side),date:u.date,n:u.n,head:nhOneLine(u,140)});return;}
     if(u.person===id&&u.type==="reaction")keys.add("commented");
     else if(u.person===id&&PEOPLE[id]&&PEOPLE[id].kind==="lawyer"&&u.type==="court")keys.add("lawyer");
     else if(u.person===id)keys.add("acted");
     else keys.add("mentioned");});
   if(keys.size>1&&keys.has("mentioned"))keys.delete("mentioned");
-  return {keys:PR_ROLES.map(r=>r.k).filter(k=>keys.has(k)),legal:legal[0]||null};
+  return {keys:PR_ROLES.map(r=>r.k).filter(k=>keys.has(k)),legal:legal[0]||null,ctx};
 }
+const prCtx=(r,s)=>(r.ctx||[]).filter((c,i,a)=>a.findIndex(x=>x.n===c.n)===i).map(c=>`<small class="pr-ctx">${esc(c.side)} · ${fmt(c.date)} · <a href="${storyLink(s)}#update-${c.n}">${esc(c.head)}</a></small>`).join("");
 const prBadge=(k,extra)=>{const r=PR_BY[k];return `<span class="pr-badge" style="color:${r.c};background:${r.bg}" title="${esc(r.help)}">${r.legal?"<b>":""}${r.l}${r.legal?"</b>":""}${extra||""}</span>`;};
 function renderPerson(id,period,tab,win,netMode){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
@@ -1583,6 +1584,7 @@ function renderPerson(id,period,tab,win,netMode){
     return `<li class="pr-row" data-roles="${r.keys.join(" ")}"><div class="pr-row-in"><a class="pr-title" href="${storyLink(g.s)}">${esc(T(g.s.title))}</a>
       <div class="pr-badges">${r.keys.map(k=>prBadge(k)).join("")}</div>
       ${lg?`<p class="pr-legal">${esc(lg.status)} as of ${fmt(lg.date)}${lg.note?` · ${esc(lg.note)}`:""} · <a href="${esc(lg.source)}" target="_blank" rel="noopener">Source</a> · <a href="${storyLink(g.s)}#update-${lg.update}">Update</a></p>`:""}
+      ${r.ctx&&r.ctx.length?`<p class="pr-ctxs">${prCtx(r,g.s)}</p>`:""}
       <p class="pr-meta"><span class="pr-dot" style="background:${st.c}"></span>${esc(T(STATUS[g.s.status]||STATUS.ongoing))} · ${stPlural(g.entries.length,"entry","entries")} · last ${fmtDM(g.latest.u.date)}</p></div></li>`;};
   const roleFilters=groups.length>1?`<div class="pr-filters" role="group" aria-label="Filter stories by role"><button type="button" class="nh-chip" data-role-filter="all" aria-pressed="true">All ${groups.length}</button>${PR_ROLES.filter(r=>roleCount[r.k]).map(r=>`<button type="button" class="nh-chip pr-chip" data-role-filter="${r.k}" aria-pressed="false" style="--rc:${r.c};--rb:${r.bg}"><i style="background:${r.c}"></i>${r.l} ${roleCount[r.k]}</button>`).join("")}</div>`:"";
   const legalAny=PR_ROLES.some(r=>r.legal&&roleCount[r.k]);
