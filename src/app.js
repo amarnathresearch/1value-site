@@ -1529,20 +1529,31 @@ const PR_ROLES=[
   {k:"petitioner",l:"Petitioner",c:"#0F6E7A",bg:"#E3F2F3",legal:1,help:"Filed the court case or petition"},
   {k:"respondent",l:"Respondent",c:"#6B4E9E",bg:"#F0EAFA",legal:1,help:"The court case or petition is against them; not a criminal charge"},
   {k:"victim",l:"Victim",c:"#A23B72",bg:"#F8E8F1",legal:1,help:"Harmed in the events, per the record"},
-  {k:"court",l:"Argued in court",c:"#5B3FA8",bg:"#ECE7FA",help:"A party or lawyer whose argument is recorded"},
+  {k:"lawyer",l:"Lawyer in court",c:"#5B3FA8",bg:"#ECE7FA",help:"Appeared as a lawyer for one side in a hearing"},
+  {k:"court",l:"Side in court",c:"#5B3FA8",bg:"#ECE7FA",help:"Named as a side in a court hearing"},
   {k:"commented",l:"Commented",c:"#0F6E7A",bg:"#E3F2F3",help:"Gave a statement or reaction"},
   {k:"acted",l:"Took action",c:"#1B1F2A",bg:"#E6E8EC",help:"Main person in an event, order or document"},
   {k:"mentioned",l:"Mentioned",c:"#5A6273",bg:"#EEF0F3",help:"Named in an update"}
 ];
 const PR_BY=Object.fromEntries(PR_ROLES.map(r=>[r.k,r]));
 function prLegal(s,id){return (s.personStatuses||[]).filter(x=>x.person===id&&x.status).sort((a,b)=>String(b.date).localeCompare(String(a.date)));}
+/* A named side in an update: the side's own label decides the role */
+function prSideRole(u,side,id){
+  if(u.type!=="court")return "commented";
+  const l=String(T(side.side)||"").toLowerCase();
+  if(/\b(plaintiff|petitioner|applicant|appellant|complainant)\b/.test(l)&&!/^for the\b|appeared for/.test(l))return "petitioner";
+  if(/\b(respondent|defendant)\b/.test(l)&&!/^for the\b/.test(l))return "respondent";
+  if((PEOPLE[id]&&PEOPLE[id].kind==="lawyer")||/^for the\b|appeared for|advocate|counsel/.test(l))return "lawyer";
+  return "court";
+}
 function personStoryRoles(id,g){
   const keys=new Set(),legal=prLegal(g.s,id);
   if(legal.length){const k=String(legal[0].status).toLowerCase();if(PR_BY[k])keys.add(k);}
   g.entries.forEach(e=>{const u=e.u;
-    if((u.sides||[]).some(x=>x.person===id))keys.add("court");
-    else if(u.person===id&&u.type==="reaction")keys.add("commented");
-    else if(u.person===id&&PEOPLE[id]&&PEOPLE[id].kind==="lawyer")keys.add("court");
+    const side=(u.sides||[]).find(x=>x.person===id);
+    if(side){keys.add(prSideRole(u,side,id));return;}
+    if(u.person===id&&u.type==="reaction")keys.add("commented");
+    else if(u.person===id&&PEOPLE[id]&&PEOPLE[id].kind==="lawyer"&&u.type==="court")keys.add("lawyer");
     else if(u.person===id)keys.add("acted");
     else keys.add("mentioned");});
   if(keys.size>1&&keys.has("mentioned"))keys.delete("mentioned");
