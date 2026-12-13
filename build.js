@@ -34,6 +34,8 @@ const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")]
   .concat(fs.existsSync(MLA_DATA_FILE) ? [`\n/* ---- Tamil Nadu MLA directory ---- */\n` + fs.readFileSync(MLA_DATA_FILE, "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "mla-disclosures.js")) ? [`\n/* ---- MLA election affidavit disclosures ---- */\n` + fs.readFileSync(path.join(SRC, "mla-disclosures.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "iasips.js")) ? [`\n/* ---- Tamil Nadu IAS and IPS directory ---- */\n` + fs.readFileSync(path.join(SRC, "iasips.js"), "utf8")] : [])
+  .concat(fs.existsSync(path.join(SRC, "people-merges.js")) ? [`\n/* ---- People merges (one person, one profile) ---- */\n` + fs.readFileSync(path.join(SRC, "people-merges.js"), "utf8")] : [])
+  .concat(fs.existsSync(path.join(SRC, "legal-statuses.js")) ? [`\n/* ---- Legal status of people in stories ---- */\n` + fs.readFileSync(path.join(SRC, "legal-statuses.js"), "utf8")] : [])
   .join("\n");
 // Photos kept in the repo: src/photos/<person key>.jpg|jpeg|png|webp replaces that person's photo link.
 // Keep the credit and licence in the person's photo field in the data.
@@ -258,6 +260,10 @@ for (const lang of LANGS) {
   const pre = lang === "ta" ? "/ta" : "";
   STORIES.forEach(s => write(pre + A.storyShortPath(s), redirect(BASE + pre + A.storyPath(s))));
   Object.keys(PEOPLE).forEach(id => write(pre + A.personShortPath(id), redirect(BASE + pre + A.personPath(id))));
+  /* old addresses: merged duplicate profiles and slugs from earlier builds */
+  (ctx.PEOPLE_REDIRECTS || []).forEach(r => { if (!PEOPLE[r.to]) return; const to = BASE + pre + A.personPath(r.to);
+    [r.slug].concat(r.oldSlugs || []).forEach(sl => write(`${pre}/person/${r.num}/${sl}/`, redirect(to))); write(`${pre}/person/${r.num}/`, redirect(to)); });
+  Object.keys(PEOPLE).forEach(id => (PEOPLE[id].oldSlugs || []).forEach(sl => { if (sl !== PEOPLE[id].slug) write(`${pre}/person/${PEOPLE[id].num}/${sl}/`, redirect(BASE + pre + A.personPath(id))); }));
   (ctx.COMPANIES || []).forEach(c => write(`${pre}/company/${c.num}/`, redirect(BASE + pre + A.companyPath(c))));
   (ctx.MOVIES || []).forEach(m => write(`${pre}/movie/${m.num}/`, redirect(BASE + pre + A.moviePath(m))));
   (ctx.MEDIA || []).forEach(m => write(`${pre}/media/${m.num}/`, redirect(BASE + pre + A.mediaPath(m))));

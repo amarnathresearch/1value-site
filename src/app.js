@@ -772,7 +772,7 @@ function stRadar(records){
   } else g+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#5A6273" font-size="12">Not assessed yet</text>`;
   return `<svg viewBox="0 0 260 235" role="img" aria-label="Documented public reaction" style="width:100%;max-width:300px;display:block;margin:auto">${g}</svg>`;
 }
-function storyStatistics(s,win){
+function storyStatistics(s,win,sgMode){
   win=win||"all";
   const ups=sorted(s),t=today();
   const allSrc=ups.flatMap(u=>(u.sources||[]).map(x=>Object.assign({date:u.date},x)));
@@ -838,6 +838,7 @@ function storyStatistics(s,win){
       ${stPanel("Public reaction",stRadar(reactions)+stRow("Assessed updates",reactions.length||ST_ND)+stRow("Average intensity",reactions.length?`${(reactions.reduce((sum,u)=>sum+u.publicReaction.intensity,0)/reactions.length).toFixed(1)}/10`:ST_ND)+`<p class="nd" style="margin:10px 0 0">Editorial 0–10 coding of reactions documented in the cited sources, not a poll. 1value does not score emotions automatically from headlines.</p>`,"analytical")}
     </div>
     ${stPanel("Relationship graph",stGraph(s,records),"observed")}
+    ${sgPanel(s,sgMode)}
   </div>`;
 }
 
@@ -879,7 +880,7 @@ function spEntry(u,s,uid,opts){
         <div class="sp-rest">${more}${sourceLinks(u)}<a class="sp-link" href="#${uid}">Link to this update</a></div></details>
     </div></li>`;
 }
-function renderStory(id, filter, order, period, tab, win, limit){
+function renderStory(id, filter, order, period, tab, win, limit, sgMode){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story"; limit = limit || Infinity;
   const ups = sorted(s), ids = updateIds(s), a = ageBlock(s), st = nhStatus(s);
@@ -903,7 +904,7 @@ function renderStory(id, filter, order, period, tab, win, limit){
   const tabs = `<nav class="story-tabs" aria-label="Story sections">${[["story","Story and timeline"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "story" ? "timeline" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
   if (tab === "statistics") return `<a href="${href("/")}" class="back">${U("backStories")}</a>
     <article class="storyfull sp">${head}${tabs}
-      <section class="section story-stats" id="statistics" aria-labelledby="statistics-title"><h2 id="statistics-title">Statistics</h2>${storyStatistics(s, win)}</section>
+      <section class="section story-stats" id="statistics" aria-labelledby="statistics-title"><h2 id="statistics-title">Statistics</h2>${storyStatistics(s, win, sgMode)}</section>
     </article>`;
 
   /* in 30 seconds */
@@ -1434,6 +1435,91 @@ function psNetworkPanel(id,mode){
       ${stRow("Furthest connection",maxD?`${psOrd(maxD)} degree`:ST_ND)}</div></div>
     <h4 class="mono-h">Everyone by degree</h4>${psDegreeLists(deg)}`,"observed","psd-panel");
 }
+/* ---------- Stories connected by degree: two stories are linked when the same person appears in both ---------- */
+const SG_GRAPH={};
+function sgGraph(mode){
+  if(SG_GRAPH[mode])return SG_GRAPH[mode];
+  const ok=id=>PEOPLE[id]&&(mode==="all"||!PS_INSTITUTION_KINDS.has(PEOPLE[id].kind));
+  const edges=new Map();
+  psIndex().forEach((recs,pid)=>{
+    if(!ok(pid))return;
+    const sids=[...new Set(recs.map(r=>r.s.id))];
+    for(let i=0;i<sids.length;i++)for(let j=i+1;j<sids.length;j++){
+      const a=sids[i],b=sids[j],key=a<b?a+"|"+b:b+"|"+a;
+      const e=edges.get(key)||{a,b,n:0,people:[]};e.n++;e.people.push(pid);edges.set(key,e);
+    }
+  });
+  const adj=new Map();
+  edges.forEach(e=>{[[e.a,e.b],[e.b,e.a]].forEach(([x,y])=>{if(!adj.has(x))adj.set(x,[]);adj.get(x).push({id:y,e});});});
+  return SG_GRAPH[mode]={adj};
+}
+function sgDegrees(sid,mode){
+  const {adj}=sgGraph(mode);
+  const best=new Map([[sid,{id:sid,depth:0,parent:null,edge:null,bottleneck:Infinity,total:0}]]);
+  let frontier=[sid];
+  while(frontier.length){
+    const next=new Map();
+    frontier.forEach(cur=>{const c=best.get(cur);(adj.get(cur)||[]).forEach(({id:nb,e})=>{
+      if(best.has(nb))return;
+      const cand={id:nb,depth:c.depth+1,parent:cur,edge:e,bottleneck:Math.min(c.bottleneck,e.n),total:c.total+e.n};
+      const prev=next.get(nb);
+      if(!prev||cand.bottleneck>prev.bottleneck||(cand.bottleneck===prev.bottleneck&&cand.total>prev.total))next.set(nb,cand);
+    });});
+    next.forEach((v,k)=>best.set(k,v));
+    frontier=[...next.keys()];
+  }
+  best.delete(sid);
+  const list=[...best.values()].map(x=>{const path=[x.id];let p=x;while(p.parent&&p.parent!==sid){path.unshift(p.parent);p=best.get(p.parent);}return Object.assign(x,{via:path.slice(0,-1)});});
+  list.sort((a,b)=>a.depth-b.depth||b.bottleneck-a.bottleneck||b.total-a.total||T(story(a.id).title).localeCompare(T(story(b.id).title)));
+  return {list,total:STORIES.length-1};
+}
+const sgShort=s=>{const t=String(T(s.title)||"");const c=t.indexOf(":");return c>12&&c<60?t.slice(0,c):t;};
+function sgRings(s,deg){
+  const perRing={1:12,2:16,3:20},rings=[1,2,3].map(d=>deg.list.filter(x=>x.depth===d).slice(0,perRing[d]));
+  const W=1040,H=1000,cx=W/2,cy=H/2,R={1:150,2:300,3:440},pos=new Map([[s.id,[cx,cy]]]),ang=new Map();
+  rings.forEach((ring,i)=>{const d=i+1;
+    if(d>1)ring.sort((x,y)=>(ang.has(x.parent)?ang.get(x.parent):9)-(ang.has(y.parent)?ang.get(y.parent):9));
+    const off=d===2&&ring.length?Math.PI/ring.length/2:0;
+    ring.forEach((x,k)=>{const a=2*Math.PI*k/Math.max(ring.length,1)-Math.PI/2+off;ang.set(x.id,a+Math.PI/2);pos.set(x.id,[cx+R[d]*Math.cos(a),cy+R[d]*Math.sin(a),a]);});});
+  let g=[1,2,3].map(d=>`<circle cx="${cx}" cy="${cy}" r="${R[d]}" fill="none" stroke="#E3E6EA" stroke-dasharray="3 5"/>`).join("");
+  rings.flat().forEach(x=>{const from=pos.get(x.parent),to=pos.get(x.id);if(from&&to)g+=`<line x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${to[0].toFixed(1)}" y2="${to[1].toFixed(1)}" stroke="${psDegColor(x.depth)}" stroke-opacity=".3" stroke-width="${Math.min(4,0.8+x.edge.n/2).toFixed(1)}"/>`;});
+  const fs={1:12.5,2:11.5,3:11},maxc={1:20,2:24,3:24};let dots="",labels="";
+  rings.flat().forEach(x=>{const o=story(x.id),[px,py,a]=pos.get(x.id),c=Math.cos(a),sn=Math.sin(a),r=x.depth===1?7:5,st=nhStatus(o);
+    const anchor=c>0.25?"start":c<-0.25?"end":"middle",lx=px+c*(r+6),ly=py+sn*(r+6)+(anchor==="middle"?(sn<0?-2:fs[x.depth]):fs[x.depth]*0.35);
+    const title=`${esc(T(o.title))} · ${psOrd(x.depth)} degree · ${x.depth===1?"shared: "+esc(x.edge.people.map(p=>T(PEOPLE[p].name)).join(", ")):"via "+esc(x.via.map(v=>sgShort(story(v))).join(" → "))}`;
+    dots+=`<a href="${storyLink(o)}"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${psDegColor(x.depth)}" stroke="${st.c}" stroke-width="2"><title>${title}</title></circle></a>`;
+    labels+=`<a href="${storyLink(o)}"><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${x.depth===1?"#1B1F2A":"#3B4252"}" font-size="${fs[x.depth]}" font-weight="${x.depth===1?600:400}" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"><title>${title}</title>${esc(clip(sgShort(o),maxc[x.depth]))}</text></a>`;});
+  g+=dots+labels+`<circle cx="${cx}" cy="${cy}" r="12" fill="#1B1F2A"/><text x="${cx}" y="${cy+32}" text-anchor="middle" fill="#1B1F2A" font-size="14" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(clip(sgShort(s),34))}</text>`;
+  const hidden=deg.list.length-rings.flat().length;
+  return `<div class="chart-box" style="padding:6px"><svg viewBox="-170 0 ${W+340} ${H}" role="img" aria-label="Stories connected to ${esc(T(s.title))} by degree">${g}</svg></div>
+    <div class="legend">${[1,2,3].map(d=>`<span><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree (${deg.list.filter(x=>x.depth===d).length})</span>`).join("")}${hidden>0?`<span>${hidden} more not drawn: see the lists below</span>`:""}</div>`;
+}
+function sgPanel(s,mode){
+  mode=mode||"people";
+  const deg=sgDegrees(s.id,mode),maxD=Math.max(0,...deg.list.map(x=>x.depth));
+  const byD=Array.from({length:maxD},(_,i)=>({d:i+1,n:deg.list.filter(x=>x.depth===i+1).length}));
+  const unreached=deg.total-deg.list.length,within2=deg.list.filter(x=>x.depth<=2).length;
+  const strongest=deg.list.filter(x=>x.depth===1).sort((a,b)=>b.edge.n-a.edge.n)[0];
+  const modes=[["people","Through people only"],["all","Also through institutions"]].map(([k,l])=>`<button type="button" class="chip" data-sgmode="${k}" aria-pressed="${k===mode}">${l}</button>`).join("");
+  const desc={1:"Share at least one person with this story.",2:"Linked through one other story.",3:"Linked through two other stories."};
+  const item=x=>{const o=story(x.id),st=nhStatus(o);
+    return `<li><div class="psd-main"><a href="${storyLink(o)}">${esc(T(o.title))}</a><span class="nd"><span class="pr-dot" style="background:${st.c}"></span> ${esc(T(STATUS[o.status]||STATUS.ongoing))} · ${esc(placeOf(o))}</span></div><div class="psd-path">${x.depth===1?`<span>Shared: ${x.edge.people.slice(0,4).map(personLink).join(", ")}${x.edge.people.length>4?` and ${x.edge.people.length-4} more`:""}</span>`:`<span>via ${x.via.map(v=>`<a href="${storyLink(story(v))}">${esc(clip(sgShort(story(v)),40))}</a>`).join(' <span aria-hidden="true">→</span> ')}</span>`}</div></li>`;};
+  const lists=Array.from({length:maxD},(_,i)=>i+1).map(d=>{const rows=deg.list.filter(x=>x.depth===d);
+    return `<section class="psd-level"><header><h4><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree <span>${rows.length}</span></h4><p class="nd">${desc[d]||`Linked through ${d-1} other stories.`}</p></header><ol class="psd-list">${rows.map(item).join("")}</ol></section>`;}).join("")||'<div class="empty">No other story shares a person with this one yet.</div>';
+  return stPanel("Connected stories by degree",`<p class="nd" style="margin:0 0 12px">Two stories are connected when the same person appears in both. A 2nd-degree story is linked through one other story, a 3rd-degree through two, and so on. A connection means the same name appears; it does not mean the events are related.</p>
+    <div class="chips" role="group" aria-label="Link through">${modes}</div>
+    ${mode==="all"?'<p class="nd" style="margin:-6px 0 12px">Courts and agencies appear in many unrelated cases, so most stories become 1st or 2nd degree when they are included.</p>':""}
+    <div class="stat-grid small">
+      ${stTile("observed","1st degree",byD[0]?byD[0].n:0,"share a person")}
+      ${stTile("observed","2nd degree",byD[1]?byD[1].n:0,"through one story")}
+      ${stTile("observed","3rd degree and beyond",byD.slice(2).reduce((t,x)=>t+x.n,0),maxD>2?`up to ${psOrd(maxD)} degree`:"none")}
+      ${stTile("analytical","Reach within 2 degrees",deg.total?`${Math.round(100*within2/deg.total)}%`:"–",`${within2} of ${deg.total} other stories`)}
+      ${stTile("observed","Strongest link",strongest?stPlural(strongest.edge.n,"shared person","shared people"):"–",strongest?esc(clip(sgShort(story(strongest.id)),40)):"")}
+    </div>
+    <div class="psd-graph">${sgRings(s,deg)}</div>
+    <div>${stHbars(byD.map(x=>({label:`${psOrd(x.d)} degree`,value:x.n,color:psDegColor(x.d)})).concat([{label:"Not connected",value:unreached,color:"#C9CED6"}]))}</div>
+    <h4 class="mono-h">Every connected story by degree</h4>${lists}`,"observed","psd-panel");
+}
 function psLegalRows(legal){
   const rows=legal.map(x=>stRow(fmt(x.date)+' <span class="nd">'+esc(clip(T(x.s.title),50))+'</span>',esc(x.status)+(x.source?' <span class="nd"><a href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a></span>':""))).join("");
   return (rows||'<p class="nd">No dated legal status on record.</p>')+'<p class="nd" style="margin:10px 0 0">Accused is not guilty. Statuses appear only with a date and a source.</p>';
@@ -1521,7 +1607,7 @@ function personNetworkSummary(id){
     <a class="pns-link" href="#statistics" data-tab="statistics">See every connection by degree <span aria-hidden="true">→</span></a></section>`;
 }
 /* ---------- A person's role in each story: colour-coded badges and filters ----------
-   Legal roles come ONLY from personStatuses (sourced, dated, see src/stories/zz-legal-statuses.js).
+   Legal roles come ONLY from personStatuses (sourced, dated, see src/legal-statuses.js).
    Other roles come from how the person appears in sourced updates. */
 const PR_ROLES=[
   {k:"convicted",l:"Convicted",c:"#B3261E",bg:"#FBE9E7",legal:1,help:"Found guilty by a court"},
@@ -2088,13 +2174,14 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity;
+    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity, sgMode = "people";
     if (/^#update-\d+$/.test(location.hash)) limit = 9999;
-    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit);
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit, sgMode);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
       app.querySelectorAll("[data-limit]").forEach(x => x.onclick = () => { limit = 9999; draw(); });
       app.querySelectorAll("[data-stwin]").forEach(x => x.onclick = () => { win = x.dataset.stwin; draw(); });
+      app.querySelectorAll("[data-sgmode]").forEach(x => x.onclick = () => { sgMode = x.dataset.sgmode; draw(); });
       app.querySelectorAll("[data-tab]").forEach(x => x.onclick = e => { e.preventDefault(); if (tab === x.dataset.tab) return; tab = x.dataset.tab;
         history.replaceState(null, "", tab === "statistics" ? "#statistics" : location.pathname + location.search); draw();
         const nav = app.querySelector(".story-tabs"); if (nav && nav.getBoundingClientRect().top < 0) nav.scrollIntoView(); });
