@@ -33,6 +33,9 @@
   legalStatus("TN-2026-032", "savukku", "Charged", 4, "Charge sheet reported in the primary Coimbatore case");
   legalStatus("TN-2026-034", "savukku", "Accused", 1, "FIR alleging an attack on police personnel; he disputes it");
 
+  /* R. Veeramani */
+  legalStatus("TN-2026-003", "veeramani", "Accused", 19, "Nine POCSO cases registered; in custody, also held under the Goondas Act");
+
   /* K. Ponmudy */
   legalStatus("TN-2026-010", "h1_ponmudy", "Acquitted", 4, "State has appealed the acquittal");
 
