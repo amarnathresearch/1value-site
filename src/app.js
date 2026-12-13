@@ -921,7 +921,7 @@ function renderStory(id, filter, order, period, tab, win, limit){
   const rec = new Map();
   ups.forEach(u => personIdsInUpdate(u).forEach(pid => { if (!PEOPLE[pid]) return; const r = rec.get(pid) || {id:pid, n:0}; r.n++; rec.set(pid, r); }));
   const recs = [...rec.values()].sort((x,y) => y.n - x.n || T(PEOPLE[x.id].name).localeCompare(T(PEOPLE[y.id].name)));
-  const chip = r => `<a class="sp-person" href="${href(personPath(r.id))}">${avatar(r.id,38)}<span><b>${esc(T(PEOPLE[r.id].name))}</b><small>${esc(STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])] ? STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])].replace(/ and .*/,"") : "")} · ${stPlural(r.n,"update")}</small></span></a>`;
+  const chip = r => { const lg = prLegal(s, r.id)[0], lk = lg && PR_BY[String(lg.status).toLowerCase()]; return `<a class="sp-person" href="${href(personPath(r.id))}">${avatar(r.id,38)}<span><b>${esc(T(PEOPLE[r.id].name))}${lk ? " " + prBadge(lk.k) : ""}</b><small>${esc(STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])] ? STORY_ROLE_LABELS[storyRole(PEOPLE[r.id])].replace(/ and .*/,"") : "")} · ${stPlural(r.n,"update")}${lg ? ` · ${esc(lg.status)} as of ${fmt(lg.date)}` : ""}</small></span></a>`; };
   const peopleHtml = recs.length ? `<section class="sp-sec" aria-labelledby="sp-who"><h2 id="sp-who" class="sp-h3">Who's involved</h2>
       <div class="sp-people">${recs.map(chip).join("")}</div>
       <p class="sp-note">Being named in a story does not mean wrongdoing, endorsement or responsibility.</p></section>` : "";
@@ -1009,25 +1009,28 @@ function renderPeople(period){
   ranked.forEach(id=>{const k=PEOPLE[id].kind;kindCounts[k]=(kindCounts[k]||0)+1;});
   const options=[["30d","Last 30 days"],["1y","Last 1 year"],["5y","Last 5 years"],["all","All time"]];
   const kindButtons=[["all","All people"],...Object.keys(KINDS).filter(k=>kindCounts[k]).map(k=>[k,T(KINDS[k])])];
+  const maxCount=Math.max(1,...ranked.map(id=>stats.get(id).count));
   const rows=ranked.map(id=>{
     const p=PEOPLE[id],v=stats.get(id),rank=ranks.get(id),latest=v.latest;
     const kind=T(KINDS[p.kind]||{en:p.kind});
-    const recent=latest?clip(T(latest.text)||"Activity recorded.",150):"No activity recorded in this period.";
-    const recentMeta=latest?fmt(latest.date):"No recent update";
-    const recentStory=latest?.story?'<span class="people-recent-story">Story: '+esc(T(latest.story.title))+'</span>':"";
-    return '<li class="pwa people-ranked-row '+(v.stories>0?"story-linked":"no-story-links")+'" data-people-kind="'+esc(p.kind)+'" data-people-search="'+esc((T(p.name)+" "+T(p.detail)+" "+kind).toLocaleLowerCase())+'">'+
-      '<span class="people-rank">'+(rank?String(rank).padStart(2,"0"):"—")+'</span>'+avatar(id,38)+
-      '<div class="people-ranked-main"><div class="people-ranked-title">'+personLink(id)+'<span class="people-kind-label">'+esc(kind)+'</span></div>'+
-      '<span class="muted">'+esc(T(p.detail))+'</span>'+
-      '<div class="people-recent-meta"><strong>Recent update</strong><time datetime="'+esc(latest?.date||"")+'">'+esc(recentMeta)+'</time>'+(latest?ageHtml(latest.datetime||latest.date):"")+'</div>'+
-      '<p class="people-recent-text">'+esc(recent)+'</p>'+recentStory+
-      '<small>'+v.count+' recorded activities · '+v.stories+' linked stories</small></div></li>';
+    return '<li class="pwa people-ranked-row pl-row '+(v.stories>0?"story-linked":"no-story-links")+'" data-people-kind="'+esc(p.kind)+'" data-people-search="'+esc((T(p.name)+" "+T(p.detail)+" "+kind).toLocaleLowerCase())+'">'+
+      '<a class="pl-link" href="'+href(personPath(id))+'"><span class="people-rank">'+(rank?rank:"–")+'</span>'+avatar(id,40)+
+      '<span class="pl-main"><span class="pl-name"><b>'+esc(T(p.name))+'</b><span class="people-kind-label">'+esc(kind)+'</span></span><span class="pl-detail">'+esc(clip(T(p.detail),110))+'</span></span>'+
+      '<span class="pl-stat"><span class="pl-bar" aria-hidden="true"><i style="width:'+(v.count?Math.max(4,100*v.count/maxCount):0)+'%"></i></span><span class="pl-num"><b>'+v.count+'</b> '+(v.count===1?"activity":"activities")+'</span><small>'+(latest?"Last "+fmtDM(latest.date)+" "+D(latest.date).getFullYear():"No activity in this period")+'</small></span></a></li>';
   }).join("");
-  return '<h1 class="page-h1">'+esc(U("people"))+'</h1><p class="lead">'+esc(U("peopleSub"))+'</p>'+
-    '<div class="people-ranking-head"><div><label for="people-period">Activity ranking period</label><select id="people-period">'+options.map(([v,l])=>'<option value="'+v+'" '+(period===v?"selected":"")+'>'+l+'</option>').join("")+'</select></div><p>Ranked by the number of story-linked and independently sourced activities recorded by 1value in the selected period. This is an editorial activity ranking, not a measure of public importance or influence.</p></div>'+
-    '<section class="people-directory-controls" aria-label="Filter people"><div class="people-filter-label">Filter by role</div><div class="people-kind-filters" role="group" aria-label="People categories">'+kindButtons.map(([k,label])=>'<button type="button" class="people-kind-filter" data-people-filter="'+esc(k)+'" aria-pressed="'+(k==="all"?"true":"false")+'">'+esc(label)+' <span>'+kindCounts[k]+'</span></button>').join("")+'</div><label class="people-search-label" for="people-search">Search people</label><input id="people-search" type="search" placeholder="Search names or roles"><p class="people-result-count" id="people-result-count">'+ranked.length+' people</p></section>'+
-    '<div class="panel people-unified-panel"><ol class="plist people-unified-list" id="people-ranked-list">'+rows+'</ol></div>'+
-    '<p class="people-rank-note">Ranks are based only on activities recorded in 1value. A person with no recorded activity in the selected period is shown without a rank. Categories are filters, not separate directory tabs.</p>';
+  const top=ranked.filter(id=>stats.get(id).count).slice(0,6);
+  const topHtml=top.length?'<section class="pl-top" aria-labelledby="pl-top-h"><h2 id="pl-top-h">Most active '+(period==="all"?"on record":"in this period")+'</h2><div class="pl-top-row">'+top.map((id,i)=>'<a class="pl-top-item" href="'+href(personPath(id))+'">'+avatar(id,56)+'<b>'+esc(T(PEOPLE[id].name))+'</b><small>'+stats.get(id).count+' activities</small><span class="pl-top-rank">'+(i+1)+'</span></a>').join("")+'</div></section>':"";
+  const roleOrder=Object.keys(KINDS).filter(k=>kindCounts[k]).sort((x,y)=>kindCounts[y]-kindCounts[x]);
+  const ROLE_COLORS=["#5B3FA8","#2B5C9E","#0F6E7A","#8A5A12","#1F7A5A","#B3261E","#5A6273","#8C93A0"];
+  const roleBar='<div class="nh-bar" role="img" aria-label="'+roleOrder.map(k=>kindCounts[k]+" "+esc(T(KINDS[k]))).join(", ")+'">'+roleOrder.map((k,i)=>'<span style="flex:'+kindCounts[k]+';background:'+ROLE_COLORS[Math.min(i,7)]+'"></span>').join("")+'</div><div class="nh-bar-key">'+roleOrder.slice(0,7).map((k,i)=>'<span><b style="color:'+ROLE_COLORS[Math.min(i,7)]+'">'+kindCounts[k]+'</b> '+esc(T(KINDS[k]))+'</span>').join("")+(roleOrder.length>7?'<span>and '+(roleOrder.length-7)+' more roles</span>':"")+'</div>';
+  return '<div class="pl"><h1 class="page-h1">'+esc(U("people"))+'</h1><p class="lead">'+esc(U("peopleSub"))+'</p>'+
+    topHtml+
+    '<section class="nh-panel pl-roles"><h2>Who is on record</h2>'+roleBar+'</section>'+
+    '<section class="people-directory-controls pl-controls" aria-label="Filter people"><div class="pl-search"><label for="people-search" class="sr-only">Search people</label><input id="people-search" type="search" placeholder="Search a name or role" autocomplete="off"><span id="people-result-count" class="people-result-count">'+ranked.length+' people</span></div>'+
+      '<div class="people-kind-filters" role="group" aria-label="People categories">'+kindButtons.map(([k,label])=>'<button type="button" class="people-kind-filter nh-chip" data-people-filter="'+esc(k)+'" aria-pressed="'+(k==="all"?"true":"false")+'">'+esc(label)+' <span>'+kindCounts[k]+'</span></button>').join("")+'</div>'+
+      '<label class="pl-period">Ranked by activity <select id="people-period">'+options.map(([v,l])=>'<option value="'+v+'" '+(period===v?"selected":"")+'>'+l+'</option>').join("")+'</select></label></section>'+
+    '<ol class="plist people-unified-list pl-list" id="people-ranked-list">'+rows+'</ol>'+
+    '<p class="people-rank-note">Ranks count only activities recorded in 1value: an editorial activity ranking, not a measure of importance or influence. People with no activity in the selected period have no rank. Being listed does not imply wrongdoing.</p></div>';
 }
 
 const PERSON_IDS_CACHE = new WeakMap();
@@ -1243,15 +1246,22 @@ function personActivityCard(item){
   const date=item.u?item.u.date:item.date;
   const category=item.u?(item.u.type==="reaction"?"Statement / response":item.u.type==="court"?"Legal activity":item.u.type==="document"?"Official document":"Story update"):(item.category||"Public activity");
   const text=item.u?T(item.u.text||item.u.quote||item.u.result||{en:"A dated story update."}):T(item.text||{en:"Public activity"});
+  const flat=String(text||"").replace(/\s+/g," ").trim(),end=nhSentenceEnd(flat);
+  let head=flat.slice(0,end).trim(),rest=flat.slice(end).trim();
+  if(head.length>220){const cut=flat.slice(0,200).replace(/\s+\S*$/,"");head=cut+"…";rest="…"+flat.slice(cut.length).trim();}
   const sourceList=item.u?(item.u.sources||[]):(item.sources||[]);
   const sources=sourceList.map(src=>src.u?'<a href="'+esc(src.u)+'" target="_blank" rel="noopener">'+esc(src.n||"Source")+'</a>':"").filter(Boolean).join(" · ");
   const relation=item.u?(item.relation||"Story-linked"):"Independent";
   const quote=item.u?item.u.quote:item.quote;
-  const quoteText=quote?T(quote):"";
-  const story=item.s?'<a href="'+storyLink(item.s)+'">'+esc(T(item.s.title))+'</a>':"";
+  const story=item.s?'<a href="'+storyLink(item.s)+(item.uid?"#"+item.uid:"")+'">'+esc(T(item.s.title))+'</a>':"";
   const flags=personActivityFlags(item);
   const kinds=[item.u?"story":"independent",flags.statement?"statements":"",flags.official?"official":""].filter(Boolean).join(" ");
-  return '<article class="person-activity-item" data-activity-kind="'+kinds+'"><div class="person-activity-meta"><time datetime="'+esc(date||"")+'">'+(date?fmt(date):"Date not supplied")+'</time>${ageHtml(item.datetime||item.timestamp||date)}<span class="person-activity-tag '+(item.u?"is-story":"is-independent")+'">'+esc(relation)+'</span><span>'+esc(category)+'</span></div><p>'+esc(text)+'</p>'+(quoteText?'<blockquote>'+esc(quoteText)+'</blockquote>':"")+'<div class="person-activity-foot">'+(story?'<span>Related story: '+story+'</span>':"")+(sources?'<span>Source: '+sources+'</span>':'<span class="muted">Source details not attached</span>')+'</div></article>';
+  const type=item.u?item.u.type:(flags.official?"document":flags.statement?"reaction":"outcome");
+  const ti=SP_TYPE_ICON[type]||SP_TYPE_ICON.event;
+  const more=(rest?'<p>'+esc(rest)+'</p>':"")+(quote?quoteHtml(quote):"")+(story?'<p class="pa-story">Story: '+story+'</p>':"")+(sources?'<div class="src"><span class="muted">'+U("sourcesLabel")+':</span> '+sources+'</div>':"");
+  return '<li class="person-activity-item sp-entry" data-activity-kind="'+kinds+'"><span class="sp-date">'+(date?fmtDM(date)+'<small>'+D(date).getFullYear()+'</small>':"–")+'</span><span class="sp-spine">'+spIcon(type)+'</span>'+
+    '<div class="spt-card"><div class="sp-kind"><b style="color:'+ti.c+'">'+esc(category)+'</b> · <span class="pa-rel">'+esc(relation)+'</span></div><p class="sp-head">'+esc(head)+'</p>'+
+    (more?'<details><summary><span class="sp-more-o">Read more</span><span class="sp-more-c">Show less</span> · '+stPlural(sourceList.length,"source")+'</summary><div class="sp-rest">'+more+'</div></details>':"")+'</div></li>';
 }
 function renderPersonActivity(id,entries){
   const independent=personIndependentActivities(id);
@@ -1266,7 +1276,7 @@ function renderPersonActivity(id,entries){
     .sort((a,b)=>String(b.u?b.u.date:b.date||"").localeCompare(String(a.u?a.u.date:a.date||"")));
   const flags=all.map(personActivityFlags);
   const counts={all:all.length,linked:linked.length,independent:independent.length,statements:flags.filter(x=>x.statement).length,official:flags.filter(x=>x.official).length};
-  return '<section class="person-activity-section" aria-labelledby="person-activity-title"><div class="person-stories-heading"><div><h2 id="person-activity-title">Recent public activity</h2><p>Chronological record of documented activity, statements and mentions. Story mentions are distinguished from actions directly attributed to the person.</p></div><span>'+all.length+' records</span></div><div class="person-activity-summary"><span>'+counts.linked+' story-linked records</span><span>'+counts.independent+' independent records</span><span>'+counts.statements+' statements</span><span>'+counts.official+' official actions</span></div><div class="person-activity-filters" role="group" aria-label="Filter public activities"><button type="button" data-activity-filter="all" class="is-active" aria-pressed="true">All activities <span>'+counts.all+'</span></button><button type="button" data-activity-filter="story" aria-pressed="false">Story-linked <span>'+counts.linked+'</span></button><button type="button" data-activity-filter="independent" aria-pressed="false">Independent <span>'+counts.independent+'</span></button><button type="button" data-activity-filter="statements" aria-pressed="false">Statements <span>'+counts.statements+'</span></button><button type="button" data-activity-filter="official" aria-pressed="false">Official actions <span>'+counts.official+'</span></button></div>'+(all.length?'<div class="person-activity-timeline">'+all.map(personActivityCard).join("")+'</div><p class="muted person-activity-empty" hidden>No activities match this filter.</p>':'<p class="muted person-activity-empty">No activity records are currently available for this profile. Records will appear here when supported by dated, attributable sources.</p>')+'</section>';
+  return '<section class="person-activity-section" aria-labelledby="person-activity-title"><div class="person-stories-heading"><div><h2 id="person-activity-title">Recent public activity</h2><p>Chronological record of documented activity, statements and mentions. Story mentions are distinguished from actions directly attributed to the person.</p></div><span>'+all.length+' records</span></div><div class="person-activity-summary"><span>'+counts.linked+' story-linked records</span><span>'+counts.independent+' independent records</span><span>'+counts.statements+' statements</span><span>'+counts.official+' official actions</span></div><div class="person-activity-filters" role="group" aria-label="Filter public activities"><button type="button" data-activity-filter="all" class="is-active" aria-pressed="true">All activities <span>'+counts.all+'</span></button><button type="button" data-activity-filter="story" aria-pressed="false">Story-linked <span>'+counts.linked+'</span></button><button type="button" data-activity-filter="independent" aria-pressed="false">Independent <span>'+counts.independent+'</span></button><button type="button" data-activity-filter="statements" aria-pressed="false">Statements <span>'+counts.statements+'</span></button><button type="button" data-activity-filter="official" aria-pressed="false">Official actions <span>'+counts.official+'</span></button></div>'+(all.length?'<ol class="person-activity-timeline sp-tl">'+all.map(personActivityCard).join("")+'</ol><p class="muted person-activity-empty" hidden>No activities match this filter.</p>':'<p class="muted person-activity-empty">No activity records are currently available for this profile. Records will appear here when supported by dated, attributable sources.</p>')+'</section>';
 }
 
 function renderMlaDisclosure(id,p){
@@ -1501,6 +1511,40 @@ function personNetworkSummary(id){
     <div class="pns-counts">${[1,2,3].map(d=>`<div><b style="color:${psDegColor(d)}">${c(d)}</b><span>${psOrd(d)} degree</span></div>`).join("")}<div><b>${beyond}</b><span>4th degree and beyond</span></div></div>
     <a class="pns-link" href="#statistics" data-tab="statistics">See every connection by degree <span aria-hidden="true">→</span></a></section>`;
 }
+/* ---------- A person's role in each story: colour-coded badges and filters ----------
+   Legal roles come ONLY from personStatuses (sourced, dated, see src/stories/zz-legal-statuses.js).
+   Other roles come from how the person appears in sourced updates. */
+const PR_ROLES=[
+  {k:"convicted",l:"Convicted",c:"#B3261E",bg:"#FBE9E7",legal:1,help:"Found guilty by a court"},
+  {k:"charged",l:"Charged",c:"#B4500C",bg:"#FDEEE2",legal:1,help:"Charge sheet filed; not guilty unless convicted"},
+  {k:"accused",l:"Accused",c:"#8A5A12",bg:"#FBF3E6",legal:1,help:"Named in an FIR or complaint; not guilty unless convicted"},
+  {k:"acquitted",l:"Acquitted",c:"#1F7A5A",bg:"#E6F4EE",legal:1,help:"Cleared by a court"},
+  {k:"discharged",l:"Discharged",c:"#1F7A5A",bg:"#E6F4EE",legal:1,help:"Released from the case by a court"},
+  {k:"witness",l:"Witness",c:"#2B5C9E",bg:"#E8EFF9",legal:1,help:"Gave or is listed to give evidence"},
+  {k:"complainant",l:"Complainant",c:"#0F6E7A",bg:"#E3F2F3",legal:1,help:"Filed the police complaint"},
+  {k:"petitioner",l:"Petitioner",c:"#0F6E7A",bg:"#E3F2F3",legal:1,help:"Filed the court case or petition"},
+  {k:"respondent",l:"Respondent",c:"#6B4E9E",bg:"#F0EAFA",legal:1,help:"The court case or petition is against them; not a criminal charge"},
+  {k:"victim",l:"Victim",c:"#A23B72",bg:"#F8E8F1",legal:1,help:"Harmed in the events, per the record"},
+  {k:"court",l:"Argued in court",c:"#5B3FA8",bg:"#ECE7FA",help:"A party or lawyer whose argument is recorded"},
+  {k:"commented",l:"Commented",c:"#0F6E7A",bg:"#E3F2F3",help:"Gave a statement or reaction"},
+  {k:"acted",l:"Took action",c:"#1B1F2A",bg:"#E6E8EC",help:"Main person in an event, order or document"},
+  {k:"mentioned",l:"Mentioned",c:"#5A6273",bg:"#EEF0F3",help:"Named in an update"}
+];
+const PR_BY=Object.fromEntries(PR_ROLES.map(r=>[r.k,r]));
+function prLegal(s,id){return (s.personStatuses||[]).filter(x=>x.person===id&&x.status).sort((a,b)=>String(b.date).localeCompare(String(a.date)));}
+function personStoryRoles(id,g){
+  const keys=new Set(),legal=prLegal(g.s,id);
+  if(legal.length){const k=String(legal[0].status).toLowerCase();if(PR_BY[k])keys.add(k);}
+  g.entries.forEach(e=>{const u=e.u;
+    if((u.sides||[]).some(x=>x.person===id))keys.add("court");
+    else if(u.person===id&&u.type==="reaction")keys.add("commented");
+    else if(u.person===id&&PEOPLE[id]&&PEOPLE[id].kind==="lawyer")keys.add("court");
+    else if(u.person===id)keys.add("acted");
+    else keys.add("mentioned");});
+  if(keys.size>1&&keys.has("mentioned"))keys.delete("mentioned");
+  return {keys:PR_ROLES.map(r=>r.k).filter(k=>keys.has(k)),legal:legal[0]||null};
+}
+const prBadge=(k,extra)=>{const r=PR_BY[k];return `<span class="pr-badge" style="color:${r.c};background:${r.bg}" title="${esc(r.help)}">${r.legal?"<b>":""}${r.l}${r.legal?"</b>":""}${extra||""}</span>`;};
 function renderPerson(id,period,tab,win,netMode){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
   tab = tab || "profile";
@@ -1509,21 +1553,50 @@ function renderPerson(id,period,tab,win,netMode){
     <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p></div></div>
     ${tabs}<section class="section story-stats" id="statistics" aria-labelledby="pstats-title"><h2 id="pstats-title">Statistics</h2>${personStatistics(id, win, netMode, period)}</section>`;
   const entries = personEntries(id), groups=personStoryGroups(id);
+  const recs=(psIndex().get(id)||[]).slice().sort((x,y)=>x.u.date.localeCompare(y.u.date));
+  const indep=personIndependentActivities(id);
+  const lastRec=recs[recs.length-1], lastInd=indep[0];
+  const latest=lastInd&&(!lastRec||String(lastInd.date)>lastRec.u.date)?{date:lastInd.date,text:T(lastInd.text),link:""}:lastRec?{date:lastRec.u.date,text:nhOneLine(lastRec.u,230),link:storyLink(lastRec.s)+"#"+lastRec.uid,story:T(lastRec.s.title)}:null;
+  const top=groups.slice().sort((x,y)=>y.entries.length-x.entries.length)[0];
+  const deg=psDegrees(id,"people").list,d=k=>deg.filter(x=>x.depth===k).length;
+  const kind=T(KINDS[p.kind]||{en:p.kind});
+  const mla=renderMlaDisclosure(id,p);
+  const q30=(icon,c,title,text,foot)=>`<div class="sp-30">${nhIcon(icon,c,28)}<b>${title}</b><span>${text}</span>${foot?`<small>${foot}</small>`:""}</div>`;
+  const roleRows=groups.map(g=>({g,r:personStoryRoles(id,g)}));
+  const roleCount={};roleRows.forEach(x=>x.r.keys.forEach(k=>{roleCount[k]=(roleCount[k]||0)+1;}));
+  const storyRow=({g,r})=>{const st=nhStatus(g.s),lg=r.legal;
+    return `<li class="pr-row" data-roles="${r.keys.join(" ")}"><div class="pr-row-in"><a class="pr-title" href="${storyLink(g.s)}">${esc(T(g.s.title))}</a>
+      <div class="pr-badges">${r.keys.map(k=>prBadge(k)).join("")}</div>
+      ${lg?`<p class="pr-legal">${esc(lg.status)} as of ${fmt(lg.date)}${lg.note?` · ${esc(lg.note)}`:""} · <a href="${esc(lg.source)}" target="_blank" rel="noopener">Source</a> · <a href="${storyLink(g.s)}#update-${lg.update}">Update</a></p>`:""}
+      <p class="pr-meta"><span class="pr-dot" style="background:${st.c}"></span>${esc(T(STATUS[g.s.status]||STATUS.ongoing))} · ${stPlural(g.entries.length,"entry","entries")} · last ${fmtDM(g.latest.u.date)}</p></div></li>`;};
+  const roleFilters=groups.length>1?`<div class="pr-filters" role="group" aria-label="Filter stories by role"><button type="button" class="nh-chip" data-role-filter="all" aria-pressed="true">All ${groups.length}</button>${PR_ROLES.filter(r=>roleCount[r.k]).map(r=>`<button type="button" class="nh-chip pr-chip" data-role-filter="${r.k}" aria-pressed="false" style="--rc:${r.c};--rb:${r.bg}"><i style="background:${r.c}"></i>${r.l} ${roleCount[r.k]}</button>`).join("")}</div>`:"";
+  const legalAny=PR_ROLES.some(r=>r.legal&&roleCount[r.k]);
+  const roleKey=`<details class="pr-key"><summary>What the colours mean</summary><ul>${PR_ROLES.filter(r=>roleCount[r.k]).map(r=>`<li>${prBadge(r.k)}<span>${esc(r.help)}</span></li>`).join("")}</ul><p>Legal roles (shown in capitals) appear only when one of the story's sourced updates states them, with the date and source.</p></details>`;
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
-    <div class="person-profile-top person-profile-top-single">
-      <div class="person-profile-intro">
-        <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
-        ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
+    <article class="storyfull sp pp">
+    <div class="sp-top">
+      <div class="pp-head">${avatar(id, 88)}<div><div class="sp-where"><span class="sp-status" style="background:#ECE7FA;color:#5B3FA8">${esc(kind)}</span><span>Person ID ${p.num}</span></div><h1>${esc(T(p.name))}</h1><p class="sp-lead">${esc(T(p.detail))}</p>${photoCredit(p.photo)}</div></div>
+      ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
+      <div class="sp-tiles">
+        <div><span>Stories</span><b>${groups.length}</b></div>
+        <div><span>Updates on record</span><b>${entries.length + indep.length}</b></div>
+        <div><span>Last appearance</span><b>${latest ? fmt(latest.date) : "–"}</b></div>
+        <div><span>Direct connections</span><b>${d(1)}</b></div>
       </div>
     </div>
+    ${latest || top ? `<section class="sp-sec" aria-labelledby="pp-30"><h2 id="pp-30">In 30 seconds</h2><div class="sp-30s">
+      ${latest ? q30("clock","#1F7A5A","Latest",esc(clip(latest.text,240)),latest.link ? `<a href="${latest.link}">${fmt(latest.date)} · ${esc(clip(latest.story,60))}</a>` : fmt(latest.date)) : ""}
+      ${top ? q30("list","#5B3FA8","Most involved in",`<a href="${storyLink(top.s)}">${esc(T(top.s.title))}</a>`,stPlural(top.entries.length,"entry","entries")) : ""}
+      ${q30("people","#2B5C9E","Connections",`${d(1)} people in the same updates, ${d(2)} through one person, ${d(3)} through two.`,`<a href="#statistics" data-tab="statistics">See everyone by degree</a>`)}
+    </div></section>` : ""}
     ${tabs}
-    ${renderMlaDisclosure(id,p)}
-    ${p.serviceRecord ? `<section class="person-service-record"><h2>Service record</h2><dl><dt>Service</dt><dd>${esc(p.serviceRecord.service)}</dd><dt>Batch</dt><dd>${esc(String(p.serviceRecord.batch))}</dd><dt>Posting in source record</dt><dd>${esc(p.serviceRecord.posting)}</dd><dt>Posting date in source</dt><dd>${esc(p.serviceRecord.postingDate)}</dd><dt>Source</dt><dd><a href="${esc(p.serviceRecord.source)}" target="_blank" rel="noopener">${esc(p.serviceRecord.sourceLabel)}</a></dd><dt>Source reference date</dt><dd>${esc(p.serviceRecord.checked)}</dd></dl><p class="muted">Posting details are reproduced as published by the source and may have changed since that date.</p></section>` : "" }
+    ${mla ? `<details class="pp-fold"><summary>Election affidavit and legal disclosures</summary>${mla}</details>` : ""}
+    ${p.serviceRecord ? `<section class="person-service-record"><h2>Service record</h2><dl><dt>Service</dt><dd>${esc(p.serviceRecord.service)}</dd>${p.serviceRecord.batch != null && p.serviceRecord.batch !== "" ? `<dt>Batch</dt><dd>${esc(String(p.serviceRecord.batch))}</dd>` : ""}<dt>Posting in source record</dt><dd>${esc(p.serviceRecord.posting)}</dd><dt>Posting date in source</dt><dd>${esc(p.serviceRecord.postingDate)}</dd><dt>Source</dt><dd><a href="${esc(p.serviceRecord.source)}" target="_blank" rel="noopener">${esc(p.serviceRecord.sourceLabel)}</a></dd><dt>Source reference date</dt><dd>${esc(p.serviceRecord.checked)}</dd></dl><p class="muted">Posting details are reproduced as published by the source and may have changed since that date.</p></section>` : "" }
+    <section class="sp-sec" aria-labelledby="pp-stories"><div class="nh-head"><h2 id="pp-stories" class="sp-h3">${U("personStories")}</h2><span>${stPlural(groups.length,"story","stories")}</span></div>
+      ${groups.length ? `${roleFilters}${roleKey}<ul class="pr-list">${roleRows.map(storyRow).join("")}</ul><p class="pr-none" hidden>No stories with this role.</p>${legalAny ? `<p class="sp-note">Accused or charged does not mean guilty. A person is guilty only if a court convicts them.</p>` : ""}` : `<p class="muted">${U("personNoStories")}</p>`}</section>
     ${renderPersonActivity(id,entries)}
     ${personNetworkSummary(id)}
-    <section class="person-stories-section"><div class="person-stories-heading"><div><h2>${U("personStories")}</h2><p>${U("personStoriesSub")}</p></div><span>${groups.length} ${U("stories").toLowerCase()}</span></div>
-      ${groups.length ? `<div class="person-stories-grid">${groups.map(personStoryCard).join("")}</div>` : `<p class="muted">${U("personNoStories")}</p>`}
-    </section>`;
+    </article>`;
 }
 
 function renderComing(){
@@ -2044,6 +2117,10 @@ function hydrate(){
         const nav=app.querySelector(".story-tabs");if(nav&&nav.getBoundingClientRect().top<0)nav.scrollIntoView();});
       const periodSelect=document.getElementById("person-analytics-period");
       if(periodSelect)periodSelect.onchange=()=>{period=periodSelect.value;draw();};
+      const roleBtns=[...app.querySelectorAll("[data-role-filter]")],roleRows=[...app.querySelectorAll(".pr-row")],none=app.querySelector(".pr-none");
+      roleBtns.forEach(btn=>btn.onclick=()=>{const k=btn.dataset.roleFilter;let shown=0;
+        roleRows.forEach(r=>{const v=k==="all"||r.dataset.roles.split(" ").includes(k);r.hidden=!v;if(v)shown++;});
+        roleBtns.forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));if(none)none.hidden=shown!==0;});
       const filters=[...app.querySelectorAll("[data-activity-filter]")];
       const cards=[...app.querySelectorAll(".person-activity-item")];
       const empty=app.querySelector(".person-activity-empty");
