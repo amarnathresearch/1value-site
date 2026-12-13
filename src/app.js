@@ -1377,20 +1377,25 @@ const psOrd=n=>n+(n%100>=11&&n%100<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th")
 const PS_DEG_COLORS=["#5B3FA8","#2B5C9E","#0F6E7A","#8A5A12","#8C93A0"];
 const psDegColor=d=>PS_DEG_COLORS[Math.min(d,5)-1];
 function psRings(id,deg){
-  const perRing={1:12,2:18,3:24},rings=[1,2,3].map(d=>deg.list.filter(x=>x.depth===d).slice(0,perRing[d]));
-  const W=760,H=700,cx=W/2,cy=H/2,R={1:115,2:210,3:300},pos=new Map([[id,[cx,cy]]]);
-  const ang=new Map();
+  /* every dot is named: labels sit just outside each dot, pointing away from the centre, on a white halo */
+  const perRing={1:12,2:16,3:20},rings=[1,2,3].map(d=>deg.list.filter(x=>x.depth===d).slice(0,perRing[d]));
+  const W=900,H=840,cx=W/2,cy=H/2,R={1:135,2:245,3:345},pos=new Map([[id,[cx,cy]]]),ang=new Map();
   rings.forEach((ring,i)=>{const d=i+1;
     if(d>1)ring.sort((x,y)=>(ang.has(x.parent)?ang.get(x.parent):9)-(ang.has(y.parent)?ang.get(y.parent):9));
-    ring.forEach((x,k)=>{const a=2*Math.PI*k/Math.max(ring.length,1)-Math.PI/2;ang.set(x.id,a+Math.PI/2);pos.set(x.id,[cx+R[d]*Math.cos(a),cy+R[d]*Math.sin(a)]);});});
+    const off=d===2&&ring.length?Math.PI/ring.length/2:0;
+    ring.forEach((x,k)=>{const a=2*Math.PI*k/Math.max(ring.length,1)-Math.PI/2+off;ang.set(x.id,a+Math.PI/2);pos.set(x.id,[cx+R[d]*Math.cos(a),cy+R[d]*Math.sin(a),a]);});});
   let g=[1,2,3].map(d=>`<circle cx="${cx}" cy="${cy}" r="${R[d]}" fill="none" stroke="#E3E6EA" stroke-dasharray="3 5"/>`).join("");
-  rings.flat().forEach(x=>{const from=pos.get(x.parent),to=pos.get(x.id);if(from&&to)g+=`<line x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${to[0].toFixed(1)}" y2="${to[1].toFixed(1)}" stroke="${psDegColor(x.depth)}" stroke-opacity=".35" stroke-width="${Math.min(4,0.8+x.edge.n/2).toFixed(1)}"/>`;});
-  rings.flat().forEach(x=>{const [px,py]=pos.get(x.id),p=PEOPLE[x.id],lab=x.depth===1;
-    const anchor=px<cx-20?"end":px>cx+20?"start":"middle",dx=anchor==="end"?-9:anchor==="start"?9:0;
-    g+=`<a href="${href(personPath(x.id))}"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${x.depth===1?7:5}" fill="${psDegColor(x.depth)}"><title>${esc(T(p.name))} · ${psOrd(x.depth)} degree · ${stPlural(x.edge.n,"shared update")} on the last link${x.via.length?" · via "+esc(x.via.map(v=>T(PEOPLE[v].name)).join(" → ")):""}</title></circle>${lab?`<text x="${(px+dx).toFixed(1)}" y="${(py+(anchor==="middle"?(py<cy?-11:19):4)).toFixed(1)}" text-anchor="${anchor}" fill="#1B1F2A" font-size="12">${esc(clip(T(p.name),26))}</text>`:""}</a>`;});
-  g+=`<circle cx="${cx}" cy="${cy}" r="12" fill="#1B1F2A"/><text x="${cx}" y="${cy+30}" text-anchor="middle" fill="#1B1F2A" font-size="14" font-weight="700">${esc(clip(T(PEOPLE[id].name),30))}</text>`;
+  rings.flat().forEach(x=>{const from=pos.get(x.parent),to=pos.get(x.id);if(from&&to)g+=`<line x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${to[0].toFixed(1)}" y2="${to[1].toFixed(1)}" stroke="${psDegColor(x.depth)}" stroke-opacity=".3" stroke-width="${Math.min(4,0.8+x.edge.n/2).toFixed(1)}"/>`;});
+  const fs={1:13,2:11.5,3:11},maxc={1:28,2:24,3:24};
+  let dots="",labels="";
+  rings.flat().forEach(x=>{const [px,py,a]=pos.get(x.id),p=PEOPLE[x.id],c=Math.cos(a),sn=Math.sin(a),r=x.depth===1?7:5;
+    const anchor=c>0.25?"start":c<-0.25?"end":"middle",lx=px+c*(r+6),ly=py+sn*(r+6)+(anchor==="middle"?(sn<0?-2:fs[x.depth]):fs[x.depth]*0.35);
+    const title=`${esc(T(p.name))} · ${psOrd(x.depth)} degree · ${stPlural(x.edge.n,"shared update")} on the last link${x.via.length?" · via "+esc(x.via.map(v=>T(PEOPLE[v].name)).join(" → ")):""}`;
+    dots+=`<a href="${href(personPath(x.id))}"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${psDegColor(x.depth)}"><title>${title}</title></circle></a>`;
+    labels+=`<a href="${href(personPath(x.id))}"><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${x.depth===1?"#1B1F2A":"#3B4252"}" font-size="${fs[x.depth]}" font-weight="${x.depth===1?600:400}" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"><title>${title}</title>${esc(clip(T(p.name),maxc[x.depth]))}</text></a>`;});
+  g+=dots+labels+`<circle cx="${cx}" cy="${cy}" r="12" fill="#1B1F2A"/><text x="${cx}" y="${cy+32}" text-anchor="middle" fill="#1B1F2A" font-size="15" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(clip(T(PEOPLE[id].name),30))}</text>`;
   const hidden=deg.list.length-rings.flat().length;
-  return `<div class="chart-box" style="padding:6px"><svg viewBox="-60 0 ${W+120} ${H}" role="img" aria-label="Degrees of connection around ${esc(T(PEOPLE[id].name))}">${g}</svg></div>
+  return `<div class="chart-box" style="padding:6px"><svg viewBox="-150 0 ${W+300} ${H}" role="img" aria-label="Degrees of connection around ${esc(T(PEOPLE[id].name))}">${g}</svg></div>
     <div class="legend">${[1,2,3].map(d=>`<span><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree (${deg.list.filter(x=>x.depth===d).length})</span>`).join("")}${hidden>0?`<span>${hidden} more not drawn: see the lists below</span>`:""}</div>`;
 }
 function psDegreeLists(deg){
