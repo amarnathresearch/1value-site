@@ -14,8 +14,10 @@ var TN_MLA_EXISTING_NEXT_NUM = Object.keys(PEOPLE).reduce(function(max,id){ retu
 TN_MLA_DIRECTORY.forEach(function(m){
   var p = PEOPLE[m.id];
   if (!p) {
-    var slug = "mla-" + m.seat.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-    p = {num: TN_MLA_EXISTING_NEXT_NUM++, slug: slug, kind: "politician", name: {en:m.name, ta:m.name}, detail: {en:"MLA for " + m.seat + " · 17th Tamil Nadu Legislative Assembly (2026–2031)", ta:"MLA for " + m.seat + " · 17th Tamil Nadu Legislative Assembly (2026–2031)"}};
+    var slug = "mla-" + m.seat.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    /* Earlier builds used a broken pattern that dropped capitals, "u" and "f" (e.g. mla-hiyagarayanagar). Keep it so old links redirect. */
+    var oldSlug = "mla-" + m.seat.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    p = {num: TN_MLA_EXISTING_NEXT_NUM++, slug: slug, oldSlugs: oldSlug !== slug ? [oldSlug] : [], kind: "politician", name: {en:m.name, ta:m.name}, detail: {en:"MLA for " + m.seat + " · 17th Tamil Nadu Legislative Assembly (2026–2031)", ta:"MLA for " + m.seat + " · 17th Tamil Nadu Legislative Assembly (2026–2031)"}};
     PEOPLE[m.id] = p;
   }
   p.kind = "politician";
