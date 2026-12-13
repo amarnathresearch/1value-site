@@ -1802,3 +1802,17 @@ body.person-drawer-open{overflow:hidden}
 .pr-none{color:var(--soft)}
 .sp-person b .pr-badge{margin-left:4px}
 @media (max-width:700px){.pr-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.pr-filters .nh-chip{flex:none}.pr-row-in{padding:12px 14px}}
+
+/* Story page: "Who's involved" grouped by role */
+.sp-rolebar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}
+.sp-rolegroup{display:flex;flex-direction:column;gap:8px}
+.sp-rolegroup h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:6px 0 0;font:700 16px/1.3 var(--body)}
+.sp-rolegroup h3 i{width:10px;height:10px;border-radius:50%;display:inline-block;align-self:center}
+.sp-rolegroup h3 span{color:var(--soft);font-weight:600}
+.sp-rolegroup h3 small{color:var(--soft);font-weight:400;font-size:13px}
+.sp-rolegroup .sp-people{flex-wrap:wrap}
+.sp-rolegroup .sp-person{border-radius:14px;padding:8px 14px 8px 8px;align-items:flex-start}
+.sp-rolegroup .sp-person>span{gap:3px}
+.sp-rolegroup .pr-badges{margin-top:3px}
+.sp-legal{color:#3B4252!important;font-weight:600}
+@media (max-width:700px){.sp-rolegroup .sp-people{flex-wrap:wrap;overflow:visible}.sp-rolegroup .sp-person{flex:1 1 100%}}
