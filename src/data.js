@@ -1401,6 +1401,16 @@ STORIES.push({
   nextStepText:{en:"The Supreme Court contempt hearing is listed for 15 December 2026. The Chief Secretary has sought exemption, and court reporting on 11 December said the Court would consider the request involving the Chief Secretary and DGP. Check the written order and who is required to appear; the final hearing on the appeals is still pending.",ta:"உச்ச நீதிமன்ற அவமதிப்பு வழக்கு 15 டிசம்பர் 2026 அன்று விசாரணைக்கு வருகிறது. தலைமைச் செயலாளர் நேரில் ஆஜராவதிலிருந்து விலக்கு கோரியுள்ளார்; தலைமைச் செயலாளரும் டிஜிபியும் முன்வைத்த கோரிக்கையைப் பரிசீலிப்பதாக 11 டிசம்பர் செய்தி அறிக்கைகள் தெரிவித்தன. எழுத்துப்பூர்வ உத்தரவையும் யார் ஆஜராக வேண்டும் என்பதையும் சரிபார்க்க வேண்டும்; மேல்முறையீடுகளின் இறுதி விசாரணை இன்னும் நிலுவையில் உள்ளது."},
   title:{en:"Thiruparankundram Deepam: where should it be lit?",ta:"திருப்பரங்குன்றம் தீபம்: எங்கே ஏற்றப்பட வேண்டும்?"},
   summary:{en:"After court orders and government inaction, the Karthigai Deepam was lit at the hilltop pillar under CRPF security on 28 November 2026.",ta:"நீதிமன்ற உத்தரவுகளும் அரசின் செயலின்மையும் தொடர்ந்த நிலையில், 28 நவம்பர் 2026 அன்று மலைத் தூணில் சிஆர்பிஎஃப் பாதுகாப்புடன் கார்த்திகை தீபம் ஏற்றப்பட்டது."},
+  photos:[{
+    src:"https://commons.wikimedia.org/wiki/Special:FilePath/Tirupparankundram_Murugam_Temple,_near_Madurai_(28)_(37468263426).jpg",
+    alt:"Subramaniya Swamy temple at Thiruparankundram, viewed with the surrounding hill",
+    caption:"The Murugan temple and hill at Thiruparankundram. This 2017 contextual photograph does not show the disputed Deepathoon or the 2026 lamp-lighting event.",
+    date:"2017-09-06",
+    credit:"Richard Mortel",
+    link:"https://commons.wikimedia.org/wiki/File:Tirupparankundram_Murugam_Temple,_near_Madurai_(28)_(37468263426).jpg",
+    license:"CC BY 2.0",
+    licenseLink:"https://creativecommons.org/licenses/by/2.0/"
+  }],
   notice:{en:"The hill has both a Murugan temple and a dargah. 1value records court orders and what each side says, and takes no side on the religious question.",ta:"இந்த மலையில் முருகன் கோயிலும் தர்காவும் உள்ளன. 1value நீதிமன்ற உத்தரவுகளையும் ஒவ்வொரு தரப்பின் கருத்தையும் மட்டுமே பதிவு செய்கிறது; மதம் சார்ந்த கேள்வியில் எந்தப் பக்கமும் சாயவில்லை."},
   updates:[
    {n:1,date:"2025-12-01",type:"court",person:"madurai",
