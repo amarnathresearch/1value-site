@@ -650,9 +650,213 @@ function renderStoryPeople(s,ids){
  return '<div class="story-people-visual">'+peopleHtml+institutionsHtml+'</div>'+legalHtml;
 }
 
-function renderStory(id, filter, order, period){
+/* ---------- Story statistics (same structure as the 1value Cinema film statistics) ----------
+   Two kinds of statistic, always labelled:
+   observed   = counted directly from 1value's records for this story
+   analytical = produced by 1value's method (activity score, evidence confidence, comparisons)
+   Anything not recorded is shown as "Not documented", never as zero. */
+const ST_WINDOWS={"7d":7,"30d":30,"1y":365,"5y":1825,"all":null};
+const ST_KIND={observed:"Observed",analytical:"Analytical"};
+const stKind=k=>`<span class="skind skind-${k}" title="${k==="observed"?"Counted directly from 1value records":"Produced by 1value methodology; see How we work"}">${ST_KIND[k]}</span>`;
+const ST_ND='<span class="nd">Not documented</span>';
+const stTile=(k,label,value,note)=>`<div class="stat"><div class="stat-top"><span class="stat-l">${label}</span>${stKind(k)}</div><div class="stat-v">${value}</div>${note?`<div class="stat-n">${note}</div>`:""}</div>`;
+const stPanel=(title,body,kind,cls)=>`<section class="spanel${cls?" "+cls:""}"><header><h3>${title}</h3>${kind?stKind(kind):""}</header>${body}</section>`;
+const stRow=(label,value)=>`<div class="srow"><span>${label}</span><span>${value}</span></div>`;
+const stPlural=(n,one,many)=>`${n} ${n===1?one:(many||one+"s")}`;
+function stHbars(rows,fmtV){
+  const max=Math.max(1,...rows.map(r=>r.value));
+  return `<div class="hbars">${rows.map(r=>`<div class="hbar"><div class="hbar-l">${r.label}</div><div class="hbar-t"><i style="width:${(100*r.value/max).toFixed(1)}%;background:${r.color||"var(--violet)"}"></i></div><div class="hbar-v">${fmtV?fmtV(r):r.value}</div></div>`).join("")}</div>`;
+}
+/* Who published a source: a known outlet from the media directory, otherwise the web address */
+const ST_HOST=u=>{try{return new URL(u).hostname.replace(/^(www|m|amp|tamil|english|lite)\./,"");}catch(e){return "";}};
+function stPublisher(src){
+  const host=ST_HOST(src.u||"");
+  if(hasM()){
+    const m=MEDIA.find(m=>(m.site&&host&&ST_HOST(m.site)===host)||(m.match||[]).some(x=>String(src.n||"").startsWith(x)));
+    if(m)return {key:"m"+m.num,label:T(m.name),m};
+  }
+  const name=String(src.n||host||"Source").split(/\s+[—–-]\s+|\s*\(/)[0].trim();
+  return {key:host||name,label:name};
+}
+const ST_SOCIAL=/(^|\.)(youtube\.com|youtu\.be|x\.com|twitter\.com|facebook\.com|instagram\.com|t\.me|whatsapp\.com)$/;
+const ST_LEGAL=/(^|\.)(livelaw\.in|barandbench\.com|verdictum\.in|lawbeat\.in|scobserver\.in|indiankanoon\.org|lawtrend\.in)$/;
+function stSourceType(src){
+  const u=String(src.u||""),host=ST_HOST(u);
+  if(/\.pdf(\?|$)/i.test(u))return "document";
+  if(/(^|\.)(newsonair\.gov\.in|ddnews\.gov\.in|prasarbharati\.gov\.in)$/.test(host))return "news";
+  if(/(^|\.)(gov\.in|nic\.in|gov|gov\.uk|un\.org|eci\.gov\.in)$/.test(host)||/\bsci\.gov\.in|ecourts|hcmadras/.test(host))return "official";
+  if(ST_SOCIAL.test(host))return "social";
+  if(ST_LEGAL.test(host))return "legal";
+  if(!host)return "other";
+  return "news";
+}
+const ST_TYPE_LABEL={official:"Government or official",document:"Original document (PDF)",legal:"Legal news",news:"News outlet",social:"Social media or video",other:"Other"};
+const ST_PRIMARY=new Set(["official","document"]);
+/* Evidence confidence for one update (analytical): counts claims, not sources */
+function stConfidence(u){
+  const src=(u.sources||[]).filter(x=>x&&(x.u||x.n));
+  if(!src.length)return "insufficient";
+  const pubs=new Set(src.map(x=>stPublisher(x).key)),types=src.map(stSourceType);
+  if(types.some(t=>ST_PRIMARY.has(t))||pubs.size>=2)return "high";
+  if(types.some(t=>t==="news"||t==="legal"))return "medium";
+  return "low";
+}
+const ST_CONF_WEIGHT={high:1,medium:0.8,low:0.5,insufficient:0.25};
+function stActivity(s,win){
+  const w=ST_WINDOWS[win],t=today();
+  return s.updates.filter(u=>{const age=daysBetween(D(u.date),t);return age>=0&&(w==null||age<=w);}).reduce((sum,u)=>{
+    const pubs=new Set((u.sources||[]).map(x=>stPublisher(x).key)).size;
+    const corroboration=1+0.5*Math.min(Math.max(pubs-1,0),2);
+    const age=daysBetween(D(u.date),t),recency=w?0.5+0.5*Math.max(0,1-age/w):1;
+    return sum+ST_CONF_WEIGHT[stConfidence(u)]*corroboration*recency;
+  },0);
+}
+function stCompute(s,win){
+  const w=ST_WINDOWS[win],t=today();
+  const ups=s.updates.filter(u=>{const age=daysBetween(D(u.date),t);return age>=0&&(w==null||age<=w);});
+  const src=ups.flatMap(u=>u.sources||[]);
+  const first=sorted(s)[0].date;
+  const spanDays=w||Math.max(1,daysBetween(D(first),t));
+  const perMonth=ups.length/Math.max(spanDays/30.4,1/30.4);
+  return {ups,updates:ups.length,links:src.length,publishers:new Set(src.map(x=>stPublisher(x).key)).size,
+    types:new Set(src.map(stSourceType)).size,perMonth,perWeek:perMonth/4.35,score:stActivity(s,win)};
+}
+function stLineChart(ups,win){
+  const w=ST_WINDOWS[win],t=today();
+  if(!ups.length)return '<div class="empty">No recorded developments in this period.</div>';
+  const first=ups.map(u=>u.date).sort()[0];
+  const span=w||Math.max(30,daysBetween(D(first),t)+1);
+  const n=span<=31?span:span<=400?Math.ceil(span/7):Math.ceil(span/30.4);
+  const unit=span<=31?"day":span<=400?"week":"month";
+  const step=span/n,counts=new Array(n).fill(0);
+  ups.forEach(u=>{const i=Math.min(n-1,Math.floor((span-daysBetween(D(u.date),t))/step));if(i>=0)counts[i]++;});
+  const W=640,H=160,P=24,max=Math.max(1,...counts);
+  const x=i=>P+(W-2*P)*(n===1?0.5:i/(n-1)),y=v=>H-P-(H-2*P)*(v/max);
+  const pts=counts.map((c,i)=>`${x(i).toFixed(1)},${y(c).toFixed(1)}`).join(" ");
+  const dots=counts.map((c,i)=>c?`<circle cx="${x(i).toFixed(1)}" cy="${y(c).toFixed(1)}" r="3.5" fill="#5B3FA8"><title>${stPlural(c,"development")}</title></circle>`:"").join("");
+  const startD=new Date(t);startD.setDate(startD.getDate()-Math.round(span));
+  const startLabel=startD.toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Developments per ${unit}, ${esc(startLabel)} to today" style="width:100%;height:auto;display:block">
+    <line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#D7DBE0"/><text x="${P}" y="${H-6}" fill="#5A6273" font-size="11">${esc(startLabel)}</text>
+    <text x="${W-P}" y="${H-6}" fill="#5A6273" font-size="11" text-anchor="end">Today</text><text x="${P}" y="14" fill="#5A6273" font-size="11">max ${max} per ${unit}</text>
+    <polyline points="${pts}" fill="none" stroke="#5B3FA8" stroke-width="2" stroke-linejoin="round"/>${dots}</svg>`;
+}
+function stActivityPanel(s,win){
+  const c=stCompute(s,win);
+  const typeRowsSt=Object.keys(TYPES).map(k=>({label:esc(T(TYPES[k])),value:c.ups.filter(u=>u.type===k).length,color:TYPES[k].c}));
+  const chips=[["7d","7 days"],["30d","30 days"],["1y","1 year"],["5y","5 years"],["all","All time"]].map(([k,v])=>`<button type="button" class="chip" data-stwin="${k}" aria-pressed="${k===win}">${v}</button>`).join("");
+  return stPanel("Activity over time",`<div class="chips" role="group" aria-label="Time window">${chips}</div>
+    <div class="stat-grid small">
+      ${stTile("observed","Developments",c.updates,stPlural(c.links,"source link"))}
+      ${stTile("observed","Frequency",win==="7d"||win==="30d"?`${c.perWeek.toFixed(1)}/wk`:`${c.perMonth.toFixed(1)}/mo`,"distinct developments")}
+      ${stTile("observed","Source diversity",c.publishers,`${stPlural(c.publishers,"publisher")} · ${stPlural(c.types,"type")}`)}
+      ${stTile("analytical","Activity score",c.score.toFixed(1),"")}
+    </div>
+    <div class="act-split"><div class="chart-box">${stLineChart(c.ups,win)}</div>${stHbars(typeRowsSt)}</div>`);
+}
+const ST_ROLE_COLORS={court:"#8A5A12",lawyer:"#6B4E16",agency:"#2B5C9E",government:"#5B3FA8",company:"#0F6E7A",media:"#5A6273",affected:"#B3261E",other:"#8C93A0"};
+function stGraph(s,records){
+  const nodes=records.map(r=>{const role=storyRole(r.p);return {type:STORY_ROLE_LABELS[role],color:ST_ROLE_COLORS[role],label:T(r.p.name),href:href(personPath(r.id)),n:r.n};})
+    .concat((s.related||[]).map(r=>story(r.id)).filter(Boolean).map(o=>({type:"Related story",color:"#1F7A5A",label:clip(T(o.title),40),href:storyLink(o)})));
+  if(!nodes.length)return '<div class="empty">No linked records yet.</div>';
+  const shown=nodes.slice(0,36),W=680,H=480,cx=W/2,cy=H/2;
+  let edges="",dots="";
+  shown.forEach((n,i)=>{
+    const a=(2*Math.PI*i)/shown.length-Math.PI/2,x=cx+250*Math.cos(a),y=cy+190*Math.sin(a);
+    const anchor=x<cx-20?"end":x>cx+20?"start":"middle",dx=anchor==="end"?-9:anchor==="start"?9:0;
+    const r=n.n?Math.min(9,4+n.n):5;
+    edges+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${n.color}" stroke-opacity=".35" stroke-width="${n.n?Math.min(4,1+n.n/2):1}"/>`;
+    dots+=`<a href="${n.href}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${n.color}"><title>${esc(n.type)}: ${esc(n.label)}${n.n?` · in ${stPlural(n.n,"update")}`:""}</title></circle><text x="${(x+dx).toFixed(1)}" y="${(y+(anchor==="middle"?(y<cy?-12:20):4)).toFixed(1)}" text-anchor="${anchor}" fill="#5A6273" font-size="12">${esc(clip(n.label,34))}</text></a>`;
+  });
+  const counts=Object.entries(shown.reduce((m,n)=>{(m[n.type]=m[n.type]||{n:0,c:n.color}).n++;return m;},{}));
+  return `<div class="chart-box" style="padding:8px"><svg viewBox="-110 -24 ${W+220} ${H+52}" role="img" aria-label="People, institutions and stories linked to this story">${edges}<circle cx="${cx}" cy="${cy}" r="11" fill="#5B3FA8"/><text x="${cx}" y="${cy+30}" text-anchor="middle" fill="#1B1F2A" font-size="14" font-weight="600">${esc(s.uid)}</text>${dots}</svg></div>
+    <div class="legend">${counts.map(([t,v])=>`<span><i style="background:${v.c}"></i>${esc(t)} (${v.n})</span>`).join("")}${nodes.length>shown.length?`<span>${nodes.length-shown.length} more not drawn</span>`:""}</div>
+    <p class="nd" style="margin:8px 0 0">Dot and line size show how many updates mention each person or institution. A link is not a finding of wrongdoing or responsibility.</p>`;
+}
+function stRadar(records){
+  const keys=REACTION_EMOTIONS,R=90,cx=130,cy=115,n=keys.length;
+  const pt=(i,r)=>[cx+r*Math.sin(2*Math.PI*i/n),cy-r*Math.cos(2*Math.PI*i/n)];
+  let g="";
+  [2,4,6,8,10].forEach(lv=>{g+=`<polygon points="${keys.map((_,i)=>pt(i,R*lv/10).join(",")).join(" ")}" fill="none" stroke="#D7DBE0"/>`;});
+  keys.forEach(([,label],i)=>{const [x,y]=pt(i,R+16);g+=`<line x1="${cx}" y1="${cy}" x2="${pt(i,R)[0]}" y2="${pt(i,R)[1]}" stroke="#D7DBE0"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#5A6273" font-size="10">${label}</text>`;});
+  if(records.length){
+    const avg=k=>records.reduce((sum,u)=>sum+u.publicReaction.emotions[k],0)/records.length;
+    g+=`<polygon points="${keys.map(([k],i)=>pt(i,R*avg(k)/10).join(",")).join(" ")}" fill="#5B3FA833" stroke="#5B3FA8" stroke-width="2"/>`;
+  } else g+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#5A6273" font-size="12">Not assessed yet</text>`;
+  return `<svg viewBox="0 0 260 235" role="img" aria-label="Documented public reaction" style="width:100%;max-width:300px;display:block;margin:auto">${g}</svg>`;
+}
+function storyStatistics(s,win){
+  win=win||"all";
+  const ups=sorted(s),t=today();
+  const allSrc=ups.flatMap(u=>(u.sources||[]).map(x=>Object.assign({date:u.date},x)));
+  const uniq=[...new Map(allSrc.map(x=>[x.u||x.n,x])).values()];
+  const pubMap=new Map();
+  allSrc.forEach(x=>{const p=stPublisher(x);const e=pubMap.get(p.key)||{p,n:0,updates:new Set()};e.n++;pubMap.set(p.key,e);});
+  const pubs=[...pubMap.values()].sort((a,b)=>b.n-a.n||a.p.label.localeCompare(b.p.label));
+  const typeCount={};uniq.forEach(x=>{const k=stSourceType(x);typeCount[k]=(typeCount[k]||0)+1;});
+  const primary=uniq.filter(x=>ST_PRIMARY.has(stSourceType(x))).length;
+  const conf=["high","medium","low","insufficient"].map(k=>({k,n:ups.filter(u=>stConfidence(u)===k).length}));
+  const multi=ups.filter(u=>new Set((u.sources||[]).map(x=>stPublisher(x).key)).size>=2).length;
+  const single=ups.filter(u=>new Set((u.sources||[]).map(x=>stPublisher(x).key)).size===1).length;
+  const qs=s.questions||[],openQ=qs.filter(q=>q.status==="open").length;
+  const pr=s.promises||[],prBy=st=>pr.filter(p=>p.status===st).length;
+  const docs=s.documents||[];
+  const dates=ups.map(u=>D(u.date)),gaps=dates.slice(1).map((d,i)=>daysBetween(dates[i],d));
+  const lastD=lastDate(s),sinceLast=Math.max(0,daysBetween(D(lastD),t));
+  const a=ageBlock(s);
+  /* people and institutions */
+  const recMap=new Map();
+  ups.forEach(u=>personIdsInUpdate(u).forEach(id=>{const p=PEOPLE[id];if(!p)return;const r=recMap.get(id)||{id,p,n:0};r.n++;recMap.set(id,r);}));
+  const records=[...recMap.values()].sort((x,y)=>y.n-x.n||T(x.p.name).localeCompare(T(y.p.name)));
+  const institutionKinds=new Set(["court","agency","company","publisher"]);
+  const roleCounts={};records.forEach(r=>{const k=storyRole(r.p);roleCounts[k]=(roleCounts[k]||0)+1;});
+  const legal=(s.personStatuses||[]).filter(x=>x.person&&x.status&&x.date);
+  const legalBy={};legal.forEach(x=>{const k=String(x.status);legalBy[k]=(legalBy[k]||0)+1;});
+  /* comparison with all tracked stories (analytical) */
+  const ranks=STORIES.map(o=>({id:o.id,n:o.updates.length,score:stActivity(o,"30d")}));
+  const byScore=[...ranks].sort((x,y)=>y.score-x.score),myRank=byScore.findIndex(r=>r.id===s.id)+1;
+  const avgUpdates=ranks.reduce((sum,r)=>sum+r.n,0)/ranks.length;
+  const bySize=[...ranks].sort((x,y)=>y.n-x.n),sizeRank=bySize.findIndex(r=>r.id===s.id)+1;
+  const sidesN=ups.filter(u=>(u.sides||[]).length>=2).length,quotesN=ups.filter(u=>u.quote).length;
+  const reactions=publicReactionRecords(s.updates,"all");
+  const courtUps=ups.filter(u=>u.type==="court");
+  const typeLabel=k=>ST_TYPE_LABEL[k]||k;
+
+  return `<div class="dash" id="statistics-dash">
+    <div class="stat-legend"><span class="skind skind-observed">Observed</span> counted from our records <span class="skind skind-analytical">Analytical</span> from our methodology · "Not documented" means we have no sourced record yet</div>
+    <div class="stat-grid">
+      ${stTile("observed","Developments",ups.length,stPlural(allSrc.length,"source link")+" attached")}
+      ${stTile("observed","Independent sources",pubs.length,`${stPlural(pubs.length,"publisher")} · ${stPlural(Object.keys(typeCount).length,"source type")}`)}
+      ${stTile("observed","Open questions",openQ,`${qs.length-openQ} answered or closed`)}
+      ${stTile("observed",a.closed?"Days it took":"Days open",a.n,`since ${fmt(firstDate(s))}`)}
+      ${stTile("analytical","Activity score, 30 days",stActivity(s,"30d").toFixed(1),`Rank ${myRank} of ${ranks.length} tracked stories`)}
+      ${stTile("observed","Last development",fmt(lastD),sinceLast===0?"today":`${stPlural(sinceLast,"day")} ago`)}
+    </div>
+    ${stActivityPanel(s,win)}
+    <div class="panel-grid">
+      ${stPanel("Where it stands",stRow("Status",esc(T(STATUS[s.status])))+stRow("Court",s.court?esc(T(COURTS[s.court])):ST_ND)+stRow("Began",fmt(firstDate(s)))+stRow("Last update",fmt(lastD))+stRow("Next hearing",s.nextHearing?fmt(s.nextHearing):(s.nextHearingText?esc(T(s.nextHearingText)):ST_ND))+stRow("Longest gap between updates",stPlural(Math.max(0,...gaps,0),"day"))+stRow("Days since last update",sinceLast)+stRow("Compared with tracked stories",`${sizeRank} of ${ranks.length} by developments <span class="nd">average ${avgUpdates.toFixed(1)} per story</span> ${stKind("analytical")}`),"observed")}
+      ${stPanel("People and institutions",stRow("Linked in the timeline",records.length)+stRow("Individuals",records.filter(r=>!institutionKinds.has(r.p.kind)).length)+stRow("Institutions and organisations",records.filter(r=>institutionKinds.has(r.p.kind)).length)+Object.entries(STORY_ROLE_LABELS).filter(([k])=>roleCounts[k]).map(([k,l])=>stRow(esc(l),roleCounts[k])).join("")+stRow("Most mentioned",records.length?records.slice(0,3).map(r=>`${personLink(r.id)} <span class="nd">${stPlural(r.n,"update")}</span>`).join(""):ST_ND),"observed")}
+      ${stPanel("Statements and records",stRow("Updates with both sides recorded",sidesN||ST_ND)+stRow("Direct quotes recorded",quotesN||ST_ND)+stRow("Reactions",ups.filter(u=>u.type==="reaction").length)+stRow("Fact-checks",ups.filter(u=>u.type==="factcheck").length)+stRow("Documents linked",docs.length||ST_ND)+stRow("Promises tracked",pr.length?`${pr.length} <span class="nd">${["done","missed","pending","unknown"].map(k=>`${prBy(k)} ${esc(U(k)).toLowerCase()}`).join(" · ")}</span>`:ST_ND),"observed")}
+    </div>
+    <div class="panel-grid">
+      ${stPanel("Evidence quality",stRow("Developments recorded",ups.length)+stRow("Backed by 2 or more publishers",multi)+stRow("Backed by one publisher",single)+stRow("Source links",`${allSrc.length} <span class="nd">${uniq.length} distinct</span>`)+stRow("Primary sources",`${primary} <span class="nd">official records, court or government documents</span>`)+stRow("Secondary sources",uniq.length-primary)+stRow("Independent publishers",pubs.length)+stRow("Corrections to this story",(s.corrections||[]).length||0)+stRow("Open questions",`${openQ} of ${qs.length}`),"observed")}
+      ${stPanel("Evidence confidence",stHbars(conf.map(c=>({label:{high:"High",medium:"Medium",low:"Low",insufficient:"Insufficient evidence"}[c.k],value:c.n,color:{high:"#1F7A5A",medium:"#2B5C9E",low:"#B08900",insufficient:"#B3261E"}[c.k]})))+`<p class="nd" style="margin:10px 0 0">Counts developments, not sources. High: a primary source or two or more independent publishers. Medium: one news or legal-news publisher. Low: social media or other single sources. Many weak sources do not add up to one strong one.</p>`,"analytical")}
+    </div>
+    <div class="panel-grid">
+      ${stPanel("Media coverage",pubs.length?stHbars(pubs.slice(0,10).map(e=>({label:e.p.m?`<a href="${href(mediaPath(e.p.m))}">${esc(e.p.label)}</a>`:esc(e.p.label),value:e.n})))+(pubs.length>10?`<p class="nd" style="margin:10px 0 0">${pubs.length-10} more publishers not shown.</p>`:"")+`<p class="nd" style="margin:10px 0 0">Times each publisher is cited in this story's updates. Being cited is not an endorsement of the outlet.</p>`:'<div class="empty">No sources recorded.</div>',"observed")}
+      ${stPanel("Source types",stHbars(Object.keys(ST_TYPE_LABEL).filter(k=>typeCount[k]).map(k=>({label:typeLabel(k),value:typeCount[k],color:ST_PRIMARY.has(k)?"#1F7A5A":k==="social"?"#B08900":"#2B5C9E"})))+`<p class="nd" style="margin:10px 0 0">Distinct source links, grouped by where they were published.</p>`,"observed")}
+    </div>
+    <div class="panel-grid">
+      ${stPanel("Legal",stRow("Court",s.court?esc(T(COURTS[s.court])):ST_ND)+stRow("Court developments",courtUps.length)+stRow("Latest court development",courtUps.length?fmt(courtUps[courtUps.length-1].date):ST_ND)+stRow("Legal statuses recorded",legal.length?Object.entries(legalBy).map(([k,n])=>`${esc(k)}: ${n}`).join("<br>"):ST_ND)+stRow("Next hearing",s.nextHearing?fmt(s.nextHearing):(s.nextHearingText?esc(T(s.nextHearingText)):ST_ND))+`<p class="nd" style="margin:10px 0 0">Accused is not guilty. Statuses are shown only with a date and a source.</p>`,"observed")}
+      ${stPanel("Public reaction",stRadar(reactions)+stRow("Assessed updates",reactions.length||ST_ND)+stRow("Average intensity",reactions.length?`${(reactions.reduce((sum,u)=>sum+u.publicReaction.intensity,0)/reactions.length).toFixed(1)}/10`:ST_ND)+`<p class="nd" style="margin:10px 0 0">Editorial 0–10 coding of reactions documented in the cited sources, not a poll. 1value does not score emotions automatically from headlines.</p>`,"analytical")}
+    </div>
+    ${stPanel("Relationship graph",stGraph(s,records),"observed")}
+  </div>`;
+}
+
+function renderStory(id, filter, order, period, tab, win){
   const s = story(id); if (!s) return renderNotFound();
-  filter = filter || "all"; order = order || "newest"; period = period || "all";
+  filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story";
   const ups = sorted(s), ids = updateIds(s);
   const shownAsc = filter === "all" ? ups : ups.filter(u => u.type === filter);
   const shown = order === "newest" ? [...shownAsc].reverse() : shownAsc;
@@ -709,18 +913,25 @@ function renderStory(id, filter, order, period){
   const relatedRows=(s.related||[]).map(r=>({r,o:story(r.id)})).filter(x=>x.o);
   const rel=relatedRows.length?`<section class="section"><h2>${U("related")}</h2>${expandableList(relatedRows,3,x=>`<li><a href="${storyLink(x.o)}">${esc(T(x.o.title))}</a><span class="muted">${esc(T(x.r.why))}</span></li>`,"ul","linklist","View more related stories")}</section>`:"";
 
-  return `<a href="${href("/")}" class="back">${U("backStories")}</a>
-    <article class="storygrid">
-    <div class="storymain">
-    <div class="storyhead">
+  const head = `<div class="storyhead">
       <div class="where">${statusTag(s)}<span>${placeOf(s)}</span></div>
       <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1><p>${esc(clip(T(s.summary), 240))}</p>${s.notice ? `<p class="notice">${esc(T(s.notice))}</p>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
-    </div>
+    </div>`;
+  const tabs = `<nav class="story-tabs" aria-label="Story sections">${[["story","Story and timeline"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "story" ? "timeline" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
+  if (tab === "statistics") return `<a href="${href("/")}" class="back">${U("backStories")}</a>
+    <article class="storyfull">${head}${tabs}
+      <section class="section story-stats" id="statistics" aria-labelledby="statistics-title"><h2 id="statistics-title">Statistics</h2>${storyStatistics(s, win)}</section>
+    </article>`;
+
+  return `<a href="${href("/")}" class="back">${U("backStories")}</a>
+    <article class="storygrid">
+    <div class="storymain">
+    ${head}${tabs}
       <section class="panel p-people story-people-top" aria-labelledby="story-people-title">
         <h2 id="story-people-title">People and institutions in this story</h2>${people}
       </section>
-      <div class="storytl">
+      <div class="storytl" id="timeline">
         <h2>${U("timeline")}</h2>
         <div class="tlbar"><div class="filters" role="group">${filters}</div>${orderBtns}</div>
         ${timeline}
@@ -1550,14 +1761,19 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest", period = "all";
-    const draw = () => { app.innerHTML = renderStory(id, f, o, period);
+    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all";
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
+      app.querySelectorAll("[data-stwin]").forEach(x => x.onclick = () => { win = x.dataset.stwin; draw(); });
+      app.querySelectorAll("[data-tab]").forEach(x => x.onclick = e => { e.preventDefault(); if (tab === x.dataset.tab) return; tab = x.dataset.tab;
+        history.replaceState(null, "", tab === "statistics" ? "#statistics" : location.pathname + location.search); draw();
+        const nav = app.querySelector(".story-tabs"); if (nav && nav.getBoundingClientRect().top < 0) nav.scrollIntoView(); });
       const ps=document.getElementById("story-activity-period");if(ps)ps.onchange=()=>{period=ps.value;draw();};
       loadViews(); };
     draw();
-    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); el.querySelector(".body").style.outline = "3px solid var(--marker)"; } }
+    window.addEventListener("hashchange", () => { const want = location.hash === "#statistics" ? "statistics" : "story"; if (want !== tab) { tab = want; draw(); } });
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); const body = el.querySelector(".body"); if (body) body.style.outline = "3px solid var(--marker)"; } }
   }
   if (page === "people") {
     let period="all";
