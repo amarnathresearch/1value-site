@@ -23,6 +23,7 @@ var VANDALUR_S = {
   nie:{n:"The New Indian Express — 8 December operation and wildlife law",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/08/vandalur-tiger-steps-onto-highway-govt-moves-to-form-technical-panel-as-shooting-remains-last-resort"},
   toiCourt:{n:"The Times of India — 8 December High Court intervention",u:"https://timesofindia.indiatimes.com/city/chennai/do-not-kill-missing-tiger-t37-capture-it-alive-madras-hc-tells-tamil-nadu/articleshow/136556607.cms"},
   ieTamilCourt:{n:"The Indian Express Tamil — High Court directs live capture",u:"https://tamil.indianexpress.com/tamilnadu/madras-high-court-orders-authorities-to-capture-escaped-vandalur-tiger-t-37-alive-prohibits-shooting-12877065"},
+  ieCourtDec11:{n:"LiveLaw — High Court reiterates live-capture direction and cautions against external pressure (11 December 2026)",u:"https://www.livelaw.in/amp/high-court/madras-high-court/madras-high-court-t37-tiger-escape-no-external-pressure-on-forest-department-562144"},
   ptI:{n:"PTI / ThePrint — 8 December search update",u:"https://theprint.in/india/escaped-tiger-strays-onto-vandalur-road-darts-back-to-forest-search-intensified/3120613/"},
   newsonair:{n:"Akashvani News — initial alert and capture background",u:"https://newsonair.gov.in/alert-issued-in-areas-near-vandalur-zoo-after-tiger-escapes/"}
 };
@@ -72,7 +73,10 @@ STORIES.push({
     {n:10,date:"2026-12-08",type:"reaction",mentions:["vandalur_forest"],
       text:{en:"DMK spokesperson and advocate Saravanan Annadurai criticises the state government because the tiger had not been caught three days after it escaped, and notes that the High Court has directed that it be captured alive. No response from the government to this criticism was found in the reports checked."},
       sources:[{n:"Dynamite News",u:"https://dynamitenews.com/national/dmk-leader-slams-tamil-nadu-govt-over-escaped-vandalur-tiger-seeks-transparency-in-investment-claims"}]},
-    {n:11,date:"2026-12-13",type:"event",person:"vandalur_forest",mentions:["vandalur_ranjith","vandalur_aazp"],
+    {n:11,date:"2026-12-11",type:"court",person:"mhc",
+      text:{en:"After forest teams tranquillise T37, the tiger runs into dense vegetation and is not immediately secured. The Madras High Court reiterates that the animal must be captured alive, cautions against external pressure on the Forest Department and lists the matter for the following week."},
+      sources:[VANDALUR_S.ieCapture,VANDALUR_S.ieCourtDec11]},
+    {n:12,date:"2026-12-13",type:"event",person:"vandalur_forest",mentions:["vandalur_ranjith","vandalur_aazp"],
       text:{en:"Forest officials recapture T37 (GFD-22) alive, ending the search that began after the tiger escaped from the Vandalur rescue centre on 5 December. The Forest Minister confirms the capture and says a detailed review of the escape will be conducted and security at the centre comprehensively upgraded. A senior Forest Department official says the tiger will remain at the rescue and rehabilitation centre and will not be shifted to a public-display enclosure. Reports say the animal was in good health and would remain under veterinary observation."},
       sources:[{n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/13/after-nine-days-of-elusive-moves-vandalur-zoos-escaped-tiger-captured-alive"},{n:"Reuters",u:"https://www.reuters.com/business/environment/tiger-that-escaped-indian-zoo-safely-recaptured-forest-minister-says-2026-12-13/"},{n:"Hindustan Times",u:"https://www.hindustantimes.com/india-news/recaptured-chennai-tiger-t37-won-t-be-exhibited-in-zoo-to-remain-at-rescue-centre-for-life-forest-department-official-101797143710529.html"},{n:"Onmanorama",u:"https://www.onmanorama.com/news/india/2026/12/13/vandalur-tiger-recaptured-alive-after-days-long-search-animal-in-good-health.amp.html"}]}
   ],
