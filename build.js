@@ -36,6 +36,7 @@ const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")]
   .concat(fs.existsSync(path.join(SRC, "iasips.js")) ? [`\n/* ---- Tamil Nadu IAS and IPS directory ---- */\n` + fs.readFileSync(path.join(SRC, "iasips.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "people-merges.js")) ? [`\n/* ---- People merges (one person, one profile) ---- */\n` + fs.readFileSync(path.join(SRC, "people-merges.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "legal-statuses.js")) ? [`\n/* ---- Legal status of people in stories ---- */\n` + fs.readFileSync(path.join(SRC, "legal-statuses.js"), "utf8")] : [])
+  .concat(fs.existsSync(path.join(SRC, "story-merges.js")) ? [`\n/* ---- Story merge redirects ---- */\n` + fs.readFileSync(path.join(SRC, "story-merges.js"), "utf8")] : [])
   .join("\n");
 // Photos kept in the repo: src/photos/<person key>.jpg|jpeg|png|webp replaces that person's photo link.
 // Keep the credit and licence in the person's photo field in the data.
@@ -57,13 +58,17 @@ A.setToday(new Date().toISOString().slice(0, 10));
 
 /* Check the data before building, so mistakes are caught early */
 const problems = [];
-const seenUid = new Set();
+const seenUid = new Set(), seenStoryIds = new Set(), seenStorySlugs = new Set();
 STORIES.forEach(s => {
   if (s.added && !/^\d{4}-\d{2}-\d{2}$/.test(s.added)) problems.push(`Story ${s.id}: "added" must be a date like 2026-12-06`);
   ["id","uid","slug","scope","status","title","summary","updates"].forEach(k => { if (!s[k]) problems.push(`Story ${s.id || "?"}: missing "${k}"`); });
   if (s.scope === "national" && s.state && !A.STATES[s.state]) problems.push(`Story ${s.id}: unknown state "${s.state}" (use a key like "kerala", "uttar-pradesh", "delhi")`);
   if (seenUid.has(s.uid)) problems.push(`Story ${s.id}: uid ${s.uid} is used twice`);
   seenUid.add(s.uid);
+  if (seenStoryIds.has(s.id)) problems.push(`Story id "${s.id}" is used more than once`);
+  seenStoryIds.add(s.id);
+  if (seenStorySlugs.has(s.slug)) problems.push(`Story slug "${s.slug}" is used more than once`);
+  seenStorySlugs.add(s.slug);
   if (s.slug && !/^[a-z0-9-]+$/.test(s.slug)) problems.push(`Story ${s.id}: slug may only use a-z, 0-9 and "-"`);
   if (s.uid && !/^(TN|IN|WD)-\d{4}-\d{3}$/.test(s.uid)) problems.push(`Story ${s.id}: uid must look like TN-2026-001, IN-2026-001 or WD-2026-001`);
   const seenN = new Set();
@@ -134,6 +139,21 @@ const officerData = ctx.TN_OFFICER_DATA || {};
     (x.cases || []).forEach(c => { if (!c.sources || !c.sources.length) problems.push(`${label} ${x.slug}, case ${c.date}: needs a source`); });
     (x.stories || []).forEach(id => { if (!STORIES.find(s => s.id === id)) problems.push(`${label} ${x.slug}: unknown story "${id}"`); });
   });
+});
+/* Conservative story-identity audit. These are review warnings, never automatic merges. */
+const storyTokens = value => new Set(String(value || "").normalize("NFKC").toLocaleLowerCase("en")
+  .replace(/[^a-z0-9]+/g, " ").split(/\s+/)
+  .filter(w => w.length > 2 && !["the","and","for","from","with","that","this","into","over","under","after","before","what","when","where","who","how","has","have","are","was","were","will","their","about","tamil","nadu","india","supreme","court"].includes(w)));
+const dice = (a,b) => { const A=storyTokens(a),B=storyTokens(b); if(!A.size||!B.size)return 0; let n=0; A.forEach(w=>{if(B.has(w))n++;}); return 2*n/(A.size+B.size); };
+const storyReviewCandidates=[];
+for(let i=0;i<STORIES.length;i++)for(let j=i+1;j<STORIES.length;j++){
+  const a=STORIES[i],b=STORIES[j],titleScore=dice(a.title&&a.title.en,b.title&&b.title.en),summaryScore=dice(a.summary&&a.summary.en,b.summary&&b.summary.en);
+  if(titleScore>=0.58||(titleScore>=0.42&&summaryScore>=0.48))
+    storyReviewCandidates.push(`${a.uid} "${a.title.en}" ↔ ${b.uid} "${b.title.en}" (title ${titleScore.toFixed(2)}, summary ${summaryScore.toFixed(2)})`);
+}
+if(storyReviewCandidates.length){console.warn("Possible duplicate story records — editorial review required:");storyReviewCandidates.forEach(x=>console.warn(" - "+x));}
+(ctx.STORY_REDIRECTS || []).forEach(r => {
+  if(!r.uid||!r.slug||!STORIES.some(s=>s.id===r.to))problems.push(`Invalid story redirect for ${r.uid||"unknown"}: target ${r.to||"missing"}`);
 });
 if (problems.length) { console.error("Fix these before building:\n- " + problems.join("\n- ")); process.exit(1); }
 
@@ -259,6 +279,13 @@ for (const lang of LANGS) {
   A.setLang(lang);
   const pre = lang === "ta" ? "/ta" : "";
   STORIES.forEach(s => write(pre + A.storyShortPath(s), redirect(BASE + pre + A.storyPath(s))));
+  (ctx.STORY_REDIRECTS || []).forEach(r => {
+    const target = STORIES.find(s => s.id === r.to);
+    if (!target) return;
+    const to = BASE + pre + A.storyPath(target), oldUid = String(r.uid).toLowerCase();
+    write(`${pre}/story/${oldUid}/`, redirect(to));
+    write(`${pre}/story/${oldUid}/${r.slug}/`, redirect(to));
+  });
   Object.keys(PEOPLE).forEach(id => write(pre + A.personShortPath(id), redirect(BASE + pre + A.personPath(id))));
   /* old addresses: merged duplicate profiles and slugs from earlier builds */
   (ctx.PEOPLE_REDIRECTS || []).forEach(r => { if (!PEOPLE[r.to]) return; const to = BASE + pre + A.personPath(r.to);
@@ -277,7 +304,7 @@ write("/person/1713/", redirect(BASE + "/person/1045/a-radhika/"));
 if (!LANGS.includes("ta")) {
   A.setLang("en");
   const taPaths = ["/", "/people/", "/about/", "/search/", "/coming-up/"]
-    .concat(STORIES.map(s => A.storyPath(s)), STORIES.map(s => A.storyShortPath(s)))
+    .concat(STORIES.map(s => A.storyPath(s)), STORIES.map(s => A.storyShortPath(s))).concat((ctx.STORY_REDIRECTS || []).flatMap(r => [`/story/${String(r.uid).toLowerCase()}/`, `/story/${String(r.uid).toLowerCase()}/${r.slug}/`]))
     .concat(Object.keys(PEOPLE).map(id => A.personPath(id)), Object.keys(PEOPLE).map(id => A.personShortPath(id)));
   taPaths.forEach(p => write("/ta" + p, redirect(BASE + p)));
 }

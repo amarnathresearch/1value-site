@@ -66,26 +66,7 @@ STORIES.push({
   ], promises:[], documents:[], related:[]
 });
 
-STORIES.push({
-  id:"chief-election-commissioner-appointment-law-challenge", added:"2026-12-09", uid:"TN-2026-069",
-  slug:"chief-election-commissioner-appointment-law-supreme-court-challenge", scope:"national", place:{en:"India",ta:"இந்தியா"}, status:"court", court:"sc",
-  title:{en:"Who appoints the Election Commission? Supreme Court challenge to the 2023 law"},
-  summary:{en:"The Chief Election Commissioner and Other Election Commissioners (Appointment, Conditions of Service and Term of Office) Act, 2023 changed the selection committee for appointments. It replaced the Chief Justice of India with a Union Cabinet Minister nominated by the Prime Minister, alongside the Prime Minister and the Leader of the Opposition in the Lok Sabha. Petitioners argue that this weakens the independence of the Election Commission and departs from the Supreme Court's 2023 interim arrangement. After a split verdict in September 2026, the Supreme Court has listed the constitutional challenge before a five-judge Constitution Bench. On 9 December 2026, the Court rejected recall pleas and scheduled the merits hearing for 19 January 2027. No final ruling on the law's validity has been delivered."},
-  notice:{en:"The 2023 Act is in force unless stayed or struck down. The 2023 Supreme Court judgment prescribed a committee including the CJI only until Parliament enacted a law; it did not itself permanently entrench that arrangement. The present case concerns whether the replacement committee created by Parliament is constitutionally valid. The split verdict and subsequent referral do not amount to a final judgment."},
-  nextStepText:{en:"Follow the five-judge Constitution Bench hearing scheduled for 19 January 2027, the issues framed, the Union government's response and any interim directions affecting future appointments. The key outcome is whether the Court upholds, reads down or strikes down the 2023 selection mechanism."},
-  updates:[
-    {n:1,date:"2023-03-02",type:"court",text:{en:"In Anoop Baranwal v Union of India, the Supreme Court directed that appointments to the Election Commission should be recommended by a committee comprising the Prime Minister, the Leader of the Opposition and the Chief Justice of India until Parliament enacted a law on the subject."},sources:[COMING_UP_S7.cecLaw]},
-    {n:2,date:"2023-12-28",type:"document",text:{en:"Parliament enacted the Chief Election Commissioner and Other Election Commissioners (Appointment, Conditions of Service and Term of Office) Act, 2023. The law's selection committee consists of the Prime Minister, the Leader of the Opposition in the Lok Sabha and a Union Cabinet Minister nominated by the Prime Minister; the CJI is not a member."},sources:[COMING_UP_S7.cecLaw]},
-    {n:3,date:"2026-09-23",type:"court",text:{en:"A two-judge Supreme Court bench delivered a split verdict on challenges to the 2023 appointment law. The disagreement concerned whether the issue required consideration by a larger bench. The split meant the constitutional question remained unresolved."},sources:[COMING_UP_S7.cecLaw,COMING_UP_S7.cecLatest]},
-    {n:4,date:"2026-12-08",type:"court",text:{en:"The Supreme Court considered the challenge before a five-judge Constitution Bench. The proceedings also involved applications seeking recall or modification of the earlier split verdict."},sources:[COMING_UP_S7.cecLaw]},
-    {n:5,date:"2026-12-09",type:"court",text:{en:"The Supreme Court rejected the recall applications and scheduled a merits hearing before the five-judge Constitution Bench for 19 January 2027. The Court has not yet ruled on the constitutionality of the 2023 Act."},sources:[COMING_UP_S7.cecLatest]}
-  ],
-  questions:[
-    {status:"open",q:{en:"Will the five-judge Constitution Bench uphold the 2023 selection committee or require the CJI to be included?"}},
-    {status:"open",q:{en:"What constitutional test will the Court apply to Election Commission independence and institutional autonomy?"}},
-    {status:"open",q:{en:"Will the Court issue interim directions governing appointments made before the final judgment?"}}
-  ], promises:[], documents:[], related:[]
-});
+
 
 STORIES.push({
   id:"transgender-persons-amendment-act-2026-supreme-court", added:"2026-12-09", uid:"TN-2026-070",
