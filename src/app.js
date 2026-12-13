@@ -1401,8 +1401,8 @@ function psLegalRows(legal){
   const rows=legal.map(x=>stRow(fmt(x.date)+' <span class="nd">'+esc(clip(T(x.s.title),50))+'</span>',esc(x.status)+(x.source?' <span class="nd"><a href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a></span>':""))).join("");
   return (rows||'<p class="nd">No dated legal status on record.</p>')+'<p class="nd" style="margin:10px 0 0">Accused is not guilty. Statuses appear only with a date and a source.</p>';
 }
-function personStatistics(id,win,mode){
-  win=win||"all";mode=mode||"people";
+function personStatistics(id,win,mode,period){
+  win=win||"all";mode=mode||"people";period=period||"all";
   const p=PEOPLE[id],t=today(),idx=psIndex(),recs=(idx.get(id)||[]).slice().sort((a,b)=>a.u.date.localeCompare(b.u.date));
   const entries=personEntries(id);
   const storiesMap=new Map();recs.forEach(r=>storiesMap.set(r.s.id,r.s));
@@ -1454,6 +1454,7 @@ function personStatistics(id,win,mode){
         ${stTile("analytical","Activity score",psScore(recs,win).toFixed(1),"")}
       </div>
       <div class="act-split"><div class="chart-box">${stLineChart(wr.map(r=>r.u),win)}</div>${stHbars(Object.keys(TYPES).map(k=>({label:esc(T(TYPES[k])),value:wr.filter(r=>r.u.type===k).length,color:TYPES[k].c})))}</div>`)}
+    <section class="spanel ps-record">${personAnalytics(entries,period)}</section>
     <div class="panel-grid">
       ${stPanel("Record span",stRow("First appearance",first?`${fmt(first.u.date)} <span class="nd"><a href="${storyLink(first.s)}#${first.uid}">${esc(clip(T(first.s.title),60))}</a></span>`:ST_ND)+stRow("Latest appearance",last?`${fmt(last.u.date)} <span class="nd"><a href="${storyLink(last.s)}#${last.uid}">${esc(clip(T(last.s.title),60))}</a></span>`:ST_ND)+stRow("Years on record",byYear.length||ST_ND)+stRow("Profile type",esc(STORY_ROLE_LABELS[storyRole(p)]||"Other"))+stRow("Compared with all profiles",`${sizeRank} of ${all.length} by updates ${stKind("analytical")}`),"observed")}
       ${stPanel("Role in updates",stHbars(roleRows),"observed")}
@@ -1470,8 +1471,7 @@ function personStatistics(id,win,mode){
       ${stPanel("Media coverage",pubs.length?stHbars(pubs.slice(0,8).map(e=>({label:e.p.m?`<a href="${href(mediaPath(e.p.m))}">${esc(e.p.label)}</a>`:esc(e.p.label),value:e.n}))):'<div class="empty">No sources recorded.</div>',"observed")}
     </div>
     ${psNetworkPanel(id,mode)}
-    <div class="panel-grid">
-      ${stPanel("Public reaction in their updates",stRadar(reactions)+stRow("Assessed updates",reactions.length||ST_ND)+`<p class="nd" style="margin:10px 0 0">Reactions documented in the cited sources for updates where this person appears. Not the person's own emotions, and not a poll.</p>`,"analytical")}
+    <div>
       ${stPanel("Record timeline",tl.length?`<ol class="ps-tl">${tl.slice(0,10).map(tlItem).join("")}</ol>${tl.length>10?`<details class="psd-more"><summary>Show all ${tl.length}</summary><ol class="ps-tl">${tl.slice(10).map(tlItem).join("")}</ol></details>`:""}`:ST_ND,"observed")}
     </div>
   </div>`;
@@ -1489,17 +1489,14 @@ function renderPerson(id,period,tab,win,netMode){
   const tabs = `<nav class="story-tabs" aria-label="Profile sections">${[["profile","Profile and stories"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "profile" ? "profile" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
   if (tab === "statistics") return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
     <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p></div></div>
-    ${tabs}<section class="section story-stats" id="statistics" aria-labelledby="pstats-title"><h2 id="pstats-title">Statistics</h2>${personStatistics(id, win, netMode)}</section>`;
+    ${tabs}<section class="section story-stats" id="statistics" aria-labelledby="pstats-title"><h2 id="pstats-title">Statistics</h2>${personStatistics(id, win, netMode, period)}</section>`;
   const entries = personEntries(id), groups=personStoryGroups(id);
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
-    <div class="person-profile-top">
+    <div class="person-profile-top person-profile-top-single">
       <div class="person-profile-intro">
         <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p>${photoCredit(p.photo)}</div></div>
         ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
       </div>
-      <aside class="person-profile-stats" aria-label="Profile statistics">
-        ${personAnalytics(entries,period)}
-      </aside>
     </div>
     ${tabs}
     ${renderMlaDisclosure(id,p)}
