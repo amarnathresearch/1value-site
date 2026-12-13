@@ -1746,33 +1746,6 @@ STORIES.push({
 
 STORIES.push(
 {
-  id:"vandalur-tiger-t37", added:"2026-12-12", uid:"TN-2026-095", slug:"vandalur-escaped-tiger-t37", scope:"tn", district:"statewide", status:"court", court:"mhc",
-  title:{en:"Vandalur escaped tiger T37: capture operation and court directions",ta:"வண்டலூர் தப்பிய புலி T37: மீட்பு நடவடிக்கையும் நீதிமன்ற உத்தரவுகளும்"},
-  summary:{en:"A tiger escaped from the Vandalur rescue facility on 5 December. The Madras High Court directed authorities to prioritise capturing it alive; the animal was tranquillised but remained untraced in the latest reports.",ta:"டிசம்பர் 5 அன்று வண்டலூர் மீட்பு மையத்திலிருந்து ஒரு புலி தப்பியது. அதை உயிருடன் பிடிக்க முன்னுரிமை அளிக்க சென்னை உயர் நீதிமன்றம் உத்தரவிட்டது. மயக்க ஊசி செலுத்தப்பட்டும் சமீபத்திய செய்திகளின்படி புலி இன்னும் பிடிபடவில்லை."},
-  notice:{en:"The tiger is identified in reports as T37/GFD-22. This timeline records the escape, official actions and court directions. Reports about risk to people and the legality of the hunting authorisation are attributed to the relevant officials, petitioners or court; the court's direction to capture alive is not a finding on every factual dispute.",ta:"செய்திகளில் இந்தப் புலி T37/GFD-22 என அடையாளப்படுத்தப்படுகிறது. இந்தக் காலவரிசை தப்பிய நிகழ்வு, அதிகாரிகளின் நடவடிக்கைகள், நீதிமன்ற உத்தரவுகளைப் பதிவு செய்கிறது. பொதுமக்களுக்கான ஆபத்து மற்றும் வேட்டையாட அனுமதியின் சட்டப்பூர்வத்தன்மை குறித்த கூற்றுகள் சம்பந்தப்பட்ட அதிகாரிகள், மனுதாரர்கள் அல்லது நீதிமன்றத்துக்குச் சொந்தமானவையாகக் குறிப்பிடப்படுகின்றன."},
-  nextStepText:{en:"The Madras High Court is expected to take up the matter again the following week. Check whether the tiger has been located and captured, and whether the State files a further status report.",ta:"அடுத்த வாரம் சென்னை உயர் நீதிமன்றம் இந்த விவகாரத்தை மீண்டும் விசாரிக்கும் என எதிர்பார்க்கப்படுகிறது. புலி கண்டுபிடிக்கப்பட்டு பிடிக்கப்பட்டதா, மாநில அரசு அடுத்த நிலை அறிக்கையைத் தாக்கல் செய்ததா என்பதைச் சரிபார்க்க வேண்டும்."},
-  updates:[
-   {n:1,date:"2026-12-05",type:"event",
-    text:{en:"A 12-year-old male tiger identified as T37/GFD-22 escapes from the Rescue and Rehabilitation Centre at Arignar Anna Zoological Park, Vandalur. Forest Department teams begin a search.",ta:"T37/GFD-22 என அடையாளப்படுத்தப்பட்ட 12 வயது ஆண் புலி, வண்டலூர் அறிஞர் அண்ணா உயிரியல் பூங்காவின் மீட்பு மற்றும் மறுவாழ்வு மையத்திலிருந்து தப்புகிறது. வனத்துறை குழுக்கள் தேடுதல் நடவடிக்கையைத் தொடங்குகின்றன."},
-    sources:[S.tigerHC,S.tigerCapture]},
-   {n:2,date:"2026-12-08",type:"court",person:"mhc",
-    text:{en:"The Madras High Court directs the Forest Department to make every effort to capture the tiger alive and not to kill it. The bench questions whether the statutory conditions for authorising a hunt had been assessed.",ta:"புலியை கொல்லாமல் உயிருடன் பிடிக்க அனைத்து முயற்சிகளையும் மேற்கொள்ளுமாறு சென்னை உயர் நீதிமன்றம் வனத்துறைக்கு உத்தரவிடுகிறது. வேட்டையாட அனுமதிப்பதற்கான சட்ட நிபந்தனைகள் மதிப்பிடப்பட்டனவா என அமர்வு கேள்வி எழுப்புகிறது."},
-    sources:[S.tigerHC,S.tigerHunt]},
-   {n:3,date:"2026-12-09",type:"document",
-    text:{en:"The News Minute reports that the Chief Wildlife Warden had authorised hunting under Section 11(1)(a) of the Wildlife (Protection) Act before the High Court's intervention. The court questioned whether the authorities had recorded that capture, tranquillisation or translocation was not feasible before authorising lethal action.",ta:"உயர் நீதிமன்றத் தலையீட்டுக்கு முன், வன உயிரினக் காப்பாளரின் தலைமை அதிகாரி வனவிலங்கு (பாதுகாப்பு) சட்டத்தின் பிரிவு 11(1)(a) கீழ் வேட்டையாட அனுமதி அளித்திருந்ததாக தி நியூஸ் மினிட் தெரிவிக்கிறது. உயிருக்கு ஆபத்தான நடவடிக்கைக்கு முன் பிடித்தல், மயக்கமருந்து செலுத்துதல் அல்லது இடமாற்றம் சாத்தியமில்லை என அதிகாரிகள் பதிவு செய்தார்களா என நீதிமன்றம் கேள்வி எழுப்பியது."},
-    sources:[S.tigerHunt]},
-   {n:4,date:"2026-12-11",type:"event",
-    text:{en:"Forest teams hit the tiger with a tranquilliser dart, but it runs into dense vegetation and is not captured. The High Court reiterates that it must be captured alive, cautions against external pressure on the Forest Department and lists the matter for the following week.",ta:"வனத்துறை குழுக்கள் புலிக்கு மயக்க ஊசி செலுத்துகின்றன; ஆனால் அது அடர்ந்த புதருக்குள் ஓடி விடுவதால் பிடிக்கப்படவில்லை. புலியை உயிருடன் பிடிக்க வேண்டும் என உயர் நீதிமன்றம் மீண்டும் வலியுறுத்தி, வனத்துறைக்கு வெளிப்புற அழுத்தம் கொடுக்கக் கூடாது என எச்சரித்து, வழக்கை அடுத்த வாரத்திற்கு பட்டியலிடுகிறது."},
-    sources:[S.tigerCapture,S.tigerCourtDec11]}
-  ],
-  questions:[
-   {status:"open",q:{en:"Has T37 been located and safely captured?"},note:{en:"The latest reports checked for this entry say it remained untraced after being tranquillised on 11 December."}},
-   {status:"open",q:{en:"What further status report will the Forest Department submit to the High Court?"}},
-   {status:"open",q:{en:"Will the court examine the basis on which hunting was authorised under the Wildlife (Protection) Act?"}}
-  ],
-  promises:[], documents:[], related:[]
- },
- {
   id:"anti-poaching-watchers-outsourcing", added:"2026-12-12", uid:"TN-2026-096", slug:"anti-poaching-watchers-outsourcing", scope:"tn", district:"nilgiris", status:"court", court:"mhc",
   title:{en:"Tamil Nadu forest anti-poaching watchers: outsourcing and tribal workers",ta:"தமிழ்நாடு வனத்துறை வேட்டைத்தடுப்பு காவலர்கள்: ஒப்பந்தமயமாக்கலும் பழங்குடி தொழிலாளர்களும்"},
   summary:{en:"The Madras High Court questioned the Forest Department's move to outsource anti-poaching watcher work, emphasising the local knowledge of tribal workers and directing restoration of the earlier arrangement, according to court reporting.",ta:"வேட்டைத்தடுப்பு காவலர் பணிகளை ஒப்பந்த அடிப்படையில் வழங்கும் வனத்துறையின் நடவடிக்கையை சென்னை உயர் நீதிமன்றம் கேள்வி எழுப்பியது. பழங்குடி தொழிலாளர்களின் உள்ளூர் அறிவை வலியுறுத்தி முந்தைய ஏற்பாட்டை மீட்டெடுக்க உத்தரவிட்டதாக நீதிமன்றச் செய்தி தெரிவிக்கிறது."},
