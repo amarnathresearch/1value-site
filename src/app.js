@@ -262,6 +262,7 @@ function avatar(id, size){
   return `<span class="avatar ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px" aria-hidden="true">${esc(initials(T(p.name)))}</span>`;
 }
 const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredit")}: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}</div>` : "";
+const renderStoryPhotos = s => { const photos = Array.isArray(s.photos) ? s.photos.filter(ph => ph && ph.src) : []; if (!photos.length) return ""; return '<section class="story-photos" aria-labelledby="story-photos-title"><h2 id="story-photos-title">Story photos</h2><div class="story-photo-grid">' + photos.map(ph => '<figure class="story-photo"><img src="' + esc(ph.src) + '" alt="' + esc(T(ph.alt) || T(ph.caption) || "Story photograph") + '"><figcaption>' + (ph.caption ? '<span>' + esc(T(ph.caption)) + '</span>' : "") + (ph.date ? '<time datetime="' + esc(ph.date) + '">' + fmt(ph.date) + '</time>' : "") + (ph.credit ? '<div class="credit">Photo: <a href="' + esc(ph.link || "#") + '" target="_blank" rel="noopener">' + esc(ph.credit) + '</a>' + (ph.license ? ' · <a href="' + esc(ph.licenseLink || "#") + '" target="_blank" rel="noopener">' + esc(ph.license) + '</a>' : "") + '</div>' : "") + '</figcaption></figure>').join("") + '</div></section>'; };
 const personLink = id => PEOPLE[id] ? `<a href="${href(personPath(id))}">${esc(T(PEOPLE[id].name))}</a>` : "";
 const storyLink = s => href(storyPath(s));
 const statusTag = s => `<span class="status s-${s.status}">${esc(T(STATUS[s.status]))}</span>`;
@@ -892,6 +893,7 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode){
       <p class="sp-lead">${esc(shortSummary)}</p>
       ${s.notice ? `<details class="sp-notice"><summary>Important context</summary><p>${esc(T(s.notice))}</p></details>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
+      ${renderStoryPhotos(s)}
       ${nhStageBar(s)}
       <div class="sp-tiles">
         <div><span>Began</span><b>${fmt(firstDate(s))}</b></div>
