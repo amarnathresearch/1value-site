@@ -1607,7 +1607,7 @@ function personNetworkSummary(id){
     <a class="pns-link" href="#statistics" data-tab="statistics">See every connection by degree <span aria-hidden="true">→</span></a></section>`;
 }
 /* ---------- A person's role in each story: colour-coded badges and filters ----------
-   Legal roles come ONLY from personStatuses (sourced, dated, see src/stories/zz-legal-statuses.js).
+   Legal roles come ONLY from personStatuses (sourced, dated, see src/legal-statuses.js).
    Other roles come from how the person appears in sourced updates. */
 const PR_ROLES=[
   {k:"convicted",l:"Convicted",c:"#B3261E",bg:"#FBE9E7",legal:1,help:"Found guilty by a court"},
