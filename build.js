@@ -242,6 +242,12 @@ fs.mkdirSync(path.join(OUT, "assets"), {recursive: true});
   .forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(OUT, "assets", f)));
 fs.writeFileSync(path.join(OUT, "assets", "data.js"), DATA_JS);
 fs.cpSync(path.join(SRC, "fonts"), path.join(OUT, "assets", "fonts"), {recursive: true});
+// Drawn covers for stories without a licensed photograph (src/covers.js)
+{ const cv = {}; vm.runInContext(fs.readFileSync(path.join(SRC, "covers.js"), "utf8"), vm.createContext(cv), {filename: "covers.js"});
+  fs.mkdirSync(path.join(OUT, "assets", "covers"), {recursive: true});
+  const missing = Object.keys(cv.STORY_COVERS).filter(uid => !STORIES.some(s => s.uid === uid));
+  if (missing.length) console.warn("covers.js lists unknown stories: " + missing.join(", "));
+  STORIES.forEach(s => fs.writeFileSync(path.join(OUT, "assets", "covers", s.uid.toLowerCase() + ".svg"), cv.coverSvg(cv.coverTheme(s)))); }
 if (fs.existsSync(path.join(SRC, "photos"))) fs.cpSync(path.join(SRC, "photos"), path.join(OUT, "photos"), {recursive: true});
 
 const urls = [];

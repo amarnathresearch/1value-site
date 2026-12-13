@@ -262,6 +262,11 @@ function avatar(id, size){
   return `<span class="avatar ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px" aria-hidden="true">${esc(initials(T(p.name)))}</span>`;
 }
 const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredit")}: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}</div>` : "";
+/* The picture for a story: its first licensed photo, otherwise its drawn cover (see src/covers.js). */
+const storyPic = s => { const ph = Array.isArray(s.photos) ? s.photos.find(p => p && p.src) : (s.image && s.image.src ? s.image : null);
+  return ph ? {src: ph.src, alt: T(ph.alt) || T(ph.caption) || "", photo: true} : {src: href("/assets/covers/" + String(s.uid).toLowerCase() + ".svg"), alt: "", photo: false}; };
+const storyPicHtml = (s, cls, lazy) => { const p = storyPic(s), src = /Special:FilePath\/[^?]+$/.test(p.src) ? p.src + "?width=" + (lazy ? 240 : 800) : p.src; return `<span class="${cls}${p.photo ? "" : " is-ill"}"><img src="${esc(src)}" alt=""${lazy ? ' loading="lazy"' : ""} decoding="async">${p.photo ? "" : '<em>Illustration</em>'}</span>`; };
+const renderStoryCover = s => storyPic(s).photo ? "" : `<figure class="sp-cover"><img src="${esc(storyPic(s).src)}" alt=""><figcaption>Illustration of the setting. Not a photograph of the events.</figcaption></figure>`;
 const renderStoryPhotos = s => { const photos = Array.isArray(s.photos) ? s.photos.filter(ph => ph && ph.src) : []; if (!photos.length) return ""; return '<section class="story-photos" aria-labelledby="story-photos-title"><h2 id="story-photos-title">Story photos</h2><div class="story-photo-grid">' + photos.map(ph => '<figure class="story-photo"><img src="' + esc(ph.src) + '" alt="' + esc(T(ph.alt) || T(ph.caption) || "Story photograph") + '"><figcaption>' + (ph.caption ? '<span>' + esc(T(ph.caption)) + '</span>' : "") + (ph.date ? '<time datetime="' + esc(ph.date) + '">' + fmt(ph.date) + '</time>' : "") + (ph.credit ? '<div class="credit">Photo: <a href="' + esc(ph.link || "#") + '" target="_blank" rel="noopener">' + esc(ph.credit) + '</a>' + (ph.license ? ' · <a href="' + esc(ph.licenseLink || "#") + '" target="_blank" rel="noopener">' + esc(ph.license) + '</a>' : "") + '</div>' : "") + '</figcaption></figure>').join("") + '</div></section>'; };
 const personLink = id => PEOPLE[id] ? `<a href="${href(personPath(id))}">${esc(T(PEOPLE[id].name))}</a>` : "";
 const storyLink = s => href(storyPath(s));
@@ -433,6 +438,7 @@ function renderHome(state){
   /* today in 60 seconds */
   const card=s=>{const st=nhStatus(s),ids=updateIds(s),u=sorted(s).slice(-1)[0];
     return `<article class="nh-card">
+      <a class="nh-card-pic" href="${storyLink(s)}" tabindex="-1" aria-hidden="true">${storyPicHtml(s,"nh-pic")}</a>
       <div class="nh-card-top"><span class="nh-card-icon" style="background:${st.bg}">${nhIcon(st.icon,st.c,26)}</span><span class="nh-card-meta"><b style="color:${st.c}">${esc(T(STATUS[s.status]||STATUS.ongoing))}</b><span>${esc(placeOf(s))} · ${nhShortDate(lastDate(s))}</span></span></div>
       <h3><a href="${storyLink(s)}">${esc(T(s.title))}</a></h3>
       <p>${esc(nhOneLine(u))}</p>
@@ -464,7 +470,7 @@ function renderHome(state){
   let list=STORIES.filter(s=>(state.scope==="all"||s.scope===state.scope)&&(state.status==="all"||(state.status==="ongoing"?!["court","closed","open"].includes(s.status):s.status===state.status))&&(state.scope!=="tn"||state.district==="all"||s.district===state.district));
   list.sort((a,b)=>state.sort==="recent"?activity(b).localeCompare(activity(a)):lastDate(a).localeCompare(lastDate(b)));
   const seg=(attr,opts,cur)=>opts.map(([v,l])=>`<button type="button" class="nh-chip" ${attr}="${v}" aria-pressed="${cur===v}">${l}</button>`).join("");
-  const row=s=>{const st=nhStatus(s);return `<li><a href="${storyLink(s)}"><i style="background:${st.c}" title="${esc(T(STATUS[s.status]||STATUS.ongoing))}"></i><span class="nh-row-t">${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}<small>${esc(placeOf(s))}</small></span><span class="nh-row-m">${stPlural(s.updates.length,"update")} · ${nhShortDate(lastDate(s))}</span><span class="nh-arrow" aria-hidden="true">→</span></a></li>`;};
+  const row=s=>{const st=nhStatus(s);return `<li><a href="${storyLink(s)}">${storyPicHtml(s,"nh-thumb",true)}<i style="background:${st.c}" title="${esc(T(STATUS[s.status]||STATUS.ongoing))}"></i><span class="nh-row-t">${isNew(s)?`<span class="newtag">${U("newTag")}</span>`:""}${esc(T(s.title))}<small>${esc(placeOf(s))}</small></span><span class="nh-row-m">${stPlural(s.updates.length,"update")} · ${nhShortDate(lastDate(s))}</span><span class="nh-arrow" aria-hidden="true">→</span></a></li>`;};
   const allHtml=`<section class="nh-sec" id="all-stories" aria-labelledby="nh-all"><div class="nh-head"><h2 id="nh-all">All stories</h2><span>${stPlural(list.length,"story","stories")}</span></div>
     <div class="nh-filters"><div role="group" aria-label="Where">${seg("data-scope",[["tn","Tamil Nadu"],["national","India"],["world","World"],["all","All"]],state.scope)}</div>
       <div role="group" aria-label="Status">${seg("data-status",[["all","Any status"],["court","In court"],["ongoing","Ongoing"]],state.status)}</div>
@@ -934,7 +940,7 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth
       <p class="sp-lead">${esc(shortSummary)}</p>
       ${s.notice ? `<details class="sp-notice"><summary>Important context</summary><p>${esc(T(s.notice))}</p></details>` : ""}
       ${s.image && s.image.src ? `<figure class="storyimg"><img src="${esc(s.image.src)}" alt="${esc(T(s.image.alt) || "")}">${photoCredit(s.image)}</figure>` : ""}
-      ${renderStoryPhotos(s)}
+      ${renderStoryPhotos(s)}${renderStoryCover(s)}
       ${nhStageBar(s)}
       <div class="sp-tiles">
         <div><span>Began</span><b>${fmt(firstDate(s))}</b></div>
