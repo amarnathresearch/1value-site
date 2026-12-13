@@ -35,6 +35,7 @@ const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")]
   .concat(fs.existsSync(path.join(SRC, "mla-disclosures.js")) ? [`\n/* ---- MLA election affidavit disclosures ---- */\n` + fs.readFileSync(path.join(SRC, "mla-disclosures.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "iasips.js")) ? [`\n/* ---- Tamil Nadu IAS and IPS directory ---- */\n` + fs.readFileSync(path.join(SRC, "iasips.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "people-merges.js")) ? [`\n/* ---- People merges (one person, one profile) ---- */\n` + fs.readFileSync(path.join(SRC, "people-merges.js"), "utf8")] : [])
+  .concat(fs.existsSync(path.join(SRC, "story-photos.js")) ? [`\n/* ---- Story photos ---- */\n` + fs.readFileSync(path.join(SRC, "story-photos.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "legal-statuses.js")) ? [`\n/* ---- Legal status of people in stories ---- */\n` + fs.readFileSync(path.join(SRC, "legal-statuses.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "story-merges.js")) ? [`\n/* ---- Story merge redirects ---- */\n` + fs.readFileSync(path.join(SRC, "story-merges.js"), "utf8")] : [])
   .join("\n");
