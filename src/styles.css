@@ -282,6 +282,7 @@ html[lang="ta"] body{line-height:1.7}
 .credit{font-size:12.5px;color:var(--soft);margin-top:6px}
 .storyimg{margin:22px 0 0;max-width:860px}
 .storyimg img{width:100%;border-radius:12px;display:block}
+.story-photos{margin:28px 0 8px;max-width:1180px}.story-photos h2{font-size:20px;margin:0 0 12px}.story-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.story-photo{margin:0;min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden}.story-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.story-photo figcaption{display:flex;flex-direction:column;gap:5px;padding:10px 12px;font-size:14px;color:var(--soft)}.story-photo figcaption time{font-size:12px;font-weight:600}.story-photo .credit{margin-top:0;font-size:12px}
 
 /* ---------- Search ---------- */
 .navsearch{display:inline-flex;align-items:center;gap:6px}
