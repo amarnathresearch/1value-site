@@ -33,6 +33,13 @@
   legalStatus("TN-2026-032", "savukku", "Charged", 4, "Charge sheet reported in the primary Coimbatore case");
   legalStatus("TN-2026-034", "savukku", "Accused", 1, "FIR alleging an attack on police personnel; he disputes it");
 
+  /* R. Veeramani */
+  legalStatus("TN-2026-003", "veeramani", "Accused", 19, "Nine POCSO cases registered; in custody, also held under the Goondas Act");
+  /* Seven former police officers named in the SIT's fresh FIR of 12 December 2026 (update 25) */
+  ["arun", "radhika", "vanitha", "geethanjali", "yasmin", "rajalakshmi", "maheshkumar"].forEach(function (p) {
+    legalStatus("TN-2026-003", p, "Accused", 25, "Fresh FIR over alleged lapses in the earlier probe; not findings of guilt");
+  });
+
   /* K. Ponmudy */
   legalStatus("TN-2026-010", "h1_ponmudy", "Acquitted", 4, "State has appealed the acquittal");
 
