@@ -972,18 +972,17 @@ function renderInvestigation(s){
     ...(q.story || []).map(([uid, n]) => { const t = STORIES.find(x => x.uid === uid); return t ? `<a href="${storyLink(t)}#update-${n}">${esc(clip(T(t.title), 34))}</a>` : ""; })
   ].filter(Boolean).join(" · ");
   let i = 0;
-  const card = q => { const st = INV_STATUS[q.status] || INV_STATUS.open; i++;
-    return `<li class="inv-q"><div class="inv-q-top"><span class="inv-n">${i}</span><span class="inv-st" style="color:${st[1]};background:${st[2]}">${st[0]}</span></div>
-      <h4>${esc(q.q)}</h4>
-      <p class="inv-why"><b>Why we ask</b> ${esc(q.why)}${srcLinks(q) ? ` <span class="inv-src">${srcLinks(q)}</span>` : ""}</p>
-      ${q.answer ? `<p class="inv-ans"><b>Answer so far</b> ${esc(q.answer)}${q.answerSource ? ` <a href="${esc(q.answerSource)}" target="_blank" rel="noopener">Source</a>` : ""}</p>` : ""}
-      <p class="inv-from"><b>Answer must come from</b> ${esc(q.from)}</p></li>`; };
+  const row = q => { const st = INV_STATUS[q.status] || INV_STATUS.open; i++; const links = srcLinks(q);
+    return `<li class="inv-q"><div class="inv-r1"><span class="inv-n">${i}</span><h4>${esc(q.q)}</h4><span class="inv-st" style="color:${st[1]};background:${st[2]}">${st[0]}</span></div>
+      <p class="inv-why">${esc(q.why)}${links ? ` <span class="inv-src">${links}</span>` : ""}</p>
+      ${q.answer ? `<p class="inv-ans"><b>Answer so far:</b> ${esc(q.answer)}${q.answerSource ? ` <a href="${esc(q.answerSource)}" target="_blank" rel="noopener">Source</a>` : ""}</p>` : ""}
+      <p class="inv-meta"><span><b>Must answer</b> ${esc(q.who || "–")}</span><span><b>Record</b> ${esc(q.from)}</span></p></li>`; };
   return `<section class="section inv" id="investigation" aria-labelledby="inv-title">
     <div class="inv-head"><h2 id="inv-title">Investigation</h2>
-      <p>Questions this story has not answered yet. Each rests on a sourced fact, and stays open until an official record or a court answers it. A question is not an accusation.</p>
+      <p>Unanswered questions, each based on a sourced fact. A question is not an accusation.</p>
       <div class="inv-tally"><span><b>${cnt("open")}</b> open</span><span><b>${cnt("partial")}</b> partly answered</span><span><b>${cnt("answered")}</b> answered</span><span class="inv-rev">Reviewed ${fmt(inv.reviewed)}</span></div></div>
-    ${inv.groups.map(([g, title]) => { const list = qs.filter(q => q.g === g); return list.length ? `<div class="inv-group"><h3>${esc(title)}</h3><ol class="inv-list">${list.map(card).join("")}</ol></div>` : ""; }).join("")}
-    <p class="inv-foot">Have a document or answer? Write to editor@1value.in. We add it with its source and change the question's status.</p>
+    ${inv.groups.map(([g, title]) => { const list = qs.filter(q => q.g === g); return list.length ? `<div class="inv-group"><h3>${esc(title)}</h3><ol class="inv-list">${list.map(row).join("")}</ol></div>` : ""; }).join("")}
+    <p class="inv-foot">Have a document or an answer? Write to editor@1value.in.</p>
   </section>`;
 }
 function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth, sgReady, rgExpanded, rgSelected){
