@@ -839,7 +839,7 @@ function storyStatistics(s,win,sgMode){
       ${stPanel("Public reaction",stRadar(reactions)+stRow("Assessed updates",reactions.length||ST_ND)+stRow("Average intensity",reactions.length?`${(reactions.reduce((sum,u)=>sum+u.publicReaction.intensity,0)/reactions.length).toFixed(1)}/10`:ST_ND)+`<p class="nd" style="margin:10px 0 0">Editorial 0–10 coding of reactions documented in the cited sources, not a poll. 1value does not score emotions automatically from headlines.</p>`,"analytical")}
     </div>
     ${stPanel("Relationship graph",stGraph(s,records),"observed")}
-    ${sgPanel(s,sgMode)}
+    ${sgPanel(s,sgMode,sgDepth)}
   </div>`;
 }
 
@@ -881,7 +881,7 @@ function spEntry(u,s,uid,opts){
         <div class="sp-rest">${more}${sourceLinks(u)}<a class="sp-link" href="#${uid}">Link to this update</a></div></details>
     </div></li>`;
 }
-function renderStory(id, filter, order, period, tab, win, limit, sgMode){
+function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story"; limit = limit || Infinity;
   const ups = sorted(s), ids = updateIds(s), a = ageBlock(s), st = nhStatus(s);
@@ -1476,51 +1476,61 @@ function sgDegrees(sid,mode){
   return {list,total:STORIES.length-1};
 }
 const sgShort=s=>{const t=String(T(s.title)||"");const c=t.indexOf(":");return c>12&&c<60?t.slice(0,c):t;};
+/* Connection strength is based on the number of distinct people shared by two stories.
+   It is an evidence-density indicator, not a claim about the real-world relationship. */
+const sgStrengthColor=n=>n>=5?"#B91C1C":n>=3?"#EA580C":n===2?"#D97706":n===1?"#2563EB":"#93C5FD";
 function sgRings(s,deg){
-  const perRing={1:12,2:16,3:20},rings=[1,2,3].map(d=>deg.list.filter(x=>x.depth===d).slice(0,perRing[d]));
-  const W=1040,H=1000,cx=W/2,cy=H/2,R={1:150,2:300,3:440},pos=new Map([[s.id,[cx,cy]]]),ang=new Map();
-  rings.forEach((ring,i)=>{const d=i+1;
-    if(d>1)ring.sort((x,y)=>(ang.has(x.parent)?ang.get(x.parent):9)-(ang.has(y.parent)?ang.get(y.parent):9));
+  const perRing={1:12,2:14,3:16,4:18},depths=[1,2,3,4],rings=depths.map(d=>deg.list.filter(x=>x.depth===d).slice(0,perRing[d]));
+  const W=1120,H=1120,cx=W/2,cy=H/2,R={1:130,2:245,3:360,4:475},pos=new Map([[s.id,[cx,cy]]]),ang=new Map();
+  rings.forEach((ring,i)=>{const d=i+1;if(d>1)ring.sort((x,y)=>(ang.has(x.parent)?ang.get(x.parent):9)-(ang.has(y.parent)?ang.get(y.parent):9));
     const off=d===2&&ring.length?Math.PI/ring.length/2:0;
     ring.forEach((x,k)=>{const a=2*Math.PI*k/Math.max(ring.length,1)-Math.PI/2+off;ang.set(x.id,a+Math.PI/2);pos.set(x.id,[cx+R[d]*Math.cos(a),cy+R[d]*Math.sin(a),a]);});});
-  let g=[1,2,3].map(d=>`<circle cx="${cx}" cy="${cy}" r="${R[d]}" fill="none" stroke="#E3E6EA" stroke-dasharray="3 5"/>`).join("");
-  rings.flat().forEach(x=>{const from=pos.get(x.parent),to=pos.get(x.id);if(from&&to)g+=`<line x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${to[0].toFixed(1)}" y2="${to[1].toFixed(1)}" stroke="${psDegColor(x.depth)}" stroke-opacity=".3" stroke-width="${Math.min(4,0.8+x.edge.n/2).toFixed(1)}"/>`;});
-  const fs={1:12.5,2:11.5,3:11},maxc={1:20,2:24,3:24};let dots="",labels="";
+  let g=depths.map(d=>`<circle cx="${cx}" cy="${cy}" r="${R[d]}" fill="none" stroke="#E3E6EA" stroke-dasharray="3 5"/>`).join("");
+  rings.flat().forEach(x=>{const from=pos.get(x.parent),to=pos.get(x.id);if(from&&to)g+=`<line x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${to[0].toFixed(1)}" y2="${to[1].toFixed(1)}" stroke="${sgStrengthColor(x.edge.n)}" stroke-opacity=".9" stroke-width="${Math.min(6,1.5+x.edge.n).toFixed(1)}"/>`;});
+  const fs={1:12.5,2:11.5,3:11,4:10.5},maxc={1:20,2:22,3:22,4:20};let dots="",labels="";
   rings.flat().forEach(x=>{const o=story(x.id),[px,py,a]=pos.get(x.id),c=Math.cos(a),sn=Math.sin(a),r=x.depth===1?7:5,st=nhStatus(o);
     const anchor=c>0.25?"start":c<-0.25?"end":"middle",lx=px+c*(r+6),ly=py+sn*(r+6)+(anchor==="middle"?(sn<0?-2:fs[x.depth]):fs[x.depth]*0.35);
-    const title=`${esc(T(o.title))} · ${psOrd(x.depth)} degree · ${x.depth===1?"shared: "+esc(x.edge.people.map(p=>T(PEOPLE[p].name)).join(", ")):"via "+esc(x.via.map(v=>sgShort(story(v))).join(" → "))}`;
-    dots+=`<a href="${storyLink(o)}"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${psDegColor(x.depth)}" stroke="${st.c}" stroke-width="2"><title>${title}</title></circle></a>`;
+    const shared=x.edge.people.map(p=>T(PEOPLE[p].name)).join(", ");
+    const title=`${esc(T(o.title))} · ${psOrd(x.depth)} degree · ${x.edge.n} shared ${x.edge.n===1?"person":"people"} · ${x.depth===1?"shared: "+esc(shared):"via "+esc(x.via.map(v=>sgShort(story(v))).join(" → "))}`;
+    dots+=`<a href="${storyLink(o)}"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${psDegColor(x.depth)}" stroke="${sgStrengthColor(x.edge.n)}" stroke-width="3"><title>${title}</title></circle></a>`;
     labels+=`<a href="${storyLink(o)}"><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${x.depth===1?"#1B1F2A":"#3B4252"}" font-size="${fs[x.depth]}" font-weight="${x.depth===1?600:400}" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"><title>${title}</title>${esc(clip(sgShort(o),maxc[x.depth]))}</text></a>`;});
   g+=dots+labels+`<circle cx="${cx}" cy="${cy}" r="12" fill="#1B1F2A"/><text x="${cx}" y="${cy+32}" text-anchor="middle" fill="#1B1F2A" font-size="14" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(clip(sgShort(s),34))}</text>`;
-  const hidden=deg.list.length-rings.flat().length;
-  return `<div class="chart-box" style="padding:6px"><svg viewBox="-170 0 ${W+340} ${H}" role="img" aria-label="Stories connected to ${esc(T(s.title))} by degree">${g}</svg></div>
-    <div class="legend">${[1,2,3].map(d=>`<span><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree (${deg.list.filter(x=>x.depth===d).length})</span>`).join("")}${hidden>0?`<span>${hidden} more not drawn: see the lists below</span>`:""}</div>`;
+  const hidden=deg.list.filter(x=>x.depth<=4).length-rings.flat().length;
+  return `<div class="chart-box" style="padding:6px"><svg viewBox="-150 0 ${W+300} ${H}" role="img" aria-label="Stories connected to ${esc(T(s.title))} by degree">${g}</svg></div>
+    <div class="legend sg-degree-legend">${depths.map(d=>`<span><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree (${deg.list.filter(x=>x.depth===d).length})</span>`).join("")}</div>
+    <div class="legend sg-strength-legend"><strong>Relationship strength</strong><span><i style="background:#B91C1C"></i>Very strong · 5+ shared people</span><span><i style="background:#EA580C"></i>Strong · 3–4</span><span><i style="background:#D97706"></i>Moderate · 2</span><span><i style="background:#2563EB"></i>Weak · 1</span></div>`;
 }
-function sgPanel(s,mode){
-  mode=mode||"people";
-  const deg=sgDegrees(s.id,mode),maxD=Math.max(0,...deg.list.map(x=>x.depth));
-  const byD=Array.from({length:maxD},(_,i)=>({d:i+1,n:deg.list.filter(x=>x.depth===i+1).length}));
-  const unreached=deg.total-deg.list.length,within2=deg.list.filter(x=>x.depth<=2).length;
-  const strongest=deg.list.filter(x=>x.depth===1).sort((a,b)=>b.edge.n-a.edge.n)[0];
+function sgPanel(s,mode,depth){
+  mode=mode||"people";depth=depth||"all";
+  const all=sgDegrees(s.id,mode),maxD=Math.max(0,...all.list.map(x=>x.depth));
+  const visible=depth==="all"?all.list:all.list.filter(x=>x.depth===Number(depth));
+  const graphDeg={...all,list:visible.filter(x=>x.depth<=4)};
+  const byD=Array.from({length:maxD},(_,i)=>({d:i+1,n:all.list.filter(x=>x.depth===i+1).length}));
+  const unreached=all.total-all.list.length,within2=all.list.filter(x=>x.depth<=2).length;
+  const strongest=all.list.slice().sort((a,b)=>b.edge.n-a.edge.n||a.depth-b.depth)[0];
   const modes=[["people","Through people only"],["all","Also through institutions"]].map(([k,l])=>`<button type="button" class="chip" data-sgmode="${k}" aria-pressed="${k===mode}">${l}</button>`).join("");
-  const desc={1:"Share at least one person with this story.",2:"Linked through one other story.",3:"Linked through two other stories."};
-  const item=x=>{const o=story(x.id),st=nhStatus(o);
-    return `<li><div class="psd-main"><a href="${storyLink(o)}">${esc(T(o.title))}</a><span class="nd"><span class="pr-dot" style="background:${st.c}"></span> ${esc(T(STATUS[o.status]||STATUS.ongoing))} · ${esc(placeOf(o))}</span></div><div class="psd-path">${x.depth===1?`<span>Shared: ${x.edge.people.slice(0,4).map(personLink).join(", ")}${x.edge.people.length>4?` and ${x.edge.people.length-4} more`:""}</span>`:`<span>via ${x.via.map(v=>`<a href="${storyLink(story(v))}">${esc(clip(sgShort(story(v)),40))}</a>`).join(' <span aria-hidden="true">→</span> ')}</span>`}</div></li>`;};
-  const lists=Array.from({length:maxD},(_,i)=>i+1).map(d=>{const rows=deg.list.filter(x=>x.depth===d);
-    return `<section class="psd-level"><header><h4><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree <span>${rows.length}</span></h4><p class="nd">${desc[d]||`Linked through ${d-1} other stories.`}</p></header><ol class="psd-list">${rows.map(item).join("")}</ol></section>`;}).join("")||'<div class="empty">No other story shares a person with this one yet.</div>';
-  return stPanel("Connected stories by degree",`<p class="nd" style="margin:0 0 12px">Two stories are connected when the same person appears in both. A 2nd-degree story is linked through one other story, a 3rd-degree through two, and so on. A connection means the same name appears; it does not mean the events are related.</p>
+  const depthModes=[["1","1st"],["2","2nd"],["3","3rd"],["4","4th"],["all","All"]].map(([k,l])=>`<button type="button" class="chip" data-sgdepth="${k}" aria-pressed="${k===depth}">${l}</button>`).join("");
+  const desc={1:"Share at least one person with this story.",2:"Linked through one other story.",3:"Linked through two other stories.",4:"Linked through three other stories."};
+  const item=x=>{const o=story(x.id),st=nhStatus(o),strength=sgStrengthColor(x.edge.n);
+    return `<li><div class="psd-main"><a href="${storyLink(o)}">${esc(T(o.title))}</a><span class="nd"><span class="pr-dot" style="background:${st.c}"></span> ${esc(T(STATUS[o.status]||STATUS.ongoing))} · ${esc(placeOf(o))}</span></div><div class="psd-path"><span class="sg-strength-tag" style="--sg-strength:${strength}">${x.edge.n} shared ${x.edge.n===1?"person":"people"}</span> · ${x.depth===1?`<span>Shared: ${x.edge.people.slice(0,4).map(personLink).join(", ")}${x.edge.people.length>4?` and ${x.edge.people.length-4} more`:""}</span>`:`<span>via ${x.via.map(v=>`<a href="${storyLink(story(v))}">${esc(clip(sgShort(story(v)),40))}</a>`).join(' <span aria-hidden="true">→</span> ')}</span>`}</div></li>`;};
+  const listRows=visible.slice().sort((a,b)=>a.depth-b.depth||b.edge.n-a.edge.n||T(story(a.id).title).localeCompare(T(story(b.id).title)));
+  const lists=depth==="all"?Array.from({length:Math.min(maxD,4)},(_,i)=>i+1).map(d=>{const rows=listRows.filter(x=>x.depth===d);
+    return `<section class="psd-level"><header><h4><i style="background:${psDegColor(d)}"></i>${psOrd(d)} degree <span>${rows.length}</span></h4><p class="nd">${desc[d]||`Linked through ${d-1} other stories.`}</p></header><ol class="psd-list">${rows.map(item).join("")}</ol></section>`;}).join("")+(maxD>4?`<p class="nd">There are also ${listRows.filter(x=>x.depth>4).length} connections beyond the 4th degree; select an individual degree to inspect them.</p>`:"")
+    :`<section class="psd-level"><header><h4><i style="background:${psDegColor(Number(depth))}"></i>${psOrd(Number(depth))} degree <span>${listRows.length}</span></h4><p class="nd">${desc[Number(depth)]||`Linked through ${Number(depth)-1} other stories.`}</p></header><ol class="psd-list">${listRows.map(item).join("")}</ol></section>`;
+  return stPanel("Connected stories by degree",`<p class="nd" style="margin:0 0 12px">Two stories are connected when the same person appears in both. Degree measures the shortest path through other stories; it does not establish that the underlying events are related. Line and outline colours show how many distinct people the two stories share.</p>
     <div class="chips" role="group" aria-label="Link through">${modes}</div>
-    ${mode==="all"?'<p class="nd" style="margin:-6px 0 12px">Courts and agencies appear in many unrelated cases, so most stories become 1st or 2nd degree when they are included.</p>':""}
+    ${mode==="all"?'<p class="nd" style="margin:-6px 0 12px">Including courts and agencies can connect otherwise unrelated cases. Treat these as shared-entity links, not proof of coordination.</p>':""}
+    <div class="chips sg-depth-filters" role="group" aria-label="Filter connection degree">${depthModes}</div>
     <div class="stat-grid small">
       ${stTile("observed","1st degree",byD[0]?byD[0].n:0,"share a person")}
       ${stTile("observed","2nd degree",byD[1]?byD[1].n:0,"through one story")}
       ${stTile("observed","3rd degree and beyond",byD.slice(2).reduce((t,x)=>t+x.n,0),maxD>2?`up to ${psOrd(maxD)} degree`:"none")}
-      ${stTile("analytical","Reach within 2 degrees",deg.total?`${Math.round(100*within2/deg.total)}%`:"–",`${within2} of ${deg.total} other stories`)}
+      ${stTile("analytical","Reach within 2 degrees",all.total?`${Math.round(100*within2/all.total)}%`:"–",`${within2} of ${all.total} other stories`)}
       ${stTile("observed","Strongest link",strongest?stPlural(strongest.edge.n,"shared person","shared people"):"–",strongest?esc(clip(sgShort(story(strongest.id)),40)):"")}
     </div>
-    <div class="psd-graph">${sgRings(s,deg)}</div>
-    <div>${stHbars(byD.map(x=>({label:`${psOrd(x.d)} degree`,value:x.n,color:psDegColor(x.d)})).concat([{label:"Not connected",value:unreached,color:"#C9CED6"}]))}</div>
-    <h4 class="mono-h">Every connected story by degree</h4>${lists}`,"observed","psd-panel");
+    <div class="psd-graph">${sgRings(s,graphDeg)}</div>
+    <div>${stHbars(byD.slice(0,4).map(x=>({label:`${psOrd(x.d)} degree`,value:x.n,color:psDegColor(x.d)})).concat([{label:"Not connected",value:unreached,color:"#C9CED6"}]))}</div>
+    <h4 class="mono-h">${depth==="all"?"Every connected story by degree":`${psOrd(Number(depth))}-degree connected stories`}</h4>${listRows.length?lists:'<div class="empty">No connected stories at this degree.</div>'}`, "observed","psd-panel");
 }
 function psLegalRows(legal){
   const rows=legal.map(x=>stRow(fmt(x.date)+' <span class="nd">'+esc(clip(T(x.s.title),50))+'</span>',esc(x.status)+(x.source?' <span class="nd"><a href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a></span>':""))).join("");
@@ -2176,14 +2186,15 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity, sgMode = "people";
+    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity, sgMode = "people", sgDepth = "all";
     if (/^#update-\d+$/.test(location.hash)) limit = 9999;
-    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit, sgMode);
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit, sgMode, sgDepth);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
       app.querySelectorAll("[data-limit]").forEach(x => x.onclick = () => { limit = 9999; draw(); });
       app.querySelectorAll("[data-stwin]").forEach(x => x.onclick = () => { win = x.dataset.stwin; draw(); });
-      app.querySelectorAll("[data-sgmode]").forEach(x => x.onclick = () => { sgMode = x.dataset.sgmode; draw(); });
+      app.querySelectorAll("[data-sgmode]").forEach(x => x.onclick = () => { sgMode = x.dataset.sgmode; sgDepth = "all"; draw(); });
+      app.querySelectorAll("[data-sgdepth]").forEach(x => x.onclick = () => { sgDepth = x.dataset.sgdepth; draw(); });
       app.querySelectorAll("[data-tab]").forEach(x => x.onclick = e => { e.preventDefault(); if (tab === x.dataset.tab) return; tab = x.dataset.tab;
         history.replaceState(null, "", tab === "statistics" ? "#statistics" : location.pathname + location.search); draw();
         const nav = app.querySelector(".story-tabs"); if (nav && nav.getBoundingClientRect().top < 0) nav.scrollIntoView(); });
