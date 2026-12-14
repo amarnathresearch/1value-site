@@ -1881,3 +1881,6 @@ body.person-drawer-open{overflow:hidden}
 .prt-empty{margin-top:10px;padding:15px;background:#f7f7f5;border:1px dashed var(--rule-strong);font-size:12px}
 .prt-empty p{margin:5px 0 0;color:var(--soft);line-height:1.5}
 @media(max-width:560px){.person-record-trend{padding:14px}.prt-summary{gap:8px 13px}.prt-chart{gap:4px}.prt-column{flex-basis:30px;min-width:30px}}
+
+.pa-assessment{display:inline-block;padding:2px 5px;border-radius:2px;background:#f0f1f2;color:#59616b;font-size:10px;font-weight:650}
+.pa-assessment-positive{background:#eaf4ee;color:#26734d}.pa-assessment-negative{background:#f8eceb;color:#a13e3e}.pa-assessment-pending{background:#fbf3e5;color:#98691d}.pa-assessment-mixed{background:#f0edf6;color:#65518c}
