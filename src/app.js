@@ -1390,7 +1390,8 @@ function renderPersonRecordTrendPanel(id,entries){
   const linked=entries.map(item=>{const u=item.u;return {...item,relation:(u.sides||[]).some(x=>x.person===id)?"Participant in story update":u.person===id?"Directly attributed activity":(u.mentions||[]).includes(id)?"Mentioned in story update":"Name appears in story text"};});
   const all=[...linked,...independent.map(a=>({...a,relation:"Independent"}))].sort((a,b)=>String(b.u?b.u.date:b.date||"").localeCompare(String(a.u?a.u.date:a.date||"")));
     const trend=personRecordTrend(all),unclassified=Math.max(0,all.length-trend.assessedRecords);
-  const trendPanel='<section class="person-record-trend" aria-labelledby="person-record-trend-title"><div class="person-stories-heading"><div><h2 id="person-record-trend-title">Positive &amp; adverse record over time</h2><p>Annual history in a Google Scholar-style chart. Counts represent unique, explicitly assessed events—not articles or mentions.</p></div><span>'+trend.classified+' classified events</span></div><div class="prt-summary"><span class="prt-positive"><b>'+trend.total.positive+'</b> Positive</span><span class="prt-negative"><b>'+trend.total.negative+'</b> Adverse findings</span><span class="prt-pending"><b>'+trend.total.pending+'</b> Pending allegations</span><span class="prt-mixed"><b>'+trend.total.mixed+'</b> Mixed</span><span class="prt-neutral"><b>'+trend.total.neutral+'</b> Neutral</span></div><div class="prt-legend"><span><i class="prt-positive"></i>Positive</span><span><i class="prt-negative"></i>Adverse finding</span><span><i class="prt-pending"></i>Pending allegation</span><span><i class="prt-mixed"></i>Mixed</span><span><i class="prt-neutral"></i>Neutral</span></div>'+(trend.classified?'<div class="prt-period-switch" role="group" aria-label="Chart period"><button type="button" data-record-period="year" class="is-active" aria-pressed="true">Yearly</button><button type="button" data-record-period="month" aria-pressed="false">Monthly</button></div><div class="prt-chart" data-record-chart="year">'+trend.yearHtml+'</div><div class="prt-chart" data-record-chart="month" hidden>'+trend.monthHtml+'</div><p class="prt-hint">Select a bar to filter the activity history to that period.</p>':'<div class="prt-empty"><strong>No observations have been formally classified yet.</strong><p>This is not a zero-positive or zero-adverse record. Existing activity records remain unclassified until an editor assesses the underlying event and evidence.</p></div>')+'<p class="prt-coverage">'+trend.classified+' classified unique events · '+unclassified+' activity records not yet classified. Allegations are separate from established adverse findings. Media tone is not included.</p></section>';
+  const cnt=(k,l)=>'<span class="prt-'+k+'"><i></i><b>'+trend.total[k]+'</b> '+l+'</span>';
+  const trendPanel='<section class="person-record-trend" aria-labelledby="person-record-trend-title"><div class="prt-head"><h2 id="person-record-trend-title">Public record over time</h2><span>'+trend.classified+' assessed '+(trend.classified===1?'event':'events')+'</span></div><p class="prt-sub">Unique events an editor has assessed against the evidence. Not articles, mentions or media tone.</p><div class="prt-summary">'+cnt("positive","Positive")+cnt("negative","Adverse findings")+cnt("pending","Pending allegations")+cnt("mixed","Mixed")+cnt("neutral","Neutral")+'</div>'+(trend.classified?'<div class="prt-period-switch" role="group" aria-label="Chart period"><button type="button" data-record-period="year" class="is-active" aria-pressed="true">Yearly</button><button type="button" data-record-period="month" aria-pressed="false">Monthly</button></div><div class="prt-chart" data-record-chart="year">'+trend.yearHtml+'</div><div class="prt-chart" data-record-chart="month" hidden>'+trend.monthHtml+'</div><p class="prt-hint">Select a bar to filter the activity history to that period.</p>':'<div class="prt-empty"><strong>Not assessed yet</strong><p>'+(all.length?all.length+' activity '+(all.length===1?'record is':'records are')+' waiting for an editor to assess the underlying event. ':'')+'No assessment is not the same as a clean or a bad record.</p></div>')+'<p class="prt-coverage">'+trend.classified+' assessed · '+unclassified+' not yet assessed. Allegations are counted separately from established adverse findings.</p></section>';
   return trendPanel;
 }
 function renderPersonActivity(id,entries){
@@ -1811,19 +1812,27 @@ function renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected){
       <p class="pr-meta"><span class="pr-dot" style="background:${st.c}"></span>${esc(T(STATUS[g.s.status]||STATUS.ongoing))} · ${stPlural(g.entries.length,"entry","entries")} · last ${fmtDM(g.latest.u.date)}</p></div></li>`;};
   const roleFilters=groups.length>1?`<div class="pr-filters" role="group" aria-label="Filter stories by role"><button type="button" class="nh-chip" data-role-filter="all" aria-pressed="true">All ${groups.length}</button>${PR_ROLES.filter(r=>roleCount[r.k]).map(r=>`<button type="button" class="nh-chip pr-chip" data-role-filter="${r.k}" aria-pressed="false" style="--rc:${r.c};--rb:${r.bg}"><i style="background:${r.c}"></i>${r.l} ${roleCount[r.k]}</button>`).join("")}</div>`:"";
   const legalAny=PR_ROLES.some(r=>r.legal&&roleCount[r.k]);
+  const legalRows=roleRows.filter(x=>x.r.legal);
   const roleKey=`<details class="pr-key"><summary>What the colours mean</summary><ul>${PR_ROLES.filter(r=>roleCount[r.k]).map(r=>`<li>${prBadge(r.k)}<span>${esc(r.help)}</span></li>`).join("")}</ul><p>Legal roles (shown in capitals) appear only when one of the story's sourced updates states them, with the date and source.</p></details>`;
   return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
-    <article class="storyfull sp pp">
-    <div class="sp-top">
-      <div class="pp-identity-row"><div class="pp-head">${avatar(id, 88)}<div><div class="sp-where"><span class="sp-status" style="background:#ECE7FA;color:#5B3FA8">${esc(kind)}</span><span>Person ID ${p.num}</span></div><h1>${esc(T(p.name))}</h1><p class="sp-lead">${esc(T(p.detail))}</p>${photoCredit(p.photo)}</div></div>${renderPersonRecordTrendPanel(id,entries)}</div>
-      ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
-      <div class="sp-tiles">
-        <div><span>Stories</span><b>${groups.length}</b></div>
-        <div><span>Updates on record</span><b>${entries.length + indep.length}</b></div>
-        <div><span>Last appearance</span><b>${latest ? fmt(latest.date) : "–"}</b></div>
-        <div><span>Direct connections</span><b>${d(1)}</b></div>
+    <article class="storyfull sp pp pp2">
+    <header class="pp-hero">
+      <div class="pp-id">
+        <div class="pp-id-top">${avatar(id, 88)}<div class="sp-where"><span class="sp-status" style="background:#ECE7FA;color:#5B3FA8">${esc(kind)}</span><span>Person ID ${p.num}</span></div></div>
+        <h1>${esc(T(p.name))}</h1>
+        ${T(p.detail) ? `<p class="pp-role">${esc(T(p.detail))}</p>` : ""}
+        ${legalRows.length ? `<ul class="pp-legal">${legalRows.map(({g,r})=>`<li>${prBadge(r.keys.find(k=>PR_BY[k]&&PR_BY[k].legal)||r.keys[0])}<a href="${storyLink(g.s)}">${esc(clip(T(g.s.title),70))}</a><span>as of ${fmt(r.legal.date)}</span></li>`).join("")}</ul>${legalRows.some(({r})=>r.keys.some(k=>k==="accused"||k==="charged"||k==="respondent"))?`<p class="pp-legal-note">Accused or charged does not mean guilty.</p>`:""}` : ""}
+        ${photoCredit(p.photo)}
+        <dl class="pp-facts">
+          <div><dt>Stories</dt><dd>${groups.length}</dd></div>
+          <div><dt>Updates</dt><dd>${entries.length + indep.length}</dd></div>
+          <div><dt>Last seen</dt><dd>${latest ? fmt(latest.date) : "–"}</dd></div>
+          <div><dt>Connections</dt><dd>${d(1)}</dd></div>
+        </dl>
       </div>
-    </div>
+      ${renderPersonRecordTrendPanel(id,entries)}
+    </header>
+    ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
     ${latest || top ? `<section class="sp-sec" aria-labelledby="pp-30"><h2 id="pp-30">In 30 seconds</h2><div class="sp-30s">
       ${latest ? q30("clock","#1F7A5A","Latest",esc(clip(latest.text,240)),latest.link ? `<a href="${latest.link}">${fmt(latest.date)} · ${esc(clip(latest.story,60))}</a>` : fmt(latest.date)) : ""}
       ${top ? q30("list","#5B3FA8","Most involved in",`<a href="${storyLink(top.s)}">${esc(T(top.s.title))}</a>`,stPlural(top.entries.length,"entry","entries")) : ""}
@@ -1835,7 +1844,12 @@ function renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected){
     <section class="sp-sec" aria-labelledby="pp-stories"><div class="nh-head"><h2 id="pp-stories" class="sp-h3">${U("personStories")}</h2><span>${stPlural(groups.length,"story","stories")}</span></div>
       ${groups.length ? `${roleFilters}${roleKey}<ul class="pr-list">${roleRows.map(storyRow).join("")}</ul><p class="pr-none" hidden>No stories with this role.</p>${legalAny ? `<p class="sp-note">Accused or charged does not mean guilty. A person is guilty only if a court convicts them.</p>` : ""}` : `<p class="muted">${U("personNoStories")}</p>`}</section>
     ${renderPersonActivity(id,entries)}
-    <section class="person-relationship-section"><div class="person-stories-heading"><div><h2>Relationship map</h2><p>Explore the stories, people and institutions recorded around this profile.</p></div></div>${personRelationshipGraph(id,rgExpanded,rgSelected)}</section>
+    <section class="person-relationship-section"><div class="person-stories-heading"><div><h2>Relationship map</h2><p>Explore the stories, people and institutions recorded around this profile.</p></div></div>${(()=>{const g=personRelationshipGraph(id,rgExpanded,rgSelected),m=g.match(/<b>(\d+)<\/b> nodes/);if(!m||+m[1]>8)return g;
+        /* small map: crop the drawing to its nodes so it is not a tall empty box */
+        const vb=g.match(/viewBox="0 0 (\d+) (\d+)"/),rs=[...g.matchAll(/<rect x="(-?[\d.]+)" y="(-?[\d.]+)" width="([\d.]+)" height="([\d.]+)"/g)].map(r=>r.slice(1).map(Number));
+        if(!vb||!rs.length)return g;
+        const W=+vb[1],y0=Math.min(...rs.map(r=>r[1]))-70,y1=Math.max(...rs.map(r=>r[1]+r[3]))+70,h=Math.max(260,y1-y0),top=Math.max(0,Math.min(y0,+vb[2]-h));
+        return g.replace('class="rg-canvas"','class="rg-canvas rg-small"').replace(vb[0],'viewBox="0 '+Math.round(top)+' '+W+' '+Math.round(h)+'"');})()}</section>
     </article>`;
 }
 
