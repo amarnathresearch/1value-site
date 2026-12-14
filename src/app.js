@@ -981,7 +981,7 @@ function renderInvestigation(s){
     <div class="inv-head"><h2 id="inv-title">Investigation</h2>
       <p>Unanswered questions, each based on a sourced fact. A question is not an accusation.</p>
       <div class="inv-tally"><span><b>${cnt("open")}</b> open</span><span><b>${cnt("partial")}</b> partly answered</span><span><b>${cnt("answered")}</b> answered</span><span class="inv-rev">Reviewed ${fmt(inv.reviewed)}</span></div></div>
-    ${inv.groups.map(([g, title]) => { const list = qs.filter(q => q.g === g); return list.length ? `<div class="inv-group"><h3>${esc(title)}</h3><ol class="inv-list">${list.map(row).join("")}</ol></div>` : ""; }).join("")}
+    ${inv.groups ? inv.groups.map(([g, title]) => { const list = qs.filter(q => q.g === g); return list.length ? `<div class="inv-group"><h3>${esc(title)}</h3><ol class="inv-list">${list.map(row).join("")}</ol></div>` : ""; }).join("") : `<div class="inv-group"><ol class="inv-list">${qs.map(row).join("")}</ol></div>`}
     <p class="inv-foot">Have a document or an answer? Write to editor@1value.in.</p>
   </section>`;
 }
