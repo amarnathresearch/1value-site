@@ -1086,8 +1086,14 @@ function personIdsInUpdate(u){
   if(PERSON_IDS_CACHE.has(u))return PERSON_IDS_CACHE.get(u);
   const ids=new Set([u.person,...(u.mentions||[]),...((u.sides||[]).map(x=>x.person))].filter(Boolean));
   const value=u.text;
+  /* people are matched on the English text when there is one (it has the stricter whole-name rules below);
+     a Tamil translation is used for people only in updates written in Tamil alone. Institutions use every language. */
   const texts=(value&&typeof value==="object"?Object.values(value):[value||""]).map(x=>String(x||""));
-  const matchesName=(text,name)=>{
+  const peopleTexts=(value&&typeof value==="object"&&value.en?[value.en]:texts).map(x=>String(x||""));
+  /* For people (not institutions) a name in the text counts only when it is the whole name:
+     not followed by another capitalised word ("Mahesh Kumar Aggarwal" is not "Mahesh Kumar")
+     and not preceded by different initials ("N. Ramesh" is not "Ramesh"). */
+  const matchesName=(text,name,person)=>{
     const candidate=String(name||"").trim();
     if(candidate.length<3)return false;
     if([...candidate].some(ch=>{const code=ch.charCodeAt(0);return code>=0x0B80&&code<=0x0BFF;}))return text.includes(candidate);
@@ -1096,14 +1102,21 @@ function personIdsInUpdate(u){
     while(at>=0){
       const before=at?haystack[at-1]:"",after=haystack[at+needle.length]||"";
       const word=ch=>/[a-z0-9]/i.test(ch);
-      if(!word(before)&&!word(after))return true;
+      if(!word(before)&&!word(after)){
+        if(!person)return true;
+        const longer=/^\s+[A-Z][a-z]/.test(text.slice(at+needle.length));
+        const otherInitials=!/^[A-Z]\./.test(candidate)&&/(?:^|[\s(])(?:[A-Z]\.\s?)+$/.test(text.slice(0,at));
+        if(!longer&&!otherInitials)return true;
+      }
       at=haystack.indexOf(needle,at+1);
     }
     return false;
   };
   Object.entries(PEOPLE).forEach(([id,p])=>{
-    const names=[p.name&&p.name.en,p.name&&p.name.ta,...(p.aliases||[])].filter(Boolean);
-    if(names.some(name=>texts.some(text=>matchesName(text,name))))ids.add(id);
+    const person=!["court","agency","company","publisher"].includes(p.kind);
+    /* one-word names from the MLA directory (Ramesh, Vinoth...) are too common to match on text alone */
+    const names=[p.name&&p.name.en,p.name&&p.name.ta,...(p.aliases||[])].filter(Boolean).filter(n=>!(person&&id.startsWith("mla_")&&!/\s/.test(String(n).trim())));
+    if(names.some(name=>(person?peopleTexts:texts).some(text=>matchesName(text,name,person))))ids.add(id);
   });
   const result=[...ids];PERSON_IDS_CACHE.set(u,result);return result;
 }
