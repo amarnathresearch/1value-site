@@ -14,7 +14,7 @@ const vm = require("vm");
 
 const SITE = "https://1value.in";   // your domain
 const BASE = "";                    // leave empty when the site lives at the domain root
-const GOATCOUNTER = "";                   // your GoatCounter code, e.g. "onevalue" for onevalue.goatcounter.com. Empty = no counting
+const COUNTER_URL = "";                   // address of server/counter.php on your own server, e.g. "https://stats.1value.in/counter.php". Empty = no counting
 const SHOW_VIEWS_FROM = 100;        // hide a page's view count until it reaches this number
 const LANGS = ["en"];               // Languages to publish. Add "ta" to publish Tamil pages again.
 const EXTRA_SECTIONS = false;       // Companies and Movies pages remain disabled.
@@ -216,7 +216,7 @@ ${[meta.jsonld, meta.breadcrumb].filter(Boolean).map(j => `<script type="applica
 <link rel="dns-prefetch" href="https://thumb.wikimedia.org">
 <link rel="stylesheet" href="${BASE}/assets/styles.css?v=${ASSET_V}">
 </head>
-<body data-page="${kind}" data-id="${esc(id || "")}" data-lang="${lang}" data-base="${BASE}" data-gc="${GOATCOUNTER}" data-gcmin="${SHOW_VIEWS_FROM}">
+<body data-page="${kind}" data-id="${esc(id || "")}" data-lang="${lang}" data-base="${BASE}" data-counter="${esc(COUNTER_URL)}" data-gcmin="${SHOW_VIEWS_FROM}">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T39PW2BG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -230,7 +230,6 @@ ${EXTRA_SECTIONS && ["search", "companies", "company"].includes(kind) ? `<script
 ${MEDIA_SECTION ? `<script src="${BASE}/assets/media.js"></script><script src="${BASE}/assets/media-archive.js"></script>` : ""}
 ${EXTRA_SECTIONS && ["search", "movies", "movie"].includes(kind) ? `<script src="${BASE}/assets/movies.js"></script>` : ""}
 <script src="${BASE}/assets/app.js?v=${ASSET_V}"></script>
-${GOATCOUNTER && kind !== "notfound" ? `<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : ""}
 </body>
 </html>
 `;

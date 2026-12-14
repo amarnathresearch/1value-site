@@ -2384,25 +2384,25 @@ function pageMeta(page, id){
     jsonld: {"@context":"https://schema.org","@type":"WebSite", name:"1value", url: SITE + "/", inLanguage: LANG === "ta" ? "ta" : "en"}};
 }
 
-/* Visitor counts from GoatCounter. Adds the English and Tamil page counts together. */
+/* Visit counts from our own counter (server/counter.php). English and Tamil pages share one count.
+   The page you are on is counted once (POST ?hit=); any other count pills are read with GET ?get=. */
 const viewCache = {};
-async function countFor(code, p){
-  const one = async q => {
-    try { const r = await fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent(q)}.json`); if (!r.ok) return 0;
-      const j = await r.json(); return parseInt(String(j.count).replace(/[^0-9]/g, ""), 10) || 0; } catch(e) { return 0; }
-  };
-  if (!(p in viewCache)) viewCache[p] = Promise.all([one(BASE + p), one(BASE + "/ta" + p)]).then(([a,b]) => a + b);
-  return viewCache[p];
-}
+const viewKey = p => p.replace(/^\/ta\//, "/");
 function loadViews(){
-  const code = document.body.dataset.gc, min = parseInt(document.body.dataset.gcmin || "0", 10);
-  if (!code) return;
-  document.querySelectorAll("[data-vpath]").forEach(async el => {
-    const n = await countFor(code, el.dataset.vpath);
-    if (n < min) return;
+  const url = document.body.dataset.counter, min = parseInt(document.body.dataset.gcmin || "0", 10);
+  if (!url) return;
+  const els = [...document.querySelectorAll("[data-vpath]")]; if (!els.length) return;
+  const here = viewKey(location.pathname.slice(BASE.length) || "/");
+  const show = (el, n) => { if (!(n >= min)) return;
     if (el.classList.contains("views-big")) { el.textContent = compact(n); document.querySelectorAll(".vrow").forEach(x => x.hidden = false); }
-    else { el.textContent = `${compact(n)} ${U("views")}`; el.hidden = false; }
-  });
+    else { el.textContent = n === 1 ? LT("1 visit", "1 வருகை") : `${compact(n)} ${U("views")}`; el.hidden = false; } };
+  if (!(here in viewCache) && /^\/(story|person)\//.test(here) && !navigator.webdriver)
+    viewCache[here] = fetch(`${url}?hit=${encodeURIComponent(here)}`, {method: "POST", keepalive: true})
+      .then(r => r.ok ? r.json() : {}).then(j => j.visits || 0).catch(() => 0);
+  const need = [...new Set(els.map(el => viewKey(el.dataset.vpath)))].filter(k => !(k in viewCache));
+  if (need.length) { const all = fetch(`${url}?get=${encodeURIComponent(need.join(","))}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    need.forEach(k => viewCache[k] = all.then(j => j[k] || 0)); }
+  els.forEach(el => viewCache[viewKey(el.dataset.vpath)].then(n => show(el, n)));
 }
 
 /* =====================================================
