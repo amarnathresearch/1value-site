@@ -61,7 +61,7 @@ const UI = {
   noEntries:{en:"Nothing on record yet.",ta:"இதுவரை பதிவுகள் இல்லை."},
   lawyerNote:{en:"A lawyer argues on behalf of a client. The arguments below were made for the side named in each entry. They are not the lawyer's personal views.",ta:"வழக்கறிஞர் தனது கட்சிக்காரர் சார்பில் வாதிடுகிறார். கீழே உள்ள வாதங்கள் ஒவ்வொரு பதிவிலும் குறிப்பிட்ட தரப்பிற்காக முன்வைக்கப்பட்டவை. அவை வழக்கறிஞரின் தனிப்பட்ட கருத்துகள் அல்ல."},
   rulesSub:{en:"These rules apply to every story, every update and every video we publish.",ta:"நாங்கள் வெளியிடும் ஒவ்வொரு செய்தி, புதுப்பிப்பு மற்றும் காணொளிக்கும் இந்த விதிமுறைகள் பொருந்தும்."},
-  views:{en:"views",ta:"பார்வைகள்"},
+  views:{en:"visits",ta:"வருகைகள்"},
   viewsLabel:{en:"Views",ta:"பார்வைகள்"},
   storyId:{en:"Story ID",ta:"செய்தி எண்"},
   linkUpdate:{en:"Link",ta:"இணைப்பு"},
@@ -232,6 +232,7 @@ const today = () => { const t = TODAY ? new Date(TODAY) : new Date(); t.setHours
 const months = days => Math.max(1, Math.round(days / 30.44));
 /* 950 -> 950, 1234 -> 1.2K, 25600 -> 26K, 1500000 -> 1.5M */
 const compact = n => n < 1000 ? String(n) : new Intl.NumberFormat("en", {notation:"compact", maximumFractionDigits: n < 10000 || (n >= 1e6 && n < 1e7) ? 1 : 0}).format(n);
+const viewPill = path => `<span class="views vpill" data-vpath="${path}" hidden></span>`;
 const viewSpan = s => `<span class="views" data-vpath="${storyPath(s)}" hidden></span>`;
 
 /* Addresses. Every page has one fixed address in each language. */
@@ -1014,7 +1015,7 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth
   const first = ups[0], last = ups[ups.length-1];
   const shortSummary = (() => { const flat=String(T(s.summary)||"").replace(/\s+/g," ").trim(); const e1=nhSentenceEnd(flat), rest=flat.slice(e1).trim(), e2=nhSentenceEnd(rest); return e1+e2<=240 ? flat.slice(0,e1)+" "+rest.slice(0,e2) : clip(flat.slice(0,e1),280); })();
   const head = `<div class="sp-top">
-      <div class="sp-where"><span class="sp-status" style="background:${st.bg};color:${st.c}">${nhIcon(st.icon,st.c,16)}${esc(T(STATUS[s.status]||STATUS.ongoing))}</span><span>${esc(placeOf(s))}</span></div>
+      <div class="sp-where"><span class="sp-status" style="background:${st.bg};color:${st.c}">${nhIcon(st.icon,st.c,16)}${esc(T(STATUS[s.status]||STATUS.ongoing))}</span><span>${esc(placeOf(s))}</span>${viewPill(storyPath(s))}</div>
       <h1>${isNew(s) ? `<span class="newtag">${U("newTag")}</span>` : ""}${esc(T(s.title))}</h1>
       <p class="sp-lead">${esc(shortSummary)}</p>
       ${s.notice ? `<details class="sp-notice"><summary>Important context</summary><p>${esc(T(s.notice))}</p></details>` : ""}
@@ -1920,7 +1921,7 @@ function renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected){
   const roleKey=`<details class="pr-key"><summary>What the colours mean</summary><ul>${PR_ROLES.filter(r=>roleCount[r.k]).map(r=>`<li>${prBadge(r.k)}<span>${esc(r.help)}</span></li>`).join("")}</ul><p>Legal roles (shown in capitals) appear only when one of the story's sourced updates states them, with the date and source.</p></details>`;
   const hero=`    <header class="pp-hero">
       <div class="pp-id">
-        <div class="pp-id-top">${avatar(id, 88)}<div class="sp-where"><span class="sp-status" style="background:#ECE7FA;color:#5B3FA8">${esc(kind)}</span><span>Person ID ${p.num}</span></div></div>
+        <div class="pp-id-top">${avatar(id, 88)}<div class="sp-where"><span class="sp-status" style="background:#ECE7FA;color:#5B3FA8">${esc(kind)}</span><span>Person ID ${p.num}</span>${viewPill(personPath(id))}</div></div>
         <h1>${esc(T(p.name))}</h1>
         ${T(p.detail) ? `<p class="pp-role">${esc(T(p.detail))}</p>` : ""}
         ${legalRows.length ? `<ul class="pp-legal">${legalRows.map(({g,r})=>`<li>${prBadge(r.keys.find(k=>PR_BY[k]&&PR_BY[k].legal)||r.keys[0])}<a href="${storyLink(g.s)}">${esc(clip(T(g.s.title),70))}</a><span>as of ${fmt(r.legal.date)}</span></li>`).join("")}</ul>${legalRows.some(({r})=>r.keys.some(k=>k==="accused"||k==="charged"||k==="respondent"))?`<p class="pp-legal-note">Accused or charged does not mean guilty.</p>`:""}` : ""}
@@ -2480,6 +2481,7 @@ function hydrate(){
     let period="all",tab=location.hash==="#statistics"?"statistics":"profile",win="all",netMode="people",rgExpanded=["p:"+id],rgSelected="p:"+id;
     const draw=()=>{
       app.innerHTML=renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected);
+      loadViews();
       app.querySelectorAll("[data-pswin]").forEach(x=>x.onclick=()=>{win=x.dataset.pswin;draw();});
       app.querySelectorAll("[data-netmode]").forEach(x=>x.onclick=()=>{netMode=x.dataset.netmode;draw();});
       app.querySelectorAll("[data-prg-node]").forEach(x=>{
