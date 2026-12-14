@@ -961,28 +961,36 @@ function spEntry(u,s,uid,opts){
         <div class="sp-rest">${more}${sourceLinks(u)}<a class="sp-link" href="#${uid}">Link to this update</a></div></details>
     </div></li>`;
 }
-/* Investigation tab: open questions, each resting on a sourced fact (src/investigations.js) */
-const INV_STATUS = {open: ["Open", "#8A5A12", "#FBF3E6"], partial: ["Partly answered", "#2B5C9E", "#E8EFF9"], answered: ["Answered", "#1F7A5A", "#E6F4EE"]};
+/* Investigation tab: open questions, each resting on a sourced fact (src/investigations.js),
+   followed by the story's own "still unanswered" list (s.questions). English and Tamil. */
+const LT = (en, ta) => LANG === "ta" ? ta : en;
+const INV_STATUS = {open: [["Open","திறந்தது"], "#8A5A12", "#FBF3E6"], partial: [["Partly answered","பகுதி விடை"], "#2B5C9E", "#E8EFF9"], answered: [["Answered","விடை கிடைத்தது"], "#1F7A5A", "#E6F4EE"]};
+const invOpenCount = s => (s.investigation ? s.investigation.questions.filter(q => q.status !== "answered").length : 0) + (s.questions || []).filter(q => q.status === "open").length;
 function renderInvestigation(s){
-  const inv = s.investigation, qs = inv.questions;
-  const cnt = k => qs.filter(q => q.status === k).length;
+  const inv = s.investigation || {questions: []}, qs = inv.questions, more = s.questions || [];
+  const cnt = k => qs.filter(q => q.status === k).length + more.filter(q => (q.status === "open" ? "open" : "answered") === k).length;
   const srcLinks = q => [
     ...(q.src || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`),
-    ...(q.upd || []).map(n => `<a href="#update-${n}">Update ${n}</a>`),
+    ...(q.upd || []).map(n => `<a href="#update-${n}">${LT("Update", "புதுப்பிப்பு")} ${n}</a>`),
     ...(q.story || []).map(([uid, n]) => { const t = STORIES.find(x => x.uid === uid); return t ? `<a href="${storyLink(t)}#update-${n}">${esc(clip(T(t.title), 34))}</a>` : ""; })
   ].filter(Boolean).join(" · ");
+  const pill = k => { const st = INV_STATUS[k] || INV_STATUS.open; return `<span class="inv-st" style="color:${st[1]};background:${st[2]}">${LT(st[0][0], st[0][1])}</span>`; };
   let i = 0;
-  const row = q => { const st = INV_STATUS[q.status] || INV_STATUS.open; i++; const links = srcLinks(q);
-    return `<li class="inv-q"><div class="inv-r1"><span class="inv-n">${i}</span><h4>${esc(q.q)}</h4><span class="inv-st" style="color:${st[1]};background:${st[2]}">${st[0]}</span></div>
-      <p class="inv-why">${esc(q.why)}${links ? ` <span class="inv-src">${links}</span>` : ""}</p>
-      ${q.answer ? `<p class="inv-ans"><b>Answer so far:</b> ${esc(q.answer)}${q.answerSource ? ` <a href="${esc(q.answerSource)}" target="_blank" rel="noopener">Source</a>` : ""}</p>` : ""}
-      <p class="inv-meta"><span><b>Must answer</b> ${esc(q.who || "–")}</span><span><b>Record</b> ${esc(q.from)}</span></p></li>`; };
+  const row = q => { i++; const links = srcLinks(q);
+    return `<li class="inv-q"><div class="inv-r1"><span class="inv-n">${i}</span><h4>${esc(T(q.q))}</h4>${pill(q.status)}</div>
+      <p class="inv-why">${esc(T(q.why))}${links ? ` <span class="inv-src">${links}</span>` : ""}</p>
+      ${q.answer ? `<p class="inv-ans"><b>${LT("Answer so far:", "இதுவரை விடை:")}</b> ${esc(T(q.answer))}${q.answerSource ? ` <a href="${esc(q.answerSource)}" target="_blank" rel="noopener">${LT("Source", "ஆதாரம்")}</a>` : ""}</p>` : ""}
+      <p class="inv-meta"><span><b>${LT("Must answer", "பதிலளிக்க வேண்டியவர்")}</b> ${esc(T(q.who) || "–")}</span><span><b>${LT("Record", "ஆவணம்")}</b> ${esc(T(q.from))}</span></p></li>`; };
+  const rowMore = q => { i++; const k = q.status === "open" ? "open" : "answered";
+    return `<li class="inv-q inv-q-more"><div class="inv-r1"><span class="inv-n">${i}</span><h4>${esc(T(q.q))}</h4>${pill(k)}</div>${q.note ? `<p class="inv-why">${esc(T(q.note))}</p>` : ""}</li>`; };
+  const groups = qs.length ? (inv.groups ? inv.groups.map(([g, title]) => { const list = qs.filter(q => q.g === g); return list.length ? `<div class="inv-group"><h3>${esc(T(title))}</h3><ol class="inv-list">${list.map(row).join("")}</ol></div>` : ""; }).join("") : `<div class="inv-group"><ol class="inv-list">${qs.map(row).join("")}</ol></div>`) : "";
+  const moreHtml = more.length ? `<div class="inv-group" id="questions"><h3>${LT("Also still unanswered", "இன்னும் விடை தெரியாதவை")}</h3><p class="inv-sub">${LT("Questions this story has tracked from the start. Each stays here until a sourced update answers it.", "இந்தச் செய்தி தொடக்கத்திலிருந்து கண்காணிக்கும் கேள்விகள். ஆதாரத்துடன் கூடிய புதுப்பிப்பு விடை தரும் வரை இவை இங்கே இருக்கும்.")}</p><ol class="inv-list">${more.map(rowMore).join("")}</ol></div>` : "";
   return `<section class="section inv" id="investigation" aria-labelledby="inv-title">
-    <div class="inv-head"><h2 id="inv-title">Investigation</h2>
-      <p>Unanswered questions, each based on a sourced fact. A question is not an accusation.</p>
-      <div class="inv-tally"><span><b>${cnt("open")}</b> open</span><span><b>${cnt("partial")}</b> partly answered</span><span><b>${cnt("answered")}</b> answered</span><span class="inv-rev">Reviewed ${fmt(inv.reviewed)}</span></div></div>
-    ${inv.groups ? inv.groups.map(([g, title]) => { const list = qs.filter(q => q.g === g); return list.length ? `<div class="inv-group"><h3>${esc(title)}</h3><ol class="inv-list">${list.map(row).join("")}</ol></div>` : ""; }).join("") : `<div class="inv-group"><ol class="inv-list">${qs.map(row).join("")}</ol></div>`}
-    <p class="inv-foot">Have a document or an answer? Write to editor@1value.in.</p>
+    <div class="inv-head"><h2 id="inv-title">${LT("Investigation", "புலனாய்வு")}</h2>
+      <p>${LT("Unanswered questions, each based on a sourced fact. A question is not an accusation.", "விடை கிடைக்காத கேள்விகள்; ஒவ்வொன்றும் ஆதாரமுள்ள ஒரு உண்மையை அடிப்படையாகக் கொண்டது. கேள்வி என்பது குற்றச்சாட்டு அல்ல.")}</p>
+      <div class="inv-tally"><span><b>${cnt("open")}</b> ${LT("open", "திறந்தவை")}</span><span><b>${cnt("partial")}</b> ${LT("partly answered", "பகுதி விடை")}</span><span><b>${cnt("answered")}</b> ${LT("answered", "விடை கிடைத்தவை")}</span>${inv.reviewed ? `<span class="inv-rev">${LT("Reviewed", "மறுஆய்வு")} ${fmt(inv.reviewed)}</span>` : ""}</div></div>
+    ${groups}${moreHtml}
+    <p class="inv-foot">${LT("Have a document or an answer? Write to editor@1value.in.", "ஆவணமோ விடையோ உங்களிடம் உள்ளதா? editor@1value.in-க்கு எழுதுங்கள்.")}</p>
   </section>`;
 }
 function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth, sgReady, rgExpanded, rgSelected){
@@ -1007,9 +1015,10 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth
       </div>
       <p class="sp-facts">Story ID ${esc(s.uid)}${s.court ? ` · ${esc(T(COURTS[s.court]))}` : ""}${s.nextHearing ? ` · Next hearing ${fmt(s.nextHearing)}` : ""}${s.nextHearingText ? ` · Next hearing: ${esc(T(s.nextHearingText))}` : ""}</p>
     </div>`;
-  const tabList = [["story","Story and timeline"]].concat(s.investigation ? [["investigation","Investigation"]] : []).concat([["statistics","Statistics"]]);
-  const tabs = `<nav class="story-tabs" aria-label="Story sections">${tabList.map(([k,l]) => `<a href="#${k === "story" ? "timeline" : k}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}${k === "investigation" ? ` <span class="inv-count">${s.investigation.questions.filter(q => q.status !== "answered").length}</span>` : ""}</a>`).join("")}</nav>`;
-  if (tab === "investigation" && s.investigation) return `<a href="${href("/")}" class="back">${U("backStories")}</a>
+  const hasInv = !!(s.investigation || (s.questions || []).length);
+  const tabList = [["story",LT("Story and timeline","செய்தியும் காலவரிசையும்")]].concat(hasInv ? [["investigation",LT("Investigation","புலனாய்வு")]] : []).concat([["statistics",LT("Statistics","புள்ளிவிவரங்கள்")]]);
+  const tabs = `<nav class="story-tabs" aria-label="Story sections">${tabList.map(([k,l]) => `<a href="#${k === "story" ? "timeline" : k}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}${k === "investigation" && invOpenCount(s) ? ` <span class="inv-count">${invOpenCount(s)}</span>` : ""}</a>`).join("")}</nav>`;
+  if (tab === "investigation" && hasInv) return `<a href="${href("/")}" class="back">${U("backStories")}</a>
     <article class="storyfull sp">${head}${tabs}${renderInvestigation(s)}</article>`;
   if (tab === "statistics") return `<a href="${href("/")}" class="back">${U("backStories")}</a>
     <article class="storyfull sp">${head}${tabs}
@@ -1024,7 +1033,7 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth
   const in30 = `<section class="sp-sec" aria-labelledby="sp-30"><h2 id="sp-30">In 30 seconds</h2><div class="sp-30s">
       ${q30("flag","#5B3FA8","How it began",nhOneLine(first,230),fmt(first.date),"#"+ids.get(first))}
       ${ups.length > 1 ? q30("clock","#1F7A5A","Latest",nhOneLine(last,230),fmt(last.date),"#"+ids.get(last)) : ""}
-      ${nextText ? q30("arrow","#8A5A12","What's next",nextText,openQs.length ? stPlural(openQs.length,"open question") : "", openQs.length ? "#questions" : "") : ""}
+      ${nextText ? q30("arrow","#8A5A12","What's next",nextText,openQs.length ? stPlural(invOpenCount(s),"open question") : "", openQs.length ? "#investigation" : "") : ""}
     </div></section>`;
 
   /* who's involved: grouped by role in this story, legal roles first (sourced only) */
@@ -1066,10 +1075,8 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth
     </section>`;
 
   /* open questions, promises, documents, related */
-  const qRow = q => `<li class="${q.status}"><span class="sp-q">${q.status === "open" ? "?" : "✓"}</span><span>${esc(T(q.q))}${q.note ? `<small>${esc(T(q.note))}</small>` : ""}</span></li>`;
-  const allQs = s.questions || [];
-  const qHtml = allQs.length ? `<section class="sp-sec" id="questions" aria-labelledby="sp-q"><h2 id="sp-q" class="sp-h3">${openQs.length ? "Still unanswered" : U("openQ")}</h2>
-      <ul class="sp-qs">${allQs.map(qRow).join("")}</ul></section>` : "";
+  const nOpen = invOpenCount(s);
+  const qHtml = nOpen ? `<section class="sp-sec inv-pointer"><a href="#investigation" data-tab="investigation"><b>${nOpen}</b> ${LT(nOpen === 1 ? "question still unanswered" : "questions still unanswered", "கேள்விகளுக்கு இன்னும் விடை இல்லை")}<span>${LT("See them in the Investigation tab", "புலனாய்வுப் பிரிவில் காண்க")} →</span></a></section>` : "";
   const promiseRows = s.promises || [];
   const promiseHtml = rws => `<div style="overflow-x:auto"><table><thead><tr><th>${U("promise")}</th><th>${U("by")}</th><th>${U("due")}</th><th>${U("result")}</th></tr></thead><tbody>${rws.map(p=>`<tr><td>${esc(T(p.what))}<div class="small muted">${esc(T(p.note))}</div></td><td>${personLink(p.by)}<div class="small muted">${fmt(p.announced)}</div></td><td>${p.due?fmt(p.due):U("notStated")}</td><td class="pr pr-${p.status}">${U(p.status)}</td></tr>`).join("")}</tbody></table></div>`;
   const promises = promiseRows.length ? `<section class="sp-sec"><h2 class="sp-h3">${U("promiseTracker")}</h2>${promiseHtml(promiseRows)}</section>` : "";
@@ -2407,7 +2414,7 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : location.hash === "#investigation" ? "investigation" : "story", win = "all", limit = Infinity, sgMode = "people", sgDepth = "all", sgReady = false, rgExpanded = ["s:"+id], rgSelected = "s:"+id;
+    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : (location.hash === "#investigation" || location.hash === "#questions") ? "investigation" : "story", win = "all", limit = Infinity, sgMode = "people", sgDepth = "all", sgReady = false, rgExpanded = ["s:"+id], rgSelected = "s:"+id;
     if (/^#update-\d+$/.test(location.hash)) limit = 9999;
     const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit, sgMode, sgDepth, sgReady, rgExpanded, rgSelected);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
@@ -2431,7 +2438,7 @@ function hydrate(){
     draw();
     const goToUpdate = () => { if (!/^#update-\d+$/.test(location.hash)) return; if (tab !== "story" || !document.getElementById(location.hash.slice(1))) { tab = "story"; f = "all"; limit = 9999; draw(); }
       const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView({block:"center"}); const d = el.querySelector("details"); if (d) d.open = true; const body = el.querySelector(".spt-card"); if (body) body.style.outline = "3px solid var(--violet)"; } };
-    window.addEventListener("hashchange", () => { if (/^#update-\d+$/.test(location.hash)) return goToUpdate(); const want = location.hash === "#statistics" ? "statistics" : location.hash === "#investigation" ? "investigation" : "story"; if (want !== tab) { tab = want; draw(); } });
+    window.addEventListener("hashchange", () => { if (/^#update-\d+$/.test(location.hash)) return goToUpdate(); const want = location.hash === "#statistics" ? "statistics" : (location.hash === "#investigation" || location.hash === "#questions") ? "investigation" : "story"; if (want !== tab) { tab = want; draw(); } });
     goToUpdate();
   }
   if (page === "people") {

@@ -2024,3 +2024,8 @@ body.person-drawer-open{overflow:hidden}
 .inv-ans{padding:6px 10px;background:#E6F4EE;border-radius:8px}
 .inv-foot{margin-top:20px;font-size:13.5px;color:var(--soft)}
 @media (max-width:560px){.inv-q p{margin-left:0}.inv-src{white-space:normal}.inv-tally .inv-rev{margin-left:0;width:100%}}
+.inv-sub{margin:-4px 0 10px;font-size:13.5px;color:var(--soft)}
+.inv-q-more h4{font-weight:600}
+.inv-pointer a{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:14px 18px;background:#fff;border:1px solid var(--rule);border-left:4px solid #8A5A12;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16px}
+.inv-pointer a b{font-size:20px}
+.inv-pointer a span{margin-left:auto;color:#8A5A12;font-weight:600;font-size:14px}
