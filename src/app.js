@@ -1356,20 +1356,45 @@ function personActivityCard(item){
     '<div class="spt-card"><div class="sp-kind"><b style="color:'+ti.c+'">'+esc(category)+'</b> · <span class="pa-rel">'+esc(relation)+'</span></div><p class="sp-head">'+esc(head)+'</p>'+
     (more?'<details><summary><span class="sp-more-o">Read more</span><span class="sp-more-c">Show less</span> · '+stPlural(sourceList.length,"source")+'</summary><div class="sp-rest">'+more+'</div></details>':"")+'</div></li>';
 }
+function personRecordAssessment(item){
+  const a=item&&((item.u&&item.u.assessment)||item.assessment);
+  if(!a||!["positive","negative","mixed","neutral"].includes(a.polarity)||!a.eventId)return null;
+  const relation=item.relation||"";
+  if(relation==="Mentioned in story update"||relation==="Name appears in story text")return null;
+  const pending=a.polarity==="negative"&&(a.status==="pending"||a.basis==="reported_allegation");
+  return {eventId:String(a.eventId),polarity:pending?"pending":a.polarity,basis:a.basis||"unspecified",status:a.status||"unspecified"};
+}
+function personRecordTrend(all){
+  const unique=new Map(),keys=["positive","negative","pending","mixed","neutral"];
+  all.forEach(item=>{
+    const a=personRecordAssessment(item),date=item.u?item.u.date:item.date;
+    if(!a||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(date||"")))return;
+    if(!unique.has(a.eventId))unique.set(a.eventId,{...a,date:String(date)});
+  });
+  const records=[...unique.values()];
+  const tally=rows=>{const out={};keys.forEach(k=>out[k]=0);rows.forEach(r=>{out[r.polarity]=(out[r.polarity]||0)+1;});return out;};
+  const total=tally(records),years=[...new Set(records.map(r=>r.date.slice(0,4)))].sort(),months=[...new Set(records.map(r=>r.date.slice(0,7)))].sort().slice(-12);
+  const chart=(labels,period)=>labels.map(label=>{
+    const row=tally(records.filter(r=>period==="year"?r.date.slice(0,4)===label:r.date.slice(0,7)===label));
+    const sum=keys.reduce((n,k)=>n+row[k],0),max=Math.max(1,...labels.map(x=>{const rr=tally(records.filter(r=>period==="year"?r.date.slice(0,4)===x:r.date.slice(0,7)===x));return keys.reduce((n,k)=>n+rr[k],0);}));
+    const parts=keys.filter(k=>row[k]>0).map(k=>'<i class="prt-seg prt-'+k+'" style="height:'+((row[k]/max)*100).toFixed(2)+'%" title="'+k+': '+row[k]+'"></i>').join("");
+    return '<button type="button" class="prt-column" data-record-period-key="'+label+'" aria-label="'+label+': '+keys.map(k=>k+" "+row[k]).join(", ")+'"><span class="prt-value">'+sum+'</span><span class="prt-stack" style="--bar-height:'+Math.max(3,sum/max*100)+'%">'+parts+'</span><span class="prt-label">'+(period==="month"?label.slice(5):label)+'</span></button>';
+  }).join("");
+  return {classified:records.length,total,years,months,yearHtml:chart(years,"year"),monthHtml:chart(months,"month")};
+}
 function renderPersonActivity(id,entries){
   const independent=personIndependentActivities(id);
   const linked=entries.map(item=>{
-    const u=item.u;
-    const direct=u.person===id;
-    const side=(u.sides||[]).some(x=>x.person===id);
+    const u=item.u,direct=u.person===id,side=(u.sides||[]).some(x=>x.person===id);
     const relation=side?"Participant in story update":direct?"Directly attributed activity":(u.mentions||[]).includes(id)?"Mentioned in story update":"Name appears in story text";
     return {...item,relation};
   });
-  const all=[...linked,...independent.map(a=>({...a,relation:"Independent"}))]
-    .sort((a,b)=>String(b.u?b.u.date:b.date||"").localeCompare(String(a.u?a.u.date:a.date||"")));
+  const all=[...linked,...independent.map(a=>({...a,relation:"Independent"}))].sort((a,b)=>String(b.u?b.u.date:b.date||"").localeCompare(String(a.u?a.u.date:a.date||"")));
   const flags=all.map(personActivityFlags);
   const counts={all:all.length,linked:linked.length,independent:independent.length,statements:flags.filter(x=>x.statement).length,official:flags.filter(x=>x.official).length};
-  return '<section class="person-activity-section" aria-labelledby="person-activity-title"><div class="person-stories-heading"><div><h2 id="person-activity-title">Recent public activity</h2><p>Chronological record of documented activity, statements and mentions. Story mentions are distinguished from actions directly attributed to the person.</p></div><span>'+all.length+' records</span></div><div class="person-activity-summary"><span>'+counts.linked+' story-linked records</span><span>'+counts.independent+' independent records</span><span>'+counts.statements+' statements</span><span>'+counts.official+' official actions</span></div><div class="person-activity-filters" role="group" aria-label="Filter public activities"><button type="button" data-activity-filter="all" class="is-active" aria-pressed="true">All activities <span>'+counts.all+'</span></button><button type="button" data-activity-filter="story" aria-pressed="false">Story-linked <span>'+counts.linked+'</span></button><button type="button" data-activity-filter="independent" aria-pressed="false">Independent <span>'+counts.independent+'</span></button><button type="button" data-activity-filter="statements" aria-pressed="false">Statements <span>'+counts.statements+'</span></button><button type="button" data-activity-filter="official" aria-pressed="false">Official actions <span>'+counts.official+'</span></button></div>'+(all.length?'<ol class="person-activity-timeline sp-tl">'+all.map(personActivityCard).join("")+'</ol><p class="muted person-activity-empty" hidden>No activities match this filter.</p>':'<p class="muted person-activity-empty">No activity records are currently available for this profile. Records will appear here when supported by dated, attributable sources.</p>')+'</section>';
+  const trend=personRecordTrend(all),unclassified=Math.max(0,all.length-trend.classified);
+  const trendPanel='<section class="person-record-trend" aria-labelledby="person-record-trend-title"><div class="person-stories-heading"><div><h2 id="person-record-trend-title">Positive &amp; adverse record over time</h2><p>Annual history in a Google Scholar-style chart. Counts represent unique, explicitly assessed events—not articles or mentions.</p></div><span>'+trend.classified+' classified events</span></div><div class="prt-summary"><span class="prt-positive"><b>'+trend.total.positive+'</b> Positive</span><span class="prt-negative"><b>'+trend.total.negative+'</b> Adverse findings</span><span class="prt-pending"><b>'+trend.total.pending+'</b> Pending allegations</span><span class="prt-mixed"><b>'+trend.total.mixed+'</b> Mixed</span><span class="prt-neutral"><b>'+trend.total.neutral+'</b> Neutral</span></div><div class="prt-legend"><span><i class="prt-positive"></i>Positive</span><span><i class="prt-negative"></i>Adverse finding</span><span><i class="prt-pending"></i>Pending allegation</span><span><i class="prt-mixed"></i>Mixed</span><span><i class="prt-neutral"></i>Neutral</span></div>'+(trend.classified?'<div class="prt-period-switch" role="group" aria-label="Chart period"><button type="button" data-record-period="year" class="is-active" aria-pressed="true">Yearly</button><button type="button" data-record-period="month" aria-pressed="false">Monthly</button></div><div class="prt-chart" data-record-chart="year">'+trend.yearHtml+'</div><div class="prt-chart" data-record-chart="month" hidden>'+trend.monthHtml+'</div><p class="prt-hint">Select a bar to filter the activity history to that period.</p>':'<div class="prt-empty"><strong>No observations have been formally classified yet.</strong><p>This is not a zero-positive or zero-adverse record. Existing activity records remain unclassified until an editor assesses the underlying event and evidence.</p></div>')+'<p class="prt-coverage">'+trend.classified+' classified unique events · '+unclassified+' activity records not yet classified. Allegations are separate from established adverse findings. Media tone is not included.</p></section>';
+  return '<section class="person-activity-section" aria-labelledby="person-activity-title"><div class="person-stories-heading"><div><h2 id="person-activity-title">Recent public activity</h2><p>Chronological record of documented activity, statements and mentions. Story mentions are distinguished from actions directly attributed to the person.</p></div><span>'+all.length+' records</span></div><div class="person-activity-summary"><span>'+counts.linked+' story-linked records</span><span>'+counts.independent+' independent records</span><span>'+counts.statements+' statements</span><span>'+counts.official+' official actions</span></div>'+trendPanel+'<div class="person-activity-filters" role="group" aria-label="Filter public activities"><button type="button" data-activity-filter="all" class="is-active" aria-pressed="true">All activities <span>'+counts.all+'</span></button><button type="button" data-activity-filter="story" aria-pressed="false">Story-linked <span>'+counts.linked+'</span></button><button type="button" data-activity-filter="independent" aria-pressed="false">Independent <span>'+counts.independent+'</span></button><button type="button" data-activity-filter="statements" aria-pressed="false">Statements <span>'+counts.statements+'</span></button><button type="button" data-activity-filter="official" aria-pressed="false">Official actions <span>'+counts.official+'</span></button></div>'+(all.length?'<ol class="person-activity-timeline sp-tl">'+all.map(personActivityCard).join("")+'</ol><p class="muted person-activity-empty" hidden>No activities match this filter.</p>':'<p class="muted person-activity-empty">No activity records are currently available for this profile. Records will appear here when supported by dated, attributable sources.</p>')+'</section>';
 }
 
 function renderMlaDisclosure(id,p){
