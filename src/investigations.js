@@ -2241,3 +2241,63 @@ const QUESTION_DUPLICATES = {
 };
 STORIES.forEach(s => { const drop = QUESTION_DUPLICATES[s.uid];
   if (drop && s.questions && s.investigation) s.questions = s.questions.filter((q, i) => !drop.includes(i)); });
+
+
+/* 15 December 2026 audit: questions added only where the new court record creates a distinct follow-up. */
+function auditQuestion(q, why, who, from, src) {
+  return {status:"open",q:{en:q[0],ta:q[1]},why:{en:why[0],ta:why[1]},who:{en:who[0],ta:who[1]},from:{en:from[0],ta:from[1]},src:src||[]};
+}
+if (INVESTIGATIONS["TN-2026-003"]) {
+  const v=INVESTIGATIONS["TN-2026-003"];
+  v.reviewed="2026-12-15";
+  v.questions.push(
+    auditQuestion(
+      ["Did the SIT file the fifth status report on 14 December, and what did it disclose about each of the seven police officers?","டிசம்பர் 14 அன்று சிறப்புப் புலனாய்வுக் குழு ஐந்தாவது நிலை அறிக்கையைத் தாக்கல் செய்ததா; ஏழு காவல் அதிகாரிகள் ஒவ்வொருவரைப் பற்றியும் அதில் என்ன தெரிவிக்கப்பட்டது?"],
+      ["The High Court received the SIT's fifth status report; the public report says action would be taken against seven officers but does not disclose the officer-by-officer findings.","உயர் நீதிமன்றம் சிறப்புப் புலனாய்வுக் குழுவின் ஐந்தாவது நிலை அறிக்கையைப் பெற்றது; ஏழு அதிகாரிகள் மீது நடவடிக்கை எடுக்கப்படும் எனச் செய்தி கூறினாலும் ஒவ்வொருவரைப் பற்றிய விவரங்கள் வெளியிடப்படவில்லை."],
+      ["SIT Chief Investigating Officer; Greater Chennai Police; Home Department","சிறப்புப் புலனாய்வுக் குழுவின் தலைமை விசாரணை அதிகாரி; சென்னை பெருநகர காவல்துறை; உள்துறை"],
+      ["Fifth SIT status report, sealed annexures, FIR AVS Crime No. 20/2026 and departmental orders","ஐந்தாவது SIT நிலை அறிக்கை, மூடிய இணைப்புகள், AVS குற்ற எண் 20/2026 முதல் தகவல் அறிக்கை, துறைசார் உத்தரவுகள்"],
+      [["DT Next","https://www.dtnext.in/news/tamilnadu/gem-veeramani-pocso-case-additional-public-prosecutor-assures-action-against-7-police-officials-without-hesitation"]]
+    ),
+    auditQuestion(
+      ["Why did the Regional Passport Office not act on the two non-bailable warrants, and when was the Blue Corner Notice received?","இரண்டு பிடியாணைகள் இருந்தும் பிராந்திய கடவுச்சீட்டு அலுவலகம் ஏன் நடவடிக்கை எடுக்கவில்லை; ப்ளூ கார்னர் நோட்டீஸ் எப்போது கிடைத்தது?"],
+      ["The High Court asked the RPO to explain the lack of action concerning accused K. Prakash Kannaiah's passport despite two NBWs and a Blue Corner Notice.","குற்றம் சாட்டப்பட்ட கே. பிரகாஷ் கண்ணையாவின் கடவுச்சீட்டை முடக்க இரண்டு பிடியாணைகள் மற்றும் ப்ளூ கார்னர் நோட்டீஸ் இருந்தும் நடவடிக்கை எடுக்காதது குறித்து உயர் நீதிமன்றம் RPO-விடம் விளக்கம் கேட்டது."],
+      ["Regional Passport Officer; Bureau of Immigration; CBI","பிராந்திய கடவுச்சீட்டு அலுவலர்; குடிவரவு பணியகம்; சிபிஐ"],
+      ["Passport impounding file, warrant service records, Blue Corner Notice receipt and inter-agency correspondence","கடவுச்சீட்டு முடக்கக் கோப்பு, பிடியாணை வழங்கல் பதிவுகள், ப்ளூ கார்னர் நோட்டீஸ் பெற்ற பதிவு, துறைகளிடையேயான கடிதப் பரிமாற்றம்"],
+      [["DT Next","https://www.dtnext.in/news/tamilnadu/gem-veeramani-pocso-case-additional-public-prosecutor-assures-action-against-7-police-officials-without-hesitation"]]
+    ),
+    auditQuestion(
+      ["How many of the 18 identified victims are covered by filed final reports, and what is the schedule for the remaining cases?","அடையாளம் காணப்பட்ட 18 பாதிக்கப்பட்ட சிறுமிகளில் எத்தனை பேருக்கான இறுதி அறிக்கைகள் தாக்கல் செய்யப்பட்டுள்ளன; மீதமுள்ள வழக்குகளுக்கான அட்டவணை என்ன?"],
+      ["Public reports give different snapshots of chargesheet and final-report counts. The signed court record and case-wise list must reconcile them.","குற்றப்பத்திரிகை மற்றும் இறுதி அறிக்கை எண்ணிக்கைகள் குறித்து பொதுச் செய்திகள் வெவ்வேறு நிலைகளைத் தெரிவிக்கின்றன. கையொப்பமிட்ட நீதிமன்றப் பதிவும் வழக்குவாரிப் பட்டியலும் அவற்றைத் தெளிவுபடுத்த வேண்டும்."],
+      ["SIT; Special POCSO Court; Chennai City Police","சிறப்புப் புலனாய்வுக் குழு; சிறப்பு போக்சோ நீதிமன்றம்; சென்னை மாநகர காவல்துறை"],
+      ["Case-wise final-report and chargesheet register, victim-wise schedule and POCSO court calendar","வழக்குவாரியான இறுதி அறிக்கை மற்றும் குற்றப்பத்திரிகைப் பதிவேடு, பாதிக்கப்பட்டவர் வாரியான அட்டவணை, போக்சோ நீதிமன்ற விசாரணை அட்டவணை"],
+      [["DT Next","https://www.dtnext.in/news/tamilnadu/gem-veeramani-pocso-case-additional-public-prosecutor-assures-action-against-7-police-officials-without-hesitation"]]
+    )
+  );
+}
+if (INVESTIGATIONS["TN-2026-002"]) {
+  const k=INVESTIGATIONS["TN-2026-002"]; k.reviewed="2026-12-15";
+  k.questions.push(auditQuestion(
+    ["Has the CBI produced a court-stamped filing receipt or case number after the reported 7 December target date?","டிசம்பர் 7 எனச் செய்திகளில் கூறப்பட்ட இலக்கு தேதிக்குப் பிறகு, நீதிமன்ற முத்திரையிட்ட தாக்கல் ரசீது அல்லது வழக்கு எண்ணை சிபிஐ பெற்றுள்ளதா?"],
+    ["The date was reported as an expected filing target, not as a confirmed court filing. The distinction must remain visible until the court register is checked.","அந்த தேதி எதிர்பார்க்கப்பட்ட தாக்கல் இலக்காகவே செய்திகளில் கூறப்பட்டது; உறுதிப்படுத்தப்பட்ட நீதிமன்றத் தாக்கலாக அல்ல. நீதிமன்றப் பதிவேடு சரிபார்க்கப்படும் வரை இந்த வேறுபாடு தெளிவாக இருக்க வேண்டும்."],
+    ["CBI; Chief Judicial Magistrate Court, Tiruchirappalli","சிபிஐ; திருச்சி தலைமை குற்றவியல் நடுவர் நீதிமன்றம்"],
+    ["Court filing register, filing receipt, case number and chargesheet index","நீதிமன்றத் தாக்கல் பதிவேடு, தாக்கல் ரசீது, வழக்கு எண், குற்றப்பத்திரிகை குறியீடு"],
+    [["DT Next","https://www.dtnext.in/amp/story/news/tamilnadu/karur-stampede-case-cbi-completes-probe-to-file-chargesheet-soon"]]
+  ));
+}
+function attachAuditInvestigation(storyId, questions) {
+  const story=STORIES.find(s=>s.id===storyId); if(!story) return;
+  const inv={reviewed:"2026-12-15",questions:questions};
+  story.investigation=inv; INVESTIGATIONS[story.uid]=inv;
+}
+attachAuditInvestigation("akash-delison-custodial-death-bail-procedure",[
+  auditQuestion(["Were the victims/family given statutory notice and a hearing before the six police officers' bail bonds were accepted?","ஆறு காவல்துறை அதிகாரிகளின் பிணைப் பத்திரங்கள் ஏற்கப்படுவதற்கு முன் பாதிக்கப்பட்டவர்கள்/குடும்பத்தினருக்கு சட்டப்படி அறிவிப்பும் விசாரணை வாய்ப்பும் வழங்கப்பட்டதா?"],["The High Court set aside the earlier orders because the mandatory Section 15A procedure was not followed.","பிரிவு 15A-ன் கட்டாய நடைமுறை பின்பற்றப்படாததால் முந்தைய உத்தரவுகளை உயர் நீதிமன்றம் ரத்து செய்தது."],["Special Court; prosecution; victim's counsel","சிறப்பு நீதிமன்றம்; அரசு தரப்பு; பாதிக்கப்பட்டவர் தரப்பு வழக்கறிஞர்"],["Notice/service records, hearing sheet and Special Court order","அறிவிப்பு வழங்கல் பதிவுகள், விசாரணைக் குறிப்பேடு, சிறப்பு நீதிமன்ற உத்தரவு"]),
+  auditQuestion(["What fresh order did the Special Court pass after the High Court set aside the bail-bond orders?","பிணைப் பத்திர உத்தரவுகளை உயர் நீதிமன்றம் ரத்து செய்த பிறகு சிறப்பு நீதிமன்றம் என்ன புதிய உத்தரவைப் பிறப்பித்தது?"],["The High Court's procedural ruling requires the subsequent trial-court action to be tracked.","உயர் நீதிமன்றத்தின் நடைமுறைத் தீர்ப்புக்குப் பிந்தைய விசாரணை நீதிமன்ற நடவடிக்கை தொடர்ந்து கண்காணிக்கப்பட வேண்டும்."],["Special Court hearing the custodial-death case","காவல் மரண வழக்கை விசாரிக்கும் சிறப்பு நீதிமன்றம்"],["Subsequent order sheet, bail application and service records","அடுத்தடுத்த உத்தரவு குறிப்பேடு, பிணை மனு, அறிவிப்பு வழங்கல் பதிவுகள்"])
+]);
+attachAuditInvestigation("tiruvannamalai-hill-encroachment-accountability",[
+  auditQuestion(["Which agency was directed to investigate, and what deadline did the Court set?","எந்த அமைப்பு விசாரிக்க உத்தரவிடப்பட்டது; நீதிமன்றம் என்ன காலக்கெடு நிர்ணயித்தது?"],["The weekly report summarises the direction but the full signed order is needed for the exact agency and deadline.","வாராந்திர செய்தி உத்தரவைச் சுருக்குகிறது; துல்லியமான அமைப்பு மற்றும் காலக்கெடுவுக்கு முழு கையொப்பமிட்ட உத்தரவு தேவை."],["Madras High Court Registry; investigating authority","சென்னை உயர் நீதிமன்றப் பதிவகம்; விசாரணை அமைப்பு"],["Certified order and compliance/status report","சான்றிட்ட உத்தரவு, இணக்க/நிலை அறிக்கை"]),
+  auditQuestion(["Which complaints and land records were available to officials before the Court intervened?","நீதிமன்றம் தலையிடுவதற்கு முன் அதிகாரிகளிடம் எந்தப் புகார்களும் நிலப் பதிவுகளும் இருந்தன?"],["The Court criticised prolonged inaction; the earlier complaint trail is needed to establish who knew what and when.","நீண்டகால செயலின்மையை நீதிமன்றம் விமர்சித்தது; யாருக்கு எப்போது என்ன தெரிந்தது என்பதை அறிய முந்தைய புகார் வரலாறு தேவை."],["District Collector; Revenue Department; local body","மாவட்ட ஆட்சியர்; வருவாய்த் துறை; உள்ளாட்சி அமைப்பு"],["Petition register, survey records, notices, inspection reports and file notings","மனுப் பதிவேடு, நில அளவைப் பதிவுகள், நோட்டீஸ்கள், ஆய்வு அறிக்கைகள், கோப்புக் குறிப்புகள்"])
+]);
+attachAuditInvestigation("microplastic-warning-labels-fssai-compliance",[
+  auditQuestion(["What exactly did the earlier order require, and which products or packaging must carry the warning?","முந்தைய உத்தரவு துல்லியமாக எதை கோரியது; எந்தப் பொருட்கள் அல்லது பொதிகளில் எச்சரிக்கை இருக்க வேண்டும்?"],["The weekly roundup reports a contempt warning but does not reproduce the full operative direction.","வாராந்திர தொகுப்பு நீதிமன்ற அவமதிப்பு எச்சரிக்கையைச் சொல்கிறது; ஆனால் முழு செயல்பாட்டு உத்தரவை வழங்கவில்லை."],["Madras High Court Registry; FSSAI","சென்னை உயர் நீதிமன்றப் பதிவகம்; FSSAI"],["Original order, subsequent clarification and FSSAI notification","அசல் உத்தரவு, பின்னர் வழங்கிய விளக்கம், FSSAI அறிவிப்பு"]),
+  auditQuestion(["Has FSSAI filed a compliance affidavit or issued binding implementation instructions?","FSSAI அமலாக்கப் பிரமாணப் பத்திரம் தாக்கல் செய்துள்ளதா அல்லது கட்டாய செயலாக்க அறிவுறுத்தல்களை வெளியிட்டுள்ளதா?"],["The Court warned of contempt action if its earlier direction was not implemented.","முந்தைய உத்தரவு அமல்படுத்தப்படாவிட்டால் நீதிமன்ற அவமதிப்பு நடவடிக்கை எடுக்கப்படும் என நீதிமன்றம் எச்சரித்தது."],["FSSAI Chairperson; Ministry of Health and Family Welfare","FSSAI தலைவர்; சுகாதாரம் மற்றும் குடும்ப நல அமைச்சகம்"],["Compliance affidavit, circulars, enforcement notices and manufacturer guidance","அமலாக்கப் பிரமாணப் பத்திரம், சுற்றறிக்கைகள், அமலாக்க நோட்டீஸ்கள், உற்பத்தியாளர் வழிகாட்டுதல்"])
+]);
