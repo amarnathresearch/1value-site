@@ -1830,3 +1830,22 @@ body.person-drawer-open{overflow:hidden}
 .sg-strength-legend strong{font-size:12px;color:var(--ink);letter-spacing:.02em}
 .sg-strength-tag{display:inline-flex;align-items:center;width:max-content;border-left:3px solid var(--sg-strength);padding:1px 7px;color:var(--sg-strength);font-size:12px;font-weight:700;background:color-mix(in srgb,var(--sg-strength) 8%,white);border-radius:3px}
 @media(max-width:560px){.sg-depth-filters{gap:6px}.sg-depth-filters .chip{padding:7px 10px;font-size:13px}.sg-strength-legend{font-size:12px}}
+
+/* NotebookLM-inspired expandable relationship map */
+.rg-wrap{display:grid;gap:12px}
+.rg-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.rg-toolbar .chip{margin-left:auto}
+.rg-canvas{width:100%;max-height:680px;overflow:auto;border:1px solid var(--rule);border-radius:10px;background:radial-gradient(circle at center,#fff 0,#fbfcfe 72%,#f6f8fb 100%)}
+.rg-canvas svg{display:block;width:100%;min-width:760px;height:auto;max-height:none}
+.rg-node{cursor:pointer;outline:none}
+.rg-node rect{filter:drop-shadow(0 2px 3px rgba(20,30,50,.08));transition:stroke-width .15s,filter .15s}
+.rg-node:hover rect,.rg-node:focus rect{stroke-width:3.5;filter:drop-shadow(0 3px 7px rgba(20,30,50,.18))}
+.rg-node.is-open rect{fill:#f8f7ff}
+.rg-node.is-selected rect{stroke-width:3.5;filter:drop-shadow(0 0 0.25rem rgba(91,63,168,.24))}
+.rg-legend{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.rg-legend span{display:inline-flex;align-items:center;gap:6px}
+.rg-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.rg-detail{border:1px solid var(--rule);border-radius:9px;padding:12px;background:#fff;display:grid;gap:7px;font-size:13px}
+.rg-detail>span,.rg-proof span{color:var(--muted);font-size:11px}
+.rg-proof{border-top:1px solid var(--rule);padding-top:7px;line-height:1.45}
+@media(max-width:600px){.rg-toolbar{align-items:flex-start}.rg-toolbar .chip{margin-left:0}.rg-canvas svg{min-width:680px}.rg-canvas{max-height:560px}}
