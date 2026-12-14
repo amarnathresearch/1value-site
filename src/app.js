@@ -966,6 +966,19 @@ function spEntry(u,s,uid,opts){
 const LT = (en, ta) => LANG === "ta" ? ta : en;
 const INV_STATUS = {open: [["Open","திறந்தது"], "#8A5A12", "#FBF3E6"], partial: [["Partly answered","பகுதி விடை"], "#2B5C9E", "#E8EFF9"], answered: [["Answered","விடை கிடைத்தது"], "#1F7A5A", "#E6F4EE"]};
 const invOpenCount = s => (s.investigation ? s.investigation.questions.filter(q => q.status !== "answered").length : 0) + (s.questions || []).filter(q => q.status === "open").length;
+const invSpan = (a, b) => { const d0 = new Date(a + "T00:00:00Z"), d1 = new Date(b + "T00:00:00Z");
+  const days = Math.round((d1 - d0) / 864e5), mo = Math.round(days / 30.44);
+  if (days < 60) return LT(days + " days", days + " நாட்கள்");
+  if (mo < 24) return LT(mo + " months", mo + " மாதங்கள்");
+  const y = Math.floor(mo / 12), m = mo % 12;
+  return LT(y + " years" + (m ? " " + m + " months" : ""), y + " ஆண்டுகள்" + (m ? " " + m + " மாதங்கள்" : "")); };
+const invGap = q => { if (!q.gap || q.gap.length < 2) return "";
+  const pts = q.gap, parts = [];
+  pts.forEach((p, k) => {
+    parts.push(`<span class="inv-gp"><b>${esc(T(p.label))}</b><time>${p.upd ? `<a href="#update-${p.upd}">${fmt(p.d)}</a>` : fmt(p.d)}</time></span>`);
+    if (k < pts.length - 1) parts.push(`<span class="inv-gd">${invSpan(p.d, pts[k + 1].d)}</span>`);
+  });
+  return `<div class="inv-gap">${parts.join("")}</div>`; };
 function renderInvestigation(s){
   const inv = s.investigation || {questions: []}, qs = inv.questions, more = s.questions || [];
   const cnt = k => qs.filter(q => q.status === k).length + more.filter(q => (q.status === "open" ? "open" : "answered") === k).length;
@@ -978,6 +991,7 @@ function renderInvestigation(s){
   let i = 0;
   const row = q => { i++; const links = srcLinks(q);
     return `<li class="inv-q"><div class="inv-r1"><span class="inv-n">${i}</span><h4>${esc(T(q.q))}</h4>${pill(q.status)}</div>
+      ${invGap(q)}
       <p class="inv-why">${esc(T(q.why))}${links ? ` <span class="inv-src">${links}</span>` : ""}</p>
       ${q.answer ? `<p class="inv-ans"><b>${LT("Answer so far:", "இதுவரை விடை:")}</b> ${esc(T(q.answer))}${q.answerSource ? ` <a href="${esc(q.answerSource)}" target="_blank" rel="noopener">${LT("Source", "ஆதாரம்")}</a>` : ""}</p>` : ""}
       <p class="inv-meta"><span><b>${LT("Must answer", "பதிலளிக்க வேண்டியவர்")}</b> ${esc(T(q.who) || "–")}</span><span><b>${LT("Record", "ஆவணம்")}</b> ${esc(T(q.from))}</span></p></li>`; };

@@ -2029,3 +2029,11 @@ body.person-drawer-open{overflow:hidden}
 .inv-pointer a{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:14px 18px;background:#fff;border:1px solid var(--rule);border-left:4px solid #8A5A12;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16px}
 .inv-pointer a b{font-size:20px}
 .inv-pointer a span{margin-left:auto;color:#8A5A12;font-weight:600;font-size:14px}
+
+/* timeline gap strip */
+.inv-gap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 6px}
+.inv-gp{display:flex;flex-direction:column;padding:6px 10px;border:1px solid #E6D8BF;border-radius:8px;background:#FFFBF3;min-width:0}
+.inv-gp b{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#6B5B45;font-weight:600}
+.inv-gp time,.inv-gp time a{font-size:14px;color:var(--ink);font-weight:600}
+.inv-gd{position:relative;padding:3px 10px;border-radius:999px;background:#B3261E;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.inv-gd::before{content:"→ ";font-weight:400}
