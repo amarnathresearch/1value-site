@@ -1884,3 +1884,17 @@ body.person-drawer-open{overflow:hidden}
 
 .pa-assessment{display:inline-block;padding:2px 5px;border-radius:2px;background:#f0f1f2;color:#59616b;font-size:10px;font-weight:650}
 .pa-assessment-positive{background:#eaf4ee;color:#26734d}.pa-assessment-negative{background:#f8eceb;color:#a13e3e}.pa-assessment-pending{background:#fbf3e5;color:#98691d}.pa-assessment-mixed{background:#f0edf6;color:#65518c}
+
+
+/* Keep the assessed public-record trend beside the person's identity. */
+.pp-identity-row{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.22fr);gap:22px;align-items:start}
+.pp-identity-row .pp-head{min-width:0}
+.pp-identity-row .person-record-trend{min-width:0;margin:0;padding:15px 16px}
+.pp-identity-row .person-record-trend .person-stories-heading h2{font-size:17px}
+.pp-identity-row .person-record-trend .person-stories-heading p{font-size:10px;line-height:1.45}
+.pp-identity-row .prt-chart{min-height:125px}
+.pp-identity-row .prt-column{height:112px}
+.pp-identity-row .prt-summary{gap:7px 12px}
+.pp-identity-row .prt-summary b{font-size:15px}
+.pp-identity-row .prt-coverage{font-size:10px;line-height:1.4}
+@media(max-width:760px){.pp-identity-row{grid-template-columns:1fr;gap:16px}.pp-identity-row .person-record-trend{margin:0}.pp-identity-row .pp-head{align-items:flex-start}}
