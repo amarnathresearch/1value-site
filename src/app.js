@@ -255,9 +255,42 @@ const KIND_ICONS = {
   company:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/><path d="M2 21h20"/>',
   publisher:'<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0V5.5Z"/><path d="M12 5.5V19"/>'
 };
+/* ---- Fast photos: use Wikimedia Commons' resized copies instead of full-size originals ----
+   Commons serves thumbnails at thumb.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<File>/<W>px-<File>,
+   where <a>/<ab> come from the MD5 of the file name. We request standard widths only, let the
+   browser choose with srcset, and fall back to the original file if a size is not available. */
+const md5 = (str) => { const b = unescape(encodeURIComponent(str)), n = b.length, w = [];
+  for (let i = 0; i < n; i++) w[i >> 2] |= b.charCodeAt(i) << ((i % 4) * 8);
+  w[n >> 2] |= 0x80 << ((n % 4) * 8); w[(((n + 8) >> 6) + 1) * 16 - 2] = n * 8;
+  const S = [7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21], K = [];
+  for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+  let a0 = 0x67452301, b0 = 0xefcdab89 | 0, c0 = 0x98badcfe | 0, d0 = 0x10325476;
+  for (let o = 0; o < w.length; o += 16) { let a = a0, bb = b0, c = c0, d = d0;
+    for (let i = 0; i < 64; i++) { let f, g; const r = i >> 4;
+      if (r === 0) { f = (bb & c) | (~bb & d); g = i; } else if (r === 1) { f = (d & bb) | (~d & c); g = (5 * i + 1) % 16; }
+      else if (r === 2) { f = bb ^ c ^ d; g = (3 * i + 5) % 16; } else { f = c ^ (bb | ~d); g = (7 * i) % 16; }
+      const t = d; d = c; c = bb; const x = (a + f + K[i] + (w[o + g] | 0)) | 0, sh = S[r * 4 + (i % 4)];
+      bb = (bb + ((x << sh) | (x >>> (32 - sh)))) | 0; a = t; }
+    a0 = (a0 + a) | 0; b0 = (b0 + bb) | 0; c0 = (c0 + c) | 0; d0 = (d0 + d) | 0; }
+  return [a0, b0, c0, d0].map(v => { let h = ""; for (let i = 0; i < 4; i++) h += ((v >>> (i * 8)) & 255).toString(16).padStart(2, "0"); return h; }).join(""); };
+const COMMONS_W = [120, 250, 330, 500, 960, 1280, 1920];
+const commonsFile = src => { const m = /commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?#]+)/.exec(String(src || "")); if (!m) return null;
+  let f; try { f = decodeURIComponent(m[1]); } catch (e) { f = m[1]; } f = f.replace(/ /g, "_"); return /\.(jpe?g|png|gif|webp|svg|tiff?)$/i.test(f) ? f : null; };
+const commonsThumb = (src, width) => { const f = commonsFile(src); if (!f) return src; const h = md5(f), enc = encodeURIComponent(f).replace(/%2C/g, ",").replace(/%28/g, "(").replace(/%29/g, ")");
+  const ext = /\.svg$/i.test(f) ? ".png" : /\.tiff?$/i.test(f) ? ".jpg" : ""; const pre = /\.tiff?$/i.test(f) ? "lossy-page1-" : "";
+  /* MediaWiki names the thumbnail "thumbnail.<ext>" when the file name is over 160 bytes */
+  const long = unescape(encodeURIComponent(f)).length > 160, tail = long ? "thumbnail." + (f.split(".").pop()) : enc;
+  return `https://thumb.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enc}/${pre}${width}px-${tail}${ext}`; };
+/* <img> with srcset of Commons thumbnails; falls back to the original file, then (avatars) to initials. */
+const photoImg = (src, opts) => { opts = opts || {}; const f = commonsFile(src);
+  const ws = COMMONS_W.filter(x => x >= (opts.min || 0) && x <= (opts.max || 1920));
+  const main = f ? commonsThumb(src, opts.main || ws[Math.min(ws.length - 1, 1)]) : src;
+  const set = f ? ` srcset="${ws.map(x => esc(commonsThumb(src, x)) + " " + x + "w").join(", ")}" sizes="${esc(opts.sizes || "100vw")}"` : "";
+  const fb = opts.fallback ? `this.replaceWith(document.createTextNode(this.dataset.fallback))` : ``;
+  return `<img${opts.cls ? ` class="${opts.cls}"` : ""} src="${esc(main)}"${set} alt="${esc(opts.alt || "")}"${opts.w ? ` width="${opts.w}" height="${opts.h || opts.w}"` : ""}${opts.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${opts.style ? ` style="${opts.style}"` : ""}${opts.fallback ? ` data-fallback="${esc(opts.fallback)}"` : ""} data-orig="${esc(src)}" onerror="if(!this.dataset.tried&amp;&amp;this.dataset.orig&amp;&amp;this.currentSrc!==this.dataset.orig){this.dataset.tried=1;this.removeAttribute('srcset');this.src=this.dataset.orig;}else{this.onerror=null;${fb}}">`; };
 function avatar(id, size){
   const p = PEOPLE[id]; size = size || 44;
-  if (p.photo && p.photo.src) return `<img class="avatar" src="${esc(p.photo.src)}" alt="${esc(T(p.name))}" data-fallback="${esc(initials(T(p.name)))}" width="${size}" height="${size}" loading="lazy" decoding="async" style="width:${size}px;height:${size}px" onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.dataset.fallback))">`;
+  if (p.photo && p.photo.src) return photoImg(p.photo.src, {cls: "avatar", alt: T(p.name), fallback: initials(T(p.name)), w: size, max: size <= 60 ? 120 : 250, main: size <= 60 ? 120 : 250, sizes: size + "px", style: `width:${size}px;height:${size}px;object-fit:cover`});
   if (KIND_ICONS[p.kind]) return `<span class="avatar ico" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(size*.5)}" height="${Math.round(size*.5)}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${KIND_ICONS[p.kind]}</svg></span>`;
   return `<span class="avatar ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px" aria-hidden="true">${esc(initials(T(p.name)))}</span>`;
 }
@@ -265,9 +298,9 @@ const photoCredit = ph => ph && ph.credit ? `<div class="credit">${U("photoCredi
 /* The picture for a story: its first licensed photo, otherwise its drawn cover (see src/covers.js). */
 const storyPic = s => { const ph = Array.isArray(s.photos) ? s.photos.find(p => p && p.src) : (s.image && s.image.src ? s.image : null);
   return ph ? {src: ph.src, alt: T(ph.alt) || T(ph.caption) || "", photo: true} : {src: href("/assets/covers/" + String(s.uid).toLowerCase() + ".svg"), alt: "", photo: false}; };
-const storyPicHtml = (s, cls, lazy) => { const p = storyPic(s), src = /Special:FilePath\/[^?]+$/.test(p.src) ? p.src + "?width=" + (lazy ? 240 : 800) : p.src; return `<span class="${cls}${p.photo ? "" : " is-ill"}"><img src="${esc(src)}" alt=""${lazy ? ' loading="lazy"' : ""} decoding="async">${p.photo ? "" : '<em>Illustration</em>'}</span>`; };
+const storyPicHtml = (s, cls, lazy) => { const p = storyPic(s); const img = p.photo ? (lazy ? photoImg(p.src, {max: 250, main: 250, sizes: "96px"}) : photoImg(p.src, {min: 330, max: 960, main: 500, sizes: "(max-width:700px) 100vw, 380px"})) : `<img src="${esc(p.src)}" alt=""${lazy ? ' loading="lazy"' : ""} decoding="async">`; return `<span class="${cls}${p.photo ? "" : " is-ill"}">${img}${p.photo ? "" : '<em>Illustration</em>'}</span>`; };
 const renderStoryCover = s => storyPic(s).photo ? "" : `<figure class="sp-cover"><img src="${esc(storyPic(s).src)}" alt=""><figcaption>Illustration of the setting. Not a photograph of the events.</figcaption></figure>`;
-const renderStoryPhotos = s => { const photos = Array.isArray(s.photos) ? s.photos.filter(ph => ph && ph.src) : []; if (!photos.length) return ""; return '<section class="story-photos" aria-labelledby="story-photos-title"><h2 id="story-photos-title">Story photos</h2><div class="story-photo-grid">' + photos.map(ph => '<figure class="story-photo"><img src="' + esc(ph.src) + '" alt="' + esc(T(ph.alt) || T(ph.caption) || "Story photograph") + '"><figcaption>' + (ph.caption ? '<span>' + esc(T(ph.caption)) + '</span>' : "") + (ph.date ? '<time datetime="' + esc(ph.date) + '">' + fmt(ph.date) + '</time>' : "") + (ph.credit ? '<div class="credit">Photo: <a href="' + esc(ph.link || "#") + '" target="_blank" rel="noopener">' + esc(ph.credit) + '</a>' + (ph.license ? ' · <a href="' + esc(ph.licenseLink || "#") + '" target="_blank" rel="noopener">' + esc(ph.license) + '</a>' : "") + '</div>' : "") + '</figcaption></figure>').join("") + '</div></section>'; };
+const renderStoryPhotos = s => { const photos = Array.isArray(s.photos) ? s.photos.filter(ph => ph && ph.src) : []; if (!photos.length) return ""; return '<section class="story-photos" aria-labelledby="story-photos-title"><h2 id="story-photos-title">Story photos</h2><div class="story-photo-grid">' + photos.map((ph, i) => '<figure class="story-photo">' + photoImg(ph.src, {alt: T(ph.alt) || T(ph.caption) || "Story photograph", min: 500, max: 1920, main: 960, sizes: "(max-width:900px) 100vw, 860px", eager: i === 0}) + '<figcaption>' + (ph.caption ? '<span>' + esc(T(ph.caption)) + '</span>' : "") + (ph.date ? '<time datetime="' + esc(ph.date) + '">' + fmt(ph.date) + '</time>' : "") + (ph.credit ? '<div class="credit">Photo: <a href="' + esc(ph.link || "#") + '" target="_blank" rel="noopener">' + esc(ph.credit) + '</a>' + (ph.license ? ' · <a href="' + esc(ph.licenseLink || "#") + '" target="_blank" rel="noopener">' + esc(ph.license) + '</a>' : "") + '</div>' : "") + '</figcaption></figure>').join("") + '</div></section>'; };
 const personLink = id => PEOPLE[id] ? `<a href="${href(personPath(id))}">${esc(T(PEOPLE[id].name))}</a>` : "";
 const storyLink = s => href(storyPath(s));
 const statusTag = s => `<span class="status s-${s.status}">${esc(T(STATUS[s.status]))}</span>`;
