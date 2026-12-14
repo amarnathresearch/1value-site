@@ -784,10 +784,12 @@ function storyRelationshipGraph(s,expanded,selected){
       if(!seen.has(n.id)){seen.add(n.id);queue.push({id:n.id,depth:cur.depth+1});}
     });
   }
-  const maxDepth=Math.max(0,...[...nodes.values()].map(n=>n.depth)),R=d=>d===0?0:150+(d-1)*145;
-  const W=Math.max(1040,2*(R(maxDepth)+190)),H=Math.max(720,2*(R(maxDepth)+150)),cx=W/2,cy=H/2,pos=new Map([[root,[cx,cy]]]),byDepth=new Map();
+  const maxDepth=Math.max(0,...[...nodes.values()].map(n=>n.depth)),byDepth=new Map();
   [...nodes.values()].filter(n=>n.depth>0).forEach(n=>{if(!byDepth.has(n.depth))byDepth.set(n.depth,[]);byDepth.get(n.depth).push(n);});
-  byDepth.forEach((arr,d)=>arr.forEach((n,i)=>{const angle=2*Math.PI*i/arr.length-Math.PI/2;pos.set(n.id,[cx+R(d)*Math.cos(angle),cy+R(d)*Math.sin(angle)]);}));
+  const ringR=new Map();let radius=0;
+  byDepth.forEach((arr,d)=>{radius+=Math.max(190,arr.length*29);ringR.set(d,radius);});
+  const W=Math.max(1040,2*(radius+190)),H=Math.max(720,2*(radius+150)),cx=W/2,cy=H/2,pos=new Map([[root,[cx,cy]]]);
+  byDepth.forEach((arr,d)=>arr.forEach((n,i)=>{const angle=2*Math.PI*i/arr.length-Math.PI/2,r=ringR.get(d);pos.set(n.id,[cx+r*Math.cos(angle),cy+r*Math.sin(angle)]);}));
   const palette=id=>id.startsWith("s:")?"#5B3FA8":(PEOPLE[id.slice(2)]&&PS_INSTITUTION_KINDS.has(PEOPLE[id.slice(2)].kind)?"#0F766E":"#2563EB");
   let lines="",shapes="";
   edges.forEach(e=>{const a=pos.get(e.a),b=pos.get(e.b);if(!a||!b)return;const color=e.count>=5?"#B91C1C":e.count>=3?"#EA580C":e.count===2?"#D97706":"#94A3B8";lines+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+Math.min(5,1+e.count*.65)+'" stroke-opacity=".72"/>';});
