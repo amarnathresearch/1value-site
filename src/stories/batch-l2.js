@@ -131,3 +131,15 @@ addMasterStory({
   questions:[{status:"open",q:{en:"Where has the statue been relocated, and is the relocation supported by a formal HR&CE or district order?",ta:"சிலை எங்கு மாற்றி நிறுவப்பட்டுள்ளது? அதற்கு இந்து சமய அறநிலையத் துறை அல்லது மாவட்ட நிர்வாகத்தின் முறையான உத்தரவு உள்ளதா?"}},{status:"open",q:{en:"Has the Madras High Court received and accepted the compliance report, and has the writ petition been finally closed?",ta:"இணக்க அறிக்கையை சென்னை உயர் நீதிமன்றம் பெற்றுக் கொண்டு ஏற்றுக்கொண்டதா? மூல ரிட் மனு இறுதியாக முடிக்கப்பட்டதா?"}}],
   related:[]
 });
+
+
+/* Aggregate update to the existing Tamil Nadu corruption-case tracker.
+   Individual trap cases remain entries in this tracker, not separate master stories. */
+addEditorialUpdate("TN-2026-046", {
+  date:"2026-12-14", type:"document", person:"dvac",
+  text:{
+    en:"The Directorate of Vigilance and Anti-Corruption's December 2026 press-release register records a mix of trap arrests and court outcomes. It reports arrests in alleged bribe cases involving a Madurai Sub-Inspector (₹10,000; 8 December), a Tiruchirappalli Village Administrative Officer (₹2,000; 7 December), two Namakkal town-panchayat officials (₹15,000; 3 December), two Virudhunagar noon-meal staff (₹500; 1 December), a Virudhunagar VAO (₹3,000; 1 December) and a Kanyakumari VAO (₹2,000; 1 December). Separately, it records a 8 December Special Court judgment sentencing a Tamil Nadu Slum Clearance Board Estate Officer and a private individual to three years' rigorous imprisonment each in a bribe case. Arrests are allegations pending trial; only the sentencing entry is a reported conviction. The tracker should add each case's FIR number, court, charge-sheet status, appeal status and final outcome when those records become available.",
+    ta:"லஞ்ச ஒழிப்புத் துறையின் 2026 டிசம்பர் செய்திக் குறிப்புப் பதிவேட்டில், லஞ்சப் புகார்களில் கைது நடவடிக்கைகளும் நீதிமன்றத் தீர்ப்புகளும் இரண்டும் இடம்பெற்றுள்ளன. மதுரை காவல் உதவி ஆய்வாளர் (₹10,000; டிசம்பர் 8), திருச்சி கிராம நிர்வாக அலுவலர் (₹2,000; டிசம்பர் 7), நாமக்கல் பேரூராட்சி அலுவலகத்தின் இரண்டு பணியாளர்கள் (₹15,000; டிசம்பர் 3), விருதுநகர் சத்துணவுத் திட்டப் பணியாளர்கள் இருவர் (₹500; டிசம்பர் 1), விருதுநகர் கிராம நிர்வாக அலுவலர் (₹3,000; டிசம்பர் 1), கன்னியாகுமரி கிராம நிர்வாக அலுவலர் (₹2,000; டிசம்பர் 1) ஆகியோர் தொடர்பான லஞ்சப் புகார்களில் கைது செய்யப்பட்டதாகப் பதிவேடு தெரிவிக்கிறது. தனியாக, தமிழ்நாடு குடிசை மாற்று வாரியத்தின் எஸ்டேட் அலுவலர் மற்றும் தனிநபர் ஒருவருக்கு லஞ்ச வழக்கில் தலா மூன்று ஆண்டுகள் கடுங்காவல் தண்டனை விதித்த சிறப்பு நீதிமன்றத் தீர்ப்பையும் டிசம்பர் 8 அன்று பதிவு செய்கிறது. கைது என்பது விசாரணைக்கு உட்பட்ட குற்றச்சாட்டு; தண்டனைத் தீர்ப்பு பதிவு மட்டுமே குற்றம் நிரூபிக்கப்பட்டதாகும். FIR எண், நீதிமன்றம், குற்றப்பத்திரிகை நிலை, மேல்முறையீடு, இறுதி முடிவு ஆகியவை கிடைக்கும் பதிவுகளின் அடிப்படையில் ஒவ்வொரு வழக்குக்கும் சேர்க்கப்பட வேண்டும்."
+  },
+  sources:[{n:"Directorate of Vigilance and Anti-Corruption, Tamil Nadu — December 2026 press releases",u:"https://www.dvac.tn.gov.in/Press_Release.html"}]
+});
