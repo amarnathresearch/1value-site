@@ -8,6 +8,8 @@
 */
 const fs = require("fs");
 const path = require("path");
+// Version stamp for CSS/JS URLs so browsers fetch new copies after each deploy
+const ASSET_V = require("crypto").createHash("sha1").update(["src/app.js","src/styles.css"].map(f => fs.readFileSync(path.join(__dirname, f), "utf8")).join("") + Date.now()).digest("hex").slice(0, 10);
 const vm = require("vm");
 
 const SITE = "https://1value.in";   // your domain
@@ -207,7 +209,7 @@ ${[meta.jsonld, meta.breadcrumb].filter(Boolean).map(j => `<script type="applica
 <link rel="apple-touch-icon" href="${BASE}/assets/apple-touch-icon.png">
 
 <meta name="theme-color" content="#F7F6F2">
-<link rel="stylesheet" href="${BASE}/assets/styles.css">
+<link rel="stylesheet" href="${BASE}/assets/styles.css?v=${ASSET_V}">
 </head>
 <body data-page="${kind}" data-id="${esc(id || "")}" data-lang="${lang}" data-base="${BASE}" data-gc="${GOATCOUNTER}" data-gcmin="${SHOW_VIEWS_FROM}">
 <!-- Google Tag Manager (noscript) -->
@@ -217,12 +219,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header>${A.renderHeader(kind, alt)}</header>
 <main class="wrap" id="app">${body}</main>
 <footer>${A.renderFooter()}</footer>
-<script src="${BASE}/assets/data.js"></script>
+<script src="${BASE}/assets/data.js?v=${ASSET_V}"></script>
 ${["home", "search", "coming"].includes(kind) ? `<script src="${BASE}/assets/watchlist.js"></script>` : ""}
 ${EXTRA_SECTIONS && ["search", "companies", "company"].includes(kind) ? `<script src="${BASE}/assets/companies.js"></script>` : ""}
 ${MEDIA_SECTION ? `<script src="${BASE}/assets/media.js"></script><script src="${BASE}/assets/media-archive.js"></script>` : ""}
 ${EXTRA_SECTIONS && ["search", "movies", "movie"].includes(kind) ? `<script src="${BASE}/assets/movies.js"></script>` : ""}
-<script src="${BASE}/assets/app.js"></script>
+<script src="${BASE}/assets/app.js?v=${ASSET_V}"></script>
 ${GOATCOUNTER && kind !== "notfound" ? `<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : ""}
 </body>
 </html>

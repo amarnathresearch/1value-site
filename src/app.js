@@ -1711,16 +1711,18 @@ function personStatistics(id,win,mode,period){
   const first=recs[0],last=recs[recs.length-1];
   const tl=recs.slice().reverse();
   const tlItem=r=>`<li><span class="t-date">${fmt(r.u.date)}</span><a href="${storyLink(r.s)}#${r.uid}">${esc(T(r.s.title))}</a> <span class="nd">${esc(T(TYPES[r.u.type]||{en:r.u.type}))}${r.u.person===id?" · main person":""}</span></li>`;
-  return `<div class="dash" id="person-statistics-dash">
+  return `<div class="dash ps2" id="person-statistics-dash">
+    <nav class="ps-jump" aria-label="Statistics sections">${[["overview","Overview"],["activity","Activity"],["coverage","Where they appear"],["evidence","Evidence"],["connections","Connections"],["timeline","Timeline"]].map(([k,l])=>`<a href="#ps-${k}" data-ps-jump="${k}">${l}</a>`).join("")}</nav>
     <div class="stat-legend"><span class="skind skind-observed">Observed</span> counted from our records <span class="skind skind-analytical">Analytical</span> from our methodology · Counts cover 1value's stories only, not a complete public record. A mention does not imply wrongdoing, endorsement or responsibility.</div>
-    <div class="stat-grid">
-      ${stTile("observed","Stories on record",stories.length,`${active.length} active in the last 90 days`)}
-      ${stTile("observed","Updates involving them",recs.length,`${primary} as main person · ${mentioned} mentioned`)}
-      ${stTile("observed","Direct connections",direct,"people and institutions in the same updates")}
+    <section class="ps-sec" id="ps-overview" aria-labelledby="ps-overview-h"><div class="ps-sec-h"><h3 id="ps-overview-h">Overview</h3><p>What the record adds beyond the numbers at the top of the page.</p></div>
+    <div class="stat-grid ps-ov">
       ${stTile("observed","Legal records",legal.length,legal.length?esc(legal[0].status)+" (latest)":"None on record")}
       ${stTile("analytical","Activity score, 30 days",psScore(recs,"30d").toFixed(1),`Rank ${rank} of ${all.length} profiles`)}
-      ${stTile("observed","Last appearance",last?fmt(last.u.date):ST_ND,last?(()=>{const n=daysBetween(D(last.u.date),t);return n===0?"today":`${stPlural(n,"day")} ago`;})():"")}
+      ${stTile("observed","Active stories",active.length,"with an update in the last 90 days")}
+      ${stTile("observed","Main person in",primary,`${stPlural(recs.length,"update")} in all · ${mentioned} as a mention`)}
     </div>
+    </section>
+    <section class="ps-sec" id="ps-activity" aria-labelledby="ps-activity-h"><div class="ps-sec-h"><h3 id="ps-activity-h">Activity</h3><p>How often this person appears, and in what kind of update.</p></div>
     ${stPanel("Activity over time",`<div class="chips" role="group" aria-label="Time window">${chips}</div>
       <div class="stat-grid small">
         ${stTile("observed","Updates",wr.length,stPlural(wsrc.length,"source link"))}
@@ -1730,25 +1732,30 @@ function personStatistics(id,win,mode,period){
       </div>
       <div class="act-split"><div class="chart-box">${stLineChart(wr.map(r=>r.u),win)}</div>${stHbars(Object.keys(TYPES).map(k=>({label:esc(T(TYPES[k])),value:wr.filter(r=>r.u.type===k).length,color:TYPES[k].c})))}</div>`)}
     <section class="spanel ps-record">${personAnalytics(entries,period)}</section>
-    <div class="panel-grid">
-      ${stPanel("Record span",stRow("First appearance",first?`${fmt(first.u.date)} <span class="nd"><a href="${storyLink(first.s)}#${first.uid}">${esc(clip(T(first.s.title),60))}</a></span>`:ST_ND)+stRow("Latest appearance",last?`${fmt(last.u.date)} <span class="nd"><a href="${storyLink(last.s)}#${last.uid}">${esc(clip(T(last.s.title),60))}</a></span>`:ST_ND)+stRow("Years on record",byYear.length||ST_ND)+stRow("Profile type",esc(STORY_ROLE_LABELS[storyRole(p)]||"Other"))+stRow("Compared with all profiles",`${sizeRank} of ${all.length} by updates ${stKind("analytical")}`),"observed")}
-      ${stPanel("Role in updates",stHbars(roleRows),"observed")}
-      ${stPanel("Stories by status",byStatus.length?stHbars(byStatus):'<div class="empty">No stories yet.</div>',"observed")}
-    </div>
-    <div class="panel-grid">
-      ${stPanel("Stories by place",byPlace.length?stHbars(byPlace.slice(0,10)):'<div class="empty">No stories yet.</div>',"observed")}
-      ${stPanel("Updates by year",byYear.length?stHbars(byYear):'<div class="empty">No updates yet.</div>',"observed")}
-      ${stPanel("Legal status",psLegalRows(legal),"observed")}
-    </div>
-    <div class="panel-grid">
-      ${stPanel("Evidence quality",stRow("Updates involving them",recs.length)+stRow("Backed by 2 or more publishers",recs.filter(r=>new Set((r.u.sources||[]).map(x=>stPublisher(x).key)).size>=2).length)+stRow("Source links",`${src.length} <span class="nd">${uniq.length} distinct</span>`)+stRow("Primary sources",uniq.filter(x=>ST_PRIMARY.has(stSourceType(x))).length)+stRow("Independent publishers",pubs.length),"observed")}
-      ${stPanel("Evidence confidence",stHbars(conf.map(c=>({label:{high:"High",medium:"Medium",low:"Low",insufficient:"Insufficient evidence"}[c.k],value:c.n,color:{high:"#1F7A5A",medium:"#2B5C9E",low:"#B08900",insufficient:"#B3261E"}[c.k]})))+`<p class="nd" style="margin:10px 0 0">Counts updates, not sources. Same criteria as story statistics.</p>`,"analytical")}
-      ${stPanel("Media coverage",pubs.length?stHbars(pubs.slice(0,8).map(e=>({label:e.p.m?`<a href="${href(mediaPath(e.p.m))}">${esc(e.p.label)}</a>`:esc(e.p.label),value:e.n}))):'<div class="empty">No sources recorded.</div>',"observed")}
-    </div>
+    </section>
+    <section class="ps-sec" id="ps-coverage" aria-labelledby="ps-coverage-h"><div class="ps-sec-h"><h3 id="ps-coverage-h">Where they appear</h3><p>Their role in updates, and the stories, places and years involved.</p></div>
+      <div class="ps-masonry">
+        ${stPanel("Role in updates",stHbars(roleRows),"observed")}
+        ${stPanel("Record span",stRow("First appearance",first?`${fmt(first.u.date)} <span class="nd"><a href="${storyLink(first.s)}#${first.uid}">${esc(clip(T(first.s.title),60))}</a></span>`:ST_ND)+stRow("Latest appearance",last?`${fmt(last.u.date)} <span class="nd"><a href="${storyLink(last.s)}#${last.uid}">${esc(clip(T(last.s.title),60))}</a></span>`:ST_ND)+stRow("Years on record",byYear.length||ST_ND)+stRow("Profile type",esc(STORY_ROLE_LABELS[storyRole(p)]||"Other"))+stRow("Compared with all profiles",`${sizeRank} of ${all.length} by updates ${stKind("analytical")}`),"observed")}
+        ${stPanel("Stories by status",byStatus.length?stHbars(byStatus):'<div class="empty">No stories yet.</div>',"observed")}
+        ${stPanel("Stories by place",byPlace.length?stHbars(byPlace.slice(0,10)):'<div class="empty">No stories yet.</div>',"observed")}
+        ${stPanel("Updates by year",byYear.length?stHbars(byYear):'<div class="empty">No updates yet.</div>',"observed")}
+      </div>
+    </section>
+    <section class="ps-sec" id="ps-evidence" aria-labelledby="ps-evidence-h"><div class="ps-sec-h"><h3 id="ps-evidence-h">Evidence</h3><p>How well the updates about them are sourced, and any dated legal status.</p></div>
+      <div class="ps-masonry">
+        ${stPanel("Evidence quality",stRow("Updates involving them",recs.length)+stRow("Backed by 2 or more publishers",recs.filter(r=>new Set((r.u.sources||[]).map(x=>stPublisher(x).key)).size>=2).length)+stRow("Source links",`${src.length} <span class="nd">${uniq.length} distinct</span>`)+stRow("Primary sources",uniq.filter(x=>ST_PRIMARY.has(stSourceType(x))).length)+stRow("Independent publishers",pubs.length),"observed")}
+        ${stPanel("Legal status",psLegalRows(legal),"observed")}
+        ${stPanel("Evidence confidence",stHbars(conf.map(c=>({label:{high:"High",medium:"Medium",low:"Low",insufficient:"Insufficient evidence"}[c.k],value:c.n,color:{high:"#1F7A5A",medium:"#2B5C9E",low:"#B08900",insufficient:"#B3261E"}[c.k]})))+`<p class="nd" style="margin:10px 0 0">Counts updates, not sources. Same criteria as story statistics.</p>`,"analytical")}
+        ${stPanel("Media coverage",pubs.length?stHbars(pubs.slice(0,8).map(e=>({label:e.p.m?`<a href="${href(mediaPath(e.p.m))}">${esc(e.p.label)}</a>`:esc(e.p.label),value:e.n}))):'<div class="empty">No sources recorded.</div>',"observed")}
+      </div>
+    </section>
+    <section class="ps-sec" id="ps-connections" aria-labelledby="ps-connections-h"><div class="ps-sec-h"><h3 id="ps-connections-h">Connections</h3><p>People recorded in the same updates, by degree.</p></div>
     ${psNetworkPanel(id,mode)}
-    <div>
+    </section>
+    <section class="ps-sec" id="ps-timeline" aria-labelledby="ps-timeline-h"><div class="ps-sec-h"><h3 id="ps-timeline-h">Timeline</h3><p>Every dated update about them, newest first.</p></div>
       ${stPanel("Record timeline",tl.length?`<ol class="ps-tl">${tl.slice(0,10).map(tlItem).join("")}</ol>${tl.length>10?`<details class="psd-more"><summary>Show all ${tl.length}</summary><ol class="ps-tl">${tl.slice(10).map(tlItem).join("")}</ol></details>`:""}`:ST_ND,"observed")}
-    </div>
+    </section>
   </div>`;
 }
 
@@ -1808,9 +1815,6 @@ function renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
   tab = tab || "profile";
   const tabs = `<nav class="story-tabs" aria-label="Profile sections">${[["profile","Profile and stories"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "profile" ? "profile" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
-  if (tab === "statistics") return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
-    <div class="phead">${avatar(id, 88)}<div><h1 class="page-h1">${esc(T(p.name))}</h1><p class="lead">${esc(T(p.detail))}</p><p class="small muted">${U("personId")}: ${p.num}</p></div></div>
-    ${tabs}<section class="section story-stats" id="statistics" aria-labelledby="pstats-title"><h2 id="pstats-title">Statistics</h2>${personStatistics(id, win, netMode, period)}</section>`;
   const entries = personEntries(id), groups=personStoryGroups(id);
   const recs=(psIndex().get(id)||[]).slice().sort((x,y)=>x.u.date.localeCompare(y.u.date));
   const indep=personIndependentActivities(id);
@@ -1833,9 +1837,7 @@ function renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected){
   const legalAny=PR_ROLES.some(r=>r.legal&&roleCount[r.k]);
   const legalRows=roleRows.filter(x=>x.r.legal);
   const roleKey=`<details class="pr-key"><summary>What the colours mean</summary><ul>${PR_ROLES.filter(r=>roleCount[r.k]).map(r=>`<li>${prBadge(r.k)}<span>${esc(r.help)}</span></li>`).join("")}</ul><p>Legal roles (shown in capitals) appear only when one of the story's sourced updates states them, with the date and source.</p></details>`;
-  return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
-    <article class="storyfull sp pp pp2">
-    <header class="pp-hero">
+  const hero=`    <header class="pp-hero">
       <div class="pp-id">
         <div class="pp-id-top">${avatar(id, 88)}<div class="sp-where"><span class="sp-status" style="background:#ECE7FA;color:#5B3FA8">${esc(kind)}</span><span>Person ID ${p.num}</span></div></div>
         <h1>${esc(T(p.name))}</h1>
@@ -1850,7 +1852,13 @@ function renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected){
         </dl>
       </div>
       ${renderPersonRecordTrendPanel(id,entries)}
-    </header>
+    </header>`;
+  if (tab === "statistics") return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
+    <article class="storyfull sp pp pp2">${hero}
+    ${tabs}<section class="section story-stats" id="statistics" aria-labelledby="pstats-title"><h2 id="pstats-title">Statistics</h2>${personStatistics(id, win, netMode, period)}</section></article>`;
+  return `<a href="${href("/people/")}" class="back">${U("backPeople")}</a>
+    <article class="storyfull sp pp pp2">
+    ${hero}
     ${p.kind === "lawyer" ? `<p class="note">${U("lawyerNote")}</p>` : ""}
     ${latest || top ? `<section class="sp-sec" aria-labelledby="pp-30"><h2 id="pp-30">In 30 seconds</h2><div class="sp-30s">
       ${latest ? q30("clock","#1F7A5A","Latest",esc(clip(latest.text,240)),latest.link ? `<a href="${latest.link}">${fmt(latest.date)} · ${esc(clip(latest.story,60))}</a>` : fmt(latest.date)) : ""}
@@ -2423,6 +2431,7 @@ function hydrate(){
         filters.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
         if(empty&&cards.length)empty.hidden=shown!==0;
       }));
+      app.querySelectorAll("[data-ps-jump]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById("ps-"+a.dataset.psJump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});
       const periodButtons=[...app.querySelectorAll("[data-record-period]")];
       const charts=[...app.querySelectorAll("[data-record-chart]")];
       periodButtons.forEach(button=>button.addEventListener("click",()=>{
