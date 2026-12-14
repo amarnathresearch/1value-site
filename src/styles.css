@@ -1849,3 +1849,9 @@ body.person-drawer-open{overflow:hidden}
 .rg-detail>span,.rg-proof span{color:var(--muted);font-size:11px}
 .rg-proof{border-top:1px solid var(--rule);padding-top:7px;line-height:1.45}
 @media(max-width:600px){.rg-toolbar{align-items:flex-start}.rg-toolbar .chip{margin-left:0}.rg-canvas svg{min-width:680px}.rg-canvas{max-height:560px}}
+
+/* Person mind-map navigation controls */
+.rg-search{min-width:180px;max-width:260px;border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;background:#fff;color:var(--ink)}
+.rg-toolbar [data-prg-zoom]{min-width:30px;padding:5px 9px}
+.rg-canvas svg{transition:transform .16s ease}
+@media(max-width:600px){.rg-search{order:3;flex:1 1 100%;max-width:none}.rg-toolbar [data-prg-zoom]{margin-left:0}}
