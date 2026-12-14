@@ -1980,3 +1980,19 @@ body.person-drawer-open{overflow:hidden}
   .nh-list .nh-row-t{flex:1 1 calc(100% - 90px)}
   .nh-list .nh-row-m{padding-left:84px}
 }
+
+/* ---- Person statistics, regrouped into sections ---- */
+.ps2 .ps-jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:10px 0;background:var(--bg,#F6F4EF);scrollbar-width:none}
+.ps2 .ps-jump::-webkit-scrollbar{display:none}
+.ps2 .ps-jump a{flex:none;padding:7px 14px;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);font:600 13px var(--body);text-decoration:none}
+.ps2 .ps-jump a:hover{border-color:var(--violet);color:var(--violet)}
+.ps2 .ps-sec{margin:30px 0 8px;scroll-margin-top:64px}
+.ps2 .ps-sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.ps2 .ps-sec-h h3{margin:0;font-size:22px}
+.ps2 .ps-sec-h p{margin:0;color:var(--soft);font-size:14px}
+.ps2 .ps-masonry{columns:2 340px;column-gap:16px}
+.ps2 .ps-masonry > .spanel{display:inline-block;width:100%;break-inside:avoid;margin:0 0 16px}
+.ps2 .spanel{border-radius:12px}
+.ps2 .stat{border-radius:12px}
+.ps2 .ps-ov{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media (max-width:560px){.ps2 .ps-sec-h h3{font-size:19px}.ps2 .ps-sec{margin-top:24px}}
