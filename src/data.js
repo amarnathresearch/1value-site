@@ -53,7 +53,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "government_release_mirror",
     "verification": "official_release_reproduced",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"vijay-appointments-2026-12-07","polarity":"positive","basis":"documented_public_service_output","status":"officially_announced"},
   },
   {
@@ -238,7 +238,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
@@ -261,7 +261,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
@@ -284,7 +284,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
@@ -307,7 +307,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
@@ -330,7 +330,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
@@ -353,7 +353,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
@@ -376,7 +376,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
@@ -395,7 +395,7 @@ var PERSON_ACTIVITIES = [
     ],
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
-    "storyIds": []
+    "storyIds": [],
     "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
