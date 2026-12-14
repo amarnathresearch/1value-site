@@ -1368,7 +1368,7 @@ function personRecordTrend(all){
   const unique=new Map(),keys=["positive","negative","pending","mixed","neutral"];
   all.forEach(item=>{
     const a=personRecordAssessment(item),date=item.u?item.u.date:item.date;
-    if(!a||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(date||"")))return;
+    if(!a||!/^\d{4}-\d{2}-\d{2}$/.test(String(date||"")))return;
     if(!unique.has(a.eventId))unique.set(a.eventId,{...a,date:String(date)});
   });
   const records=[...unique.values()];
