@@ -209,6 +209,8 @@ ${[meta.jsonld, meta.breadcrumb].filter(Boolean).map(j => `<script type="applica
 <link rel="apple-touch-icon" href="${BASE}/assets/apple-touch-icon.png">
 
 <meta name="theme-color" content="#F7F6F2">
+<link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
+<link rel="dns-prefetch" href="https://thumb.wikimedia.org">
 <link rel="stylesheet" href="${BASE}/assets/styles.css?v=${ASSET_V}">
 </head>
 <body data-page="${kind}" data-id="${esc(id || "")}" data-lang="${lang}" data-base="${BASE}" data-gc="${GOATCOUNTER}" data-gcmin="${SHOW_VIEWS_FROM}">
