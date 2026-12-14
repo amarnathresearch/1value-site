@@ -1,0 +1,19 @@
+name: Story photo lookup 2
+on:
+  push:
+    branches: [photo-lookup-2]
+    paths: [tools/photo-lookup/queries.json]
+permissions:
+  contents: write
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: cd tools/photo-lookup && python lookup2.py
+      - run: |
+          git config user.name "photo-lookup"; git config user.email "actions@github.com"
+          git add tools/photo-lookup/cands.json tools/photo-lookup/cands
+          git commit -m "Photo lookup results" && git push
