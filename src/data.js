@@ -54,6 +54,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "government_release_mirror",
     "verification": "official_release_reproduced",
     "storyIds": []
+    "assessment": {"eventId":"vijay-appointments-2026-12-07","polarity":"positive","basis":"documented_public_service_output","status":"officially_announced"},
   },
   {
     "person": "rajmohan",
@@ -238,6 +239,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
     "storyIds": []
+    "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
     "person": "radhika",
@@ -260,6 +262,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
     "storyIds": []
+    "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
     "person": "vanitha",
@@ -282,6 +285,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
     "storyIds": []
+    "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
     "person": "geethanjali",
@@ -304,6 +308,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
     "storyIds": []
+    "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
     "person": "yasmin",
@@ -326,6 +331,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
     "storyIds": []
+    "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
     "person": "rajalakshmi",
@@ -348,6 +354,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
     "storyIds": []
+    "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
     "person": "maheshkumar",
@@ -370,6 +377,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
     "storyIds": []
+    "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
     "person": "veeramani",
@@ -388,6 +396,7 @@ var PERSON_ACTIVITIES = [
     "sourceType": "fir_report",
     "verification": "allegation_not_finding",
     "storyIds": []
+    "assessment": {"eventId":"veeramani-sit-fir-2026-12-11","polarity":"negative","basis":"reported_allegation","status":"pending"},
   },
   {
     "person": "sitv",
