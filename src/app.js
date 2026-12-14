@@ -1352,7 +1352,7 @@ function personActivityCard(item){
   const type=item.u?item.u.type:(flags.official?"document":flags.statement?"reaction":"outcome");
   const ti=SP_TYPE_ICON[type]||SP_TYPE_ICON.event;
   const more=(rest?'<p>'+esc(rest)+'</p>':"")+(quote?quoteHtml(quote):"")+(story?'<p class="pa-story">Story: '+story+'</p>':"")+(sources?'<div class="src"><span class="muted">'+U("sourcesLabel")+':</span> '+sources+'</div>':"");
-  return '<li class="person-activity-item sp-entry" data-activity-kind="'+kinds+'"><span class="sp-date">'+(date?fmtDM(date)+'<small>'+D(date).getFullYear()+'</small>':"–")+'</span><span class="sp-spine">'+spIcon(type)+'</span>'+
+  return '<li class="person-activity-item sp-entry" data-activity-kind="'+kinds+'" data-activity-date="'+esc(date||"")+'"><span class="sp-date">'+(date?fmtDM(date)+'<small>'+D(date).getFullYear()+'</small>':"–")+'</span><span class="sp-spine">'+spIcon(type)+'</span>'+
     '<div class="spt-card"><div class="sp-kind"><b style="color:'+ti.c+'">'+esc(category)+'</b> · <span class="pa-rel">'+esc(relation)+'</span></div><p class="sp-head">'+esc(head)+'</p>'+
     (more?'<details><summary><span class="sp-more-o">Read more</span><span class="sp-more-c">Show less</span> · '+stPlural(sourceList.length,"source")+'</summary><div class="sp-rest">'+more+'</div></details>':"")+'</div></li>';
 }
@@ -2380,6 +2380,21 @@ function hydrate(){
         });
         filters.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
         if(empty&&cards.length)empty.hidden=shown!==0;
+      }));
+      const periodButtons=[...app.querySelectorAll("[data-record-period]")];
+      const charts=[...app.querySelectorAll("[data-record-chart]")];
+      periodButtons.forEach(button=>button.addEventListener("click",()=>{
+        const period=button.dataset.recordPeriod;
+        periodButtons.forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});
+        charts.forEach(chart=>chart.hidden=chart.dataset.recordChart!==period);
+      }));
+      app.querySelectorAll("[data-record-period-key]").forEach(bar=>bar.addEventListener("click",()=>{
+        const key=bar.dataset.recordPeriodKey;
+        let shown=0;
+        cards.forEach(card=>{const d=card.dataset.activityDate||"";const visible=d.startsWith(key);card.hidden=!visible;if(visible)shown++;});
+        filters.forEach(b=>{const active=b.dataset.activityFilter==="all";b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});
+        if(empty&&cards.length){empty.hidden=shown!==0;if(shown===0)empty.textContent="No activity records match this period.";}
+        const timeline=app.querySelector(".person-activity-timeline");if(timeline)timeline.scrollIntoView({behavior:"smooth",block:"start"});
       }));
     };
     draw();
