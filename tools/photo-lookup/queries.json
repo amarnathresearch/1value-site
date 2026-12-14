@@ -1,18 +1,11 @@
 {
-"TN-2026-006": ["Sathankulam", "Madurai Bench of Madras High Court", "Thoothukudi district"],
-"TN-2026-025": ["Raj Bhavan Chennai", "Tamil Nadu Legislative Assembly Fort St. George", "Fort St. George Chennai secretariat"],
-"IN-2026-013": ["Nirvachan Sadan Election Commission of India", "Supreme Court of India building"],
-"TN-2026-036": ["Coimbatore court", "Coimbatore city", "Sulur Coimbatore"],
-"TN-2026-040": ["Katchatheevu", "St. Anthony's Church Katchatheevu", "Rameswaram fishing boats"],
-"TN-2026-047": ["Tamil Nadu Police headquarters Chennai", "Tamil Nadu Police", "Chennai police"],
-"TN-2026-075": ["Census of India enumerator", "Census 2011 India enumeration", "Office of the Registrar General India"],
-"TN-2026-097": ["Ripon Building Chennai", "Coimbatore Corporation", "Chennai Corporation"],
-"TN-2026-098": ["Palar river", "Palar river Vellore", "Vaniyambadi tannery"],
-"TN-2026-099": ["Tamil Nadu Housing Board", "Tamil Nadu Housing Board flats", "Nandanam Chennai"],
-"TN-2026-100": ["Pallikaranai marsh", "Pallikaranai wetland", "Pallikaranai"],
-"TN-2026-101": ["Madurai Bench Madras High Court", "Nagercoil", "Kanyakumari district"],
-"TN-2026-102": ["Kandiyur temple Thanjavur", "Kandiyur", "Thanjavur district"],
-"TN-2026-103": ["Madras High Court building", "Madras High Court"],
-"TN-2026-104": ["Arunachala hill Tiruvannamalai", "Arunachala", "Tiruvannamalai"],
-"IN-2026-014": ["FSSAI", "Food Safety and Standards Authority of India", "microplastics"]
+"TN-2026-006": ["Madurai High Court Bench building", "Madras High Court Madurai Bench", "Madurai Bench High Court"],
+"TN-2026-025": ["Raj Bhavan Guindy", "Lok Bhavan Chennai", "Namakkal Kavignar Maaligai", "Tamil Nadu Secretariat"],
+"IN-2026-013": ["Nirvachan Sadan building", "Election Commission of India headquarters", "Supreme Court of India building New Delhi"],
+"TN-2026-036": ["Coimbatore Town Hall", "Coimbatore skyline", "Coimbatore Racecourse"],
+"TN-2026-040": ["Katchatheevu island", "Palk Strait", "Rameswaram harbour boats", "Pamban fishing boats"],
+"TN-2026-075": ["census house listing India", "census enumerator India household", "Census of India 2011 house"],
+"TN-2026-099": ["Tamil Nadu Housing Board apartments", "TNHB Besant Nagar", "Housing Board flats Chennai"],
+"IN-2026-014": ["plastic water bottles India", "plastic packaged food India", "microplastic pollution"],
+"TN-2026-102": ["Brahmasirakandeeswarar temple", "Kandiyur Thanjavur temple vimana", "Kandiyur vimana"]
 }
