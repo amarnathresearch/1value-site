@@ -71,7 +71,7 @@ S.garment=S.factory;
 /* Which drawing each story gets. Chosen by hand from the story's setting. */
 const STORY_COVERS={
 "TN-2026-001":"library","TN-2026-002":"gathering","TN-2026-003":"court","TN-2026-005":"court","TN-2026-006":"police",
-"TN-2026-007":"mountains","TN-2026-008":"parliament","TN-2026-095":"forest","TN-2026-096":"forest","TN-2026-015":"court",
+"TN-2026-007":"mountains","TN-2026-008":"parliament","TN-2026-096":"forest","TN-2026-015":"court",
 "TN-2026-018":"temple","TN-2026-023":"excavation","TN-2026-024":"hospital","TN-2026-025":"document","TN-2026-026":"school",
 "TN-2026-027":"dam","IN-2026-001":"school","IN-2026-002":"plane","IN-2026-003":"mountains","IN-2026-004":"camp",
 "IN-2026-005":"court","IN-2026-006":"stadium","IN-2026-007":"gathering","IN-2026-008":"landslide","WD-2026-001":"excavation",
@@ -87,9 +87,10 @@ const STORY_COVERS={
 "TN-2026-053":"temple","TN-2026-054":"landslide","TN-2026-055":"garment","TN-2026-056":"factory","TN-2026-057":"police",
 "TN-2026-058":"court","TN-2026-059":"sanitation","TN-2026-060":"nuclear","TN-2026-061":"science","TN-2026-062":"camp",
 "TN-2026-063":"document","TN-2026-064":"highway","TN-2026-065":"hospital","TN-2026-066":"police","TN-2026-067":"money",
-"TN-2026-068":"ballot","TN-2026-069":"ballot","TN-2026-070":"court","TN-2026-071":"court","TN-2026-072":"gathering",
+"TN-2026-068":"ballot","TN-2026-070":"court","TN-2026-071":"court","TN-2026-072":"gathering",
 "TN-2026-073":"money","TN-2026-074":"mountains","TN-2026-075":"document","TN-2026-076":"ballot","TN-2026-077":"bridge",
-"TN-2026-078":"train"
+"TN-2026-078":"train",
+"TN-2026-097":"document","TN-2026-098":"sand","TN-2026-099":"document","TN-2026-100":"coast","TN-2026-101":"camp","TN-2026-102":"court"
 };
 const coverTheme=s=>STORY_COVERS[s.uid]||(s.court?"court":s.status==="court"?"court":"document");
 const coverSvg=theme=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W*2}" height="${H*2}" role="img">${(S[theme]||S.document)()}</svg>`;
