@@ -761,6 +761,45 @@ function stGraph(s,records){
     <div class="legend">${counts.map(([t,v])=>`<span><i style="background:${v.c}"></i>${esc(t)} (${v.n})</span>`).join("")}${nodes.length>shown.length?`<span>${nodes.length-shown.length} more not drawn</span>`:""}</div>
     <p class="nd" style="margin:8px 0 0">Dot and line size show how many updates mention each person or institution. A link is not a finding of wrongdoing or responsibility.</p>`;
 }
+/* Expandable, evidence-led story relationship map. */
+function storyRelationshipGraph(s,expanded,selected){
+  const root="s:"+s.id,open=new Set(expanded||[root]),nodes=new Map(),edges=new Map(),queue=[{id:root,depth:0}],seen=new Set([root]);
+  const addNode=(id,depth)=>{if(!nodes.has(id))nodes.set(id,{id,depth});};
+  const addEdge=(a,b,meta)=>{const k=[a,b].sort().join("|");if(!edges.has(k))edges.set(k,{a,b,...meta});};
+  const storyPeople=o=>[...new Set((o.updates||[]).flatMap(u=>personIdsInUpdate(u)).filter(id=>PEOPLE[id]))];
+  addNode(root,0);
+  while(queue.length&&nodes.size<90){
+    const cur=queue.shift(),isStory=cur.id.startsWith("s:"),raw=cur.id.slice(2);
+    if(!open.has(cur.id))continue;
+    let neighbors=[];
+    if(isStory){const o=story(raw);if(!o)continue;neighbors=storyPeople(o).map(pid=>({id:"p:"+pid,story:o,person:pid}));}
+    else {const byStory=new Map();(psIndex().get(raw)||[]).forEach(r=>byStory.set(r.s.id,r.s));neighbors=[...byStory.values()].map(o=>({id:"s:"+o.id,story:o,person:raw}));}
+    neighbors.forEach(n=>{
+      if(nodes.size>=90)return;
+      addNode(n.id,cur.depth+1);
+      const pid=isStory?n.id.slice(2):raw,so=isStory?story(raw):n.story;
+      let count=0,updates=[];
+      (so.updates||[]).forEach(u=>{if(personIdsInUpdate(u).includes(pid)){count++;updates.push(u);}});
+      addEdge(cur.id,n.id,{count,updates:updates.sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3),person:pid,story:so});
+      if(!seen.has(n.id)){seen.add(n.id);queue.push({id:n.id,depth:cur.depth+1});}
+    });
+  }
+  const maxDepth=Math.max(0,...[...nodes.values()].map(n=>n.depth)),R=d=>d===0?0:150+(d-1)*145;
+  const W=Math.max(1040,2*(R(maxDepth)+190)),H=Math.max(720,2*(R(maxDepth)+150)),cx=W/2,cy=H/2,pos=new Map([[root,[cx,cy]]]),byDepth=new Map();
+  [...nodes.values()].filter(n=>n.depth>0).forEach(n=>{if(!byDepth.has(n.depth))byDepth.set(n.depth,[]);byDepth.get(n.depth).push(n);});
+  byDepth.forEach((arr,d)=>arr.forEach((n,i)=>{const angle=2*Math.PI*i/arr.length-Math.PI/2;pos.set(n.id,[cx+R(d)*Math.cos(angle),cy+R(d)*Math.sin(angle)]);}));
+  const palette=id=>id.startsWith("s:")?"#5B3FA8":(PEOPLE[id.slice(2)]&&PS_INSTITUTION_KINDS.has(PEOPLE[id.slice(2)].kind)?"#0F766E":"#2563EB");
+  let lines="",shapes="";
+  edges.forEach(e=>{const a=pos.get(e.a),b=pos.get(e.b);if(!a||!b)return;const color=e.count>=5?"#B91C1C":e.count>=3?"#EA580C":e.count===2?"#D97706":"#94A3B8";lines+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+Math.min(5,1+e.count*.65)+'" stroke-opacity=".72"/>';});
+  nodes.forEach(n=>{
+    const xy=pos.get(n.id),x=xy[0],y=xy[1],isStory=n.id.startsWith("s:"),o=isStory?story(n.id.slice(2)):null,p=!isStory?PEOPLE[n.id.slice(2)]:null;
+    const label=isStory?T(o&&o.title):T(p&&p.name),short=clip(label,isStory?27:22),color=palette(n.id),isOpen=open.has(n.id),active=selected===n.id,w=isStory?178:150,h=48,sub=isStory?"STORY":(p&&PS_INSTITUTION_KINDS.has(p.kind)?"INSTITUTION":"PERSON");
+    shapes+='<g class="rg-node'+(active?" is-selected":"")+(isOpen?" is-open":"")+'" data-rg-node="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(label)+'; click to '+(isOpen?"collapse":"expand")+' connections"><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="12" fill="#fff" stroke="'+color+'" stroke-width="'+(active?3:2)+'"/><text x="'+x+'" y="'+(y-4)+'" text-anchor="middle" fill="#202633" font-size="12" font-weight="650">'+esc(short)+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" fill="'+color+'" font-size="9" letter-spacing="1">'+sub+' · '+(isOpen?"−":"+")+'</text><title>'+esc(label)+'</title></g>';
+  });
+  const chosen=selected?[...edges.values()].find(e=>e.a===selected||e.b===selected):null;
+  const detail=chosen?'<div class="rg-detail"><strong>'+esc(chosen.person&&PEOPLE[chosen.person]?T(PEOPLE[chosen.person].name):T(chosen.story&&chosen.story.title))+'</strong><span>'+chosen.count+' timeline update'+(chosen.count===1?"":"s")+' support this link.</span>'+chosen.updates.map(u=>'<div class="rg-proof"><span>'+fmt(u.date)+'</span> '+esc(clip(T(u.text)||T(u.quote)||"Recorded appearance",180))+(u.sources||[]).slice(0,2).map(src=>src.u?' · <a href="'+esc(src.u)+'" target="_blank" rel="noopener">'+esc(src.n||"Source")+'</a>':"").join("")+'</div>').join("")+'</div>':'<p class="nd">Select a node to inspect the evidence behind its connection.</p>';
+  return '<div class="rg-wrap"><div class="rg-toolbar"><span><b>'+nodes.size+'</b> nodes · <b>'+edges.size+'</b> links</span><span>Click a node to expand or collapse</span><button type="button" class="chip" data-rg-reset>Reset map</button></div><div class="rg-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Expandable relationship map for '+esc(T(s.title))+'">'+lines+shapes+'</svg></div><div class="rg-legend"><span><i style="background:#5B3FA8"></i>Stories</span><span><i style="background:#2563EB"></i>People</span><span><i style="background:#0F766E"></i>Institutions</span><span><i style="background:#B91C1C"></i>More documented appearances</span></div>'+detail+'<p class="nd">Connections are based on people or institutions recorded in timeline updates. A shared appearance does not establish coordination, responsibility or wrongdoing. The map currently shows up to 90 nodes at a time.</p></div>';
+}
 function stRadar(records){
   const keys=REACTION_EMOTIONS,R=90,cx=130,cy=115,n=keys.length;
   const pt=(i,r)=>[cx+r*Math.sin(2*Math.PI*i/n),cy-r*Math.cos(2*Math.PI*i/n)];
@@ -773,7 +812,7 @@ function stRadar(records){
   } else g+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#5A6273" font-size="12">Not assessed yet</text>`;
   return `<svg viewBox="0 0 260 235" role="img" aria-label="Documented public reaction" style="width:100%;max-width:300px;display:block;margin:auto">${g}</svg>`;
 }
-function storyStatistics(s,win,sgMode,sgDepth,sgReady){
+function storyStatistics(s,win,sgMode,sgDepth,sgReady,rgExpanded,rgSelected){
   win=win||"all";
   const ups=sorted(s),t=today();
   const allSrc=ups.flatMap(u=>(u.sources||[]).map(x=>Object.assign({date:u.date},x)));
@@ -838,7 +877,7 @@ function storyStatistics(s,win,sgMode,sgDepth,sgReady){
       ${stPanel("Legal",stRow("Court",s.court?esc(T(COURTS[s.court])):ST_ND)+stRow("Court developments",courtUps.length)+stRow("Latest court development",courtUps.length?fmt(courtUps[courtUps.length-1].date):ST_ND)+stRow("Legal statuses recorded",legal.length?Object.entries(legalBy).map(([k,n])=>`${esc(k)}: ${n}`).join("<br>"):ST_ND)+stRow("Next hearing",s.nextHearing?fmt(s.nextHearing):(s.nextHearingText?esc(T(s.nextHearingText)):ST_ND))+`<p class="nd" style="margin:10px 0 0">Accused is not guilty. Statuses are shown only with a date and a source.</p>`,"observed")}
       ${stPanel("Public reaction",stRadar(reactions)+stRow("Assessed updates",reactions.length||ST_ND)+stRow("Average intensity",reactions.length?`${(reactions.reduce((sum,u)=>sum+u.publicReaction.intensity,0)/reactions.length).toFixed(1)}/10`:ST_ND)+`<p class="nd" style="margin:10px 0 0">Editorial 0–10 coding of reactions documented in the cited sources, not a poll. 1value does not score emotions automatically from headlines.</p>`,"analytical")}
     </div>
-    ${stPanel("Relationship graph",stGraph(s,records),"observed")}
+    ${stPanel("Relationship graph",storyRelationshipGraph(s,rgExpanded,rgSelected),"observed","rg-panel")}
     ${sgReady?sgPanel(s,sgMode,sgDepth):stPanel("Connected stories by degree",'<p class="nd">This network analysis is calculated across the full story archive. Load it separately so the rest of the statistics can open immediately.</p><button type="button" class="chip" data-sg-load>Load connected stories</button>',"observed","psd-panel")}
   </div>`;
 }
@@ -881,7 +920,7 @@ function spEntry(u,s,uid,opts){
         <div class="sp-rest">${more}${sourceLinks(u)}<a class="sp-link" href="#${uid}">Link to this update</a></div></details>
     </div></li>`;
 }
-function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth, sgReady){
+function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth, sgReady, rgExpanded, rgSelected){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story"; limit = limit || Infinity;
   const ups = sorted(s), ids = updateIds(s), a = ageBlock(s), st = nhStatus(s);
@@ -906,7 +945,7 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth
   const tabs = `<nav class="story-tabs" aria-label="Story sections">${[["story","Story and timeline"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "story" ? "timeline" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
   if (tab === "statistics") return `<a href="${href("/")}" class="back">${U("backStories")}</a>
     <article class="storyfull sp">${head}${tabs}
-      <section class="section story-stats" id="statistics" aria-labelledby="statistics-title"><h2 id="statistics-title">Statistics</h2>${storyStatistics(s, win, sgMode, sgDepth, sgReady)}</section>
+      <section class="section story-stats" id="statistics" aria-labelledby="statistics-title"><h2 id="statistics-title">Statistics</h2>${storyStatistics(s, win, sgMode, sgDepth, sgReady, rgExpanded, rgSelected)}</section>
     </article>`;
 
   /* in 30 seconds */
@@ -2186,14 +2225,19 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity, sgMode = "people", sgDepth = "all", sgReady = false;
+    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity, sgMode = "people", sgDepth = "all", sgReady = false, rgExpanded = ["s:"+id], rgSelected = "s:"+id;
     if (/^#update-\d+$/.test(location.hash)) limit = 9999;
-    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit, sgMode, sgDepth, sgReady);
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit, sgMode, sgDepth, sgReady, rgExpanded, rgSelected);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
       app.querySelectorAll("[data-limit]").forEach(x => x.onclick = () => { limit = 9999; draw(); });
       app.querySelectorAll("[data-stwin]").forEach(x => x.onclick = () => { win = x.dataset.stwin; draw(); });
       app.querySelectorAll("[data-sg-load]").forEach(x => x.onclick = () => { sgReady = true; draw(); });
+      app.querySelectorAll("[data-rg-node]").forEach(x => {
+        const activate=()=>{const key=x.dataset.rgNode;rgSelected=key;rgExpanded=rgExpanded.includes(key)?rgExpanded.filter(v=>v!==key):[...rgExpanded,key];draw();};
+        x.onclick=activate;x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}};
+      });
+      app.querySelectorAll("[data-rg-reset]").forEach(x=>x.onclick=()=>{rgExpanded=["s:"+id];rgSelected="s:"+id;draw();});
       app.querySelectorAll("[data-sgmode]").forEach(x => x.onclick = () => { sgMode = x.dataset.sgmode; sgDepth = "all"; draw(); });
       app.querySelectorAll("[data-sgdepth]").forEach(x => x.onclick = () => { sgDepth = x.dataset.sgdepth; draw(); });
       app.querySelectorAll("[data-tab]").forEach(x => x.onclick = e => { e.preventDefault(); if (tab === x.dataset.tab) return; tab = x.dataset.tab;
