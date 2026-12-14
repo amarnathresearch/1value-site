@@ -48,7 +48,7 @@ if (VEERAMANI_MASTER) {
 STORIES.push({
   id:"sp-velumani-tender-irregularities",
   added:"2026-12-14",
-  uid:"TN-2026-096",
+  uid:"TN-2026-097",
   slug:"sp-velumani-tender-irregularities",
   scope:"tn",
   district:"chennai",
@@ -80,7 +80,7 @@ STORIES.push({
       sources:[VELUMANI_SOURCES.tnie,VELUMANI_SOURCES.liveLaw]
     },
     {
-      n:2,date:"2026-12-11",type:"court",person:"mhc",mentions:["mla_thondamuthur","arappor","dvac"],
+      n:2,date:"2026-12-11",type:"court",person:"mhc",mentions:["mla_thondamuthur","dvac"],
       text:{
         en:"During the hearing of Arappor Iyakkam's contempt petition, Additional Public Prosecutor Arun Anbumani informed Justice N. Anand Venkatesh that DVAC had filed the two chargesheets and that the matter would soon be taken up by the Special Court. The petition concerns alleged delay in filing the final report and obtaining prosecution sanctions for public servants. LiveLaw identifies the case as Arappor Iyakkam v. S. Vimala and Others, Contempt Petition No. 2012 of 2025.",
         ta:"அறப்போர் இயக்கம் தாக்கல் செய்த நீதிமன்ற அவமதிப்பு மனு விசாரணையின் போது, இரண்டு குற்றப்பத்திரிகைகள் தாக்கல் செய்யப்பட்டுள்ளதாகவும், வழக்கு விரைவில் சிறப்பு நீதிமன்றத்தில் எடுத்துக்கொள்ளப்படும் என்றும் கூடுதல் அரசு குற்றவியல் வழக்கறிஞர் அருண் அன்புமணி நீதிபதி என். ஆனந்த் வெங்கடேஷிடம் தெரிவித்தார். இறுதி அறிக்கை தாக்கல் செய்வதிலும் அரசு ஊழியர்களுக்கு எதிராக வழக்குத் தொடர அனுமதி பெறுவதிலும் ஏற்பட்டதாகக் கூறப்படும் தாமதம் இந்த மனுவின் பொருள். LiveLaw வழக்கு விவரத்தை அறப்போர் இயக்கம் எதிர் எஸ். விமலா மற்றும் பிறர், அவமதிப்பு மனு எண் 2012/2025 எனக் குறிப்பிடுகிறது."
