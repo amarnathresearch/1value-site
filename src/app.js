@@ -1504,7 +1504,7 @@ function sgPanel(s,mode,depth){
   mode=mode||"people";depth=depth||"all";
   const all=sgDegrees(s.id,mode),maxD=Math.max(0,...all.list.map(x=>x.depth));
   const visible=depth==="all"?all.list:all.list.filter(x=>x.depth===Number(depth));
-  const graphDeg={...all,list:visible.filter(x=>x.depth<=4)};
+  const graphDeg={...all,list:all.list.filter(x=>x.depth<=4&&(depth==="all"||x.depth<=Number(depth)))};
   const byD=Array.from({length:maxD},(_,i)=>({d:i+1,n:all.list.filter(x=>x.depth===i+1).length}));
   const unreached=all.total-all.list.length,within2=all.list.filter(x=>x.depth<=2).length;
   const strongest=all.list.slice().sort((a,b)=>b.edge.n-a.edge.n||a.depth-b.depth)[0];
