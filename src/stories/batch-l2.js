@@ -13,7 +13,7 @@ function addEditorialUpdate(uid, update) {
 }
 function nextTamilNaduUid() {
   var max = STORIES.reduce(function (m, s) {
-    var match = /^TN-2026-(\\d{3})$/.exec(s.uid || "");
+    var match = /^TN-2026-(\d{3})$/.exec(s.uid || "");
     return match ? Math.max(m, Number(match[1])) : m;
   }, 0);
   return "TN-2026-" + String(max + 1).padStart(3, "0");
