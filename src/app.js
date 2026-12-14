@@ -1243,6 +1243,51 @@ function renderPersonConnections(id){
   </section>`;
 }
 
+/* Expandable relationship map rooted in an individual person profile. */
+function personRelationshipGraph(id,expanded,selected){
+  const root="p:"+id,open=new Set(expanded||[root]),nodes=new Map(),edges=new Map(),queue=[{id:root,depth:0}],seen=new Set([root]);
+  const addNode=(key,depth)=>{if(!nodes.has(key))nodes.set(key,{id:key,depth});};
+  const addEdge=(a,b,meta)=>{const k=[a,b].sort().join("|");if(!edges.has(k))edges.set(k,{a,b,...meta});};
+  addNode(root,0);
+  while(queue.length&&nodes.size<90){
+    const cur=queue.shift(),isPerson=cur.id.startsWith("p:"),raw=cur.id.slice(2);
+    if(!open.has(cur.id))continue;
+    let neighbors=[];
+    if(isPerson){
+      const byStory=new Map();(psIndex().get(raw)||[]).forEach(r=>byStory.set(r.s.id,r.s));
+      neighbors=[...byStory.values()].map(s=>({id:"s:"+s.id,story:s,person:raw}));
+    }else{
+      const s=story(raw);if(!s)continue;
+      const ids=[...new Set((s.updates||[]).flatMap(u=>personIdsInUpdate(u)).filter(pid=>PEOPLE[pid]))];
+      neighbors=ids.map(pid=>({id:"p:"+pid,story:s,person:pid}));
+    }
+    neighbors.forEach(n=>{
+      if(nodes.size>=90)return;
+      addNode(n.id,cur.depth+1);
+      const so=isPerson?n.story:story(raw),pid=isPerson?raw:n.person;
+      const updates=(so.updates||[]).filter(u=>personIdsInUpdate(u).includes(pid)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+      addEdge(cur.id,n.id,{person:pid,story:so,count:updates.length,updates:updates.slice(0,3)});
+      if(!seen.has(n.id)){seen.add(n.id);queue.push({id:n.id,depth:cur.depth+1});}
+    });
+  }
+  const byDepth=new Map();
+  [...nodes.values()].filter(n=>n.depth>0).forEach(n=>{if(!byDepth.has(n.depth))byDepth.set(n.depth,[]);byDepth.get(n.depth).push(n);});
+  const ringR=new Map();let radius=0;
+  byDepth.forEach((arr,d)=>{radius+=Math.max(190,arr.length*29);ringR.set(d,radius);});
+  const W=Math.max(1040,2*(radius+190)),H=Math.max(720,2*(radius+150)),cx=W/2,cy=H/2,pos=new Map([[root,[cx,cy]]]);
+  byDepth.forEach((arr,d)=>arr.forEach((n,i)=>{const angle=2*Math.PI*i/arr.length-Math.PI/2,r=ringR.get(d);pos.set(n.id,[cx+r*Math.cos(angle),cy+r*Math.sin(angle)]);}));
+  const palette=key=>key.startsWith("s:")?"#5B3FA8":(PEOPLE[key.slice(2)]&&PS_INSTITUTION_KINDS.has(PEOPLE[key.slice(2)].kind)?"#0F766E":"#2563EB");
+  let lines="",shapes="";
+  edges.forEach(e=>{const a=pos.get(e.a),b=pos.get(e.b);if(!a||!b)return;const color=e.count>=5?"#B91C1C":e.count>=3?"#EA580C":e.count===2?"#D97706":"#94A3B8";lines+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+Math.min(5,1+e.count*.65)+'" stroke-opacity=".72"/>';});
+  nodes.forEach(n=>{
+    const xy=pos.get(n.id),x=xy[0],y=xy[1],isStory=n.id.startsWith("s:"),o=isStory?story(n.id.slice(2)):null,p=!isStory?PEOPLE[n.id.slice(2)]:null;
+    const label=isStory?T(o&&o.title):T(p&&p.name),short=clip(label,isStory?27:22),color=palette(n.id),isOpen=open.has(n.id),active=selected===n.id,w=isStory?178:150,h=48,sub=isStory?"STORY":(p&&PS_INSTITUTION_KINDS.has(p.kind)?"INSTITUTION":(n.id===root?"PERSON · PROFILE":"PERSON"));
+    shapes+='<g class="rg-node'+(active?" is-selected":"")+(isOpen?" is-open":"")+'" data-prg-node="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(label)+'; click to '+(isOpen?"collapse":"expand")+' connections"><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="12" fill="#fff" stroke="'+color+'" stroke-width="'+(active?3:2)+'"/><text x="'+x+'" y="'+(y-4)+'" text-anchor="middle" fill="#202633" font-size="12" font-weight="650">'+esc(short)+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" fill="'+color+'" font-size="9" letter-spacing="1">'+sub+' · '+(isOpen?"−":"+")+'</text><title>'+esc(label)+'</title></g>';
+  });
+  const chosen=selected?[...edges.values()].find(e=>e.a===selected||e.b===selected):null;
+  const detail=chosen?'<div class="rg-detail"><strong>'+esc(T(PEOPLE[chosen.person].name))+' ↔ '+esc(T(chosen.story.title))+'</strong><span>'+chosen.count+' dated timeline update'+(chosen.count===1?"":"s")+' show this person in this story.</span>'+chosen.updates.map(u=>'<div class="rg-proof"><span>'+fmt(u.date)+'</span> '+esc(clip(T(u.text)||T(u.quote)||"Recorded appearance",180))+(u.sources||[]).slice(0,2).map(src=>src.u?' · <a href="'+esc(src.u)+'" target="_blank" rel="noopener">'+esc(src.n||"Source")+'</a>':"").join("")+'</div>').join("")+'</div>':'<p class="nd">Select a node to inspect the dated updates and sources behind the connection.</p>';
+  return '<div class="rg-wrap"><div class="rg-toolbar"><span><b>'+nodes.size+'</b> nodes · <b>'+edges.size+'</b> links</span><span>Click any person or story to expand its next connections</span><button type="button" class="chip" data-prg-reset>Reset map</button></div><div class="rg-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Expandable relationship map for '+esc(T(PEOPLE[id].name))+'">'+lines+shapes+'</svg></div><div class="rg-legend"><span><i style="background:#5B3FA8"></i>Stories</span><span><i style="background:#2563EB"></i>People</span><span><i style="background:#0F766E"></i>Institutions</span><span><i style="background:#B91C1C"></i>More documented appearances</span></div>'+detail+'<p class="nd">Connections reflect people recorded in the same dated 1value timeline updates. They do not establish personal relationships, coordination, wrongdoing or responsibility. Up to 90 nodes are shown at a time.</p></div>';
+}
 function personStoryCard(g){
   const s=g.s, latest=g.latest, excerpt=T(latest.u.text || latest.u.quote || latest.u.result || {en:"A dated development involving this person."});
   const clipped=excerpt.length>220?excerpt.slice(0,217).replace(/\s+\S*$/,"")+"…":excerpt;
@@ -1705,7 +1750,7 @@ function personStoryRoles(id,g){
 }
 const prCtx=(r,s)=>(r.ctx||[]).filter((c,i,a)=>a.findIndex(x=>x.n===c.n)===i).map(c=>`<small class="pr-ctx">${esc(c.side)} · ${fmt(c.date)} · <a href="${storyLink(s)}#update-${c.n}">${esc(c.head)}</a></small>`).join("");
 const prBadge=(k,extra)=>{const r=PR_BY[k];return `<span class="pr-badge" style="color:${r.c};background:${r.bg}" title="${esc(r.help)}">${r.legal?"<b>":""}${r.l}${r.legal?"</b>":""}${extra||""}</span>`;};
-function renderPerson(id,period,tab,win,netMode){
+function renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected){
   const p = PEOPLE[id]; if (!p) return renderNotFound();
   tab = tab || "profile";
   const tabs = `<nav class="story-tabs" aria-label="Profile sections">${[["profile","Profile and stories"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "profile" ? "profile" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
@@ -1756,7 +1801,7 @@ function renderPerson(id,period,tab,win,netMode){
     <section class="sp-sec" aria-labelledby="pp-stories"><div class="nh-head"><h2 id="pp-stories" class="sp-h3">${U("personStories")}</h2><span>${stPlural(groups.length,"story","stories")}</span></div>
       ${groups.length ? `${roleFilters}${roleKey}<ul class="pr-list">${roleRows.map(storyRow).join("")}</ul><p class="pr-none" hidden>No stories with this role.</p>${legalAny ? `<p class="sp-note">Accused or charged does not mean guilty. A person is guilty only if a court convicts them.</p>` : ""}` : `<p class="muted">${U("personNoStories")}</p>`}</section>
     ${renderPersonActivity(id,entries)}
-    ${personNetworkSummary(id)}
+    <section class="person-relationship-section"><div class="person-stories-heading"><div><h2>Relationship map</h2><p>Explore the stories, people and institutions recorded around this profile.</p></div></div>${personRelationshipGraph(id,rgExpanded,rgSelected)}</section>
     </article>`;
 }
 
@@ -2276,11 +2321,16 @@ function hydrate(){
     draw();
   }
   if (page === "person") {
-    let period="all",tab=location.hash==="#statistics"?"statistics":"profile",win="all",netMode="people";
+    let period="all",tab=location.hash==="#statistics"?"statistics":"profile",win="all",netMode="people",rgExpanded=["p:"+id],rgSelected="p:"+id;
     const draw=()=>{
-      app.innerHTML=renderPerson(id,period,tab,win,netMode);
+      app.innerHTML=renderPerson(id,period,tab,win,netMode,rgExpanded,rgSelected);
       app.querySelectorAll("[data-pswin]").forEach(x=>x.onclick=()=>{win=x.dataset.pswin;draw();});
       app.querySelectorAll("[data-netmode]").forEach(x=>x.onclick=()=>{netMode=x.dataset.netmode;draw();});
+      app.querySelectorAll("[data-prg-node]").forEach(x=>{
+        const activate=()=>{const key=x.dataset.prgNode;rgSelected=key;rgExpanded=rgExpanded.includes(key)?rgExpanded.filter(v=>v!==key):[...rgExpanded,key];draw();};
+        x.onclick=activate;x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}};
+      });
+      app.querySelectorAll("[data-prg-reset]").forEach(x=>x.onclick=()=>{rgExpanded=["p:"+id];rgSelected="p:"+id;draw();});
       app.querySelectorAll("[data-tab]").forEach(x=>x.onclick=e=>{e.preventDefault();if(tab===x.dataset.tab)return;tab=x.dataset.tab;
         history.replaceState(null,"",tab==="statistics"?"#statistics":location.pathname+location.search);draw();
         const nav=app.querySelector(".story-tabs");if(nav&&nav.getBoundingClientRect().top<0)nav.scrollIntoView();});
