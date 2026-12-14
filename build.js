@@ -40,6 +40,7 @@ const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")]
   .concat(fs.existsSync(path.join(SRC, "story-photos.js")) ? [`\n/* ---- Story photos ---- */\n` + fs.readFileSync(path.join(SRC, "story-photos.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "questions-ta.js")) ? [`\n/* ---- Tamil for open questions ---- */\n` + fs.readFileSync(path.join(SRC, "questions-ta.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "investigations.js")) ? [`\n/* ---- Investigation questions ---- */\n` + fs.readFileSync(path.join(SRC, "investigations.js"), "utf8")] : [])
+  .concat(fs.existsSync(path.join(SRC, "timeline-questions.js")) ? [`\n/* ---- Timeline questions ---- */\n` + fs.readFileSync(path.join(SRC, "timeline-questions.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "legal-statuses.js")) ? [`\n/* ---- Legal status of people in stories ---- */\n` + fs.readFileSync(path.join(SRC, "legal-statuses.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "story-merges.js")) ? [`\n/* ---- Story merge redirects ---- */\n` + fs.readFileSync(path.join(SRC, "story-merges.js"), "utf8")] : [])
   .join("\n");
