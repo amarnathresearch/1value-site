@@ -1871,6 +1871,444 @@ const TIMELINE_QUESTIONS = {
     }
    ]
   }
+ ],
+ "TN-2026-005": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "Three and a half years after the arrest, why have charges still not been framed?",
+    "ta": "கைதாகி மூன்றரை ஆண்டுகளாகியும் குற்றச்சாட்டுகள் இன்னும் ஏன் பதிவு செய்யப்படவில்லை?"
+   },
+   "why": {
+    "en": "The Supreme Court said in 2025 that naming more than 2,000 people as accused would delay the trial. In November 2026 it told the trial court to wait until mid-December.",
+    "ta": "2,000-க்கும் மேற்பட்டோரைக் குற்றம் சாட்டப்பட்டவர்களாகச் சேர்த்தது விசாரணையைத் தாமதப்படுத்தும் என 2025-இல் உச்ச நீதிமன்றம் கூறியது. 2026 நவம்பரில், டிசம்பர் நடுப்பகுதி வரை காத்திருக்க விசாரணை நீதிமன்றத்துக்கு அறிவுறுத்தியது."
+   },
+   "who": {
+    "en": "Special Public Prosecutor; Central Crime Branch; Enforcement Directorate",
+    "ta": "சிறப்பு அரசு வழக்கறிஞர்; மத்தியக் குற்றப் பிரிவு; அமலாக்கத் துறை"
+   },
+   "from": {
+    "en": "Trial court order sheet",
+    "ta": "விசாரணை நீதிமன்ற உத்தரவுக் குறிப்பு"
+   },
+   "upd": [
+    1,
+    11
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "ED arrest",
+      "ta": "ED கைது"
+     },
+     "d": "2023-06-14",
+     "upd": 1
+    },
+    {
+     "label": {
+      "en": "Trial court told to wait",
+      "ta": "விசாரணை நீதிமன்றத்துக்குக் காத்திருக்க உத்தரவு"
+     },
+     "d": "2026-11-25",
+     "upd": 11
+    }
+   ]
+  },
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "Why did sanction to prosecute take almost three years?",
+    "ta": "வழக்குத் தொடர அனுமதி பெற ஏறக்குறைய மூன்று ஆண்டுகள் ஏன் ஆனது?"
+   },
+   "why": {
+    "en": "The Governor's sanction for the ED's prosecution was reported in June 2026.",
+    "ta": "ED வழக்குத் தொடர ஆளுநர் அனுமதி அளித்தது 2026 ஜூனில் வெளியானது."
+   },
+   "who": {
+    "en": "Raj Bhavan; Enforcement Directorate",
+    "ta": "ஆளுநர் மாளிகை; அமலாக்கத் துறை"
+   },
+   "from": {
+    "en": "Dates the sanction was sought and granted",
+    "ta": "அனுமதி கோரிய, வழங்கிய தேதிகள்"
+   },
+   "upd": [
+    1,
+    9
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "ED arrest",
+      "ta": "ED கைது"
+     },
+     "d": "2023-06-14",
+     "upd": 1
+    },
+    {
+     "label": {
+      "en": "Sanction reported",
+      "ta": "அனுமதி வெளியானது"
+     },
+     "d": "2026-06-07",
+     "upd": 9
+    }
+   ]
+  }
+ ],
+ "TN-2026-024": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "The bill waited three years before assent was refused. Why so long?",
+    "ta": "ஒப்புதல் மறுக்கப்படும் முன் மசோதா மூன்று ஆண்டுகள் காத்திருந்தது. ஏன் இவ்வளவு காலம்?"
+   },
+   "why": {
+    "en": "The Assembly passed it again in February 2022 and it went to the President. The State told the Assembly in April 2025 that assent had been withheld.",
+    "ta": "2022 பிப்ரவரியில் சட்டமன்றம் மீண்டும் நிறைவேற்றி குடியரசுத் தலைவருக்கு அனுப்பியது. ஒப்புதல் நிறுத்தப்பட்டதாக 2025 ஏப்ரலில் அரசு சட்டமன்றத்தில் கூறியது."
+   },
+   "who": {
+    "en": "Union Home Ministry; President's Secretariat",
+    "ta": "ஒன்றிய உள்துறை அமைச்சகம்; குடியரசுத் தலைவர் செயலகம்"
+   },
+   "from": {
+    "en": "File notes on the bill (RTI)",
+    "ta": "மசோதா குறித்த கோப்புக் குறிப்புகள் (RTI)"
+   },
+   "upd": [
+    2,
+    3
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "Bill re-passed",
+      "ta": "மசோதா மீண்டும் நிறைவேற்றம்"
+     },
+     "d": "2022-02-08",
+     "upd": 2
+    },
+    {
+     "label": {
+      "en": "Assent withheld announced",
+      "ta": "ஒப்புதல் மறுப்பு அறிவிப்பு"
+     },
+     "d": "2025-04-04",
+     "upd": 3
+    }
+   ]
+  }
+ ],
+ "TN-2026-026": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "Why had only ₹87.79 crore of ₹1,896 crore been released eight months into the year?",
+    "ta": "ஆண்டின் எட்டு மாதங்களில் ₹1,896 கோடியில் ₹87.79 கோடி மட்டும் ஏன் விடுவிக்கப்பட்டது?"
+   },
+   "why": {
+    "en": "The money has been tied to the PM SHRI dispute since 2024. The Union government denies holding back funds for not following NEP.",
+    "ta": "2024 முதல் இந்தத் தொகை PM SHRI சர்ச்சையுடன் இணைந்துள்ளது. NEP-ஐப் பின்பற்றாததற்காக நிதியை நிறுத்தவில்லை என ஒன்றிய அரசு மறுக்கிறது."
+   },
+   "who": {
+    "en": "Union Education Ministry",
+    "ta": "ஒன்றியக் கல்வி அமைச்சகம்"
+   },
+   "from": {
+    "en": "Release orders for 2025-26 with reasons",
+    "ta": "2025-26 விடுவிப்பு உத்தரவுகளும் காரணங்களும்"
+   },
+   "upd": [
+    1,
+    7
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "Centre presses for PM SHRI deal",
+      "ta": "PM SHRI ஒப்பந்தத்துக்கு வலியுறுத்தல்"
+     },
+     "d": "2024-08-30",
+     "upd": 1
+    },
+    {
+     "label": {
+      "en": "₹87.79 cr of ₹1,896 cr released",
+      "ta": "₹1,896 கோடியில் ₹87.79 கோடி"
+     },
+     "d": "2025-12-03",
+     "upd": 7
+    }
+   ]
+  }
+ ],
+ "TN-2026-029": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "The CAG flagged drain gaps in 2017. Why was the network still unfinished when the 2026 monsoon arrived?",
+    "ta": "2017-இல் CAG வடிகால் குறைகளைச் சுட்டியது. 2026 பருவமழை வந்தபோதும் வலையமைப்பு ஏன் முடிக்கப்படவில்லை?"
+   },
+   "why": {
+    "en": "About 95% was done in September 2026, with the rest due that month. Heavy rain flooded parts of north Chennai in October.",
+    "ta": "2026 செப்டம்பரில் சுமார் 95% முடிந்திருந்தது; மீதி அந்த மாதமே முடிக்க இலக்கு. அக்டோபரில் கனமழை வட சென்னையின் சில பகுதிகளில் வெள்ளம் ஏற்படுத்தியது."
+   },
+   "who": {
+    "en": "Greater Chennai Corporation",
+    "ta": "பெருநகர சென்னை மாநகராட்சி"
+   },
+   "from": {
+    "en": "Completion schedule; contractor penalty records",
+    "ta": "நிறைவு அட்டவணை; ஒப்பந்ததாரர் அபராதப் பதிவுகள்"
+   },
+   "upd": [
+    1,
+    7
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "CAG audit sent",
+      "ta": "CAG தணிக்கை அனுப்பப்பட்டது"
+     },
+     "d": "2017-06-22",
+     "upd": 1
+    },
+    {
+     "label": {
+      "en": "City floods",
+      "ta": "நகரில் வெள்ளம்"
+     },
+     "d": "2026-10-18",
+     "upd": 7
+    }
+   ]
+  }
+ ],
+ "TN-2026-008": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "Why was the complaint closed without an FIR?",
+    "ta": "FIR பதியாமலே புகார் ஏன் முடித்துவைக்கப்பட்டது?"
+   },
+   "why": {
+    "en": "Police closed it after an inquiry found no prima facie case. The High Court questioned that and asked for the complaint and the inquiry report.",
+    "ta": "முதல்நோக்கில் வழக்கு இல்லை என விசாரணை கண்டதால் காவல்துறை முடித்துவைத்தது. அதை உயர் நீதிமன்றம் கேள்வி கேட்டு, புகாரையும் விசாரணை அறிக்கையையும் கோரியது."
+   },
+   "who": {
+    "en": "Tiruchirappalli district police",
+    "ta": "திருச்சிராப்பள்ளி மாவட்டக் காவல்துறை"
+   },
+   "from": {
+    "en": "Preliminary-enquiry report",
+    "ta": "முதல்நிலை விசாரணை அறிக்கை"
+   },
+   "upd": [
+    2,
+    11
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "Incident",
+      "ta": "சம்பவம்"
+     },
+     "d": "2026-11-08",
+     "upd": 2
+    },
+    {
+     "label": {
+      "en": "High Court questions closure",
+      "ta": "முடிப்புக்கு நீதிமன்றக் கேள்வி"
+     },
+     "d": "2026-12-07",
+     "upd": 11
+    }
+   ]
+  }
+ ],
+ "IN-2026-004": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "Three years on, why are about 24,000 people still in relief camps?",
+    "ta": "மூன்று ஆண்டுகளாகியும் சுமார் 24,000 பேர் ஏன் இன்னும் நிவாரண முகாம்களில் உள்ளனர்?"
+   },
+   "why": {
+    "en": "The Chief Minister gave the figure in September 2026; about 36,000 had gone home.",
+    "ta": "2026 செப்டம்பரில் முதல்வர் இந்த எண்ணிக்கையைத் தந்தார்; சுமார் 36,000 பேர் வீடு திரும்பியிருந்தனர்."
+   },
+   "who": {
+    "en": "Government of Manipur; Union Home Ministry",
+    "ta": "மணிப்பூர் அரசு; ஒன்றிய உள்துறை அமைச்சகம்"
+   },
+   "from": {
+    "en": "Resettlement plan with dates",
+    "ta": "தேதிகளுடன் மீள்குடியேற்றத் திட்டம்"
+   },
+   "upd": [
+    1,
+    9
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "Violence begins",
+      "ta": "வன்முறை தொடக்கம்"
+     },
+     "d": "2023-05-03",
+     "upd": 1
+    },
+    {
+     "label": {
+      "en": "24,000 still in camps",
+      "ta": "24,000 பேர் முகாம்களில்"
+     },
+     "d": "2026-09-03",
+     "upd": 9
+    }
+   ]
+  }
+ ],
+ "IN-2026-008": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "Houses were promised before the monsoon. Why is the second phase still being built?",
+    "ta": "பருவமழைக்கு முன் வீடுகள் வாக்களிக்கப்பட்டன. இரண்டாம் கட்டம் ஏன் இன்னும் கட்டப்படுகிறது?"
+   },
+   "why": {
+    "en": "The first 178 houses opened in March 2026 but families could not move in for weeks. Second-phase houses were allotted in October with construction still due.",
+    "ta": "முதல் 178 வீடுகள் 2026 மார்ச்சில் திறக்கப்பட்டும் பல வாரங்கள் குடியேற முடியவில்லை. இரண்டாம் கட்ட வீடுகள் அக்டோபரில் ஒதுக்கப்பட்டன; கட்டுமானம் இன்னும் நடக்கிறது."
+   },
+   "who": {
+    "en": "Kerala Revenue Department; township builder",
+    "ta": "கேரள வருவாய்த் துறை; குடியிருப்புக் கட்டுநர்"
+   },
+   "from": {
+    "en": "Construction contract with milestones",
+    "ta": "மைல்கற்களுடன் கட்டுமான ஒப்பந்தம்"
+   },
+   "upd": [
+    5,
+    9
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "Township opened",
+      "ta": "குடியிருப்புத் திறப்பு"
+     },
+     "d": "2026-03-01",
+     "upd": 5
+    },
+    {
+     "label": {
+      "en": "Phase 2 allotted, not built",
+      "ta": "2ஆம் கட்டம் ஒதுக்கீடு, கட்டி முடியவில்லை"
+     },
+     "d": "2026-10-31",
+     "upd": 9
+    }
+   ]
+  }
+ ],
+ "TN-2026-076": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "Why has the committee needed two years and still not reported?",
+    "ta": "குழுவுக்கு இரண்டு ஆண்டுகள் ஆகியும் ஏன் இன்னும் அறிக்கை இல்லை?"
+   },
+   "why": {
+    "en": "Its term was extended in July 2026. In December the chair said it wanted more consultations.",
+    "ta": "2026 ஜூலையில் அதன் காலம் நீட்டிக்கப்பட்டது. மேலும் ஆலோசனைகள் தேவை என டிசம்பரில் தலைவர் கூறினார்."
+   },
+   "who": {
+    "en": "Joint Parliamentary Committee chair",
+    "ta": "கூட்டு நாடாளுமன்றக் குழுத் தலைவர்"
+   },
+   "from": {
+    "en": "Committee minutes and schedule",
+    "ta": "குழுக் கூட்டக் குறிப்புகளும் அட்டவணையும்"
+   },
+   "upd": [
+    2,
+    4
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "Bills sent to committee",
+      "ta": "மசோதாக்கள் குழுவுக்கு"
+     },
+     "d": "2024-12-20",
+     "upd": 2
+    },
+    {
+     "label": {
+      "en": "More consultations sought",
+      "ta": "மேலும் ஆலோசனை கோரல்"
+     },
+     "d": "2026-12-05",
+     "upd": 4
+    }
+   ]
+  }
+ ],
+ "IN-2026-013": [
+  {
+   "g": "timeline",
+   "status": "open",
+   "q": {
+    "en": "Why did the challenge take over two and a half years to reach a Constitution Bench?",
+    "ta": "இந்த வழக்கு அரசியல் சாசன அமர்வை அடைய இரண்டரை ஆண்டுகளுக்கு மேல் ஏன் ஆனது?"
+   },
+   "why": {
+    "en": "The law took effect in February 2024 and was challenged soon after. A split verdict on referring it came in September 2026.",
+    "ta": "சட்டம் 2024 பிப்ரவரியில் நடைமுறைக்கு வந்து விரைவில் எதிர்க்கப்பட்டது. பரிந்துரை குறித்த பிளவுத் தீர்ப்பு 2026 செப்டம்பரில் வந்தது."
+   },
+   "who": {
+    "en": "Supreme Court (listing)",
+    "ta": "உச்ச நீதிமன்றம் (பட்டியலிடல்)"
+   },
+   "from": {
+    "en": "Case-status record",
+    "ta": "வழக்கு நிலைப் பதிவு"
+   },
+   "upd": [
+    3,
+    4
+   ],
+   "gap": [
+    {
+     "label": {
+      "en": "Law in force",
+      "ta": "சட்டம் நடைமுறை"
+     },
+     "d": "2024-02-02",
+     "upd": 3
+    },
+    {
+     "label": {
+      "en": "Split verdict on referral",
+      "ta": "பரிந்துரையில் பிளவுத் தீர்ப்பு"
+     },
+     "d": "2026-09-23",
+     "upd": 4
+    }
+   ]
+  }
  ]
 };
 Object.entries(TIMELINE_QUESTIONS).forEach(([uid, tq]) => {

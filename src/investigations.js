@@ -2230,3 +2230,16 @@ Object.entries(INVESTIGATIONS).forEach(([uid, inv]) => {
   if (inv.groups) inv.groups = inv.groups.map(([g, title]) => [g, {en: title, ta: INV_GROUP_TA[g] || title}]);
 });
 STORIES.forEach(s => { if (INVESTIGATIONS[s.uid]) s.investigation = INVESTIGATIONS[s.uid]; });
+
+/* Old "still unanswered" questions that an investigation question above now asks in the same words or more.
+   Indexes point into each story's s.questions (after Tamil is applied), and are removed so a question is asked once. */
+const QUESTION_DUPLICATES = {
+  "TN-2026-001": [4], "TN-2026-002": [1, 3], "TN-2026-005": [0], "TN-2026-006": [0], "TN-2026-007": [1],
+  "TN-2026-010": [2], "TN-2026-012": [0], "TN-2026-013": [0, 1], "TN-2026-016": [2], "TN-2026-018": [0],
+  "TN-2026-020": [1], "TN-2026-021": [0], "TN-2026-022": [0, 1], "TN-2026-023": [0], "TN-2026-024": [2],
+  "TN-2026-026": [2], "TN-2026-036": [1], "TN-2026-040": [0], "TN-2026-041": [0], "TN-2026-049": [1],
+  "TN-2026-054": [1], "TN-2026-057": [0], "TN-2026-063": [0], "TN-2026-066": [1], "TN-2026-090": [1],
+  "TN-2026-094": [0], "IN-2026-004": [0], "IN-2026-007": [0, 1], "WD-2026-002": [0]
+};
+STORIES.forEach(s => { const drop = QUESTION_DUPLICATES[s.uid];
+  if (drop && s.questions && s.investigation) s.questions = s.questions.filter((q, i) => !drop.includes(i)); });
