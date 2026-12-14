@@ -16,7 +16,6 @@ function addAuditUpdate(uid, update) {
 function addAuditStory(story) {
   if (STORIES.some(function (s) { return s.id === story.id || s.slug === story.slug; })) return;
   var prefix = story.scope === "in" ? "IN" : "TN";
-  var prefix = story.scope === "in" ? "IN" : "TN";
   var idPrefix = prefix + "-2026-";
   var max = STORIES.reduce(function (m, s) {
     return s.uid && s.uid.indexOf(idPrefix) === 0 ? Math.max(m, Number(s.uid.slice(idPrefix.length))) : m;
