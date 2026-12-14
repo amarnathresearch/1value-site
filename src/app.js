@@ -1348,6 +1348,8 @@ function personActivityCard(item){
   const quote=item.u?item.u.quote:item.quote;
   const story=item.s?'<a href="'+storyLink(item.s)+(item.uid?"#"+item.uid:"")+'">'+esc(T(item.s.title))+'</a>':"";
   const flags=personActivityFlags(item);
+  const assessment=personRecordAssessment(item);
+  const assessmentLabel=assessment?(assessment.polarity==='pending'?'Pending allegation':assessment.polarity==='negative'?'Adverse finding':assessment.polarity.charAt(0).toUpperCase()+assessment.polarity.slice(1)):'';
   const kinds=[item.u?"story":"independent",flags.statement?"statements":"",flags.official?"official":""].filter(Boolean).join(" ");
   const type=item.u?item.u.type:(flags.official?"document":flags.statement?"reaction":"outcome");
   const ti=SP_TYPE_ICON[type]||SP_TYPE_ICON.event;
