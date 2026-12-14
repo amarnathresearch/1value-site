@@ -773,7 +773,7 @@ function stRadar(records){
   } else g+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#5A6273" font-size="12">Not assessed yet</text>`;
   return `<svg viewBox="0 0 260 235" role="img" aria-label="Documented public reaction" style="width:100%;max-width:300px;display:block;margin:auto">${g}</svg>`;
 }
-function storyStatistics(s,win,sgMode){
+function storyStatistics(s,win,sgMode,sgDepth,sgReady){
   win=win||"all";
   const ups=sorted(s),t=today();
   const allSrc=ups.flatMap(u=>(u.sources||[]).map(x=>Object.assign({date:u.date},x)));
@@ -839,7 +839,7 @@ function storyStatistics(s,win,sgMode){
       ${stPanel("Public reaction",stRadar(reactions)+stRow("Assessed updates",reactions.length||ST_ND)+stRow("Average intensity",reactions.length?`${(reactions.reduce((sum,u)=>sum+u.publicReaction.intensity,0)/reactions.length).toFixed(1)}/10`:ST_ND)+`<p class="nd" style="margin:10px 0 0">Editorial 0–10 coding of reactions documented in the cited sources, not a poll. 1value does not score emotions automatically from headlines.</p>`,"analytical")}
     </div>
     ${stPanel("Relationship graph",stGraph(s,records),"observed")}
-    ${sgPanel(s,sgMode,sgDepth)}
+    ${sgReady?sgPanel(s,sgMode,sgDepth):stPanel("Connected stories by degree",'<p class="nd">This network analysis is calculated across the full story archive. Load it separately so the rest of the statistics can open immediately.</p><button type="button" class="chip" data-sg-load>Load connected stories</button>',"observed","psd-panel")}
   </div>`;
 }
 
@@ -881,7 +881,7 @@ function spEntry(u,s,uid,opts){
         <div class="sp-rest">${more}${sourceLinks(u)}<a class="sp-link" href="#${uid}">Link to this update</a></div></details>
     </div></li>`;
 }
-function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth){
+function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth, sgReady){
   const s = story(id); if (!s) return renderNotFound();
   filter = filter || "all"; order = order || "newest"; period = period || "all"; tab = tab || "story"; limit = limit || Infinity;
   const ups = sorted(s), ids = updateIds(s), a = ageBlock(s), st = nhStatus(s);
@@ -906,7 +906,7 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth
   const tabs = `<nav class="story-tabs" aria-label="Story sections">${[["story","Story and timeline"],["statistics","Statistics"]].map(([k,l]) => `<a href="#${k === "story" ? "timeline" : "statistics"}" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</a>`).join("")}</nav>`;
   if (tab === "statistics") return `<a href="${href("/")}" class="back">${U("backStories")}</a>
     <article class="storyfull sp">${head}${tabs}
-      <section class="section story-stats" id="statistics" aria-labelledby="statistics-title"><h2 id="statistics-title">Statistics</h2>${storyStatistics(s, win, sgMode)}</section>
+      <section class="section story-stats" id="statistics" aria-labelledby="statistics-title"><h2 id="statistics-title">Statistics</h2>${storyStatistics(s, win, sgMode, sgDepth, sgReady)}</section>
     </article>`;
 
   /* in 30 seconds */
@@ -2186,13 +2186,14 @@ function hydrate(){
     draw();
   }
   if (page === "story") {
-    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity, sgMode = "people", sgDepth = "all";
+    let f = "all", o = "newest", period = "all", tab = location.hash === "#statistics" ? "statistics" : "story", win = "all", limit = Infinity, sgMode = "people", sgDepth = "all", sgReady = false;
     if (/^#update-\d+$/.test(location.hash)) limit = 9999;
-    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit, sgMode, sgDepth);
+    const draw = () => { app.innerHTML = renderStory(id, f, o, period, tab, win, limit, sgMode, sgDepth, sgReady);
       app.querySelectorAll("[data-f]").forEach(x => x.onclick = () => { f = x.dataset.f; draw(); });
       app.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { o = x.dataset.o; draw(); });
       app.querySelectorAll("[data-limit]").forEach(x => x.onclick = () => { limit = 9999; draw(); });
       app.querySelectorAll("[data-stwin]").forEach(x => x.onclick = () => { win = x.dataset.stwin; draw(); });
+      app.querySelectorAll("[data-sg-load]").forEach(x => x.onclick = () => { sgReady = true; draw(); });
       app.querySelectorAll("[data-sgmode]").forEach(x => x.onclick = () => { sgMode = x.dataset.sgmode; sgDepth = "all"; draw(); });
       app.querySelectorAll("[data-sgdepth]").forEach(x => x.onclick = () => { sgDepth = x.dataset.sgdepth; draw(); });
       app.querySelectorAll("[data-tab]").forEach(x => x.onclick = e => { e.preventDefault(); if (tab === x.dataset.tab) return; tab = x.dataset.tab;
