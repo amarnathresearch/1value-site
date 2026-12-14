@@ -16,9 +16,10 @@ function addAuditUpdate(uid, update) {
 function addAuditStory(story) {
   if (STORIES.some(function (s) { return s.id === story.id || s.slug === story.slug; })) return;
   var prefix = story.scope === "in" ? "IN" : "TN";
+  var prefix = story.scope === "in" ? "IN" : "TN";
+  var idPrefix = prefix + "-2026-";
   var max = STORIES.reduce(function (m, s) {
-    var match = new RegExp("^" + prefix + "-2026-(\\\\d{3})$").exec(s.uid || "");
-    return match ? Math.max(m, Number(match[1])) : m;
+    return s.uid && s.uid.indexOf(idPrefix) === 0 ? Math.max(m, Number(s.uid.slice(idPrefix.length))) : m;
   }, 0);
   story.uid = prefix + "-2026-" + String(max + 1).padStart(3, "0");
   STORIES.push(story);
