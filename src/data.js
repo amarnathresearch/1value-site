@@ -1,5 +1,5 @@
 // Independently sourced public activities. Add records only with a dated, attributable source.
-// Schema: {person,date,category,text:{en,ta},quote:{orig,en,ta},sources:[{n,u}],sourceType,verification,storyIds:[]}.
+// Schema: {person,date,category,text:{en,ta},quote:{orig,en,ta},sources:[{n,u}],sourceType,verification,storyIds:[],assessment?:{eventId,polarity:"positive"|"negative"|"mixed"|"neutral",basis,status}}. assessment is editor-assigned; negative + pending/reported_allegation is counted separately as a pending allegation. Reuse eventId to deduplicate the same underlying event across records.
 var PERSON_ACTIVITIES = [
   {
     "person": "eps",
