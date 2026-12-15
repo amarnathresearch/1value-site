@@ -1097,9 +1097,11 @@ function renderStory(id, filter, order, period, tab, win, limit, sgMode, sgDepth
   const docs = (s.documents||[]).length ? `<section class="sp-sec"><h2 class="sp-h3">${U("documents")}</h2>${expandableList(s.documents,s.documents.length,d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(T(d.title))}</a><span class="muted">${fmt(d.date)}</span></li>`,"ul","linklist","View more documents")}</section>` : "";
   const relatedRows = (s.related||[]).map(r=>({r,o:story(r.id)})).filter(x=>x.o);
   const rel = relatedRows.length ? `<section class="sp-sec"><h2 class="sp-h3">${U("related")}</h2>${expandableList(relatedRows,relatedRows.length,x=>`<li><a href="${storyLink(x.o)}">${esc(T(x.o.title))}</a><span class="muted">${esc(T(x.r.why))}</span></li>`,"ul","linklist","View more related stories")}</section>` : "";
+  const courtEntries = (typeof COURT_WATCH !== "undefined" ? COURT_WATCH : []).filter(x=>x.storyUid===s.uid).sort((a,b)=>b.date.localeCompare(a.date));
+  const courtHtml = courtEntries.length ? `<section class="sp-sec story-court-watch" aria-labelledby="story-court-watch"><h2 id="story-court-watch">Court Watch · linked proceedings</h2><p class="muted">Court updates connected to this story. A listing is not proof that a hearing took place; reported developments are not treated as signed orders.</p><ul class="linklist">${courtEntries.map(x=>`<li><strong>${esc(x.court)} · ${fmt(x.date)}</strong><div>${esc(x.title)}</div><span class="muted">${esc(x.status==="listed"?"Listed · outcome unverified":x.status==="interim-order"?"Interim order reported":x.status==="withdrawn"?"Appeal withdrawn":x.status==="hearing-reported"?"Hearing reported · order unverified":x.status)}</span>${(x.sources||[]).length ? `<div>${x.sources.map(src=>`<a href="${esc(src.u)}" target="_blank" rel="noopener">${esc(src.n)}</a>`).join(" · ")}</div>` : ""}</li>`).join("")}</ul><p><a href="${href("/court-watch/")}">Open Court Watch →</a></p></section>` : "";
 
   return `<a href="${href("/")}" class="back">${U("backStories")}</a>
-    <article class="storyfull sp">${head}${in30}${tabs}${peopleHtml}${timeline}${qHtml}${promises}${docs}${rel}</article>`;
+    <article class="storyfull sp">${head}${in30}${tabs}${peopleHtml}${timeline}${qHtml}${promises}${docs}${courtHtml}${rel}</article>`;
 }
 
 function peoplePeriodStart(period){
@@ -2022,13 +2024,22 @@ function renderSearch(q){
 function renderCourtWatch(){
   const items = (typeof COURT_WATCH !== "undefined" ? COURT_WATCH : []).slice().sort((a,b)=>b.date.localeCompare(a.date)||a.court.localeCompare(b.court));
   const label = x => x.status==="listed"?"Listed · outcome unverified":x.status==="interim-order"?"Interim order reported":x.status==="withdrawn"?"Appeal withdrawn":x.status==="hearing-reported"?"Hearing reported · order unverified":x.status;
+  const norm = v => String(v||"").normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g,"");
+  const linkedPeople = x => Object.entries(PEOPLE).filter(([id,p])=>{
+    const name=norm(T(p.name)); return name.length>=7 && norm([x.title,x.subject].join(" ")).includes(name);
+  });
   const row = x => {
     const linked = x.storyUid && STORIES.find(s=>s.uid===x.storyUid);
+    const people = linkedPeople(x);
+    const internalLinks = [
+      linked ? `<a href="${href(storyPath(linked))}">Follow existing 1value story · ${esc(linked.uid)}</a>` : "",
+      ...people.map(([id,p])=>`<a href="${href(personPath(id))}">Person profile: ${esc(T(p.name))}</a>`)
+    ].filter(Boolean);
     return `<article class="cw-card" data-court-kind="${esc(x.kind)}" data-court-text="${esc([x.court,x.title,x.subject,x.what].join(" ").toLowerCase())}">
       <div class="cw-meta"><span class="pill">${esc(x.court)}</span><span class="pill">${fmt(x.date)}</span><span class="pill ${x.status==="listed"?"":"ok"}">${esc(label(x))}</span></div>
       <h2>${esc(x.title)}</h2><p class="cw-subject">${esc(x.subject)}</p><p>${esc(x.what)}</p>
       <div class="cw-next"><strong>Next verification:</strong> ${esc(x.next)}</div>
-      <div class="cw-links">${(x.sources||[]).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>`).join(" · ")}${linked?` · <a href="${href(storyPath(linked))}">Follow existing 1value tracker</a>`:""}</div>
+      <div class="cw-links">${(x.sources||[]).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>`).join(" · ")}${internalLinks.length ? " · " + internalLinks.join(" · ") : ' · <span class="muted">No matching 1value story or verified person profile linked yet.</span>'}</div>
     </article>`;
   };
   const hearings=items.filter(x=>x.kind==="hearing"), orders=items.filter(x=>x.kind==="order");
