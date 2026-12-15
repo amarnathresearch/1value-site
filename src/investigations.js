@@ -108,10 +108,17 @@ const INVESTIGATIONS_MORE = {
     {"status": "open", "q": "When will the remaining minors' cases be charged?", "why": "Chargesheets cover 13 of the 18 minors identified.", "who": "Special Investigation Team", "from": "Chargesheets", "upd": [26]},
     {"status": "open", "q": "Who received money and gold while the first probe was pending?", "why": "The SIT alleges an accused received large sums and gold from Veeramani during that time.", "who": "Special Investigation Team", "from": "Evidence placed before the High Court", "upd": [21]}
   ] },
-  "TN-2026-004": { reviewed: "2026-12-14", questions: [
-    {"status": "open", "q": "Why did the State not light the lamp after the court orders?", "why": "The Supreme Court called the failure flagrant disobedience and issued contempt notices.", "who": "Chief Secretary M. Sai Kumar; HR&CE Department", "from": "Supreme Court contempt hearing", "upd": [9, 16]},
-    {"status": "open", "q": "Will the State seek a review of the flag-hoisting directions?", "why": "The dargah has asked for one and its sit-in continues.", "who": "Government of Tamil Nadu", "from": "Government decision or court filing", "upd": [18, 19]},
-    {"status": "open", "q": "What is the government's stated position on the dispute?", "why": "Political leaders have publicly asked the Chief Minister to state it.", "who": "Chief Minister's Office", "from": "Official statement", "upd": [12]}
+  "TN-2026-004": { reviewed: "2026-12-15", questions: [
+    {"status":"open","q":"Why did the State not light the lamp after the court orders?","why":"The Supreme Court called the failure flagrant disobedience and issued contempt notices; the 15 December hearing then examined the affidavits and responsibility.","who":"Chief Secretary M. Sai Kumar; HR&CE Department; Madurai Collector","from":"Supreme Court orders, affidavits and official file records","upd":[9,16,19]},
+    {"status":"open","q":"What do the CDRs, WhatsApp call details, emails and messages show about who knew what, and when?","why":"The Supreme Court placed these records in the Registrar (Judicial)'s custody and allowed two petitioners' advocates to inspect them and prepare a summary report.","who":"Chief Secretary's office; police; HR&CE; temple administration","from":"Registrar (Judicial) custody records and the advocates' summary report","upd":[19]},
+    {"status":"open","q":"Who was responsible for obtaining the temple's authorisation for the persons assigned to light the lamp, and when was that request made?","why":"The Collector's counsel said preparations had been made but the temple Board had not authorised the team. The request, response and escalation timeline need documentary verification.","who":"Madurai Collector; HR&CE officials; temple Executive Officer; Board of Trustees","from":"Written requests, Board minutes/resolution, file notings and communications","upd":[19]},
+    {"status":"open","q":"After the Collector learned that the 20 November direction had not been implemented, what instructions did the State Government issue, and when?","why":"The Court questioned what the Government did to purge the alleged contempt. The affidavits and official file trail should establish the sequence.","who":"Chief Secretary; Home Department; HR&CE Department; Chief Minister's Office","from":"Government file notings, meeting minutes, written instructions and affidavits","upd":[19]},
+    {"status":"open","q":"What action, if any, did the State take against officials after the non-compliance, and what reasons were recorded for not taking action?","why":"The Court asked what the Government had done and questioned the absence of action. This remains a question; the hearing did not establish misconduct by any individual.","who":"Chief Secretary; Home Department; HR&CE Department","from":"Disciplinary files, show-cause notices, suspension/transfer orders and government responses","upd":[19]},
+    {"status":"open","q":"Why was Madurai SP N. Devanathan discharged, and which police authority retained operational responsibility?","why":"LiveLaw reports that the Court discharged the SP because the Commissioner of Police was the controlling authority. The signed order should clarify the precise scope.","who":"Madurai Commissioner of Police; Tamil Nadu Police","from":"15 December order and police chain-of-command records","upd":[19]},
+    {"status":"open","q":"What exactly did the Collector's affidavit say about his role as nodal officer, and which parts did the Court consider inadequate?","why":"The Court criticised the affidavit but said its observations were prima facie and tentative. The affidavit and order must be read together before drawing conclusions.","who":"Madurai District Collector; Supreme Court Registry","from":"Collector's affidavit, replies and 15 December order","upd":[19]},
+    {"status":"open","q":"What did the Court direct the advocates to inspect, what safeguards apply to sensitive material, and when must their summary report be filed?","why":"The Court permitted inspection of communications while acknowledging concerns about sensitive details linked to other investigations. The written order should specify scope, safeguards and deadline.","who":"Registrar (Judicial); counsel for petitioners; counsel for Chief Secretary","from":"15 December order, inspection record and advocates' report","upd":[19]},
+    {"status":"open","q":"Will the State seek a review of the flag-hoisting directions?","why":"The dargah has asked for one and its sit-in continues.","who":"Government of Tamil Nadu","from":"Government decision or court filing","upd":[18,19]},
+    {"status":"open","q":"What is the government's stated position on the dispute?","why":"Political leaders have publicly asked the Chief Minister to state it.","who":"Chief Minister's Office","from":"Official statement","upd":[12]}
   ] },
   "TN-2026-005": { reviewed: "2026-12-14", questions: [
     {"status": "open", "q": "Who were the brokers, officers and selection-committee members?", "why": "The Supreme Court asked this, criticising the naming of over 2,000 job seekers as accused.", "who": "Tamil Nadu Police; Special Public Prosecutor", "from": "Revised chargesheet", "upd": [8]},
@@ -666,18 +673,16 @@ const INVESTIGATIONS_TA = {
 ["முதல் விசாரணை நிலுவையில் இருந்தபோது பணமும் தங்கமும் பெற்றது யார்?","அக்காலத்தில் ஒரு குற்றம் சாட்டப்பட்டவர் வீரமணியிடமிருந்து பெரும் தொகையும் தங்கமும் பெற்றதாக SIT குற்றம் சாட்டுகிறது."]
 ],
 "TN-2026-004": [
-[
-"நீதிமன்ற உத்தரவுகளுக்குப் பிறகும் அரசு ஏன் தீபம் ஏற்றவில்லை?",
-"இந்தத் தோல்வியை வெளிப்படையான அவமதிப்பு என்று உச்ச நீதிமன்றம் கூறி அவமதிப்பு நோட்டீஸ் அனுப்பியது."
-],
-[
-"கொடியேற்ற உத்தரவுகளை மறுஆய்வு செய்ய அரசு கோருமா?",
-"தர்கா நிர்வாகம் அதைக் கோரியுள்ளது; அதன் உள்ளிருப்புப் போராட்டம் தொடர்கிறது."
-],
-[
-"இந்தச் சர்ச்சையில் அரசின் அறிவிக்கப்பட்ட நிலைப்பாடு என்ன?",
-"அதை அறிவிக்குமாறு அரசியல் தலைவர்கள் முதலமைச்சரிடம் பகிரங்கமாகக் கேட்டுள்ளனர்."
-]
+["நீதிமன்ற உத்தரவுகளுக்குப் பிறகும் அரசு ஏன் தீபம் ஏற்றவில்லை?","இந்தத் தோல்வியை வெளிப்படையான அவமதிப்பு என்று உச்ச நீதிமன்றம் கூறி அவமதிப்பு நோட்டீஸ் அனுப்பியது; டிசம்பர் 15 விசாரணையில் பிரமாணப் பத்திரங்களும் பொறுப்பும் ஆராயப்பட்டன."],
+["அழைப்பு விவரப் பதிவுகள், வாட்ஸ்அப் அழைப்புகள், மின்னஞ்சல்கள் மற்றும் செய்திகளில் யார் எப்போது என்ன அறிந்திருந்தனர் என்பது தெரியவருமா?","இந்தப் பதிவுகளை நீதிமன்றப் பதிவாளர் (நீதித்துறை) பாதுகாப்பில் வைக்கவும், மனுதாரர்கள் தரப்பு இரு வழக்கறிஞர்கள் அவற்றைப் பார்வையிட்டு சுருக்க அறிக்கை அளிக்கவும் உச்ச நீதிமன்றம் அனுமதித்தது."],
+["தீபம் ஏற்ற நியமிக்கப்பட்ட குழுவுக்கான கோயில் அனுமதியைப் பெற யார் பொறுப்பு? அந்தக் கோரிக்கை எப்போது வைக்கப்பட்டது?","ஏற்பாடுகள் செய்யப்பட்டிருந்தும் கோயில் அறங்காவலர் குழு அனுமதி அளிக்காததால் தொடர முடியவில்லை என ஆட்சியர் தரப்பு வழக்கறிஞர் கூறினார். கோரிக்கை, பதில், மேலதிகாரிகளிடம் எடுத்துச் சென்ற காலவரிசை ஆவணங்களால் உறுதிப்படுத்தப்பட வேண்டும்."],
+["நவம்பர் 20 உத்தரவு செயல்படுத்தப்படவில்லை என்பதை அறிந்த பிறகு மாநில அரசு என்ன அறிவுறுத்தல்களை எப்போது வழங்கியது?","அவமதிப்பை நீக்க அரசு என்ன செய்தது என நீதிமன்றம் கேள்வி எழுப்பியது. அரசு கோப்புகள், கூட்டக் குறிப்புகள், எழுத்துப்பூர்வ அறிவுறுத்தல்கள் மற்றும் பிரமாணப் பத்திரங்கள் காலவரிசையைத் தெளிவுபடுத்த வேண்டும்."],
+["உத்தரவு செயல்படுத்தப்படாத பிறகு அதிகாரிகள் மீது அரசு என்ன நடவடிக்கை எடுத்தது? நடவடிக்கை எடுக்காததற்கான காரணம் என்ன?","அரசு என்ன செய்தது என நீதிமன்றம் கேட்டது. இது இன்னும் விசாரிக்க வேண்டிய கேள்வி; விசாரணையில் எந்த நபரும் இறுதியாகத் தவறு செய்தவர் எனத் தீர்மானிக்கப்படவில்லை."],
+["மதுரை எஸ்.பி. என். தேவநாதன் ஏன் நடவடிக்கையிலிருந்து விடுவிக்கப்பட்டார்? காவல்துறையில் செயல்பாட்டு பொறுப்பு யாரிடம் இருந்தது?","காவல் ஆணையரே கட்டுப்பாட்டு அதிகாரி என்பதால் எஸ்.பி. விடுவிக்கப்பட்டதாக LiveLaw தெரிவித்தது. கையொப்பமிட்ட உத்தரவு இதன் துல்லியமான வரம்பை விளக்க வேண்டும்."],
+["மாவட்ட ஆட்சியர் தனது ஒருங்கிணைப்பாளர் பொறுப்பு குறித்து பிரமாணப் பத்திரத்தில் என்ன கூறினார்? எந்த அம்சங்களை நீதிமன்றம் போதாமையாகக் கருதியது?","நீதிமன்றம் பிரமாணப் பத்திரத்தை விமர்சித்தாலும் தனது கருத்துகள் முதற்கட்டமானவை, தற்காலிகமானவை எனக் கூறியது. முடிவுக்கு வருவதற்கு முன் பிரமாணப் பத்திரத்தையும் உத்தரவையும் ஒன்றாகப் படிக்க வேண்டும்."],
+["வழக்கறிஞர்கள் எந்தப் பதிவுகளைப் பார்வையிடலாம், ரகசியத் தகவல்களுக்கு என்ன பாதுகாப்பு, சுருக்க அறிக்கையை எப்போது தாக்கல் செய்ய வேண்டும்?","மற்ற விசாரணைகளுடன் தொடர்புடைய உணர்வுபூர்வமான தகவல்கள் இருப்பதாகக் கூறப்பட்ட நிலையில், பதிவுகளைப் பார்வையிட நீதிமன்றம் அனுமதித்தது. வரம்பு, பாதுகாப்பு, காலக்கெடு ஆகியவற்றை எழுத்துப்பூர்வ உத்தரவு தெளிவுபடுத்த வேண்டும்."],
+["கொடியேற்ற உத்தரவுகளை மறுஆய்வு செய்ய அரசு கோருமா?","தர்கா நிர்வாகம் அதைக் கோரியுள்ளது; அதன் உள்ளிருப்புப் போராட்டம் தொடர்கிறது."],
+["இந்தச் சர்ச்சையில் அரசின் அறிவிக்கப்பட்ட நிலைப்பாடு என்ன?","அதை அறிவிக்குமாறு அரசியல் தலைவர்கள் முதலமைச்சரிடம் பகிரங்கமாகக் கேட்டுள்ளனர்."]
 ],
 "TN-2026-005": [
 [
