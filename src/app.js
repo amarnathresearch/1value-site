@@ -2017,6 +2017,32 @@ function renderSearch(q){
     <div id="results">${renderSearchResults(q)}</div>`;
 }
 
+
+/* Court Watch: distinguish listings from actual hearings and signed outcomes. */
+function renderCourtWatch(){
+  const items = (typeof COURT_WATCH !== "undefined" ? COURT_WATCH : []).slice().sort((a,b)=>b.date.localeCompare(a.date)||a.court.localeCompare(b.court));
+  const label = x => x.status==="listed"?"Listed · outcome unverified":x.status==="interim-order"?"Interim order reported":x.status==="withdrawn"?"Appeal withdrawn":x.status==="hearing-reported"?"Hearing reported · order unverified":x.status;
+  const row = x => {
+    const linked = x.storyUid && STORIES.find(s=>s.uid===x.storyUid);
+    return `<article class="cw-card" data-court-kind="${esc(x.kind)}" data-court-text="${esc([x.court,x.title,x.subject,x.what].join(" ").toLowerCase())}">
+      <div class="cw-meta"><span class="pill">${esc(x.court)}</span><span class="pill">${fmt(x.date)}</span><span class="pill ${x.status==="listed"?"":"ok"}">${esc(label(x))}</span></div>
+      <h2>${esc(x.title)}</h2><p class="cw-subject">${esc(x.subject)}</p><p>${esc(x.what)}</p>
+      <div class="cw-next"><strong>Next verification:</strong> ${esc(x.next)}</div>
+      <div class="cw-links">${(x.sources||[]).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>`).join(" · ")}${linked?` · <a href="${href(storyPath(linked))}">Follow existing 1value tracker</a>`:""}</div>
+    </article>`;
+  };
+  const hearings=items.filter(x=>x.kind==="hearing"), orders=items.filter(x=>x.kind==="order");
+  return `<header class="cw-hero"><p class="eyebrow">COURT RECORDS · TAMIL NADU FIRST</p><h1 class="page-h1">Court Watch</h1>
+    <p class="lead">Hearings, interim orders and pending cases that affect public accountability. We separate what was listed from what the court actually heard and decided.</p>
+    <p class="cw-warning"><strong>Verification standard:</strong> A cause-list entry is not proof of a hearing. A media report is not a substitute for a signed order. Allegations, bail proceedings and judicial observations are not findings of guilt.</p>
+    <div class="cw-stats"><div><b>${hearings.length}</b><span>Reported listings · 15 Dec</span></div><div><b>${orders.length}</b><span>Recent order developments</span></div><div><b>${items.filter(x=>x.storyUid).length}</b><span>Linked existing trackers</span></div></div>
+  </header>
+  <div class="cw-controls"><label for="cw-filter">Filter cases</label><input id="cw-filter" type="search" placeholder="Search a person, case, court or subject"><div class="cw-buttons"><button type="button" class="is-active" data-cw-filter="all">All</button><button type="button" data-cw-filter="hearing">Hearings listed</button><button type="button" data-cw-filter="order">Orders reported</button></div><span id="cw-count" class="muted small">${items.length} matters</span></div>
+  <section class="cw-section"><h2>Reported hearings · 15 December 2026</h2><p class="muted">Compiled from published cause-list reporting. Individual case numbers and signed order sheets remain to be checked.</p><div class="cw-list">${hearings.map(row).join("")}</div></section>
+  <section class="cw-section"><h2>Recent court orders and developments</h2><p class="muted">These are reported developments, not a substitute for the original orders.</p><div class="cw-list">${orders.map(row).join("")}</div></section>
+  <section class="cw-section"><h2>How we verify a case</h2><ol class="cw-steps"><li>Locate the official cause list and confirm the case number, bench and item number.</li><li>Check the live display board or order sheet to establish whether it was actually taken up.</li><li>Retrieve the signed order or judgment before recording directions, findings or the next date.</li><li>Link the matter to an existing story where it concerns the same event. Create a new tracker only for a genuinely distinct dispute.</li></ol></section>`;
+}
+
 function renderAbout(){
   return `<h1 class="page-h1">${U("rules")}</h1><p class="lead">${U("rulesSub")}</p>
     <ol class="rules">${RULES.map(r => `<li>${esc(T(r))}</li>`).join("")}</ol>`;
@@ -2316,6 +2342,7 @@ function renderHeader(page, altHref){
     <nav aria-label="Main navigation">
       <a href="${href("/")}"${cur(storyPage)}>Stories</a>
       <a href="${href("/people/")}"${cur(page==="people" || page==="person")}>People</a>
+      <a href="${href("/court-watch/")}"${cur(page==="courtwatch")}>Court Watch</a>
       <a href="${href("/media/")}"${cur(page==="medialist" || page==="media")}>${U("mediaNav")}</a>
       <a href="${href("/about/")}"${cur(page==="about")}>How we work</a>
       <a href="${href("/search/")}"${cur(page==="search")} class="navsearch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search</a>
@@ -2327,7 +2354,7 @@ function renderFooter(){
   return `<div class="wrap fgrid">
     <div class="footer-brand"><a href="${href("/")}" class="brand" aria-label="1value home">${logo(true)}</a><p>Every story. From start to end.</p></div>
     <div><p class="footer-about">${U("footAbout")}</p><p class="footer-contact">${U("foot")}</p></div>
-    <div class="fnav"><a href="${href("/people/")}">${U("people")}</a><a href="${href("/about/")}">Editorial standards</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="mailto:stories@1value.in">Suggest a story</a></div>
+    <div class="fnav"><a href="${href("/court-watch/")}">Court Watch</a><a href="${href("/people/")}">${U("people")}</a><a href="${href("/about/")}">Editorial standards</a><a href="${href("/coming-up/")}">${U("coming")}</a><a href="mailto:stories@1value.in">Suggest a story</a></div>
   </div>`;
 }
 
@@ -2379,6 +2406,7 @@ function pageMeta(page, id){
   if (page === "search") return {path:"/search/", type:"website", title:`${U("search")} | 1value`, description: clip(U("searchHint"),160)};
   if (page === "coming") return {path:"/coming-up/", type:"website", title:`${U("comingTitle")} | 1value`, description: clip(U("comingSub"),160)};
   if (page === "about") return {path:"/about/", type:"website", title:`${U("rules")} | 1value`, description: clip(U("rulesSub"),160)};
+  if (page === "courtwatch") return {path:"/court-watch/", type:"website", title:"Court Watch: Tamil Nadu cases and court orders | 1value", description:"Track listed hearings, verified court orders, pending cases and next dates. Listings are not treated as outcomes."};
   return {path:"/", type:"website", title: U("siteTitle"), description: clip(U("heroSub"),160),
     jsonld: {"@context":"https://schema.org","@type":"WebSite", name:"1value", url: SITE + "/", inLanguage: LANG === "ta" ? "ta" : "en"}};
 }
@@ -2562,6 +2590,13 @@ function hydrate(){
     input.addEventListener("input", draw);
     draw();
   }
+  if (page === "courtwatch") {
+    const cards=[...app.querySelectorAll(".cw-card")], input=document.getElementById("cw-filter"), count=document.getElementById("cw-count"), buttons=[...app.querySelectorAll("[data-cw-filter]")];
+    let kind="all";
+    const draw=()=>{const q=(input.value||"").trim().toLocaleLowerCase();let shown=0;cards.forEach(card=>{const visible=(kind==="all"||card.dataset.courtKind===kind)&&(!q||card.dataset.courtText.includes(q));card.hidden=!visible;if(visible)shown++;});count.textContent=shown+" matters shown";};
+    buttons.forEach(button=>button.addEventListener("click",()=>{kind=button.dataset.cwFilter;buttons.forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});draw();}));
+    input.addEventListener("input",draw);draw();
+  }
   if (page === "search") {
     const q0 = new URLSearchParams(location.search).get("q") || "";
     app.innerHTML = renderSearch(q0);
@@ -2574,7 +2609,7 @@ function hydrate(){
   }
 }
 
-const api = {STATES, renderMovies, renderMovie, moviePath, renderCompanies, renderCompany, renderMediaList, renderMedia, companyPath, mediaPath, renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
+const api = {STATES, renderCourtWatch, renderMovies, renderMovie, moviePath, renderCompanies, renderCompany, renderMediaList, renderMedia, companyPath, mediaPath, renderSearch, renderComing, renderFooter, storyShortPath, personShortPath, compact, UI, setLang, setBase, setToday, getLang, U, T, esc, href, storyPath, personPath, renderHome, renderStory, renderPeople, renderPerson, renderAbout, renderNotFound, renderHeader, pageMeta, lastDate, firstDate, hydrate};
 root.OneValue = api;
 if (typeof document !== "undefined" && document.body && document.body.dataset.page) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hydrate); else hydrate();
