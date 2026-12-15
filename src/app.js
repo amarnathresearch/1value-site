@@ -2021,26 +2021,59 @@ function renderSearch(q){
 /* Court Watch: distinguish listings from actual hearings and signed outcomes. */
 function renderCourtWatch(){
   const items = (typeof COURT_WATCH !== "undefined" ? COURT_WATCH : []).slice().sort((a,b)=>b.date.localeCompare(a.date)||a.court.localeCompare(b.court));
-  const label = x => x.status==="listed"?"Listed · outcome unverified":x.status==="interim-order"?"Interim order reported":x.status==="withdrawn"?"Appeal withdrawn":x.status==="hearing-reported"?"Hearing reported · order unverified":x.status;
+  const ST = {
+    "listed":           ["Listed",            "Outcome not yet confirmed", "cw-st-listed"],
+    "hearing-reported": ["Hearing reported",  "Order not yet seen",        "cw-st-heard"],
+    "interim-order":    ["Interim order",     "Reported, signed order pending", "cw-st-order"],
+    "withdrawn":        ["Withdrawn",         "No ruling on merits",       "cw-st-closed"]
+  };
+  const st = x => ST[x.status] || [x.status, "", "cw-st-listed"];
+  const courtCls = c => /supreme/i.test(c) ? "cw-sc" : /madras|madurai/i.test(c) ? "cw-hc" : "cw-oc";
+  const ico = {
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>',
+    src: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M19 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h5"/></svg>',
+    scale: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a4 4 0 006 0L5 7zm14 0l-3 7a4 4 0 006 0l-3-7z"/></svg>'
+  };
   const row = x => {
     const linked = x.storyUid && STORIES.find(s=>s.uid===x.storyUid);
-    return `<article class="cw-card" data-court-kind="${esc(x.kind)}" data-court-text="${esc([x.court,x.title,x.subject,x.what].join(" ").toLowerCase())}">
-      <div class="cw-meta"><span class="pill">${esc(x.court)}</span><span class="pill">${fmt(x.date)}</span><span class="pill ${x.status==="listed"?"":"ok"}">${esc(label(x))}</span></div>
-      <h2>${esc(x.title)}</h2><p class="cw-subject">${esc(x.subject)}</p><p>${esc(x.what)}</p>
-      <div class="cw-next"><strong>Next verification:</strong> ${esc(x.next)}</div>
-      <div class="cw-links">${(x.sources||[]).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>`).join(" · ")}${linked?` · <a href="${href(storyPath(linked))}">Follow existing 1value tracker</a>`:""}</div>
+    const [lab, sub, cls] = st(x);
+    return `<article class="cw-card ${courtCls(x.court)}" data-court-kind="${esc(x.kind)}" data-court-text="${esc([x.court,x.title,x.subject,x.what].join(" ").toLowerCase())}">
+      <div class="cw-top"><div class="cw-status ${cls}"><b>${esc(lab)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</div><span class="cw-date">${fmt(x.date)}</span></div>
+      <h3 class="cw-title">${esc(x.title)}</h3>
+      <p class="cw-subject">${esc(x.subject)}</p>
+      <details class="cw-more" open><summary>What we know and what's left to check</summary>
+        <p class="cw-what">${esc(x.what)}</p>
+        <div class="cw-next">${ico.check}<div><b>Still to check</b>${esc(x.next)}</div></div></details>
+      <div class="cw-foot"><div class="cw-srcs">${(x.sources||[]).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${ico.src}${esc(s.n)}</a>`).join("")}</div>
+        ${linked ? `<a class="cw-follow" href="${href(storyPath(linked))}">Follow the story →</a>` : ""}</div>
     </article>`;
   };
+  const byCourt = list => { const g = {}; list.forEach(x => (g[x.court] = g[x.court] || []).push(x));
+    return Object.entries(g).sort((a,b) => (/supreme/i.test(b[0]) - /supreme/i.test(a[0])) || a[0].localeCompare(b[0]))
+      .map(([c, xs]) => `<div class="cw-group"><h3 class="cw-gh ${courtCls(c)}">${ico.scale}${esc(c)}<span>${xs.length}</span></h3><div class="cw-list">${xs.map(row).join("")}</div></div>`).join(""); };
   const hearings=items.filter(x=>x.kind==="hearing"), orders=items.filter(x=>x.kind==="order");
-  return `<header class="cw-hero"><p class="eyebrow">COURT RECORDS · TAMIL NADU FIRST</p><h1 class="page-h1">Court Watch</h1>
-    <p class="lead">Hearings, interim orders and pending cases that affect public accountability. We separate what was listed from what the court actually heard and decided.</p>
-    <p class="cw-warning"><strong>Verification standard:</strong> A cause-list entry is not proof of a hearing. A media report is not a substitute for a signed order. Allegations, bail proceedings and judicial observations are not findings of guilt.</p>
-    <div class="cw-stats"><div><b>${hearings.length}</b><span>Reported listings · 15 Dec</span></div><div><b>${orders.length}</b><span>Recent order developments</span></div><div><b>${items.filter(x=>x.storyUid).length}</b><span>Linked existing trackers</span></div></div>
-  </header>
-  <div class="cw-controls"><label for="cw-filter">Filter cases</label><input id="cw-filter" type="search" placeholder="Search a person, case, court or subject"><div class="cw-buttons"><button type="button" class="is-active" data-cw-filter="all">All</button><button type="button" data-cw-filter="hearing">Hearings listed</button><button type="button" data-cw-filter="order">Orders reported</button></div><span id="cw-count" class="muted small">${items.length} matters</span></div>
-  <section class="cw-section"><h2>Reported hearings · 15 December 2026</h2><p class="muted">Compiled from published cause-list reporting. Individual case numbers and signed order sheets remain to be checked.</p><div class="cw-list">${hearings.map(row).join("")}</div></section>
-  <section class="cw-section"><h2>Recent court orders and developments</h2><p class="muted">These are reported developments, not a substitute for the original orders.</p><div class="cw-list">${orders.map(row).join("")}</div></section>
-  <section class="cw-section"><h2>How we verify a case</h2><ol class="cw-steps"><li>Locate the official cause list and confirm the case number, bench and item number.</li><li>Check the live display board or order sheet to establish whether it was actually taken up.</li><li>Retrieve the signed order or judgment before recording directions, findings or the next date.</li><li>Link the matter to an existing story where it concerns the same event. Create a new tracker only for a genuinely distinct dispute.</li></ol></section>`;
+  const hDay = hearings.length ? hearings[0].date : "";
+  const dayLong = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
+  return `<header class="cw-hero">
+      <p class="cw-eyebrow">${ico.scale}Court records · Tamil Nadu first</p>
+      <h1 class="page-h1">Court Watch</h1>
+      <p class="lead">Hearings, orders and pending cases that matter for public accountability. We keep what was <em>listed</em> apart from what a court actually <em>heard</em> and <em>decided</em>.</p>
+      <div class="cw-stats">
+        <div><b>${hearings.length}</b><span>Listed${hDay ? " · " + fmt(hDay) : ""}</span></div>
+        <div><b>${orders.length}</b><span>Recent orders</span></div>
+        <div><b>${items.filter(x=>x.storyUid).length}</b><span>Linked to our stories</span></div>
+      </div>
+      <details class="cw-rule"><summary><b>How to read this page</b> A listing is not a hearing, a news report is not an order, and nothing here is a finding of guilt.</summary>
+        <ol class="cw-steps"><li><b>Listed</b>Found in the court's cause list, with case number, bench and item number.</li><li><b>Heard</b>Confirmed from the display board or order sheet that the court took it up.</li><li><b>Ordered</b>The signed order or judgment is read before we record any direction or next date.</li><li><b>Linked</b>Joined to an existing 1value story when it is the same dispute.</li></ol></details>
+    </header>
+    <div class="cw-controls">
+      <div class="cw-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cw-filter" type="search" placeholder="Search a person, case, court or subject" aria-label="Search cases"></div>
+      <div class="cw-buttons" role="group" aria-label="Show"><button type="button" class="is-active" aria-pressed="true" data-cw-filter="all">All</button><button type="button" aria-pressed="false" data-cw-filter="hearing">Listed</button><button type="button" aria-pressed="false" data-cw-filter="order">Orders</button></div>
+      <span id="cw-count" class="cw-count">${items.length} matters shown</span>
+    </div>
+    <section class="cw-section" data-cw-sec><h2>Listed for hearing${hDay ? ` <span>${dayLong(hDay)}</span>` : ""}</h2><p class="muted small">From published cause-list reports. Case numbers and order sheets are still being checked.</p>${byCourt(hearings)}</section>
+    <section class="cw-section" data-cw-sec><h2>Recent orders and developments</h2><p class="muted small">Reported developments. The signed order is the final word.</p>${byCourt(orders)}</section>
+    <p class="cw-empty muted" hidden>No matters match. Try another name or clear the search.</p>`;
 }
 
 function renderAbout(){
@@ -2593,7 +2626,11 @@ function hydrate(){
   if (page === "courtwatch") {
     const cards=[...app.querySelectorAll(".cw-card")], input=document.getElementById("cw-filter"), count=document.getElementById("cw-count"), buttons=[...app.querySelectorAll("[data-cw-filter]")];
     let kind="all";
-    const draw=()=>{const q=(input.value||"").trim().toLocaleLowerCase();let shown=0;cards.forEach(card=>{const visible=(kind==="all"||card.dataset.courtKind===kind)&&(!q||card.dataset.courtText.includes(q));card.hidden=!visible;if(visible)shown++;});count.textContent=shown+" matters shown";};
+    if (window.matchMedia && matchMedia("(max-width:760px)").matches) app.querySelectorAll(".cw-more").forEach(d => d.open = false);
+    const draw=()=>{const q=(input.value||"").trim().toLocaleLowerCase();let shown=0;cards.forEach(card=>{const visible=(kind==="all"||card.dataset.courtKind===kind)&&(!q||card.dataset.courtText.includes(q));card.hidden=!visible;if(visible)shown++;});
+      app.querySelectorAll(".cw-group,[data-cw-sec]").forEach(g=>{g.hidden=!g.querySelector(".cw-card:not([hidden])");});
+      const e=app.querySelector(".cw-empty"); if(e) e.hidden=shown>0;
+      count.textContent=shown===1?"1 matter shown":shown+" matters shown";};
     buttons.forEach(button=>button.addEventListener("click",()=>{kind=button.dataset.cwFilter;buttons.forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});draw();}));
     input.addEventListener("input",draw);draw();
   }
