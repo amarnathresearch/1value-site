@@ -2590,6 +2590,13 @@ function hydrate(){
     input.addEventListener("input", draw);
     draw();
   }
+  if (page === "courtwatch") {
+    const cards=[...app.querySelectorAll(".cw-card")], input=document.getElementById("cw-filter"), count=document.getElementById("cw-count"), buttons=[...app.querySelectorAll("[data-cw-filter]")];
+    let kind="all";
+    const draw=()=>{const q=(input.value||"").trim().toLocaleLowerCase();let shown=0;cards.forEach(card=>{const visible=(kind==="all"||card.dataset.courtKind===kind)&&(!q||card.dataset.courtText.includes(q));card.hidden=!visible;if(visible)shown++;});count.textContent=shown+" matters shown";};
+    buttons.forEach(button=>button.addEventListener("click",()=>{kind=button.dataset.cwFilter;buttons.forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});draw();}));
+    input.addEventListener("input",draw);draw();
+  }
   if (page === "search") {
     const q0 = new URLSearchParams(location.search).get("q") || "";
     app.innerHTML = renderSearch(q0);
