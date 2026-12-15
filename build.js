@@ -37,6 +37,7 @@ const DATA_JS_BASE = [fs.readFileSync(path.join(SRC, "data.js"), "utf8")]
   .concat(fs.existsSync(path.join(SRC, "mla-disclosures.js")) ? [`\n/* ---- MLA election affidavit disclosures ---- */\n` + fs.readFileSync(path.join(SRC, "mla-disclosures.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "iasips.js")) ? [`\n/* ---- Tamil Nadu IAS and IPS directory ---- */\n` + fs.readFileSync(path.join(SRC, "iasips.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "people-merges.js")) ? [`\n/* ---- People merges (one person, one profile) ---- */\n` + fs.readFileSync(path.join(SRC, "people-merges.js"), "utf8")] : [])
+  .concat(fs.existsSync(path.join(SRC, "court-watch.js")) ? [`\n/* ---- Court Watch listings and orders ---- */\n` + fs.readFileSync(path.join(SRC, "court-watch.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "story-photos.js")) ? [`\n/* ---- Story photos ---- */\n` + fs.readFileSync(path.join(SRC, "story-photos.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "questions-ta.js")) ? [`\n/* ---- Tamil for open questions ---- */\n` + fs.readFileSync(path.join(SRC, "questions-ta.js"), "utf8")] : [])
   .concat(fs.existsSync(path.join(SRC, "investigations.js")) ? [`\n/* ---- Investigation questions ---- */\n` + fs.readFileSync(path.join(SRC, "investigations.js"), "utf8")] : [])
@@ -270,6 +271,7 @@ for (const lang of LANGS) {
   };
   add("home", "", () => A.renderHome());
   add("people", "", () => A.renderPeople());
+  add("courtwatch", "", () => A.renderCourtWatch());
   add("about", "", () => A.renderAbout());
   if (ctx.WATCHLIST) add("coming", "", () => A.renderComing());
   add("search", "", () => A.renderSearch(""));
@@ -318,7 +320,7 @@ write("/person/1713/", redirect(BASE + "/person/1045/a-radhika/"));
 if (!LANGS.includes("ta")) {
   A.setLang("en");
   const taPaths = ["/", "/people/", "/about/", "/search/", "/coming-up/"]
-    .concat(STORIES.map(s => A.storyPath(s)), STORIES.map(s => A.storyShortPath(s))).concat((ctx.STORY_REDIRECTS || []).flatMap(r => [`/story/${String(r.uid).toLowerCase()}/`, `/story/${String(r.uid).toLowerCase()}/${r.slug}/`]))
+    .concat(STORIES.map(s => A.storyPath(s)), STORIES.map(s => A.storyShortPath(s)), ["/court-watch/"]).concat((ctx.STORY_REDIRECTS || []).flatMap(r => [`/story/${String(r.uid).toLowerCase()}/`, `/story/${String(r.uid).toLowerCase()}/${r.slug}/`]))
     .concat(Object.keys(PEOPLE).map(id => A.personPath(id)), Object.keys(PEOPLE).map(id => A.personShortPath(id)));
   taPaths.forEach(p => write("/ta" + p, redirect(BASE + p)));
 }
