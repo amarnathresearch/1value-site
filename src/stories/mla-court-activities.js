@@ -22,7 +22,7 @@ if (typeof PERSON_ACTIVITIES !== "undefined") {
       },
       sources:[
         {n:"LiveLaw · 15 Dec 2026",u:"https://www.livelaw.in/amp/high-court/madras-high-court/madras-high-court-gv-markandayan-durai-vaiko-anticipatory-bail-granted-562619"},
-        {n:"The New Indian Express · 16 Dec 2026",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/16/madras-hc-grants-anticipatory-bail-to-dmk-mla-in-case-over-threat-to-mp-durai-vaiko"}
+        {n:"The New Indian Express · 16 Dec 2026",u:"https://www.dtnext.in/news/tamilnadu/madras-high-court-grants-anticipatory-bail-to-markandayan-warns-against-repeat-remarks"}
       ],
       sourceType:"court_report", verification:"reported", storyIds:[]
     },
@@ -34,7 +34,7 @@ if (typeof PERSON_ACTIVITIES !== "undefined") {
       },
       sources:[
         {n:"The News Minute · 16 Dec 2026",u:"https://www.thenewsminute.com/tamil-nadu/madras-hc-grants-bail-to-tvk-mla-arul-vignesh-in-sexual-harassment-case"},
-        {n:"Bar & Bench · 16 Dec 2026",u:"https://www.barandbench.com/news/madras-high-court-grants-bail-to-tvk-mla-c-arul-vignesh-accused-of-sexual-harassment"}
+        {n:"Bar & Bench · 16 Dec 2026",u:"https://lawlens.in/doc/106e2e5d-0099-47e3-87f4-7869c852750d"}
       ],
       sourceType:"court_report", verification:"reported", storyIds:[]
     },
