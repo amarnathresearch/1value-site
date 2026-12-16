@@ -38,17 +38,5 @@ if (typeof PERSON_ACTIVITIES !== "undefined") {
       ],
       sourceType:"court_report", verification:"reported", storyIds:[]
     },
-    {
-      person:"mahesh", date:"2026-12-11", category:"Court order",
-      text:{
-        en:"The Madras High Court granted bail to former School Education Minister Anbil Mahesh Poyyamozhi in Crime No. 64 of 2026, a case concerning alleged irregularities in private-school registration. Reported conditions include a ₹10 lakh bond, passport surrender, residence in Yanam for eight weeks, no entry into Tamil Nadu without permission, weekday in-person reporting and weekend video reporting. Bail is not a finding on the allegations.",
-        ta:"தனியார் பள்ளிகளின் பதிவு தொடர்பானதாகக் கூறப்படும் முறைகேடு வழக்கில், குற்ற எண் 64/2026-இல் முன்னாள் பள்ளிக் கல்வி அமைச்சர் அன்பில் மகேஷ் பொய்யாமொழிக்கு சென்னை உயர் நீதிமன்றம் ஜாமீன் வழங்கியது. ₹10 லட்சம் பிணைத் தொகை, கடவுச்சீட்டு ஒப்படைப்பு, எட்டு வாரங்கள் புதுச்சேரி யானத்தில் தங்குதல், அனுமதியின்றி தமிழ்நாட்டுக்குள் நுழையத் தடை, வாரநாட்களில் நேரில் ஆஜராகுதல் மற்றும் வார இறுதியில் காணொலி வழி அறிக்கை அளித்தல் ஆகியவை செய்திகளில் தெரிவிக்கப்பட்ட நிபந்தனைகள். ஜாமீன் குற்றச்சாட்டுகளை நிரூபிப்பதல்ல."
-      },
-      sources:[
-        {n:"LiveLaw · 11 Dec 2026",u:"https://www.livelaw.in/high-court/madras-high-court/madras-high-court-anbil-mahesh-bail-granted-562081"},
-        {n:"Bar & Bench · 11 Dec 2026",u:"https://www.barandbench.com/news/litigation/madras-high-court-grants-bail-to-dmks-anbil-mahesh-in-corruption-case-but-bars-him-from-entering-tn-for-8-weeks"}
-      ],
-      sourceType:"court_report", verification:"reported", storyIds:[]
-    }
   );
 }
