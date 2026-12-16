@@ -2025,6 +2025,9 @@ function renderCourtWatch(){
     "listed":           ["Listed",            "Outcome not yet confirmed", "cw-st-listed"],
     "hearing-reported": ["Hearing reported",  "Order not yet seen",        "cw-st-heard"],
     "interim-order":    ["Interim order",     "Reported, signed order pending", "cw-st-order"],
+    "order-reported":   ["Order reported",    "Signed order not independently verified", "cw-st-order"],
+    "bail-granted-reported": ["Bail granted", "Signed order not independently verified", "cw-st-order"],
+    "order":            ["Order located",     "Signed-order copy linked", "cw-st-order"],
     "withdrawn":        ["Withdrawn",         "No ruling on merits",       "cw-st-closed"]
   };
   const st = x => ST[x.status] || [x.status, "", "cw-st-listed"];
