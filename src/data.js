@@ -885,8 +885,7 @@ var PERSON_ACTIVITIES = [
     "verification": "court_record_submissions",
     "storyIds": []
   }
-],
-
+,
   {
     "person":"vasantham","date":"2026-12-16","category":"Court order",
     "text":{"en":"The Madras High Court recorded Rishivandiyam MLA Vasantham K. Karthikeyan's apology over remarks about Chief Minister C. Joseph Vijay and the complainants' acceptance. It asked police to consider the apology and file closure reports before the jurisdictional Magistrates, and directed two days of hospital community service on 19 and 20 December. The Magistrates must still decide any closure reports.","ta":"முதல்வர் சி. ஜோசப் விஜய் குறித்து கூறிய கருத்துகளுக்காக ரிஷிவந்தியம் எம்எல்ஏ வசந்தம் க. கார்த்திகேயன் தெரிவித்த மன்னிப்பையும் புகார்தாரர்கள் அதை ஏற்றதையும் சென்னை உயர் நீதிமன்றம் பதிவு செய்தது. மன்னிப்பைக் கருத்தில் கொண்டு சம்பந்தப்பட்ட நடுவர் நீதிமன்றங்களில் முடிப்பு அறிக்கைகளைத் தாக்கல் செய்ய காவல்துறையிடம் கூறியதுடன், டிசம்பர் 19, 20 ஆகிய தேதிகளில் அரசு மருத்துவமனையில் இரண்டு நாள் சமூகப் பணியாற்ற உத்தரவிட்டது. முடிப்பு அறிக்கைகள் மீது நடுவர் நீதிமன்றங்களே முடிவு செய்ய வேண்டும்."},
