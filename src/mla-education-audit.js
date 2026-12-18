@@ -2806,13 +2806,13 @@ var MLA_EDUCATION_AUDIT_RECORDS=[
     "name": "P. Selvam",
     "constituency": "Virudhunagar",
     "portfolio": "",
-    "affidavitQualification": "",
-    "publicClaim": "",
-    "auditStatus": "affidavit_pending_capture",
-    "note": "Not yet individually reviewed. Do not infer any discrepancy.",
+    "affidavitQualification": "Diploma in Civil Engineering (DCE) (reported)",
+    "publicClaim": "Public posters reportedly use “Dr” title; doctorate not in affidavit according to report",
+    "auditStatus": "media_lead",
+    "note": "Media-reported lead only; primary affidavit, original claim and response must be independently reviewed.",
     "sources": [
       "https://affidavit.eci.gov.in/",
-      "https://www.myneta.info/TamilNadu2026/"
+      "https://www.dtnext.in/amp/story/news/tamilnadu/fake-degrees-for-social-media-clout-land-tvk-legislators-in-soup"
     ]
   },
   {
