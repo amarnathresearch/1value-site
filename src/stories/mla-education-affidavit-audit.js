@@ -2,6 +2,7 @@
    Media-flagged cases are leads only; none are classified as false degrees without primary evidence. */
 addAuditStory({
   id:"tamil-nadu-mlas-education-affidavit-verification-audit-2026",
+  uid:"TN-2026-097",
   added:"2026-12-18",
   slug:"tamil-nadu-mlas-education-affidavit-verification-audit-2026",
   scope:"tn",district:"chennai",status:"investigation",
