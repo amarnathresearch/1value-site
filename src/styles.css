@@ -2118,3 +2118,8 @@ body.person-drawer-open{overflow:hidden}
 .cw-top{flex-wrap:wrap;row-gap:6px}
 .cw-status{flex-wrap:nowrap;white-space:nowrap;padding:4px 10px}
 @media(max-width:760px){.cw-status{font-size:13px;gap:6px;padding:3px 8px}.cw-top .cw-date{font-size:12.5px}}
+
+/* [1]value Politics logo — December 2026 */
+.logo .mark,footer .logo .mark{height:52px;width:auto}
+footer .logo .mark{height:44px}
+@media (max-width:700px){.logo .mark{height:38px;width:auto}}
