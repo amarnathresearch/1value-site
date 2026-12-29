@@ -1788,3 +1788,55 @@ STORIES.push(
   promises:[], documents:[], related:[]
  }
 );
+
+
+/* ---------- Story 97: Deputy Collector seniority ruling ---------- */
+STORIES.push({
+  id:"tn-deputy-collector-seniority-2009-batch",
+  added:"2026-12-29",
+  uid:"TN-2026-097",
+  slug:"madras-high-court-deputy-collector-seniority-2009-batch",
+  scope:"tn",
+  district:"statewide",
+  status:"court",
+  court:"mhc",
+  title:{
+    en:"Tamil Nadu Deputy Collectors: High Court sets aside seniority order for 2009 batch",
+    ta:"தமிழ்நாடு துணை ஆட்சியர்கள்: 2009 தொகுதி பணிமூப்பு உத்தரவை உயர் நீதிமன்றம் ரத்து செய்கிறது"
+  },
+  summary:{
+    en:"The Madras High Court set aside government orders that placed 56 Deputy Collectors appointed against backlog vacancies above officers recruited against regular vacancies in the 2009 TNPSC selection. The court said seniority after a common selection process should be based on the marks obtained, not on the vacancy category. The ruling concerns service seniority and does not itself remove the officers from service.",
+    ta:"2009 டிஎன்பிஎஸ்சி ஒரே தேர்வு மூலம் நியமிக்கப்பட்ட துணை ஆட்சியர்களில், பின்னடைவு காலியிடங்களுக்கு நியமிக்கப்பட்ட 56 பேரை வழக்கமான காலியிடங்களுக்கு நியமிக்கப்பட்டவர்களுக்கு மேலாகப் பணிமூப்பில் வைத்த அரசாணைகளை சென்னை உயர் நீதிமன்றம் ரத்து செய்தது. ஒரே தேர்வு நடைமுறைக்குப் பிறகு பணிமூப்பு, காலியிட வகையை அல்ல; தேர்வில் பெற்ற மதிப்பெண்களை அடிப்படையாகக் கொண்டிருக்க வேண்டும் என நீதிமன்றம் கூறியது. இந்தத் தீர்ப்பு பணிமூப்பு தொடர்பானது; அதிகாரிகளைப் பணியிலிருந்து நீக்குவது அல்ல."
+  },
+  notice:{
+    en:"This is a reported High Court ruling. The full written judgment and any subsequent appeal or implementation order should be checked before treating the matter as finally resolved.",
+    ta:"இது செய்தியில் தெரிவிக்கப்பட்ட உயர் நீதிமன்றத் தீர்ப்பு. வழக்கு முழுமையாக முடிவடைந்ததாகக் கருதுவதற்கு முன் எழுத்துப்பூர்வ தீர்ப்பையும் மேல்முறையீடு அல்லது அமலாக்க உத்தரவுகளையும் சரிபார்க்க வேண்டும்."
+  },
+  nextStepText:{
+    en:"Obtain the written judgment, check whether the State files an appeal, and track the revised seniority list and its effect on promotions.",
+    ta:"எழுத்துப்பூர்வ தீர்ப்பைப் பெற்று, அரசு மேல்முறையீடு செய்கிறதா என்பதையும் திருத்தப்பட்ட பணிமூப்பு பட்டியல் மற்றும் பதவி உயர்வுகளின் மீதான தாக்கத்தையும் கண்காணிக்க வேண்டும்."
+  },
+  updates:[
+    {
+      n:1,
+      date:"2026-12-29",
+      type:"court",
+      person:"mhc",
+      text:{
+        en:"The Madras High Court sets aside government orders dated 14 September 2018, 22 February 2016 and 12 July 2023 that gave higher seniority to 56 Deputy Collectors recruited against backlog vacancies in the 2009 batch. The court says officers selected through a common recruitment process should be ranked by selection marks. The petitioners had sought refixation of seniority.",
+        ta:"2009 தொகுதியில் பின்னடைவு காலியிடங்களுக்கு நியமிக்கப்பட்ட 56 துணை ஆட்சியர்களுக்கு அதிக பணிமூப்பு வழங்கிய 2018 செப்டம்பர் 14, 2016 பிப்ரவரி 22 மற்றும் 2023 ஜூலை 12 தேதியிட்ட அரசாணைகளை சென்னை உயர் நீதிமன்றம் ரத்து செய்தது. ஒரே ஆட்சேர்ப்பு நடைமுறையில் தேர்ந்தெடுக்கப்பட்ட அதிகாரிகள் தேர்வு மதிப்பெண்களின் அடிப்படையில் வரிசைப்படுத்தப்பட வேண்டும் என நீதிமன்றம் கூறியது. மனுதாரர்கள் பணிமூப்பை மறுநிர்ணயம் செய்யக் கோரியிருந்தனர்."
+      },
+      sources:[
+        {n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/29/state-gov-order-on-seniority-of-directly-recruited-dcs-set-aside-by-madras-high-court"}
+      ]
+    }
+  ],
+  questions:[
+    {status:"open",q:{en:"Will the State appeal against the High Court ruling?"}},
+    {status:"open",q:{en:"When will the revised seniority list be issued, and how will it affect promotions?"}},
+    {status:"open",q:{en:"What does the full written judgment say about the 56 backlog-vacancy appointments?"}}
+  ],
+  promises:[],
+  documents:[],
+  related:[]
+});
