@@ -1794,7 +1794,7 @@ STORIES.push(
 STORIES.push({
   id:"tn-deputy-collector-seniority-2009-batch",
   added:"2026-12-29",
-  uid:"TN-2026-097",
+  uid:"TN-2026-099",
   slug:"madras-high-court-deputy-collector-seniority-2009-batch",
   scope:"tn",
   district:"statewide",
