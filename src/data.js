@@ -1840,3 +1840,56 @@ STORIES.push({
   documents:[],
   related:[]
 });
+
+
+/* ---------- Story 98: Statewide drought declaration and relief ---------- */
+STORIES.push({
+  id:"tn-statewide-drought-relief-2026",
+  added:"2026-12-29",
+  uid:"TN-2026-098",
+  slug:"tamil-nadu-all-38-districts-drought-hit-6000-crore-relief",
+  scope:"tn",
+  district:"statewide",
+  status:"government",
+  title:{
+    en:"Tamil Nadu declares all 38 districts drought-affected; announces ₹6,000 crore relief and rural jobs package",
+    ta:"தமிழ்நாட்டின் 38 மாவட்டங்களும் வறட்சியால் பாதிப்பு: ₹6,000 கோடி நிவாரணம் மற்றும் ஊரக வேலைத் திட்டம்"
+  },
+  summary:{
+    en:"After adding 14 districts on 29 December, Tamil Nadu declared all 38 districts drought-affected following a deficient 2026 Northeast Monsoon. The government announced ₹3,000 crore for crop relief, drinking water and drought mitigation, and another ₹3,000 crore for rural wage employment under VB-G RAM G. The earlier ₹1,000 crore drought allocation for 24 districts plus a further ₹2,000 crore brings the crop-relief and water allocation to ₹3,000 crore. These are announced allocations; actual disbursement, eligibility and delivery require follow-up.",
+    ta:"2026 வடகிழக்குப் பருவமழை பற்றாக்குறையைத் தொடர்ந்து, டிசம்பர் 29 அன்று மேலும் 14 மாவட்டங்களைச் சேர்த்து தமிழ்நாட்டின் 38 மாவட்டங்களும் வறட்சியால் பாதிக்கப்பட்டதாக அரசு அறிவித்தது. பயிர் நிவாரணம், குடிநீர் மற்றும் வறட்சி தடுப்பு நடவடிக்கைகளுக்கு ₹3,000 கோடியும், VB-G RAM G திட்டத்தின் கீழ் ஊரக கூலி வேலைவாய்ப்புக்கு மேலும் ₹3,000 கோடியும் ஒதுக்கப்படும் என அறிவிக்கப்பட்டது. முன்பு 24 மாவட்டங்களுக்கு ஒதுக்கிய ₹1,000 கோடியுடன் கூடுதலாக ₹2,000 கோடி சேர்ந்து பயிர் நிவாரணம் மற்றும் குடிநீர் நிதி ₹3,000 கோடியாகிறது. இவை அறிவிக்கப்பட்ட ஒதுக்கீடுகள்; உண்மையான செலவினம், தகுதி மற்றும் உதவி வழங்கல் தொடர்ந்து கண்காணிக்கப்பட வேண்டும்."
+  },
+  notice:{
+    en:"The package is an announced allocation, not proof that the full amount has been spent or reached eligible households. District-level crop-loss assessments, eligibility rules and departmental release orders remain important.",
+    ta:"இந்த நிதி ஒதுக்கீடு அறிவிக்கப்பட்டது என்பத alone முழுத் தொகையும் செலவிடப்பட்டதையோ தகுதியான குடும்பங்களுக்கு சென்றடைந்ததையோ நிரூபிக்காது. மாவட்ட அளவிலான பயிர்ச் சேத மதிப்பீடுகள், தகுதி விதிகள் மற்றும் துறைசார் நிதி விடுவிப்பு உத்தரவுகள் முக்கியமாக கண்காணிக்கப்பட வேண்டும்."
+  },
+  nextStepText:{
+    en:"Check the 10-day deadline for departmental funding proposals, publish district-wise crop-loss and beneficiary data, track actual fund releases and payments, and verify whether drinking-water and rural-employment works start on schedule.",
+    ta:"துறைசார் நிதி முன்மொழிவுகளுக்கான 10 நாள் காலக்கெடு, மாவட்ட வாரியான பயிர்ச் சேதம் மற்றும் பயனாளி விவரங்கள், உண்மையான நிதி விடுவிப்பு மற்றும் நிவாரணத் தொகை வழங்கல் ஆகியவற்றைச் சரிபார்க்க வேண்டும். குடிநீர் மற்றும் ஊரக வேலைத் திட்டங்கள் காலத்துக்கு தொடங்குகிறதா என்பதையும் கண்காணிக்க வேண்டும்."
+  },
+  updates:[
+    {
+      n:1,
+      date:"2026-12-29",
+      type:"government_action",
+      text:{
+        en:"The government added 14 districts—Chennai, Coimbatore, Dindigul, Ramanathapuram, Sivaganga, Tenkasi, the Nilgiris, Theni, Tiruchirappalli, Tirunelveli, Tirupathur, Thoothukudi, Vellore and Virudhunagar—to the 24 districts already declared drought-affected, covering all 38 districts. The announced ₹6,000 crore package comprises ₹3,000 crore for crop relief, drinking water, fodder, water-body restoration and eligible loan conversion, and ₹3,000 crore for rural wage employment. Departments were asked to submit financial proposals within 10 days.",
+        ta:"முன்பு வறட்சியால் பாதிக்கப்பட்டதாக அறிவிக்கப்பட்ட 24 மாவட்டங்களுடன் சென்னை, கோயம்புத்தூர், திண்டுக்கல், ராமநாதபுரம், சிவகங்கை, தென்காசி, நீலகிரி, தேனி, திருச்சிராப்பள்ளி, திருநெல்வேலி, திருப்பத்தூர், தூத்துக்குடி, வேலூர் மற்றும் விருதுநகர் ஆகிய 14 மாவட்டங்களை அரசு சேர்த்து 38 மாவட்டங்களையும் அறிவித்தது. அறிவிக்கப்பட்ட ₹6,000 கோடி தொகுப்பில் பயிர் நிவாரணம், குடிநீர், கால்நடைத் தீவனம், நீர்நிலை சீரமைப்பு மற்றும் தகுதியான கடன் மாற்றங்களுக்கு ₹3,000 கோடியும், ஊரக கூலி வேலைவாய்ப்புக்கு ₹3,000 கோடியும் அடங்கும். துறைகள் 10 நாட்களுக்குள் நிதி முன்மொழிவுகளை சமர்ப்பிக்க அறிவுறுத்தப்பட்டன."
+      },
+      sources:[
+        {n:"The New Indian Express",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/29/tamil-nadu-declares-all-38-districts-drought-hit-announces-rs-6000-crore-relief"},
+        {n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/tn-declares-all-38-districts-drought-hit-allocates-rs-6000-crore"},
+        {n:"DD News",u:"https://ddnews.gov.in/en/tamil-nadu-cm-vijay-orders-rs-6000-crore-drought-package-as-14-more-districts-declared-drought-affected/"}
+      ]
+    }
+  ],
+  questions:[
+    {status:"open",q:{en:"When will the ₹3,000 crore crop-relief and drinking-water allocation be released, and how much has actually been spent? What is the district-wise breakdown?",ta:"₹3,000 கோடி பயிர் நிவாரணம் மற்றும் குடிநீர் நிதி எப்போது விடுவிக்கப்படும்? உண்மையில் எவ்வளவு செலவிடப்பட்டுள்ளது? மாவட்ட வாரியான விவரம் என்ன?"}},
+    {status:"open",q:{en:"What crop-loss assessment and compensation eligibility criteria will be used, and when will farmers receive assistance?",ta:"பயிர்ச் சேத மதிப்பீடு மற்றும் இழப்பீட்டுத் தகுதி விதிகள் என்ன? விவசாயிகளுக்கு நிவாரணம் எப்போது வழங்கப்படும்?"}},
+    {status:"open",q:{en:"Will the ₹3,000 crore rural employment allocation translate into timely work and wage payments, and what are the district-wise targets?",ta:"ஊரக வேலைவாய்ப்புக்கான ₹3,000 கோடி ஒதுக்கீடு காலத்துக்கு வேலை மற்றும் கூலி வழங்கலாக மாறுமா? மாவட்ட வாரியான இலக்குகள் என்ன?"}},
+    {status:"open",q:{en:"What is the current drinking-water supply outlook for Chennai and drought-affected rural areas, and what contingency measures are planned?",ta:"சென்னை மற்றும் வறட்சி பாதித்த கிராமங்களில் குடிநீர் வழங்கலின் தற்போதைய நிலை என்ன? மாற்று ஏற்பாடுகள் என்ன?"}}
+  ],
+  promises:[],
+  documents:[],
+  related:[]
+});
