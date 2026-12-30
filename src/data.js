@@ -1937,6 +1937,20 @@ STORIES.push({
       ]
     }
   ],
+    {
+      n:2,
+      date:"2026-12-30",
+      type:"official_drought_severity_assessment",
+      text:{
+        en:"A State government drought certificate dated 28 December, reported on 30 December, classifies 30 districts as severely drought-affected and eight—including Chennai—as moderately affected. The certificate records 310.4 mm Northeast Monsoon rainfall by 27 December against a normal 437.8 mm (29% deficit), and authorises District Collectors to undertake relief and mitigation. The declaration is in force for six months from the respective order dates unless revoked earlier. This severity classification is separate from the announced ₹6,000 crore package; disbursement and district-wise implementation remain to be documented.",
+        ta:"டிசம்பர் 28 தேதியிட்ட அரசின் வறட்சி சான்றிதழ் டிசம்பர் 30 அன்று வெளியான செய்தியில், 30 மாவட்டங்கள் கடும் வறட்சியாலும் சென்னை உட்பட 8 மாவட்டங்கள் மிதமான வறட்சியாலும் பாதிக்கப்பட்டதாக வகைப்படுத்துகிறது. டிசம்பர் 27 வரை வடகிழக்குப் பருவமழை 310.4 மி.மீ. பதிவாகியுள்ளது; இயல்பான 437.8 மி.மீ.யுடன் ஒப்பிடுகையில் 29% பற்றாக்குறை. நிவாரணம் மற்றும் தணிப்பு நடவடிக்கைகளை மேற்கொள்ள மாவட்ட ஆட்சியர்களுக்கு அதிகாரம் வழங்கப்பட்டுள்ளது. முன்கூட்டியே ரத்து செய்யாவிட்டால், சம்பந்தப்பட்ட அரசாணை தேதியிலிருந்து ஆறு மாதங்களுக்கு அறிவிப்பு அமலில் இருக்கும். இந்த வறட்சி தீவிர வகைப்பாடு ₹6,000 கோடி நிதி அறிவிப்பிலிருந்து வேறானது; நிதி விடுவிப்பு மற்றும் மாவட்ட வாரியான செயலாக்கம் இன்னும் ஆவணப்படுத்தப்பட வேண்டும்."
+      },
+      sources:[
+        {n:"The New Indian Express — government drought certificate and district severity",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/30/tamil-nadu-declares-30-districts-severely-drought-hit-eight-moderately-affected"},
+        {n:"Daily Thanthi — State Disaster Management Authority report (Tamil)",u:"https://www.dailythanthi.com/news/tamilnadu/severe-drought-in-30-districts-moderate-impact-in-8-districts-including-chennai-tamil-nadu-government-releases-report"},
+        {n:"Tamil Nadu Government Gazette — drought assessment and relief framework",u:"https://www.stationeryprinting.tn.gov.in/extraordinary/2026/538_Ex_II_1_2026.pdf"}
+      ]
+    },
   questions:[
     {status:"open",q:{en:"When will the ₹3,000 crore crop-relief and drinking-water allocation be released, and how much has actually been spent? What is the district-wise breakdown?",ta:"₹3,000 கோடி பயிர் நிவாரணம் மற்றும் குடிநீர் நிதி எப்போது விடுவிக்கப்படும்? உண்மையில் எவ்வளவு செலவிடப்பட்டுள்ளது? மாவட்ட வாரியான விவரம் என்ன?"}},
     {status:"open",q:{en:"What crop-loss assessment and compensation eligibility criteria will be used, and when will farmers receive assistance?",ta:"பயிர்ச் சேத மதிப்பீடு மற்றும் இழப்பீட்டுத் தகுதி விதிகள் என்ன? விவசாயிகளுக்கு நிவாரணம் எப்போது வழங்கப்படும்?"}},
@@ -1946,4 +1960,56 @@ STORIES.push({
   promises:[],
   documents:[],
   related:[]
+});
+
+
+/* ---------- Story 101: Madurai Bench seeks report on farmer suicides and drought relief ---------- */
+STORIES.push({
+  id:"tn-farmer-suicides-drought-relief-hc-status-report-2026",
+  added:"2026-12-30",
+  uid:"TN-2026-101",
+  slug:"madurai-bench-seeks-tn-report-farmer-suicides-drought-relief",
+  scope:"tn",
+  district:"statewide",
+  status:"in_court",
+  title:{
+    en:"Madurai Bench seeks Tamil Nadu status report on farmer suicides and drought relief",
+    ta:"விவசாயிகள் தற்கொலை மற்றும் வறட்சி நிவாரணம்: தமிழக அரசிடம் நிலை அறிக்கை கோரும் மதுரை அமர்வு"
+  },
+  summary:{
+    en:"On 30 December 2026, the Madurai Bench of the Madras High Court directed the Tamil Nadu government to file a status report on steps taken to prevent farmer suicides and provide timely relief to affected farmers and bereaved families. The public-interest petition, filed by Pudukkottai advocate Arun Kumar, cites drought, irrigation shortages, crop damage, rising input costs and farm debt, and seeks timely crop-loss assessment, compensation, insurance settlement and preventive measures. The court reportedly adjourned the matter to 6 January 2027. Claims in the petition—including the reported number of farmer deaths and alleged gaps in relief—are submissions, not judicial findings.",
+    ta:"2026 டிசம்பர் 30 அன்று, விவசாயிகள் தற்கொலையைத் தடுக்கவும் பாதிக்கப்பட்ட விவசாயிகள் மற்றும் உயிரிழந்தவர்களின் குடும்பங்களுக்கு உரிய நேரத்தில் நிவாரணம் வழங்கவும் அரசு எடுத்த நடவடிக்கைகள் குறித்து நிலை அறிக்கை தாக்கல் செய்ய தமிழ்நாடு அரசுக்கு சென்னை உயர் நீதிமன்ற மதுரை அமர்வு உத்தரவிட்டதாக செய்திகள் தெரிவிக்கின்றன. புதுக்கோட்டை வழக்கறிஞர் அருண்குமார் தாக்கல் செய்த பொதுநல மனு, வறட்சி, பாசன நீர் பற்றாக்குறை, பயிர்ச் சேதம், இடுபொருள் செலவு உயர்வு மற்றும் விவசாயக் கடன் ஆகியவற்றைக் குறிப்பிட்டு, காலத்துக்கு பயிர்ச் சேத மதிப்பீடு, இழப்பீடு, காப்பீட்டு தொகை வழங்கல் மற்றும் தடுப்பு நடவடிக்கைகளை கோருகிறது. வழக்கு 2027 ஜனவரி 6ஆம் தேதிக்கு ஒத்திவைக்கப்பட்டதாக செய்திகள் தெரிவிக்கின்றன. மனுவில் கூறப்பட்டுள்ள விவசாயிகள் உயிரிழப்பு எண்ணிக்கை மற்றும் நிவாரண குறைபாடுகள் நீதிமன்றத்தின் கண்டறிதல்கள் அல்ல; அவை மனுதாரரின் வாதங்கள்."
+  },
+  notice:{
+    en:"The Court's direction to file a status report is procedural and does not establish government liability or validate every allegation in the petition. Track the filed report, the next hearing and any specific relief ordered.",
+    ta:"நிலை அறிக்கை தாக்கல் செய்ய நீதிமன்றம் பிறப்பித்த உத்தரவு நடைமுறை சார்ந்தது; அது அரசின் பொறுப்பை நிரூபிப்பதோ மனுவிலுள்ள அனைத்து குற்றச்சாட்டுகளையும் உறுதிப்படுத்துவதோ அல்ல. தாக்கல் செய்யப்படும் அறிக்கை, அடுத்த விசாரணை மற்றும் குறிப்பிட்ட நிவாரண உத்தரவுகளை கண்காணிக்க வேண்டும்."
+  },
+  nextStepText:{
+    en:"Obtain the petition and court order; verify the government's status report and any district-wise prevention, crop-loss assessment, compensation and insurance-settlement data; check the 6 January 2027 hearing for directions or deadlines.",
+    ta:"மனு மற்றும் நீதிமன்ற உத்தரவைப் பெற வேண்டும். அரசின் நிலை அறிக்கை, மாவட்ட வாரியான தடுப்பு நடவடிக்கைகள், பயிர்ச் சேத மதிப்பீடு, இழப்பீடு மற்றும் காப்பீட்டு தொகை வழங்கல் விவரங்களைச் சரிபார்க்க வேண்டும். 2027 ஜனவரி 6 விசாரணையில் புதிய உத்தரவுகள் அல்லது காலக்கெடுகள் உள்ளனவா என கண்காணிக்க வேண்டும்."
+  },
+  updates:[
+    {
+      n:1,
+      date:"2026-12-30",
+      type:"court_direction",
+      text:{
+        en:"Reports published on 30 December said Justices Velmurugan and Murugesan of the Madurai Bench asked the State to file a status report on its actions to prevent farmer suicides and provide relief. The petition seeks prompt crop-loss assessment and compensation, settlement of eligible PMFBY claims, loan-related support and assistance to bereaved families. The hearing was reportedly posted to 6 January 2027. No final finding on the petition's allegations was reported.",
+        ta:"டிசம்பர் 30 அன்று வெளியான செய்திகளின்படி, நீதிபதிகள் வேல்முருகன் மற்றும் முருகேசன் அடங்கிய மதுரை அமர்வு, விவசாயிகள் தற்கொலையைத் தடுப்பதற்கும் நிவாரணம் வழங்குவதற்கும் அரசு எடுத்த நடவடிக்கைகள் குறித்து நிலை அறிக்கை தாக்கல் செய்ய உத்தரவிட்டது. மனு விரைவான பயிர்ச் சேத மதிப்பீடு மற்றும் இழப்பீடு, தகுதியான PMFBY காப்பீட்டு கோரிக்கைகள் தீர்வு, கடன் தொடர்பான உதவி மற்றும் உயிரிழந்த விவசாயிகளின் குடும்பங்களுக்கு ஆதரவு கோருகிறது. விசாரணை 2027 ஜனவரி 6ஆம் தேதிக்கு ஒத்திவைக்கப்பட்டதாக தெரிவிக்கப்பட்டது. மனுவிலுள்ள குற்றச்சாட்டுகள் குறித்து இறுதி நீதிமன்றக் கண்டறிதல் எதுவும் வெளியாகவில்லை."
+      },
+      sources:[
+        {n:"ABP Nadu — Madurai Bench orders status report (Tamil)",u:"https://tamil.abplive.com/agriculture/tamil-nadu-farmers-suicide-compensation-high-court-madurai-bench-tnn-283036"},
+        {n:"Maalai Malar — court direction and petition details (Tamil)",u:"https://www.maalaimalar.com/news/tamilnadu/madurai-high-court-orders-government-to-file-a-status-report-on-farmer-suicides-in-tamil-nadu"},
+        {n:"OneIndia Tamil — hearing and Jan 6 listing (Tamil)",u:"https://tamil.oneindia.com/news/madurai/madurai-high-court-questions-tamil-nadu-govt-on-measures-to-prevent-farmer-suicides-amid-drought-857389"}
+      ]
+    }
+  ],
+  questions:[
+    {status:"open",q:{en:"What did the State's status report disclose about suicide-prevention measures, crop-loss assessments, compensation and insurance claims?",ta:"தற்கொலை தடுப்பு நடவடிக்கைகள், பயிர்ச் சேத மதிப்பீடு, இழப்பீடு மற்றும் காப்பீட்டு கோரிக்கைகள் குறித்து அரசின் நிலை அறிக்கை என்ன தெரிவிக்கிறது?"}},
+    {status:"open",q:{en:"Will the Court set deadlines or require district-wise data and a mechanism to identify distressed farmers and support bereaved families?",ta:"மாவட்ட வாரியான தரவுகள், நெருக்கடியில் உள்ள விவசாயிகளை அடையாளம் காணும் முறை மற்றும் உயிரிழந்த குடும்பங்களுக்கு உதவி வழங்க காலக்கெடுவை நீதிமன்றம் நிர்ணயிக்குமா?"}},
+    {status:"open",q:{en:"What directions, if any, were issued at the 6 January 2027 hearing, and were they complied with?",ta:"2027 ஜனவரி 6 விசாரணையில் ஏதேனும் உத்தரவுகள் பிறப்பிக்கப்பட்டனவா? அவை பின்பற்றப்பட்டனவா?"}}
+  ],
+  promises:[],
+  documents:[],
+  related:["tn-statewide-drought-relief-2026"]
 });
