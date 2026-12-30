@@ -1842,6 +1842,60 @@ STORIES.push({
 });
 
 
+/* ---------- Story 100: Revenue officials' statewide protest ---------- */
+STORIES.push({
+  id:"tn-revenue-officials-promotions-pay-protest-2026",
+  added:"2026-12-30",
+  uid:"TN-2026-100",
+  slug:"tamil-nadu-revenue-officials-mass-leave-promotion-panels-protest",
+  scope:"tn",
+  district:"statewide",
+  status:"public_service",
+  title:{
+    en:"Tamil Nadu revenue officials protest over delayed promotion panels, vacancies and pay",
+    ta:"பதவி உயர்வு பட்டியல் தாமதம், காலிப்பணியிடங்கள் மற்றும் ஊதியக் கோரிக்கைகள்: வருவாய்த் துறை அலுவலர்கள் போராட்டம்"
+  },
+  summary:{
+    en:"Revenue department staff across Tamil Nadu reportedly took mass casual leave and staged sit-in protests on 29–30 December over a charter of service demands. The association says pending 2026–27 promotion panels, vacancies, pay and workload issues remain unresolved. Reports describe disruption to routine revenue-office services in several districts. The demands are the employees' position; their merits and any government commitments require official documentation and follow-up.",
+    ta:"தமிழ்நாடு முழுவதும் வருவாய்த் துறை அலுவலர்கள் டிசம்பர் 29–30 தேதிகளில் தற்செயல் விடுப்பு எடுத்து, பல கோரிக்கைகளை வலியுறுத்தி காத்திருப்புப் போராட்டம் நடத்தியதாக செய்திகள் தெரிவிக்கின்றன. 2026–27 பதவி உயர்வு பட்டியல்கள், காலிப்பணியிடங்கள், ஊதியம் மற்றும் பணிச்சுமை தொடர்பான பிரச்சினைகள் தீர்க்கப்படவில்லை என சங்கம் கூறுகிறது. பல மாவட்டங்களில் வழக்கமான வருவாய் அலுவலக சேவைகள் பாதிக்கப்பட்டதாகவும் செய்திகள் தெரிவிக்கின்றன. இவை ஊழியர் சங்கத்தின் கோரிக்கைகள்; அவற்றின் நிலை மற்றும் அரசின் உறுதிமொழிகளை அதிகாரப்பூர்வ ஆவணங்கள் மூலம் தொடர்ந்து சரிபார்க்க வேண்டும்."
+  },
+  notice:{
+    en:"The reported demands and service disruption are not a finding that the department has breached rules. Verify the association's full charter, the government's written response, promotion-panel publication and district-wise service impact before drawing conclusions.",
+    ta:"கோரிக்கைகள் மற்றும் சேவை பாதிப்பு குறித்த செய்திகள் துறை விதிமுறைகளை மீறியதாக நிரூபிப்பதில்லை. சங்கத்தின் முழுக் கோரிக்கைப் பட்டியல், அரசின் எழுத்துப்பூர்வ பதில், பதவி உயர்வு பட்டியல் வெளியீடு மற்றும் மாவட்ட வாரியான சேவை பாதிப்பை உறுதிப்படுத்திய பிறகே முடிவுகளை எடுக்க வேண்டும்."
+  },
+  nextStepText:{
+    en:"Check whether the 2026–27 District Revenue Officer and Deputy Collector promotion panels were published by the stated deadline; obtain the Revenue Department's written response; and assess whether affected public services were restored and pending citizen applications cleared.",
+    ta:"குறிப்பிட்ட காலக்கெடுவுக்குள் 2026–27 மாவட்ட வருவாய் அலுவலர் மற்றும் துணை ஆட்சியர் பதவி உயர்வு பட்டியல்கள் வெளியிடப்பட்டனவா என்பதைச் சரிபார்க்க வேண்டும். வருவாய்த் துறையின் எழுத்துப்பூர்வ பதிலைப் பெற்று, பாதிக்கப்பட்ட பொதுச் சேவைகள் மீண்டும் இயல்பானதா மற்றும் நிலுவை மக்கள் விண்ணப்பங்கள் தீர்க்கப்பட்டனவா என்பதையும் கண்காணிக்க வேண்டும்."
+  },
+  updates:[
+    {
+      n:1,
+      date:"2026-12-30",
+      type:"reported_protest",
+      text:{
+        en:"Reports published on 29–30 December said revenue officials in districts including Trichy, Ramanathapuram, Krishnagiri, Thoothukudi and Theni joined a two-day agitation. Statewide participation was reported at more than 16,000. The main demands include release of 2026–27 promotion panels, filling vacant posts, pay and allowance revisions, and workload relief. A Ramanathapuram report said the Revenue Secretary had invited association representatives for talks; no confirmed settlement or final panel publication was located in this review.",
+        ta:"டிசம்பர் 29–30 தேதிகளில் திருச்சி, ராமநாதபுரம், கிருஷ்ணகிரி, தூத்துக்குடி மற்றும் தேனி உள்ளிட்ட மாவட்டங்களில் வருவாய்த் துறை அலுவலர்கள் இரண்டு நாள் போராட்டத்தில் பங்கேற்றதாக செய்திகள் தெரிவித்தன. மாநிலம் முழுவதும் 16,000-க்கும் மேற்பட்டோர் பங்கேற்றதாக கூறப்படுகிறது. 2026–27 பதவி உயர்வு பட்டியல்களை வெளியிடுதல், காலிப்பணியிடங்களை நிரப்புதல், ஊதியம் மற்றும் படிகளை திருத்துதல், பணிச்சுமையை குறைத்தல் ஆகியவை முக்கிய கோரிக்கைகள். ராமநாதபுரம் செய்தியில் வருவாய்த் துறை செயலர் சங்கப் பிரதிநிதிகளை பேச்சுவார்த்தைக்கு அழைத்ததாக கூறப்பட்டுள்ளது; உடன்பாடு அல்லது இறுதி பதவி உயர்வு பட்டியல் வெளியீடு இந்த ஆய்வில் உறுதிப்படுத்தப்படவில்லை."
+      },
+      sources:[
+        {n:"The Hindu (archived by India News Live)",u:"https://allpress.in/article/75aec8e1ef5a.html"},
+        {n:"The Hindu (archived by India News Live) — Krishnagiri",u:"https://www.allpress.in/article/d19d253779c3.html"},
+        {n:"The Hindu (archived by India News Live) — Thoothukudi",u:"https://www.allpress.in/article/73e1624e0d1f.html"},
+        {n:"Times of India — Trichy",u:"https://timesofindia.indiatimes.com/city/trichy/revenue-officers-protest-for-promotions-better-pay/articleshow/137148723.cms"},
+        {n:"Dinakaran — Theni (Tamil)",u:"https://www.dinakaran.com/news/revenue-department-protest-demands/amp/"}
+      ]
+    }
+  ],
+  questions:[
+    {status:"open",q:{en:"Were the 2026–27 District Revenue Officer and Deputy Collector promotion panels published by the deadline, and what is the official date and order number?",ta:"2026–27 மாவட்ட வருவாய் அலுவலர் மற்றும் துணை ஆட்சியர் பதவி உயர்வு பட்டியல்கள் காலக்கெடுவுக்குள் வெளியிடப்பட்டனவா? அதிகாரப்பூர்வ தேதி மற்றும் ஆணை எண் என்ன?"}},
+    {status:"open",q:{en:"What written commitments or decisions followed the Revenue Secretary's reported invitation for talks?",ta:"வருவாய்த் துறை செயலர் பேச்சுவார்த்தைக்கு அழைத்ததாகக் கூறப்பட்டதைத் தொடர்ந்து என்ன எழுத்துப்பூர்வ உறுதிமொழிகள் அல்லது முடிவுகள் எடுக்கப்பட்டன?"}},
+    {status:"open",q:{en:"Which revenue services and citizen applications were delayed during the protest, and have backlogs since been cleared?",ta:"போராட்டத்தின் போது எந்த வருவாய் சேவைகள் மற்றும் மக்கள் விண்ணப்பங்கள் தாமதமானது? அவற்றின் நிலுவைகள் பின்னர் தீர்க்கப்பட்டனவா?"}}
+  ],
+  promises:[],
+  documents:[],
+  related:[]
+});
+
+
 /* ---------- Story 98: Statewide drought declaration and relief ---------- */
 STORIES.push({
   id:"tn-statewide-drought-relief-2026",
