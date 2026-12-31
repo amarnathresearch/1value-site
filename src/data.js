@@ -1950,7 +1950,20 @@ STORIES.push({
         {n:"Tamil Nadu Government Gazette — drought assessment and relief framework",u:"https://www.stationeryprinting.tn.gov.in/extraordinary/2026/538_Ex_II_1_2026.pdf"}
       ]
     },
-  questions:[
+    {
+      n:3,
+      date:"2026-12-31",
+      type:"banking_relief_recommendation",
+      text:{
+        en:"Following the statewide drought declaration, a special State Level Bankers' Committee meeting on 30 December recommended a banking relief framework. Reports published on 31 December say eligible short-term agricultural and term loans may be considered for a 12-month moratorium, with total repayment periods of 60 months in severely affected districts and 36 months in moderately affected districts. The proposal also includes loan restructuring and fresh or additional credit for cultivation inputs and related agriculture-dependent activities. This is a recommended framework subject to borrower eligibility, bank assessment and RBI/bank rules—not confirmation that every farmer has received a moratorium or new credit.",
+        ta:"மாநிலம் முழுவதும் வறட்சி அறிவிக்கப்பட்டதைத் தொடர்ந்து, டிசம்பர் 30 அன்று நடைபெற்ற மாநில அளவிலான வங்கியாளர் குழு சிறப்பு கூட்டத்தில் வங்கிக் கடன் நிவாரணக் கட்டமைப்பு பரிந்துரைக்கப்பட்டது. டிசம்பர் 31 செய்திகளின்படி, தகுதியுள்ள குறுகியகால விவசாய மற்றும் காலவரையறைக் கடன்களுக்கு 12 மாத தவணை ஒத்திவைப்பு பரிசீலிக்கப்படலாம்; கடும் வறட்சி மாவட்டங்களில் மொத்த திருப்பிச் செலுத்தும் காலம் 60 மாதங்களாகவும், மிதமான வறட்சி மாவட்டங்களில் 36 மாதங்களாகவும் இருக்கலாம். கடன் மறுசீரமைப்பு மற்றும் சாகுபடி உள்ளீடுகளுக்கான புதிய அல்லது கூடுதல் கடனும் பரிந்துரையில் அடங்கும். இது கடன் பெறுநரின் தகுதி, வங்கியின் மதிப்பீடு மற்றும் RBI/வங்கி விதிகளுக்கு உட்பட்ட பரிந்துரைக் கட்டமைப்பு மட்டுமே; அனைத்து விவசாயிகளுக்கும் ஒத்திவைப்பு அல்லது புதிய கடன் வழங்கப்பட்டதாக இதனால் உறுதியாகாது."
+      },
+      sources:[
+        {n:"The New Indian Express — 12-month farm loan moratorium framework (31 Dec)",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/31/drought-relief-12-month-moratorium-on-farm-loans-across-tamil-nadu"},
+        {n:"DT Next — drought-hit farmers' loan reprieve and repayment terms (31 Dec)",u:"https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-hit-farmers-to-get-loan-reprieve-repayment-extended-up-to-five-years"}
+      ]
+    }
+  ],
     {status:"open",q:{en:"When will the ₹3,000 crore crop-relief and drinking-water allocation be released, and how much has actually been spent? What is the district-wise breakdown?",ta:"₹3,000 கோடி பயிர் நிவாரணம் மற்றும் குடிநீர் நிதி எப்போது விடுவிக்கப்படும்? உண்மையில் எவ்வளவு செலவிடப்பட்டுள்ளது? மாவட்ட வாரியான விவரம் என்ன?"}},
     {status:"open",q:{en:"What crop-loss assessment and compensation eligibility criteria will be used, and when will farmers receive assistance?",ta:"பயிர்ச் சேத மதிப்பீடு மற்றும் இழப்பீட்டுத் தகுதி விதிகள் என்ன? விவசாயிகளுக்கு நிவாரணம் எப்போது வழங்கப்படும்?"}},
     {status:"open",q:{en:"Will the ₹3,000 crore rural employment allocation translate into timely work and wage payments, and what are the district-wise targets?",ta:"ஊரக வேலைவாய்ப்புக்கான ₹3,000 கோடி ஒதுக்கீடு காலத்துக்கு வேலை மற்றும் கூலி வழங்கலாக மாறுமா? மாவட்ட வாரியான இலக்குகள் என்ன?"}},
