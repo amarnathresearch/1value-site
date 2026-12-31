@@ -1964,6 +1964,7 @@ STORIES.push({
       ]
     }
   ],
+  questions:[
     {status:"open",q:{en:"When will the ₹3,000 crore crop-relief and drinking-water allocation be released, and how much has actually been spent? What is the district-wise breakdown?",ta:"₹3,000 கோடி பயிர் நிவாரணம் மற்றும் குடிநீர் நிதி எப்போது விடுவிக்கப்படும்? உண்மையில் எவ்வளவு செலவிடப்பட்டுள்ளது? மாவட்ட வாரியான விவரம் என்ன?"}},
     {status:"open",q:{en:"What crop-loss assessment and compensation eligibility criteria will be used, and when will farmers receive assistance?",ta:"பயிர்ச் சேத மதிப்பீடு மற்றும் இழப்பீட்டுத் தகுதி விதிகள் என்ன? விவசாயிகளுக்கு நிவாரணம் எப்போது வழங்கப்படும்?"}},
     {status:"open",q:{en:"Will the ₹3,000 crore rural employment allocation translate into timely work and wage payments, and what are the district-wise targets?",ta:"ஊரக வேலைவாய்ப்புக்கான ₹3,000 கோடி ஒதுக்கீடு காலத்துக்கு வேலை மற்றும் கூலி வழங்கலாக மாறுமா? மாவட்ட வாரியான இலக்குகள் என்ன?"}},
