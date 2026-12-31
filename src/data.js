@@ -1935,8 +1935,7 @@ STORIES.push({
         {n:"DT Next",u:"https://www.dtnext.in/news/tamilnadu/tn-declares-all-38-districts-drought-hit-allocates-rs-6000-crore"},
         {n:"DD News",u:"https://ddnews.gov.in/en/tamil-nadu-cm-vijay-orders-rs-6000-crore-drought-package-as-14-more-districts-declared-drought-affected/"}
       ]
-    }
-  ],
+    },
     {
       n:2,
       date:"2026-12-30",
