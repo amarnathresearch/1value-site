@@ -2026,3 +2026,57 @@ STORIES.push({
   documents:[],
   related:["tn-statewide-drought-relief-2026"]
 });
+
+
+/* ---------- Story 102: Madurai Central Prison unrest and medical-care oversight ---------- */
+STORIES.push({
+  id:"tn-madurai-central-prison-unrest-medical-care-2027",
+  added:"2027-01-01",
+  uid:"TN-2027-001",
+  slug:"madurai-central-prison-unrest-medical-care-security-oversight",
+  scope:"tn",
+  district:"Madurai",
+  status:"public_service",
+  title:{
+    en:"Madurai Central Prison unrest: medical-care complaints, guard firing and oversight questions",
+    ta:"மதுரை மத்திய சிறை கலவரம்: மருத்துவப் பராமரிப்பு குறைகள், காவலர் துப்பாக்கிச் சூடு மற்றும் கண்காணிப்பு கேள்விகள்"
+  },
+  summary:{
+    en:"Unrest at Madurai Central Prison on 30–31 December 2026 led to injuries among prison staff and two inmates. The Director General of Prisons said inmates' principal grievances concerned medical care and that a guard fired twice after two inmates allegedly advanced towards him and attempted an attack. He said the department would review inmate complaints and the vigilance wing. These are the department's account and reported allegations; an independent, documented inquiry, medical-care records and CCTV review are needed to establish what happened and whether procedures were followed.",
+    ta:"2026 டிசம்பர் 30–31 தேதிகளில் மதுரை மத்திய சிறையில் ஏற்பட்ட அமைதியின்மையில் சிறைப் பணியாளர்களும் இரண்டு கைதிகளும் காயமடைந்ததாக செய்திகள் தெரிவிக்கின்றன. கைதிகளின் முக்கியக் குறைகள் மருத்துவப் பராமரிப்பு தொடர்பானவை என்றும், இரண்டு கைதிகள் தன்னை நோக்கி வந்து தாக்க முயன்றதாகக் கூறப்பட்டதைத் தொடர்ந்து காவலர் இருமுறை சுட்டதாகவும் சிறைத்துறை தலைமை இயக்குநர் தெரிவித்தார். கைதிகளின் புகார்கள் மற்றும் கண்காணிப்புப் பிரிவின் செயல்பாடு ஆய்வு செய்யப்படும் என்றும் அவர் கூறினார். இவை துறையின் விளக்கமும் செய்திகளில் தெரிவிக்கப்பட்ட குற்றச்சாட்டுகளும் மட்டுமே; உண்மை நிலை மற்றும் நடைமுறைகள் பின்பற்றப்பட்டனவா என்பதை அறிய சுயாதீனமான ஆவணப்படுத்தப்பட்ட விசாரணை, மருத்துவப் பதிவுகள் மற்றும் CCTV ஆய்வு தேவை."
+  },
+  notice:{
+    en:"Do not treat the prison department's account, police complaints or inmates' allegations as independently established findings. The key public-interest issues are access to medical care, safe handling of grievances, use-of-force procedures, staff safety, CCTV preservation and independent oversight.",
+    ta:"சிறைத்துறையின் விளக்கம், காவல் புகார்கள் அல்லது கைதிகளின் குற்றச்சாட்டுகளை சுயாதீனமாக உறுதிப்படுத்தப்பட்ட முடிவுகளாகக் கருதக்கூடாது. மருத்துவப் பராமரிப்புக்கான அணுகல், புகார்களைப் பாதுகாப்பாக கையாளுதல், பலவந்தப் பயன்பாட்டு நடைமுறைகள், பணியாளர் பாதுகாப்பு, CCTV பதிவுகளைப் பாதுகாத்தல் மற்றும் சுயாதீன கண்காணிப்பு ஆகியவை முக்கிய பொதுநலக் கேள்விகள்."
+  },
+  nextStepText:{
+    en:"Seek the written inquiry order and findings; preserve and review CCTV footage and duty logs; obtain anonymised medical-treatment and grievance records; establish the exact sequence and authorisation for firing; and check whether the promised review of the prison vigilance wing and medical arrangements is completed.",
+    ta:"எழுத்துப்பூர்வ விசாரணை உத்தரவு மற்றும் முடிவுகளைப் பெற வேண்டும்; CCTV காட்சிகள் மற்றும் பணிப் பதிவுகளைப் பாதுகாத்து ஆய்வு செய்ய வேண்டும்; பெயரறிய முடியாத வகையில் மருத்துவச் சிகிச்சை மற்றும் புகார் பதிவுகளைப் பெற வேண்டும்; துப்பாக்கிச் சூட்டின் துல்லியமான நிகழ்வுவரிசை மற்றும் அனுமதி நடைமுறையை உறுதிப்படுத்த வேண்டும்; சிறை கண்காணிப்புப் பிரிவு மற்றும் மருத்துவ ஏற்பாடுகள் குறித்த ஆய்வு நிறைவேற்றப்பட்டதா எனச் சரிபார்க்க வேண்டும்."
+  },
+  updates:[
+    {
+      n:1,
+      date:"2026-12-31",
+      type:"prison_incident",
+      text:{
+        en:"Reports said unrest at the prison on 30 December injured prison personnel and involved damage inside the facility. A second disturbance was reported on 31 December; two inmates were injured by gunfire and taken to Government Rajaji Hospital. The Director General of Prisons said the guard fired twice in self-defence after the inmates allegedly moved towards him, and said the main inmate grievances concerned medical treatment. The department said it would review the complaints and vigilance arrangements. The sequence, use-of-force compliance and underlying medical complaints require independent verification.",
+        ta:"டிசம்பர் 30 அன்று சிறையில் ஏற்பட்ட அமைதியின்மையில் சிறைப் பணியாளர்கள் காயமடைந்ததாகவும், வளாகத்திற்குள் சேதம் ஏற்பட்டதாகவும் செய்திகள் தெரிவித்தன. டிசம்பர் 31 அன்று மீண்டும் அமைதியின்மை ஏற்பட்டதாகவும், துப்பாக்கிச் சூட்டில் இரண்டு கைதிகள் காயமடைந்து அரசு ராஜாஜி மருத்துவமனைக்கு அழைத்துச் செல்லப்பட்டதாகவும் தெரிவிக்கப்பட்டது. கைதிகள் தன்னை நோக்கி வந்ததாகக் கூறப்பட்டதைத் தொடர்ந்து காவலர் தற்காப்புக்காக இருமுறை சுட்டதாகவும், கைதிகளின் முக்கியக் குறைகள் மருத்துவச் சிகிச்சை தொடர்பானவை என்றும் சிறைத்துறை தலைமை இயக்குநர் கூறினார். புகார்கள் மற்றும் கண்காணிப்பு ஏற்பாடுகள் ஆய்வு செய்யப்படும் எனத் துறை தெரிவித்தது. நிகழ்வுகளின் வரிசை, பலவந்தப் பயன்பாட்டு விதிகள் பின்பற்றப்பட்டனவா, மருத்துவக் குறைகளின் அடிப்படை ஆகியவை சுயாதீனமாகச் சரிபார்க்கப்பட வேண்டும்."
+      },
+      sources:[
+        {n:"ThePrint / PTI — DGP account and medical grievances (31 Dec 2026)",u:"https://theprint.in/india/two-inmates-hurt-in-firing-by-prison-guard-as-unrest-rocks-madurai-central-jail-for-second-day/3141351/"},
+        {n:"The New Indian Express — second-day unrest and DGP statement (31 Dec 2026)",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/31/two-inmates-shot-as-fresh-violence-leaves-24-injured-in-madurai-central-prison"},
+        {n:"DT Next — DGP says medical demands behind unrest (31 Dec 2026)",u:"https://www.dtnext.in/amp/story/news/tamilnadu/medical-demands-behind-madurai-prison-violence-guard-fired-twice-in-self-defence-says-dgp"},
+        {n:"The Indian Express — two days of unrest and transfers (1 Jan 2027)",u:"https://indianexpress.com/article/india/tamil-nadu-madurai-central-jail-violence-11028815/"}
+      ]
+    }
+  ],
+  questions:[
+    {status:"open",q:{en:"Has an independent inquiry been ordered, who will conduct it, and when will its findings be made public?",ta:"சுயாதீன விசாரணைக்கு உத்தரவிடப்பட்டுள்ளதா? அதை யார் நடத்துவார்கள்? அதன் முடிவுகள் எப்போது வெளியிடப்படும்?"}},
+    {status:"open",q:{en:"What medical-care complaints did inmates submit, how were they assessed, and were referrals or treatment delayed?",ta:"கைதிகள் அளித்த மருத்துவப் புகார்கள் என்ன? அவை எவ்வாறு மதிப்பிடப்பட்டன? பரிந்துரை அல்லது சிகிச்சையில் தாமதம் ஏற்பட்டதா?"}},
+    {status:"open",q:{en:"Were CCTV recordings, duty logs and firing-related records preserved, and did the use of force comply with prison rules?",ta:"CCTV பதிவுகள், பணிப் பதிவுகள் மற்றும் துப்பாக்கிச் சூடு தொடர்பான ஆவணங்கள் பாதுகாக்கப்பட்டனவா? பலவந்தப் பயன்பாடு சிறை விதிகளுக்கு இணங்கியதா?"}},
+    {status:"open",q:{en:"What corrective action follows the promised review of the prison vigilance wing, staffing and medical arrangements?",ta:"சிறை கண்காணிப்புப் பிரிவு, பணியாளர் நிலை மற்றும் மருத்துவ ஏற்பாடுகள் குறித்த ஆய்வுக்குப் பிறகு என்ன திருத்த நடவடிக்கைகள் எடுக்கப்படும்?"}}
+  ],
+  promises:[],
+  documents:[],
+  related:[]
+});
