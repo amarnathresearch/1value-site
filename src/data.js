@@ -1987,6 +1987,19 @@ STORIES.push({
       sources:[
         {n:"DT Next — farmers question continued digital crop survey requirement (1 Jan 2027)",u:"https://www.dtnext.in/news/tamilnadu/tamil-nadu-farmers-question-u-turn-on-digital-crop-survey-despite-ministers-assurance"}
       ]
+    },
+    {
+      n:6,
+      date:"2027-01-01",
+      type:"portfolio_reassignment_during_drought",
+      text:{
+        en:"On 1 January, reporting said Chief Minister C. Joseph Vijay transferred the Municipal Administration, Urban and Water Supply portfolio to Minister Aadhav Arjuna. The reassignment came after the government declared all 38 districts drought-affected and announced a ₹6,000 crore package. The Indian Express reported that Chennai's 200 wards had been receiving water for about 90 minutes to two hours on alternate days since 10 December, citing the continuing supply constraint. Opposition leaders criticised the portfolio change as an attempt to shift responsibility; those are political allegations. Government sources described it as an administrative measure intended to strengthen oversight. The transfer itself does not establish whether water supply has improved or who is accountable for specific district-level outcomes.",
+        ta:"ஜனவரி 1ஆம் தேதி வெளியான செய்திகளின்படி, நகராட்சி நிர்வாகம், நகர்ப்புற மற்றும் குடிநீர் வழங்கல் துறையை முதலமைச்சர் சி. ஜோசப் விஜய் அமைச்சர் ஆதவ் அர்ஜுனாவிடம் ஒப்படைத்தார். 38 மாவட்டங்களும் வறட்சியால் பாதிக்கப்பட்டதாக அறிவித்து ₹6,000 கோடி தொகுப்பு அறிவிக்கப்பட்டதையடுத்து இந்தப் பொறுப்பு மாற்றம் நடந்தது. டிசம்பர் 10 முதல் சென்னையின் 200 வார்டுகளுக்கு மாறிமாறி, நாளொன்றுக்கு சுமார் 90 நிமிடம் முதல் இரண்டு மணி நேரம் வரை குடிநீர் வழங்கப்பட்டதாக இந்தியன் எக்ஸ்பிரஸ் செய்தி தெரிவித்தது. பொறுப்பைத் தட்டிக்கழிக்கும் முயற்சி என எதிர்க்கட்சித் தலைவர்கள் இந்த மாற்றத்தை விமர்சித்தனர்; அவை அரசியல் குற்றச்சாட்டுகள். கண்காணிப்பை வலுப்படுத்தும் நிர்வாக நடவடிக்கை என அரசு வட்டாரங்கள் விளக்கின. இந்தப் பொறுப்பு மாற்றம் மட்டும் குடிநீர் விநியோகம் மேம்பட்டதையோ மாவட்ட அளவிலான முடிவுகளுக்கான பொறுப்பைத் தெளிவுபடுத்தியதையோ நிரூபிக்காது."
+      },
+      sources:[
+        {n:"The Indian Express — portfolio transfer amid drought and Chennai water constraints (1 Jan 2027)",u:"https://indianexpress.com/article/india/tamil-nadu-cm-vijay-water-supply-portfolio-stalin-11029255/"},
+        {n:"The Indian Express Tamil — துறையின் பொறுப்பு மாற்றம் மற்றும் குடிநீர் நெருக்கடி (1 Jan 2027)",u:"https://tamil.indianexpress.com/tamilnadu/tamil-nadu-faces-drought-vijay-gives-up-water-supply-portfolio-earning-rebuke-from-stalin-12975670"}
+      ]
     }
   ],
   questions:[
