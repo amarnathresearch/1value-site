@@ -1962,6 +1962,31 @@ STORIES.push({
         {n:"The New Indian Express — 12-month farm loan moratorium framework (31 Dec)",u:"https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/31/drought-relief-12-month-moratorium-on-farm-loans-across-tamil-nadu"},
         {n:"DT Next — drought-hit farmers' loan reprieve and repayment terms (31 Dec)",u:"https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-hit-farmers-to-get-loan-reprieve-repayment-extended-up-to-five-years"}
       ]
+    },
+    {
+      n:4,
+      date:"2027-01-01",
+      type:"central_assistance_request",
+      text:{
+        en:"Chief Minister C. Joseph Vijay wrote to Prime Minister Narendra Modi seeking more than ₹8,000 crore in additional central assistance for the drought affecting all 38 districts. The reported requests include advance release of funds, an inter-ministerial assessment team, and an additional 50 days of rural employment under the VB-G RAM G scheme (raising the requested annual provision from 125 to 175 days). The Chief Minister's letter also reportedly sought release of ₹1,228.50 crore in pending central contributions to the State Disaster Response Fund. These are requests by the State; they do not establish that the Centre has approved or released the funds.",
+        ta:"38 மாவட்டங்களையும் பாதித்துள்ள வறட்சியை எதிர்கொள்ள ₹8,000 கோடிக்கும் அதிகமான கூடுதல் மத்திய நிதியுதவி கோரி முதலமைச்சர் சி. ஜோசப் விஜய் பிரதமர் நரேந்திர மோடிக்கு கடிதம் எழுதியதாக ஜனவரி 1 செய்தி தெரிவிக்கிறது. முன்கூட்டியே நிதி விடுவித்தல், மத்திய அமைச்சகங்களுக்கு இடையிலான மதிப்பீட்டுக் குழுவை அனுப்புதல், VB-G RAM G திட்டத்தின் கீழ் ஆண்டுக்கு கூடுதலாக 50 நாள் ஊரக வேலை வழங்குதல் (125 நாட்களை 175 நாட்களாக உயர்த்துதல்) ஆகிய கோரிக்கைகள் இதில் அடங்கும். மாநில பேரிடர் நிவாரண நிதிக்கான நிலுவையில் உள்ள ₹1,228.50 கோடி மத்திய பங்களிப்பையும் விடுவிக்குமாறு கடிதத்தில் கேட்டுள்ளதாக தெரிவிக்கப்பட்டுள்ளது. இவை மாநில அரசின் கோரிக்கைகள் மட்டுமே; மத்திய அரசு நிதியை ஒப்புதல் அளித்ததையோ விடுவித்ததையோ இவை நிரூபிக்கவில்லை."
+      },
+      sources:[
+        {n:"Times of India — CM seeks over ₹8,000 crore in drought assistance (1 Jan 2027)",u:"https://timesofindia.indiatimes.com/india/tamil-nadu-drought-cm-vijay-writes-to-pm-modi-seeks-rs-8000-crore-in-aid/articleshow/137216293.cms"},
+        {n:"The Indian Express Tamil — drought assistance letter and requests (1 Jan 2027)",u:"https://tamil.indianexpress.com/tamilnadu/tamil-news-today-live-tamilnadu-all-party-meeting-weather-and-political-update-12974401"}
+      ]
+    },
+    {
+      n:5,
+      date:"2027-01-01",
+      type:"crop_damage_assessment_dispute",
+      text:{
+        en:"The Tamil Nadu Vivasayigal Sangam submitted a representation dated 31 December questioning the continued requirement for digital crop-damage surveys in drought-hit areas. The association said Revenue Minister K. Sengottaiyan had earlier assured farmers that damage would be assessed using traditional Adangal cultivation records, and asked the government to withdraw the digital-survey requirement. The ministerial assurance is described by the association; no written government order confirming a change in assessment method was identified in the report. The association also disputed the adequacy of the announced crop-relief allocation. Its estimate that more than 70% of crops were damaged is an association claim, not an independently verified statewide assessment.",
+        ta:"வறட்சி பாதித்த பகுதிகளில் பயிர்ச் சேதத்தை மதிப்பிட டிஜிட்டல் கணக்கெடுப்பு கட்டாயமாக்கப்பட்டிருப்பதை கேள்வி எழுப்பி, தமிழ்நாடு விவசாயிகள் சங்கம் டிசம்பர் 31 தேதியிட்ட மனுவை அரசுக்கு அளித்ததாக ஜனவரி 1 செய்தி தெரிவிக்கிறது. பாரம்பரிய அடங்கல் சாகுபடி பதிவுகளின் அடிப்படையில் சேதம் மதிப்பிடப்படும் என வருவாய்த் துறை அமைச்சர் கே. செங்கோட்டையன் முன்பு உறுதியளித்ததாக சங்கம் கூறி, டிஜிட்டல் கணக்கெடுப்பு நிபந்தனையைத் திரும்பப் பெறக் கோரியுள்ளது. அமைச்சரின் உறுதி சங்கத்தின் விளக்கமாகவே செய்தியில் குறிப்பிடப்பட்டுள்ளது; மதிப்பீட்டு முறையை மாற்றும் எழுத்துப்பூர்வ அரசு உத்தரவு அந்தச் செய்தியில் உறுதிப்படுத்தப்படவில்லை. அறிவிக்கப்பட்ட பயிர் நிவாரண நிதி போதுமானதா என்றும் சங்கம் கேள்வி எழுப்பியுள்ளது. 70 சதவீதத்திற்கும் மேற்பட்ட பயிர்கள் சேதமடைந்ததாக அது கூறியுள்ள மதிப்பீடு சங்கத்தின் கூற்று மட்டுமே; சுயாதீனமாக உறுதிப்படுத்தப்பட்ட மாநில அளவிலான கணக்கல்ல."
+      },
+      sources:[
+        {n:"DT Next — farmers question continued digital crop survey requirement (1 Jan 2027)",u:"https://www.dtnext.in/news/tamilnadu/tamil-nadu-farmers-question-u-turn-on-digital-crop-survey-despite-ministers-assurance"}
+      ]
     }
   ],
   questions:[
