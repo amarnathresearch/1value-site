@@ -50,5 +50,5 @@ STORIES.push({
   documents:[
     {date:"2026-12-30",url:"https://cms.tn.gov.in/cms_migrated/document/GO/GO%28Ms%29%20No%20240.pdf",title:{en:"G.O.(Ms) No.240 — amendment inserting Rule 191-A",ta:"அரசாணை எண் 240 — 191-A விதியைச் சேர்க்கும் திருத்தம்"}}
   ],
-  related:["kn-nehru-maws-job-cash"]
+  related:[]
 });
