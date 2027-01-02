@@ -2128,7 +2128,7 @@ STORIES.push({
   slug:"puzhal-central-prison-procurement-alleged-misappropriation",
   scope:"tn",
   district:"chennai",
-  status:"court",
+  status:"public_service",
   title:{
     en:"Puzhal Central Prison procurement case: DVAC books six officials over alleged ₹8.8 lakh loss",
     ta:"புழல் மத்திய சிறை கொள்முதல் வழக்கு: ரூ.8.8 லட்சம் இழப்பு குற்றச்சாட்டில் ஆறு அதிகாரிகள் மீது DVAC வழக்கு"
