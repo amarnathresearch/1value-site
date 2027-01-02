@@ -2118,3 +2118,56 @@ STORIES.push({
   documents:[],
   related:[]
 });
+
+
+/* ---------- Story: Puzhal Central Prison procurement case ---------- */
+STORIES.push({
+  id:"tn-puzhal-prison-procurement-dvac-case-2027",
+  added:"2027-01-02",
+  uid:"TN-2027-002",
+  slug:"puzhal-central-prison-procurement-alleged-misappropriation",
+  scope:"tn",
+  district:"chennai",
+  status:"court",
+  title:{
+    en:"Puzhal Central Prison procurement case: DVAC books six officials over alleged ₹8.8 lakh loss",
+    ta:"புழல் மத்திய சிறை கொள்முதல் வழக்கு: ரூ.8.8 லட்சம் இழப்பு குற்றச்சாட்டில் ஆறு அதிகாரிகள் மீது DVAC வழக்கு"
+  },
+  summary:{
+    en:"The Directorate of Vigilance and Anti-Corruption has registered a case against six prison officials over alleged irregularities in purchases of toor dal and coconuts at Puzhal Central Prison-II between April and June 2024. Reports citing the FIR say an internal audit in November 2024 found discrepancies in delivery, gate-entry, stock, indent and weighing records. The FIR alleges that records for three toor dal purchases were altered to show 4,800 kg more than was received, leading to an alleged loss of ₹8.8 lakh; coconut procurement records were also questioned. Registration of a case is not proof of guilt. The investigation, audit material, procurement trail and any eventual court proceedings remain to be tracked.",
+    ta:"2024 ஏப்ரல் முதல் ஜூன் வரை புழல் மத்திய சிறை–IIயில் துவரம் பருப்பு மற்றும் தேங்காய் கொள்முதலில் நடந்ததாகக் கூறப்படும் முறைகேடுகள் தொடர்பாக ஆறு சிறை அதிகாரிகள் மீது லஞ்ச ஒழிப்பு மற்றும் ஊழல் தடுப்புத் துறை வழக்குப் பதிவு செய்துள்ளது. 2024 நவம்பரில் நடத்தப்பட்ட உள்துறைத் தணிக்கையில் விநியோகச் சீட்டுகள், நுழைவாயில் பதிவுகள், இருப்புப் பதிவேடுகள், தேவைப் பதிவுகள் மற்றும் எடைப் பதிவுகளில் முரண்பாடுகள் கண்டறியப்பட்டதாக FIR-ஐ மேற்கோள் காட்டிய செய்திகள் தெரிவிக்கின்றன. துவரம் பருப்பு கொள்முதலின் மூன்று பதிவுகளில் பெறப்பட்ட அளவைவிட 4,800 கிலோ அதிகமாகக் காட்டியதாகவும், இதனால் அரசுக்கு ரூ.8.8 லட்சம் இழப்பு ஏற்பட்டதாகவும் FIR குற்றஞ்சாட்டுகிறது; தேங்காய் கொள்முதல் பதிவுகளும் கேள்விக்குள்ளாக்கப்பட்டுள்ளன. வழக்குப் பதிவு குற்றம் நிரூபிக்கப்பட்டதாகாது. விசாரணை, தணிக்கை ஆவணங்கள், கொள்முதல் தடம் மற்றும் எதிர்கால நீதிமன்ற நடவடிக்கைகள் கண்காணிக்கப்பட வேண்டும்."
+  },
+  notice:{
+    en:"The allegations are those recorded in the FIR and reported by the media. No conviction or final finding is established by the registration of the case. The officials' responses, if any, and the outcome of the investigation should be added when reliably documented.",
+    ta:"குற்றச்சாட்டுகள் FIR-இல் பதிவானவை என்றும் ஊடகங்கள் தெரிவித்தவை என்றும் மட்டுமே குறிப்பிடப்படுகின்றன. வழக்குப் பதிவு செய்யப்பட்டதனால் குற்றம் நிரூபிக்கப்பட்டதாகவோ இறுதி முடிவு எட்டப்பட்டதாகவோ கருத முடியாது. சம்பந்தப்பட்ட அதிகாரிகளின் பதில்கள் கிடைத்தால் அவையும், விசாரணையின் முடிவும் நம்பகமான ஆவணங்களுடன் சேர்க்கப்பட வேண்டும்."
+  },
+  nextStepText:{
+    en:"Obtain the FIR and the November 2024 internal audit report; verify the procurement tender, supplier invoices, delivery challans, gate-entry and weighing records, payment approvals and stock reconciliation; establish the current investigation status and whether any departmental action or court proceedings have followed; seek responses from the six officials and the Prisons Department.",
+    ta:"FIR மற்றும் 2024 நவம்பர் உள்துறைத் தணிக்கை அறிக்கையைப் பெற வேண்டும். கொள்முதல் ஒப்பந்தம், வழங்குநர் ரசீதுகள், விநியோகச் சீட்டுகள், நுழைவாயில் மற்றும் எடைப் பதிவுகள், பணம் வழங்கிய அனுமதிகள், இருப்பு ஒப்பீடு ஆகியவற்றைச் சரிபார்க்க வேண்டும். விசாரணையின் தற்போதைய நிலை, துறை ரீதியான நடவடிக்கை அல்லது நீதிமன்ற நடவடிக்கை உள்ளதா என்பதை உறுதிப்படுத்த வேண்டும். ஆறு அதிகாரிகளிடமும் சிறைத்துறையிடமும் பதில் கோர வேண்டும்."
+  },
+  updates:[
+    {
+      n:1,
+      date:"2027-01-02",
+      type:"dvac_case_registered",
+      text:{
+        en:"A report published on 2 January 2027 said DVAC had registered a case against six prison officials in connection with alleged procurement irregularities at Puzhal Central Prison-II. The FIR, as reported, concerns purchases of toor dal and coconuts between April and June 2024. It alleges that three May 2024 toor dal entries were inflated by 4,800 kg and that payments for stock not received caused an alleged loss of ₹8.8 lakh. An internal audit in November 2024 reportedly identified discrepancies in procurement and stock records. The case also concerns altered coconut records. These remain allegations under investigation.",
+        ta:"2027 ஜனவரி 2 அன்று வெளியான செய்தியின்படி, புழல் மத்திய சிறை–IIயில் நடந்ததாகக் கூறப்படும் கொள்முதல் முறைகேடுகள் தொடர்பாக ஆறு சிறை அதிகாரிகள் மீது DVAC வழக்குப் பதிவு செய்துள்ளது. செய்திகளில் விவரிக்கப்பட்ட FIR, 2024 ஏப்ரல் முதல் ஜூன் வரை துவரம் பருப்பு மற்றும் தேங்காய் கொள்முதலைக் குறிக்கிறது. 2024 மே மாதத்தின் மூன்று துவரம் பருப்பு பதிவுகளில் 4,800 கிலோ அதிகமாகக் காட்டப்பட்டதாகவும், பெறப்படாத பொருட்களுக்கான பணம் கோரப்பட்டதால் ரூ.8.8 லட்சம் இழப்பு ஏற்பட்டதாகவும் குற்றஞ்சாட்டப்படுகிறது. 2024 நவம்பரில் நடந்த உள்துறைத் தணிக்கையில் கொள்முதல் மற்றும் இருப்புப் பதிவுகளில் முரண்பாடுகள் கண்டறியப்பட்டதாகத் தெரிவிக்கப்படுகிறது. தேங்காய் பதிவுகள் மாற்றப்பட்டதாகவும் வழக்கில் குற்றச்சாட்டு உள்ளது. இவை விசாரணையில் உள்ள குற்றச்சாட்டுகளே."
+      },
+      sources:[
+        {n:"The Times of India — DVAC case and alleged ₹8.8 lakh loss (2 Jan 2027)",u:"https://timesofindia.indiatimes.com/city/chennai/six-puzhal-prison-officials-booked-for-misappropriation-of-rs-8-8-lakh/articleshow/137232330.cms"},
+        {n:"The New Indian Express — six officials booked after audit (1 Jan 2027)",u:"https://www.newindianexpress.com/amp/story/states/tamil-nadu/2027/Jan/01/madurai-jail-chief-among-six-booked-in-ration-scam"},
+        {n:"Dinamani — case registered against six officials (2 Jan 2027, Tamil)",u:"https://www.dinamani.com/all-editions/edition-chennai/chennai/2027/Jan/02/financial-irregularities-at-puzhal-prison-case-registered-against-6-officials"},
+        {n:"OneIndia Tamil — DVAC case details (1 Jan 2027, Tamil)",u:"https://tamil.oneindia.com/news/chennai/dvac-registers-case-against-six-including-former-puzhal-jail-superintendent-in-8-80-lakh-procurem-858109.html"}
+      ]
+    }
+  ],
+  questions:[
+    {status:"open",q:{en:"Will the FIR and the November 2024 internal audit report be made public, and what specific records support the alleged 4,800 kg discrepancy?",ta:"FIR மற்றும் 2024 நவம்பர் உள்துறைத் தணிக்கை அறிக்கை பொதுமக்களுக்கு வெளியிடப்படுமா? 4,800 கிலோ முரண்பாட்டை ஆதரிக்கும் குறிப்பிட்ட ஆவணங்கள் எவை?"}},
+    {status:"open",q:{en:"What is the current status of the DVAC investigation, and have any departmental suspensions, recovery proceedings or court filings followed?",ta:"DVAC விசாரணையின் தற்போதைய நிலை என்ன? துறை இடைநீக்கம், தொகை மீட்பு நடவடிக்கை அல்லது நீதிமன்றத் தாக்கல் ஏதேனும் நடந்துள்ளதா?"}},
+    {status:"open",q:{en:"What procurement controls have been introduced at Puzhal and other prisons to reconcile purchase orders, deliveries, weighing, stock and payments?",ta:"கொள்முதல் ஆணைகள், விநியோகம், எடை, இருப்பு மற்றும் பணம் வழங்கலை ஒப்பிட்டு சரிபார்க்க புழல் மற்றும் பிற சிறைகளில் என்ன கட்டுப்பாடுகள் அறிமுகப்படுத்தப்பட்டுள்ளன?"}}
+  ],
+  promises:[],
+  documents:[],
+  related:["tn-madurai-central-prison-unrest-medical-care-2027"]
+});
